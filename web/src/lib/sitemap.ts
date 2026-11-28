@@ -17,7 +17,8 @@ export function isSitemapName(name: string): name is SitemapName {
   return (SITEMAP_NAMES as readonly string[]).includes(name)
 }
 
-export const STATIC_PATHS = ['/aviso-legal', '/privacidad', '/cookies', '/afiliados', '/contacto', '/sobre-nosotros']
+// /aviso-legal and /privacidad are noindex, nofollow: not listed.
+export const STATIC_PATHS = ['/cookies', '/afiliados', '/contacto', '/sobre-nosotros']
 
 /**
  * Listing pages, always indexable. All but `/buscar` have an editorial copy (kind `static`, slug = path

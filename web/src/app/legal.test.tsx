@@ -15,6 +15,12 @@ const pages = [
 ]
 
 describe('legal pages', () => {
+  it('aviso legal and privacidad are noindex, nofollow; the other legal pages are indexable', () => {
+    expect(avisoMeta.robots).toEqual({ index: false, follow: false })
+    expect(privacidadMeta.robots).toEqual({ index: false, follow: false })
+    for (const meta of [cookiesMeta, afiliadosMeta, contactoMeta]) expect(meta.robots).toBeUndefined()
+  })
+
   it.each(pages)('$path renders its heading, the owner details and metadata', ({ Page, meta, h1, path }) => {
     const { container, unmount } = render(<Page />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(h1)

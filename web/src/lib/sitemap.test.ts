@@ -126,8 +126,6 @@ describe('pageEntries', () => {
       'https://www.patobarato.com/tiendas',
       'https://www.patobarato.com/cupones',
       'https://www.patobarato.com/guias',
-      'https://www.patobarato.com/aviso-legal',
-      'https://www.patobarato.com/privacidad',
       'https://www.patobarato.com/cookies',
       'https://www.patobarato.com/afiliados',
       'https://www.patobarato.com/contacto',

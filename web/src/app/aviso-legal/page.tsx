@@ -5,7 +5,9 @@ import { FLAGS } from '../../lib/flags'
 /** Static page: the year is fixed at build time, which is also when the texts were last reviewed. */
 const YEAR = new Date().getUTCFullYear()
 
-export const metadata = legalMetadata('Aviso legal', '/aviso-legal', 'Datos del titular de patobarato.com y condiciones de uso del sitio.')
+export const metadata = legalMetadata('Aviso legal', '/aviso-legal', 'Datos del titular de patobarato.com y condiciones de uso del sitio.', {
+  noindex: true,
+})
 
 export default function AvisoLegalPage() {
   return (

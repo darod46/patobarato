@@ -358,12 +358,19 @@ export function jsonLdScript(data: unknown) {
 }
 
 /** Metadata for the static text pages (legal, affiliate, contact). */
-export function legalMetadata(title: string, path: string, description: string): Metadata {
+export function legalMetadata(
+  title: string,
+  path: string,
+  description: string,
+  { noindex = false }: { noindex?: boolean } = {},
+): Metadata {
   const full = `${title} · PatoBarato`
   return {
     title: full,
     description,
     alternates: withHreflang(path),
     openGraph: { type: 'website', siteName: 'PatoBarato', locale: 'es_ES', url: path, title: full, description, images: [OG_IMAGE] },
+    // <meta name="robots" content="noindex, nofollow">
+    ...(noindex && { robots: { index: false, follow: false } }),
   }
 }
