@@ -18,73 +18,60 @@ function expiryLabel(iso: string): string {
 export function CouponCard({ coupon }: { coupon: Coupon }) {
   const store = storeInfo(coupon.store)
   const [copied, setCopied] = useState(false)
-  const codeRef = useRef<HTMLElement>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
 
   useEffect(() => () => clearTimeout(timer.current), [])
 
   async function copy() {
     const clipboard = typeof navigator !== 'undefined' ? navigator.clipboard : undefined
-    if (clipboard?.writeText) {
-      try {
-        await clipboard.writeText(coupon.code)
-        setCopied(true)
-        clearTimeout(timer.current)
-        timer.current = setTimeout(() => setCopied(false), 2000)
-        return
-      } catch {
-        // fall through to selecting the text
-      }
-    }
-    // No clipboard API: select the code so the person can copy it by hand.
-    const el = codeRef.current
-    if (el && typeof window !== 'undefined' && window.getSelection) {
-      const range = document.createRange()
-      range.selectNodeContents(el)
-      const selection = window.getSelection()
-      selection?.removeAllRanges()
-      selection?.addRange(range)
+    if (!clipboard?.writeText) return
+    try {
+      await clipboard.writeText(coupon.code)
+      setCopied(true)
+      clearTimeout(timer.current)
+      timer.current = setTimeout(() => setCopied(false), 2000)
+    } catch {
+      // No clipboard access: the code stays visible on the card.
     }
   }
 
+  const BUTTON =
+    'flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-extrabold text-ink shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  const label = copied ? 'Código copiado' : coupon.url ? `Copiar código e ir a ${store.short}` : 'Copiar código'
+  const icon = copied ? <Check size={16} aria-hidden="true" /> : coupon.url ? <ExternalLink size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-line bg-white p-5">
-      <div className="flex items-center justify-between text-xs">
-        <span className="font-semibold text-ink">{store.short}</span>
-        {coupon.expiresAt && <span className="text-muted">Caduca {expiryLabel(coupon.expiresAt)}</span>}
-      </div>
-      <span className="font-display text-[30px] font-bold leading-none tracking-[-0.02em] text-primary">{coupon.title}</span>
-      {coupon.conditions && <p className="text-sm leading-relaxed text-muted">{coupon.conditions}</p>}
-      <div className="mt-auto flex items-center gap-2 pt-1">
+    <article className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-4 md:p-5">
+      <div className="flex items-start justify-between gap-3">
+        <span className="font-display text-lg leading-tight font-bold tracking-[-0.02em] text-primary md:text-2xl">{coupon.title}</span>
+        {/* Not selectable: the code is meant to go through the button (it copies it and opens the store with
+            our affiliate link). It can still be read and typed. */}
         <code
-          ref={codeRef}
-          className="flex h-11 flex-1 items-center rounded-[10px] border border-dashed border-[#b7bcc6] bg-[#fafbfc] px-3 font-display text-[15px] font-semibold tracking-[0.04em] text-ink"
+          translate="no"
+          className="shrink-0 rounded-lg border border-dashed border-[#b7bcc6] bg-[#fafbfc] px-2 py-1 font-display text-sm font-semibold tracking-[0.04em] text-ink select-none [-webkit-touch-callout:none]"
         >
           {coupon.code}
         </code>
-        <button
-          type="button"
-          onClick={copy}
-          className="inline-flex h-11 items-center gap-1.5 rounded-[10px] bg-primary px-3.5 text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
-          {copied ? 'Copiado' : 'Copiar'}
-        </button>
       </div>
-      {coupon.url && (
-        // One tap: the code goes to the clipboard and the store opens in a new tab with our affiliate link,
-        // ready to paste the code at checkout. The copy starts inside the click, before the tab opens.
-        <a
-          href={coupon.url}
-          target="_blank"
-          rel="sponsored noopener noreferrer"
-          onClick={() => void copy()}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-extrabold text-ink shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-        >
-          {`Copiar código e ir a ${store.short}`}
-          <ExternalLink size={16} aria-hidden="true" />
-        </a>
-      )}
+      <p className="text-xs text-muted">
+        <span className="font-semibold text-ink">{store.short}</span>
+        {coupon.expiresAt && ` · Caduca ${expiryLabel(coupon.expiresAt)}`}
+      </p>
+      {coupon.conditions && <p className="line-clamp-2 text-xs leading-relaxed text-muted">{coupon.conditions}</p>}
+      <div className="mt-auto pt-1">
+        {coupon.url ? (
+          // One tap: the code goes to the clipboard and the store opens in a new tab with our affiliate link,
+          // ready to paste the code at checkout. The copy starts inside the click, before the tab opens.
+          <a href={coupon.url} target="_blank" rel="sponsored noopener noreferrer" onClick={() => void copy()} className={BUTTON}>
+            {label}
+            {icon}
+          </a>
+        ) : (
+          <button type="button" onClick={() => void copy()} className={`${BUTTON} w-full`}>
+            {label}
+            {icon}
+          </button>
+        )}
+      </div>
     </article>
   )
 }

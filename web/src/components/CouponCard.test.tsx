@@ -19,17 +19,23 @@ const coupon: Coupon = {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('CouponCard', () => {
-  it('shows store, expiry, title, conditions, code and the store link', () => {
+  it('shows title, code, store, expiry and conditions, with one store button and no separate copy button', () => {
     render(<CouponCard coupon={coupon} />)
-    expect(screen.getByText('AliExpress')).toBeInTheDocument()
-    expect(screen.getByText('Caduca 11 nov')).toBeInTheDocument()
     expect(screen.getByText('−6 € en 40 €')).toBeInTheDocument()
-    expect(screen.getByText('Todos los productos. Un uso por cuenta.')).toBeInTheDocument()
     expect(screen.getByText('PATO6')).toBeInTheDocument()
+    expect(screen.getByText('AliExpress')).toBeInTheDocument()
+    expect(screen.getByText(/Caduca 11 nov/)).toBeInTheDocument()
+    expect(screen.getByText('Todos los productos. Un uso por cuenta.')).toBeInTheDocument()
     const link = screen.getByRole('link', { name: 'Copiar código e ir a AliExpress' })
     expect(link).toHaveAttribute('href', coupon.url)
     expect(link).toHaveAttribute('target', '_blank')
     expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer')
+    expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('the code cannot be selected by hand', () => {
+    render(<CouponCard coupon={coupon} />)
+    expect(screen.getByText('PATO6').className).toContain('select-none')
   })
 
   it('the store button copies the code as it opens the store', async () => {
@@ -40,23 +46,14 @@ describe('CouponCard', () => {
     link.addEventListener('click', (e) => e.preventDefault()) // jsdom cannot open tabs
     await userEvent.click(link)
     expect(writeText).toHaveBeenCalledWith('PATO6')
-    expect(screen.getByRole('button', { name: 'Copiado' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Código copiado' })).toBeInTheDocument()
   })
 
-  it('copies the code and confirms', async () => {
-    const writeText = vi.fn(async () => {})
-    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
-    render(<CouponCard coupon={coupon} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Copiar' }))
-    expect(writeText).toHaveBeenCalledWith('PATO6')
-    expect(screen.getByRole('button', { name: 'Copiado' })).toBeInTheDocument()
-  })
-
-  it('does not fail without a clipboard and omits the link and expiry when absent', async () => {
+  it('without a store link the button only copies, and nothing fails without a clipboard', async () => {
     vi.stubGlobal('navigator', { ...navigator, clipboard: undefined })
     render(<CouponCard coupon={{ ...coupon, url: null, expiresAt: null }} />)
-    await userEvent.click(screen.getByRole('button', { name: 'Copiar' }))
-    expect(screen.getByRole('button', { name: 'Copiar' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Copiar código' }))
+    expect(screen.getByRole('button', { name: 'Copiar código' })).toBeInTheDocument()
     expect(screen.queryByRole('link')).toBeNull()
     expect(screen.queryByText(/Caduca/)).toBeNull()
   })
