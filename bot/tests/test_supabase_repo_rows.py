@@ -714,10 +714,19 @@ async def test_products_to_check_skips_recent_and_puts_never_checked_first():
         {"product_id": 2, "products": {"store": "amazon", "asin": "B", "country": "ES", "url": "u", "title": "b",
                                        "short_title": None, "slug": "b", "product_prices": None}},
         {"product_id": 3, "products": {"store": "amazon", "asin": "C", "country": "ES", "url": "u", "title": "c",
-                                       "short_title": None, "slug": "c", "product_prices": {"checked_at": recent}}},
+                                       "short_title": None, "slug": "c", "product_prices": {"checked_at": recent, "price": 9.5}}},
         {"product_id": 1, "products": {"store": "amazon", "asin": "A", "country": "ES", "url": "u", "title": "a",
                                        "short_title": None, "slug": "a", "product_prices": {"checked_at": old, "affiliate_url": "x"}}},
     ]
     due = await SupabaseRepository(_Client(rows)).products_to_check(NOW - timedelta(hours=12), 10)
     assert [p.product_id for p in due] == [2, 1]
     assert due[1].affiliate_url == "x"
+
+
+async def test_products_to_check_retries_products_without_price_and_flags_placeholder_titles():
+    recent = (NOW - timedelta(minutes=30)).isoformat()
+    rows = [{"product_id": 5, "products": {"store": "amazon", "asin": "E", "country": "ES", "url": "u",
+                                           "title": "Producto de Amazon", "short_title": None, "slug": "producto-de-amazon",
+                                           "product_prices": {"checked_at": recent, "price": None, "affiliate_url": "x"}}}]
+    [due] = await SupabaseRepository(_Client(rows)).products_to_check(NOW - timedelta(hours=12), 10)
+    assert due.needs_title is True

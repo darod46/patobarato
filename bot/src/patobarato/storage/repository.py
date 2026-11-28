@@ -111,14 +111,23 @@ class Repository(Protocol):
         """The user's tracked products, oldest first."""
         ...
 
-    async def add_price_alert(self, telegram_id: int, product_id: int, price: Decimal) -> bool:
-        """Starts tracking; False when the user already follows the product."""
+    async def add_price_alert(
+        self, telegram_id: int, product_id: int, price: Decimal | None
+    ) -> bool:
+        """Starts tracking (``price`` None when it could not be read yet); False if already followed."""
         ...
+
+    async def set_alert_baseline(self, alert_id: int, price: Decimal) -> None:
+        """First price of an alert added without one (no notice)."""
+        ...
+
+    async def update_product_title(self, product_id: int, title: str) -> None: ...
 
     async def delete_price_alert(self, telegram_id: int, alert_id: int) -> None: ...
 
     async def products_to_check(self, checked_before: datetime, limit: int) -> list[ProductToCheck]:
-        """Tracked products never checked or last checked before ``checked_before``, oldest first."""
+        """Tracked products never checked, without a price yet or last checked before ``checked_before``,
+        oldest first."""
         ...
 
     async def alerts_for_product(self, product_id: int) -> list[AlertToNotify]:
@@ -316,6 +325,14 @@ class Repository(Protocol):
     async def mark_guide_announced(
         self, guide_id: int, message_id: int | None, now: datetime
     ) -> None: ...
+
+
+# Title of a product added by link while its store page could not be read; replaced at the first reading.
+PLACEHOLDER_TITLES = {"amazon": "Producto de Amazon", "aliexpress": "Producto de AliExpress"}
+
+
+def is_placeholder_title(title: str) -> bool:
+    return title in PLACEHOLDER_TITLES.values()
 
 
 class InMemoryRepository(Repository):
@@ -615,7 +632,15 @@ class InMemoryRepository(Repository):
             )
         return items
 
-    async def add_price_alert(self, telegram_id: int, product_id: int, price: Decimal) -> bool:
+    async def set_alert_baseline(self, alert_id: int, price: Decimal) -> None:
+        self.price_alerts[alert_id]["baseline_price"] = price
+
+    async def update_product_title(self, product_id: int, title: str) -> None:
+        self.product_titles[product_id] = title
+
+    async def add_price_alert(
+        self, telegram_id: int, product_id: int, price: Decimal | None
+    ) -> bool:
         if any(
             a["telegram_id"] == telegram_id and a["product_id"] == product_id
             for a in self.price_alerts.values()
@@ -641,8 +666,9 @@ class InMemoryRepository(Repository):
     async def products_to_check(self, checked_before: datetime, limit: int) -> list[ProductToCheck]:
         due = []
         for product_id in sorted({a["product_id"] for a in self.price_alerts.values()}):
-            checked = (self.prices.get(product_id) or {}).get("checked_at")
-            if checked is not None and checked >= checked_before:
+            row = self.prices.get(product_id) or {}
+            checked = row.get("checked_at")
+            if checked is not None and checked >= checked_before and row.get("price") is not None:
                 continue
             store, country, asin = self._alert_product(product_id)
             due.append(
@@ -657,6 +683,7 @@ class InMemoryRepository(Repository):
                         title=self.product_titles.get(product_id, ""),
                         slug=self.product_slugs.get(product_id),
                         affiliate_url=(self.prices.get(product_id) or {}).get("affiliate_url"),
+                        needs_title=is_placeholder_title(self.product_titles.get(product_id, "")),
                     ),
                 )
             )

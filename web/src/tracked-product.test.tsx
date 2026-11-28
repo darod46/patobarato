@@ -54,6 +54,16 @@ describe('tracked products', () => {
     expect(productMetadata(deal!, new Date('2026-11-28T12:00:00Z')).robots).toBeTruthy()
   })
 
+  it('a tracked product without a price yet shows where to see it, not 0 €', async () => {
+    const c = client({ web_deal_pages: [], web_tracked_pages: [{ ...tracked, price: null }] })
+    // oxlint-disable-next-line no-explicit-any
+    const deal = (await fetchDealByProduct(c as any, 'aliexpress', '1005000000000001'))!
+    expect(deal.priceHidden).toBe(true)
+    render(<ProductView deal={deal} related={[]} now="2026-11-28T12:00:00Z" />)
+    expect(screen.getByTestId('price-hidden')).toHaveTextContent('Consulta el precio y la disponibilidad en AliExpress.')
+    expect(document.body.textContent).not.toMatch(/0,00/)
+  })
+
   it('a missing view is a not found, never an error', async () => {
     // oxlint-disable-next-line no-explicit-any
     expect(await fetchDealByProduct(client({ web_deal_pages: [], web_tracked_pages: 'error' }) as any, 'aliexpress', '1')).toBeNull()

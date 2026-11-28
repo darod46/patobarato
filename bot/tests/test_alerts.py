@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
 from patobarato.alerts.checker import PriceAlertChecker, UserBlocked
-from patobarato.alerts.service import MAX_ALERTS, NO_PRICE, UNSUPPORTED, AlertService, AlertUser
+from patobarato.alerts.service import MAX_ALERTS, UNSUPPORTED, AlertService, AlertUser
 from patobarato.models import ApiSource, PriceQuote
 from patobarato.parsing.links import asin_from_url, canonical_url, is_amazon_url
 from patobarato.storage.repository import InMemoryRepository
@@ -101,16 +101,55 @@ async def test_short_links_are_resolved():
     assert "Añadido" in await service.handle(USER, "amzn.to/abc")
 
 
-async def test_unsupported_links_missing_prices_and_duplicates():
+async def test_unsupported_links_and_duplicates():
     repo, store, service = _setup()
     assert await service.handle(USER, "https://www.pccomponentes.com/algo") == UNSUPPORTED
     assert await service.handle(USER, f"https://www.amazon.com/dp/{_asin(3)}") == UNSUPPORTED
-    assert await service.handle(USER, f"https://www.amazon.es/dp/{_asin(3)}") == NO_PRICE
     assert repo.price_alerts == {}
     store.prices[_asin(3)] = Decimal("5")
     await service.handle(USER, f"https://www.amazon.es/dp/{_asin(3)}")
     assert "Ya sigues ese producto" in await service.handle(USER, f"https://www.amazon.es/dp/{_asin(3)}")
     assert len(repo.price_alerts) == 1
+
+
+async def test_a_product_whose_price_cannot_be_read_is_added_anyway_with_its_web_page():
+    repo, store, service = _setup()
+    reply = await service.handle(USER, f"https://www.amazon.es/dp/{_asin(4)}")
+    assert "Añadido a tu lista</b> (1/10)" in reply
+    assert "no he podido leer el precio" in reply
+    assert "/oferta/amazon/producto-de-amazon-" in reply
+    product_id = await repo.find_product_id("amazon", "ES", _asin(4))
+    assert repo.product_titles[product_id] == "Producto de Amazon"
+    assert repo.prices[product_id]["price"] is None
+    assert repo.prices[product_id]["affiliate_url"].endswith("?tag=patobarato-21")
+    [alert] = repo.price_alerts.values()
+    assert alert["baseline_price"] is None
+    assert "precio pendiente" in await service.handle(USER, "/lista")
+
+
+async def test_the_checker_fills_the_title_and_starting_price_without_a_notice():
+    repo, store, service = _setup()
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(4)}")
+    store.prices[_asin(4)] = Decimal("30")
+    store.titles[_asin(4)] = "Altavoz Bluetooth"
+    sent = []
+
+    async def send(chat_id, text):
+        sent.append(text)
+
+    # Due straight away (no price yet), not after 12 h.
+    checker = PriceAlertChecker(repo, StoreRegistry([store]), send, SITE, lambda: NOW + timedelta(minutes=30), _no_sleep)
+    await checker.run(_source())
+    product_id = await repo.find_product_id("amazon", "ES", _asin(4))
+    assert repo.product_titles[product_id] == "Altavoz Bluetooth"
+    assert repo.prices[product_id]["price"] == Decimal("30")
+    [alert] = repo.price_alerts.values()
+    assert alert["baseline_price"] == Decimal("30")
+    assert sent == []
+    store.prices[_asin(4)] = Decimal("25")
+    later = PriceAlertChecker(repo, StoreRegistry([store]), send, SITE, lambda: NOW + timedelta(hours=13), _no_sleep)
+    await later.run(_source())
+    assert len(sent) == 1 and "Altavoz Bluetooth" in sent[0]
 
 
 async def test_the_list_is_limited_to_ten_products():

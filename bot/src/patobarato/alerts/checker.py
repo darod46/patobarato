@@ -3,6 +3,7 @@
 import asyncio
 import html
 import logging
+from dataclasses import replace
 from collections.abc import Awaitable, Callable
 from datetime import datetime, timedelta
 from decimal import Decimal
@@ -89,7 +90,9 @@ class PriceAlertChecker:
             return 0
         canonical = store.canonical_url(product.asin, product.country)
         now = self._clock()
-        quote = await store.fetch_price(product.asin, canonical)
+        # A product added without its title (page unreadable then) gets it now.
+        fetch = getattr(store, "fetch_listing", store.fetch_price) if product.needs_title else store.fetch_price
+        quote = await fetch(product.asin, canonical)
         if quote is None or quote.price is None or quote.price <= 0:
             reason = getattr(store, "last_failure", None) or "no price"
             await self._repo.upsert_product_price(
@@ -103,9 +106,15 @@ class PriceAlertChecker:
             previous_price=quote.previous_price,
             affiliate_url=product.affiliate_url,
         )
+        if product.needs_title and quote.title:
+            await self._repo.update_product_title(product.product_id, quote.title[:300])
+            product = replace(product, title=quote.title, needs_title=False)
         page = deal_url(self._site_url, product.store, product.asin, product.slug) if product.slug else None
         sent = 0
         for alert in await self._repo.alerts_for_product(product.product_id):
+            if alert.baseline_price is None:  # first reading: the starting price, no notice
+                await self._repo.set_alert_baseline(alert.alert_id, quote.price)
+                continue
             if quote.price >= alert.baseline_price:
                 continue
             try:

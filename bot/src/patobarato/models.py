@@ -254,7 +254,8 @@ class TrackedProduct:
     slug: str | None
     # Last price read; None until the first check.
     price: Decimal | None
-    baseline_price: Decimal
+    # None while the price has never been read.
+    baseline_price: Decimal | None
 
 
 @dataclass(frozen=True)
@@ -270,6 +271,8 @@ class ProductToCheck:
     slug: str | None
     # Kept on every price update (product_prices rewrites the column).
     affiliate_url: str | None
+    # The product was added without its real title (the store page could not be read).
+    needs_title: bool = False
 
 
 @dataclass(frozen=True)
@@ -279,4 +282,5 @@ class AlertToNotify:
     alert_id: int
     telegram_id: int
     chat_id: int
-    baseline_price: Decimal
+    # None while the price has never been read: the first reading sets it, with no notice.
+    baseline_price: Decimal | None

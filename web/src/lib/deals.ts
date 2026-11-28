@@ -29,7 +29,7 @@ export function parseDealSort(raw: string | null | undefined): DealSort {
 type DealRow = {
   publication_id: number | string | null
   published_at: string
-  price: number | string
+  price: number | string | null
   previous_price: number | string | null
   coupon: string | null
   hashtags: string[] | null
@@ -55,7 +55,8 @@ type DealRow = {
 function toDeal(row: DealRow): Deal {
   const key = categoryKey(row.hashtags ?? [], row.category)
   // Hidden prices never leave the server, not even in the page payload (lib/flags.ts).
-  const hide = !pricesVisible(row.store)
+  // A tracked product whose price was never read has none to show either.
+  const hide = !pricesVisible(row.store) || row.price === null
   return {
     publicationId: Number(row.publication_id),
     publishedAt: row.published_at,

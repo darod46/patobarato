@@ -20,7 +20,7 @@ from patobarato.parsing.links import UrlResolver
 from patobarato.parsing.text import URL_RE
 from patobarato.publishing.format import format_price, priced_at_line
 from patobarato.publishing.web_links import deal_url
-from patobarato.storage.repository import Repository
+from patobarato.storage.repository import PLACEHOLDER_TITLES, Repository
 from patobarato.stores.registry import StoreRegistry
 
 logger = logging.getLogger("patobarato.alerts")
@@ -41,7 +41,6 @@ WELCOME = (
 )
 NOT_UNDERSTOOD = "No te he entendido. Envíame el enlace de un producto de Amazon o AliExpress, o usa /lista o /ayuda."
 UNSUPPORTED = "Ese enlace no es de un producto de Amazon España ni de AliExpress. Copia el enlace desde la página del producto."
-NO_PRICE = "Ahora mismo no puedo leer el precio de ese producto. Prueba de nuevo dentro de un rato."
 FAILED = "Algo ha fallado al añadir el producto. Prueba de nuevo dentro de un rato."
 
 _BORRAR_RE = re.compile(r"^/?(?:borrar|eliminar|quitar)(?:@\w+)?\s+(\d+)\s*$", re.IGNORECASE)
@@ -123,20 +122,24 @@ class AlertService:
                 "el enlace."
             )
         fetch = getattr(link.store, "fetch_listing", link.store.fetch_price)
-        quote = await fetch(link.product_id, link.canonical)
-        if quote is None or quote.price is None or quote.price <= 0:
-            return NO_PRICE
+        try:
+            quote = await fetch(link.product_id, link.canonical)
+        except Exception as e:
+            logger.warning("Alerts: price of %s failed: %s", link.product_id, type(e).__name__)
+            quote = None
+        # Without a price (the store page could not be read) the product is added anyway: the checker
+        # reads it within the hour and sets the starting price then.
+        price = quote.price if quote is not None and quote.price is not None and quote.price > 0 else None
         now = self._clock()
         if product_id is None:
-            if not quote.title:
-                return NO_PRICE
+            title = quote.title if quote is not None and quote.title else PLACEHOLDER_TITLES[link.store.id]
             product_id = await self._repo.upsert_product(
                 ParsedOffer(
                     asin=link.product_id,
                     country=COUNTRY,
                     store=link.store.id,
-                    title=_title(quote.title, 300),
-                    price=quote.price,
+                    title=_title(title, 300),
+                    price=price,
                     previous_price=None,
                     coupon=None,
                     hashtags=[],
@@ -144,36 +147,53 @@ class AlertService:
                     product_url=link.canonical,
                 )
             )
-            if quote.image_url:
+            if quote is not None and quote.image_url:
                 await self._repo.set_product_image(product_id, quote.image_url)
         try:
             affiliate = await link.store.affiliate_url(link.canonical, link.product_id)
         except Exception as e:
             logger.warning("Alerts: no affiliate link for %s: %s", link.product_id, type(e).__name__)
             affiliate = None
-        await self._repo.upsert_product_price(
-            product_id,
-            checked_at=now,
-            price=quote.price,
-            previous_price=quote.previous_price,
-            affiliate_url=affiliate,
-        )
-        if not await self._repo.add_price_alert(user.telegram_id, product_id, quote.price):
+        if price is not None:
+            await self._repo.upsert_product_price(
+                product_id,
+                checked_at=now,
+                price=price,
+                previous_price=quote.previous_price,
+                affiliate_url=affiliate,
+            )
+        else:
+            await self._repo.upsert_product_price(
+                product_id,
+                checked_at=now,
+                error="PriceAlerts: no price when added",
+                affiliate_url=affiliate,
+            )
+        if not await self._repo.add_price_alert(user.telegram_id, product_id, price):
             return "Ya sigues ese producto. Míralo en /lista."
         alerts = await self._repo.list_user_alerts(user.telegram_id)
         added = next((a for a in alerts if a.product_id == product_id), None)
-        title = added.title if added else (quote.title or "")
+        title = added.title if added else ""
         slug = await self._repo.get_product_slug(product_id)
         page = self.page_url(link.store.id, link.product_id, slug)
         lines = [
             f"✅ <b>Añadido a tu lista</b> ({len(alerts)}/{self._max})",
             "",
             html.escape(_title(title)),
-            f"💶 Precio ahora: <b>{format_price(quote.price)} €</b> en {STORE_NAMES[link.store.id]}",
-            priced_at_line(now),
-            "",
-            "Te aviso en cuanto baje de precio.",
         ]
+        if price is not None:
+            lines += [
+                f"💶 Precio ahora: <b>{format_price(price)} €</b> en {STORE_NAMES[link.store.id]}",
+                priced_at_line(now),
+                "",
+                "Te aviso en cuanto baje de precio.",
+            ]
+        else:
+            lines += [
+                "",
+                f"Ahora mismo no he podido leer el precio en {STORE_NAMES[link.store.id]}; lo compruebo en la "
+                "próxima hora y desde entonces te aviso si baja.",
+            ]
         if page:
             lines += ["", f"👉 {page}"]
         return "\n".join(lines)

@@ -28,7 +28,7 @@ from patobarato.models import (
     Source,
     TrackedProduct,
 )
-from patobarato.storage.repository import clean_hashtags
+from patobarato.storage.repository import clean_hashtags, is_placeholder_title
 
 UNIQUE_VIOLATION = "23505"
 CATALOG_PAGE = 1000
@@ -860,12 +860,28 @@ class SupabaseRepository:
                     title=product.get("short_title") or product.get("title") or "",
                     slug=product.get("slug"),
                     price=_decimal_or_none(prices.get("price")),
-                    baseline_price=Decimal(str(r["baseline_price"])),
+                    baseline_price=_decimal_or_none(r["baseline_price"]),
                 )
             )
         return items
 
-    async def add_price_alert(self, telegram_id: int, product_id: int, price: Decimal) -> bool:
+    async def set_alert_baseline(self, alert_id: int, price: Decimal) -> None:
+        def run():
+            self._client.table("price_alerts").update(
+                {"baseline_price": _money(price), "initial_price": _money(price)}
+            ).eq("id", alert_id).is_("baseline_price", "null").execute()
+
+        await asyncio.to_thread(run)
+
+    async def update_product_title(self, product_id: int, title: str) -> None:
+        def run():
+            self._client.table("products").update({"title": title}).eq("id", product_id).execute()
+
+        await asyncio.to_thread(run)
+
+    async def add_price_alert(
+        self, telegram_id: int, product_id: int, price: Decimal | None
+    ) -> bool:
         row = {
             "telegram_id": telegram_id,
             "product_id": product_id,
@@ -898,7 +914,7 @@ class SupabaseRepository:
                 self._client.table("price_alerts")
                 .select(
                     "product_id, products(store, asin, country, url, title, short_title, slug, "
-                    "product_prices(checked_at, affiliate_url))"
+                    "product_prices(checked_at, price, affiliate_url))"
                 )
                 .execute()
             )
@@ -909,7 +925,8 @@ class SupabaseRepository:
             product = r.get("products") or {}
             prices = _one(product.get("product_prices"))
             checked = prices.get("checked_at") or ""
-            if checked and datetime.fromisoformat(checked) >= checked_before:
+            fresh = checked and datetime.fromisoformat(checked) >= checked_before
+            if fresh and prices.get("price") is not None:
                 continue
             due[r["product_id"]] = (
                 checked,
@@ -922,6 +939,7 @@ class SupabaseRepository:
                     title=product.get("short_title") or product.get("title") or "",
                     slug=product.get("slug"),
                     affiliate_url=prices.get("affiliate_url"),
+                    needs_title=is_placeholder_title(product.get("title") or ""),
                 ),
             )
         ordered = sorted(due.values(), key=lambda d: d[0])  # never checked ("") first
@@ -944,7 +962,7 @@ class SupabaseRepository:
                 alert_id=r["id"],
                 telegram_id=r["telegram_id"],
                 chat_id=_one(r.get("alert_users"))["chat_id"],
-                baseline_price=Decimal(str(r["baseline_price"])),
+                baseline_price=_decimal_or_none(r["baseline_price"]),
             )
             for r in response.data or []
         ]
