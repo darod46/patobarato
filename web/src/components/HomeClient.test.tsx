@@ -47,7 +47,7 @@ it('renders header, hero, carousel, telegram block and footer', () => {
   expect(screen.getByRole('heading', { name: 'Chollos de hoy' })).toBeInTheDocument()
   expect(screen.getByRole('region', { name: 'Últimos chollos' })).toBeInTheDocument()
   expect(screen.getAllByText(/Auriculares Sony/).length).toBeGreaterThan(0)
-  expect(screen.getByRole('link', { name: 'Ver todos los chollos' })).toHaveAttribute('href', '/chollos')
+  expect(screen.getByRole('link', { name: 'Todos los chollos' })).toHaveAttribute('href', '/chollos')
   expect(screen.getByText('© 2026 PatoBarato')).toBeInTheDocument()
   expect(
     screen.getByText(
@@ -64,10 +64,10 @@ it('does not render the filterable feed on the home', () => {
   expect(screen.queryByRole('link', { name: 'Todos' })).toBeNull()
 })
 
-it('shows at most 5 deals in the carousel', () => {
-  render(<HomeClient {...props} deals={deals(8)} />)
+it('shows at most 10 deals in the carousel', () => {
+  render(<HomeClient {...props} deals={deals(12)} />)
   const region = screen.getByRole('region', { name: 'Últimos chollos' })
-  expect(within(region).getAllByRole('link')).toHaveLength(5)
+  expect(within(region).getAllByRole('link')).toHaveLength(10)
 })
 
 it('still renders the page shell and an honest message when there are no deals', () => {
@@ -75,7 +75,7 @@ it('still renders the page shell and an honest message when there are no deals',
   expect(screen.getByRole('banner')).toBeInTheDocument()
   expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
   expect(screen.getByText('Ahora mismo no podemos cargar los chollos')).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Ver todos los chollos' })).toHaveAttribute('href', '/chollos')
+  expect(screen.getByRole('link', { name: 'Todos los chollos' })).toHaveAttribute('href', '/chollos')
   expect(screen.getByText(/En calidad de Afiliado de Amazon/)).toBeInTheDocument()
 })
 

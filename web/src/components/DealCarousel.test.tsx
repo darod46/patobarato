@@ -29,28 +29,20 @@ const deal = (id: number): Deal => ({
 const list = (n: number) => Array.from({ length: n }, (_, i) => deal(i + 1))
 
 describe('DealCarousel', () => {
-  it('shows at most the first 5 deals in a snap-scrolling region', () => {
-    render(<DealCarousel deals={list(8)} now={now} />)
+  it('shows at most the first 10 deals in a snap-scrolling region', () => {
+    render(<DealCarousel deals={list(12)} now={now} />)
     const region = screen.getByRole('region', { name: 'Últimos chollos' })
     expect(region).toHaveClass('overflow-x-auto', 'snap-x', 'snap-mandatory')
-    expect(within(region).getAllByRole('link')).toHaveLength(5)
-    expect(within(region).queryByText('Chollo 6')).toBeNull()
-    expect(within(region).getByText('Chollo 5')).toBeInTheDocument()
+    expect(within(region).getAllByRole('link')).toHaveLength(10)
+    expect(within(region).queryByText('Chollo 11')).toBeNull()
+    expect(within(region).getByText('Chollo 10')).toBeInTheDocument()
   })
 
-  it('links to the full listing with a primary button', () => {
-    render(<DealCarousel deals={list(2)} now={now} />)
-    const link = screen.getByRole('link', { name: 'Ver todos los chollos' })
-    expect(link).toHaveAttribute('href', '/chollos')
-    expect(link).toHaveClass('min-h-12')
-  })
-
-  it('shows an honest message, no row and the button when there are no deals', () => {
+  it('shows an honest message and no row when there are no deals', () => {
     render(<DealCarousel deals={[]} now={now} />)
     expect(screen.getByText('Ahora mismo no podemos cargar los chollos')).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: 'Últimos chollos' })).toBeNull()
     expect(screen.queryByRole('button', { name: 'Siguiente' })).toBeNull()
-    expect(screen.getByRole('link', { name: 'Ver todos los chollos' })).toHaveAttribute('href', '/chollos')
   })
 
   it('scrolls by one measured card, honours reduced motion and disables the buttons at the ends', async () => {

@@ -1,5 +1,6 @@
 'use client'
 
+import { ArrowRight } from 'lucide-react'
 import { useClock } from '../hooks/useClock'
 import * as api from '../lib/deals'
 import { storeNames } from '../lib/stores'
@@ -87,8 +88,20 @@ export function HomeClient({
         />
         <StoresBlock stores={stores} />
         <section id="chollos" className="mx-auto max-w-[1200px] scroll-mt-32 px-4 pt-8 pb-12 md:px-8 md:pt-12">
-          <h2 className="font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">Chollos de hoy</h2>
-          <p className="mt-1.5 mb-5 text-muted">Se actualiza automáticamente</p>
+          {/* Same header as the coupons block: title on the left, «Todos los …» link on the right. */}
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">Chollos de hoy</h2>
+              <p className="mt-1.5 text-muted">Se actualiza automáticamente</p>
+            </div>
+            <a
+              href="/chollos"
+              className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              Todos los chollos
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
           <DealCarousel deals={deals} now={clock} />
         </section>
         {latestGuide && <LatestGuideBanner guide={latestGuide} now={renderTime} />}
