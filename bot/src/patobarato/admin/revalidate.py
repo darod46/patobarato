@@ -19,7 +19,10 @@ class WebRevalidator:
 
     async def revalidate(self) -> None:
         if not self._url or not self._secret:
-            return
+            # Said out loud: a silent no-op left cached pages stale with every job marked done.
+            raise RevalidateError(
+                "La revalidación de la web no está configurada (WEB_REVALIDATE_URL y REVALIDATE_SECRET)"
+            )
         try:
             response = await self._http.post(
                 self._url, headers={"x-revalidate-secret": self._secret}

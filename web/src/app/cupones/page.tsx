@@ -14,7 +14,8 @@ import { getSupabase } from '../../lib/supabase'
 import type { Coupon } from '../../lib/types'
 import { FLAGS } from '../../lib/flags'
 
-export const revalidate = 1800
+// Short: coupons are added by hand and by the bot at any time (one small page, few ISR writes).
+export const revalidate = 300
 
 // Shared by generateMetadata and the page within one request. Optional: a failure renders the default h1.
 const loadCopy = cache(async () => (await optional('cupones', () => fetchPageCopy(getSupabase(), 'static', 'cupones'))) ?? null)
