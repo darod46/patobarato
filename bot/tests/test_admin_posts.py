@@ -203,7 +203,7 @@ async def test_with_web_links_a_draft_links_to_its_deal_page():
     service, _, publisher, pid = await make_service(site_url=SITE)
     await service.publish_draft(pid)
     caption = publisher.published[0][0]
-    assert f"🛒 Ver la oferta: {SITE}/oferta/amazon/pato-b000000001" in caption
+    assert f"🛒 Ver la oferta: {SITE}/oferta/amazon/pato-b000000001?preview" in caption
     assert "Enlace de afiliado" not in caption and "amazon.es" not in caption
 
 

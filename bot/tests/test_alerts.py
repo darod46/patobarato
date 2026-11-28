@@ -88,7 +88,7 @@ async def test_adding_a_link_creates_the_product_price_and_alert_and_answers_wit
     assert "49,99 €" in reply and "Precio y disponibilidad a las 11:00 del 28/11" in reply
     product_id = await repo.find_product_id("amazon", "ES", _asin(1))
     slug = repo.product_slugs[product_id]
-    assert f"{SITE}/oferta/amazon/{slug}-{_asin(1).lower()}" in reply
+    assert f"{SITE}/oferta/amazon/{slug}-{_asin(1).lower()}?preview" in reply
     assert repo.prices[product_id]["affiliate_url"].endswith("?tag=patobarato-21")
     assert repo.alert_users[7]["username"] == "ana"
     [alert] = repo.price_alerts.values()

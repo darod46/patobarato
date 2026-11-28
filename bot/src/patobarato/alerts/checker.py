@@ -109,7 +109,11 @@ class PriceAlertChecker:
         if product.needs_title and quote.title:
             await self._repo.update_product_title(product.product_id, quote.title[:300])
             product = replace(product, title=quote.title, needs_title=False)
-        page = deal_url(self._site_url, product.store, product.asin, product.slug) if product.slug else None
+        page = (
+            deal_url(self._site_url, product.store, product.asin, product.slug, preview=True)
+            if product.slug
+            else None
+        )
         sent = 0
         for alert in await self._repo.alerts_for_product(product.product_id):
             if alert.baseline_price is None:  # first reading: the starting price, no notice

@@ -17,7 +17,7 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 export const AFFILIATE_DISCLAIMER =
   'En calidad de Afiliado de Amazon, PatoBarato obtiene ingresos por las compras adscritas que cumplen los requisitos aplicables.'
 
-const GENERIC_DISCLAIMER = 'PatoBarato puede obtener una comisión por las compras realizadas a través de este enlace.'
+export const GENERIC_DISCLAIMER = 'PatoBarato puede obtener una comisión por las compras realizadas a través de este enlace.'
 
 type Props = {
   deal: Deal

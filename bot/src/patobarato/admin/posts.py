@@ -51,7 +51,7 @@ def caption_for(
         price_before_coupon=post.price_before_coupon,
     )
     web_url = (
-        deal_url(site_url, post.store, post.asin, post.slug)
+        deal_url(site_url, post.store, post.asin, post.slug, preview=True)
         if site_url and post.store == "amazon" and post.slug and post.asin
         else None
     )

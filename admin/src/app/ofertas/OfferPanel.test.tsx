@@ -171,7 +171,7 @@ describe('OfferPanel', () => {
   it('previews an Amazon post with the link to its deal page, like the bot', async () => {
     setup()
     const text = (await screen.findByTestId('preview')).textContent ?? ''
-    expect(text).toContain('🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/raton-logitech-b0logi0001')
+    expect(text).toContain('🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/raton-logitech-b0logi0001?preview')
     expect(text).not.toContain('amzn.to')
     expect(text).not.toContain('Enlace de afiliado')
   })

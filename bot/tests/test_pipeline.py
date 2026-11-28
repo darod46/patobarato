@@ -1085,7 +1085,9 @@ async def test_amazon_post_links_to_its_deal_page_without_affiliate_line(make_pi
     caption = publisher.calls[0][0]
     [pub] = repo.publications()
     slug = await repo.get_product_slug(pub["product_id"])
-    assert f"🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/{slug}-" in caption
+    asin = next(k[2] for k, v in repo._products.items() if v == pub["product_id"])
+    # Telegram links open the page's short version (?preview).
+    assert f"🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/{slug}-{asin.lower()}?preview" in caption
     assert "amazon.es" not in caption and "amzn" not in caption
     assert "Enlace de afiliado" not in caption
     assert "🕒 Precio y disponibilidad a las" in caption

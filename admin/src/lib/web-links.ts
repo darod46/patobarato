@@ -7,5 +7,6 @@ export const SITE_URL = 'https://www.patobarato.com'
 /** The deal page the bot links an Amazon post to (same as web/src/lib/urls.ts productPath), or null. */
 export function webDealUrl(store: string, asin: string | null, slug: string | null): string | null {
   if (!AMAZON_LINKS_TO_WEB || store !== 'amazon' || !asin || !slug) return null
-  return `${SITE_URL}/oferta/amazon/${slug}-${asin.toLowerCase()}`
+  // ?preview: the short page (photo, name and store button) for links opened from Telegram.
+  return `${SITE_URL}/oferta/amazon/${slug}-${asin.toLowerCase()}?preview`
 }

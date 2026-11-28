@@ -6,7 +6,7 @@ import type { Deal } from '../../../../lib/types'
 import { productPath } from '../../../../lib/urls'
 import nextConfig from '../../../../../next.config'
 import * as pageModule from './page'
-import ProductPage from './page'
+import ProductPage, { generateMetadata } from './page'
 
 const deal: Deal = {
   publicationId: 1, status: 'active', endedAt: null,
@@ -30,6 +30,7 @@ const deal: Deal = {
 
 vi.mock('../../../../lib/supabase', () => ({ getSupabase: () => ({}) }))
 vi.mock('../../../../lib/deals', () => ({
+  isDealIndexable: () => true,
   fetchDealByProduct: vi.fn(async () => deal),
   fetchRelatedDeals: vi.fn(async () => {
     throw new Error('supabase down')
@@ -130,5 +131,37 @@ describe('deal page caching (no ISR writes)', () => {
     const rules = await nextConfig.headers!()
     const rule = rules.find((r) => r.source === '/oferta/:store/:slug')
     expect(rule?.headers).toEqual([{ key: 'Vercel-CDN-Cache-Control', value: 'max-age=600, stale-while-revalidate=3600' }])
+  })
+})
+
+
+describe('?preview (links from Telegram)', () => {
+  it('renders only the picture, the name, the store button and a link to the full page', async () => {
+    vi.mocked(fetchDealByProduct).mockResolvedValue(deal)
+    const slug = productPath(deal).split('/').pop()!
+    const { container } = render(
+      await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }), searchParams: Promise.resolve({ preview: '' }) }),
+    )
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(deal.title)
+    expect(screen.getByRole('link', { name: /Ir a Amazon/ })).toHaveAttribute('href', deal.affiliateUrl)
+    expect(screen.getByRole('link', { name: 'Ver la ficha completa' })).toHaveAttribute('href', productPath(deal))
+    expect(container.querySelector('header')).toBeNull()
+    expect(screen.queryByText(/Más chollos|Publicado/)).toBeNull()
+  })
+
+  it('is not indexed', async () => {
+    vi.mocked(fetchDealByProduct).mockResolvedValue(deal)
+    const slug = productPath(deal).split('/').pop()!
+    const meta = await generateMetadata({ params: Promise.resolve({ store: 'amazon', slug }), searchParams: Promise.resolve({ preview: '' }) })
+    expect(meta.robots).toEqual({ index: false, follow: true })
+  })
+
+  it('a wrong slug redirects keeping ?preview', async () => {
+    vi.mocked(fetchDealByProduct).mockResolvedValue(deal)
+    const error = await ProductPage({
+      params: Promise.resolve({ store: 'amazon', slug: `otro-titulo-${deal.asin.toLowerCase()}` }),
+      searchParams: Promise.resolve({ preview: '' }),
+    }).catch((e: unknown) => e)
+    expect(String((error as { digest?: string }).digest)).toContain(`${productPath(deal)}?preview`)
   })
 })

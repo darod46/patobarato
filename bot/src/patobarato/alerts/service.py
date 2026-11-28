@@ -78,7 +78,7 @@ class AlertService:
         self._max = max_alerts
 
     def page_url(self, store: str, asin: str, slug: str | None) -> str | None:
-        return deal_url(self._site_url, store, asin, slug) if slug else None
+        return deal_url(self._site_url, store, asin, slug, preview=True) if slug else None
 
     async def handle(self, user: AlertUser, text: str) -> str:
         """The bot's answer (Telegram HTML) to one private message."""

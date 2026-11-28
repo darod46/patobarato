@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
 import { Footer } from '../../../../components/Footer'
 import { Header } from '../../../../components/Header'
+import { ProductPreview } from '../../../../components/ProductPreview'
 import { ProductView } from '../../../../components/ProductView'
 import { fetchDealByProduct, fetchRelatedDeals } from '../../../../lib/deals'
 import { fetchGuidesByProduct } from '../../../../lib/guides-data'
@@ -16,7 +17,15 @@ import { SITE_URL, parseProductSlug, productPath, tagPath } from '../../../../li
 // in next.config.ts), which costs no ISR writes.
 export const dynamic = 'force-dynamic'
 
-type Props = { params: Promise<{ store: string; slug: string }> }
+type Props = {
+  params: Promise<{ store: string; slug: string }>
+  searchParams?: Promise<Record<string, string | string[] | undefined>>
+}
+
+/** `?preview`: the short version for links opened from Telegram (picture, name, store button). */
+async function isPreview(searchParams: Props['searchParams']): Promise<boolean> {
+  return (await searchParams)?.preview !== undefined
+}
 
 // Shared by generateMetadata and the page within one request.
 const loadDeal = cache(async (store: string, slug: string) => {
@@ -25,14 +34,16 @@ const loadDeal = cache(async (store: string, slug: string) => {
   return fetchDealByProduct(getSupabase(), store, parsed.id)
 })
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { store, slug } = await params
   const deal = await loadDeal(store, slug)
   if (!deal) notFound()
-  return productMetadata(deal, new Date())
+  const metadata = productMetadata(deal, new Date())
+  // The short version is never indexed (its canonical is still the full page).
+  return (await isPreview(searchParams)) ? { ...metadata, robots: { index: false, follow: true } } : metadata
 }
 
-export default async function ProductPage({ params }: Props) {
+export default async function ProductPage({ params, searchParams }: Props) {
   const { store, slug } = await params
   const deal = await loadDeal(store, slug)
   if (!deal) notFound()
@@ -41,7 +52,9 @@ export default async function ProductPage({ params }: Props) {
   // Other stores use the id as the whole param, so there is nothing to redirect.
   const canonical = productPath(deal)
   const hasSlug = store === 'amazon' || store === 'aliexpress'
-  if (hasSlug && `/oferta/${store}/${slug}` !== canonical) permanentRedirect(canonical)
+  const preview = await isPreview(searchParams)
+  if (hasSlug && `/oferta/${store}/${slug}` !== canonical) permanentRedirect(preview ? `${canonical}?preview` : canonical)
+  if (preview) return <ProductPreview deal={deal} fullPath={canonical} />
 
   // Related deals are optional: a failed query must not turn the product page into a 500.
   const related = await fetchRelatedDeals(getSupabase(), deal, 10).catch(() => [])

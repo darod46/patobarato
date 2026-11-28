@@ -344,7 +344,7 @@ class Pipeline:
         except Exception:
             logger.error("Slug lookup failed for %s", offer.asin, exc_info=True)
             return None
-        return deal_url(self._settings.site_url, offer.store, offer.asin, slug) if slug else None
+        return deal_url(self._settings.site_url, offer.store, offer.asin, slug, preview=True) if slug else None
 
     async def _find_image(self, offer: ParsedOffer, store: Store) -> str | None:
         try:

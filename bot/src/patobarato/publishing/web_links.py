@@ -15,11 +15,16 @@ def product_slug(title: str) -> str:
     return "-".join(words) if words else "oferta"
 
 
-def deal_url(site_url: str, store: str, asin: str, slug: str) -> str | None:
+# Links from Telegram open the deal page's short version: photo, name and the store button.
+PREVIEW_QUERY = "?preview"
+
+
+def deal_url(site_url: str, store: str, asin: str, slug: str, preview: bool = False) -> str | None:
     """The deal page of a product, or None for stores whose page is not built from a slug."""
     base = site_url.rstrip("/")
+    query = PREVIEW_QUERY if preview else ""
     if store == "amazon":
-        return f"{base}/oferta/amazon/{slug}-{asin.lower()}"
+        return f"{base}/oferta/amazon/{slug}-{asin.lower()}{query}"
     if store == "aliexpress":
-        return f"{base}/oferta/aliexpress/{slug}-{asin}"
+        return f"{base}/oferta/aliexpress/{slug}-{asin}{query}"
     return None
