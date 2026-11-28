@@ -1,6 +1,6 @@
 import { BookOpen } from 'lucide-react'
 import { formatLongDate } from '../lib/format'
-import { guideCover } from '../lib/guide-covers'
+import { GUIDE_COVER_BG, guideCover } from '../lib/guide-covers'
 import { guidePath } from '../lib/guides'
 import { countLabel } from '../lib/text'
 import type { GuideSummary } from '../lib/types'
@@ -8,7 +8,11 @@ import type { GuideSummary } from '../lib/types'
 export function GuideCard({ guide }: { guide: GuideSummary }) {
   const cover = guideCover(guide.slug, guide.title)
   return (
-    <article className="relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border border-line bg-white p-5 focus-within:border-primary hover:border-primary">
+    // With a cover the card takes the cover's cream background, like the guide's own header.
+    <article
+      className={`relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border p-5 focus-within:border-primary hover:border-primary ${cover ? 'border-warm-line' : 'border-line bg-white'}`}
+      style={cover ? { backgroundColor: GUIDE_COVER_BG } : undefined}
+    >
       {cover && (
         <img
           src={cover.url}
