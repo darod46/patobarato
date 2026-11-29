@@ -85,7 +85,7 @@ describe('review mode: Amazon prices', () => {
     expect(meta.title).toBe('Robot aspirador · Oferta en Amazon · PatoBarato')
     expect(String(meta.description)).not.toMatch(/€|%/)
     expect(String(meta.description)).toContain('Consulta el precio en la tienda.')
-    expect(productJsonLd(deal, 'https://www.patobarato.com/x')).not.toHaveProperty('offers')
+    expect(productJsonLd(deal, 'https://www.patobarato.com/x')).toBeNull()
   })
 })
 

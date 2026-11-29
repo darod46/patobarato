@@ -37,6 +37,8 @@ describe('productJsonLd', () => {
     expect(ld.name).toBe(deal.title)
     expect(ld.image).toBe(deal.imageUrl)
     expect(ld.sku).toBe('B0ABCDEF12')
+    expect(ld.url).toBe(url)
+    expect(ld.offers.itemCondition).toBe('https://schema.org/NewCondition')
     expect(Number(ld.offers.price)).toBe(13.9)
     expect(ld.offers.priceCurrency).toBe('EUR')
     expect(ld.offers.availability).toBe('https://schema.org/InStock')

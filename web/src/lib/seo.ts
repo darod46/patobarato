@@ -108,25 +108,33 @@ export function productMetadata(deal: Deal, now: Date = new Date()): Metadata {
   }
 }
 
-export function productJsonLd(deal: Deal, url: string): Record<string, unknown> {
+/**
+ * Product structured data, or null when the price is hidden (lib/flags.ts): Google only accepts a Product
+ * with offers, a review or a rating, and the offer's price must be the one on the page, so a Product
+ * without a visible price would only add errors to Search Console. The breadcrumb stays.
+ */
+export function productJsonLd(deal: Deal, url: string): Record<string, unknown> | null {
+  if (deal.priceHidden) return null
+  const image = shareableImage(deal.imageUrl)
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: deal.title,
+    url,
     ...(deal.description && { description: deal.description }),
-    ...(shareableImage(deal.imageUrl) && { image: shareableImage(deal.imageUrl) }),
+    ...(image && { image }),
     sku: deal.asin,
-    // No Offer without a price we may show (lib/flags.ts).
-    ...(!deal.priceHidden && { offers: {
+    offers: {
       '@type': 'Offer',
       price: deal.price.toFixed(2),
       priceCurrency: 'EUR',
+      itemCondition: 'https://schema.org/NewCondition',
       availability:
         deal.status === 'ended' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
       ...(deal.status === 'ended' && deal.endedAt && { priceValidUntil: deal.endedAt.slice(0, 10) }),
       url,
       seller: { '@type': 'Organization', name: storeInfo(deal.store).name },
-    } }),
+    },
   }
 }
 

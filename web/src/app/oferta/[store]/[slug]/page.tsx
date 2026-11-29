@@ -63,6 +63,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
     .then(() => fetchGuidesByProduct(getSupabase(), deal.productId))
     .catch(() => [])
   const now = new Date().toISOString()
+  const productLd = productJsonLd(deal, SITE_URL + canonical)
   const tag = deal.hashtags[0]
   const crumbs: BreadcrumbItem[] = [
     { name: 'Inicio', path: '/' },
@@ -73,10 +74,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
   return (
     // Bottom padding on mobile keeps the footer clear of the fixed buy bar (active deals only).
     <div className={`min-h-screen bg-surface font-sans text-ink${deal.status === 'ended' ? '' : ' pb-24 md:pb-0'}`}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={jsonLdScript(productJsonLd(deal, SITE_URL + canonical))}
-      />
+      {productLd && <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(productLd)} />}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(crumbs))} />
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-12 md:px-8 md:pt-24 md:pb-16">
