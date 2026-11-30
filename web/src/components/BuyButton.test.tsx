@@ -64,3 +64,16 @@ describe('BuyButton', () => {
     expect(screen.getByRole('link', { name: 'Ver en Amazon' }).className).toContain('bg-accent')
   })
 })
+
+describe('BuyButton copyCode', () => {
+  it('copies the code when the store link is tapped', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { ...navigator, clipboard: { writeText } })
+    render(<BuyButton url="https://s.click.aliexpress.com/x" store="aliexpress" label="Copiar código e ir a AliExpress" copyCode="PATO5" />)
+    const link = screen.getByRole('link', { name: 'Copiar código e ir a AliExpress' })
+    link.addEventListener('click', (e) => e.preventDefault())
+    link.click()
+    expect(writeText).toHaveBeenCalledWith('PATO5')
+    vi.unstubAllGlobals()
+  })
+})

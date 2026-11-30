@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { CouponCode, couponCode } from './CouponCode'
 
@@ -20,15 +20,11 @@ describe('couponCode', () => {
 })
 
 describe('CouponCode', () => {
-  it('copies the code when tapped and says so', async () => {
-    const writeText = vi.fn().mockResolvedValue(undefined)
-    vi.stubGlobal('navigator', { clipboard: { writeText } })
+  it('shows the code, not selectable and without its own copy button', () => {
     render(<CouponCode coupon="Código PATO5" />)
-    const button = screen.getByRole('button', { name: 'Copiar el cupón PATO5' })
-    expect(button).toHaveTextContent('PATO5')
-    await act(async () => fireEvent.click(button))
-    expect(writeText).toHaveBeenCalledWith('PATO5')
-    expect(screen.getByRole('button', { name: 'Cupón PATO5 copiado' })).toHaveTextContent('Copiado')
+    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.getByText('PATO5').className).toContain('select-none')
+    expect(screen.getByTestId('coupon')).toHaveTextContent('se copia al pulsar el botón')
   })
 
   it('shows free text as a visible note, not a button', () => {

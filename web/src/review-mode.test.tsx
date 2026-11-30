@@ -73,9 +73,13 @@ describe('review mode: Amazon prices', () => {
 
   it('the deal page has no price, no saving and a «Ver precio en Amazon» button', async () => {
     const deal = await dealFrom('amazon')
+    const { unmount } = render(<ProductView deal={{ ...deal, coupon: null }} related={[]} now="2026-11-26T12:00:00Z" />)
+    expect(screen.getAllByRole('link', { name: /Ver precio en Amazon/ }).length).toBeGreaterThan(0)
+    unmount()
     render(<ProductView deal={deal} related={[]} now="2026-11-26T12:00:00Z" />)
     expect(screen.getByTestId('price-hidden')).toHaveTextContent('Consulta el precio y la disponibilidad en Amazon España.')
-    expect(screen.getAllByRole('link', { name: /Ver precio en Amazon/ }).length).toBeGreaterThan(0)
+    // The fixture has a coupon code: the buy button copies it («Copiar código e ir a Amazon»).
+    expect(screen.getAllByRole('link', { name: /Copiar código e ir a Amazon/ }).length).toBeGreaterThan(0)
     expect(document.body.textContent).not.toMatch(/\d,\d\d €|Ahorras|Mínimo histórico|El precio puede cambiar/)
   })
 

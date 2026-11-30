@@ -6,7 +6,7 @@ import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
 import { tagPath } from '../lib/urls'
 import { BuyButton } from './BuyButton'
-import { CouponCode } from './CouponCode'
+import { CouponCode, couponCode } from './CouponCode'
 import { DealCard } from './DealCard'
 import { NextDealCta } from './NextDealCta'
 import { FLAGS } from '../lib/flags'
@@ -32,6 +32,8 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
   const clock = new Date(now)
   const store = storeInfo(deal.store)
   const ended = deal.status === 'ended'
+  // A coupon with a code: the buy button copies it before opening the store.
+  const code = deal.coupon ? couponCode(deal.coupon) : null
   // An ended deal keeps its page but drops every claim about the (no longer valid) saving.
   const discount =
     !ended && deal.previousPrice !== null ? discountPercent(deal.price, deal.previousPrice) : null
@@ -180,6 +182,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
                 store={deal.store}
                 className="w-full"
                 {...(deal.priceHidden && { label: `Ver precio en ${store.short}` })}
+                {...(code && { label: `Copiar código e ir a ${store.short}`, copyCode: code })}
               />
             </div>
           )}

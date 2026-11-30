@@ -15,6 +15,18 @@ type Props = {
   variant?: Variant
   /** Overrides the store's CTA text. */
   label?: string
+  /** A coupon code copied to the clipboard on tap, before the store opens (paste it at checkout). */
+  copyCode?: string | null
+}
+
+/** Starts the copy inside the click, while the page still has the user gesture; never blocks the link. */
+function copyOnClick(code: string | null | undefined) {
+  if (!code) return
+  try {
+    void navigator.clipboard?.writeText(code).catch(() => {})
+  } catch {
+    // No clipboard: the code stays visible above the button.
+  }
 }
 
 const BASE =
@@ -26,22 +38,22 @@ const STYLES: Record<Variant, string> = {
 }
 
 /** Buy button: Amazon keeps the per-platform behaviour; every other store is a plain new-tab link. */
-export function BuyButton({ url, store, className = '', variant = 'primary', label }: Props) {
+export function BuyButton({ url, store, className = '', variant = 'primary', label, copyCode }: Props) {
   const style = `${STYLES[variant]} ${className}`
   const text = label ?? storeInfo(store).cta
   if (store !== 'amazon') {
     return (
-      <a href={url} target="_blank" rel="sponsored noopener noreferrer" className={style}>
+      <a href={url} target="_blank" rel="sponsored noopener noreferrer" onClick={() => copyOnClick(copyCode)} className={style}>
         <ShoppingCart size={18} aria-hidden="true" />
         {text}
       </a>
     )
   }
-  return <AmazonLink url={url} className={style} label={text} />
+  return <AmazonLink url={url} className={style} label={text} copyCode={copyCode} />
 }
 
 /** Keeps the v1 per-platform behaviour (Android intent, iOS same tab, desktop new tab). */
-function AmazonLink({ url, className, label }: { url: string; className: string; label: string }) {
+function AmazonLink({ url, className, label, copyCode }: { url: string; className: string; label: string; copyCode?: string | null }) {
   // The server cannot know the device: it renders desktop attributes and the real
   // platform is applied after mount, so hydration always matches.
   const [platform, setPlatform] = useState<Platform>('desktop')
@@ -53,7 +65,10 @@ function AmazonLink({ url, className, label }: { url: string; className: string;
       href={url}
       target={linkTarget(platform)}
       rel="sponsored noopener noreferrer"
-      onClick={(event) => openAmazon(event, url, platform)}
+      onClick={(event) => {
+        copyOnClick(copyCode)
+        openAmazon(event, url, platform)
+      }}
       className={className}
     >
       <ShoppingCart size={18} aria-hidden="true" />

@@ -60,7 +60,7 @@ describe('DealCard', () => {
     expect(prev.tagName).toBe('S')
     expect(prev).toHaveClass('text-muted')
     expect(screen.getByText('-35%')).toBeInTheDocument()
-    expect(screen.getByText('Cupón 5 €')).toBeInTheDocument()
+    expect(screen.queryByText('Cupón 5 €')).toBeNull() // the code is on the product page; the card only has the chip
     expect(screen.getByTestId('coupon-chip')).toHaveTextContent('Cupón')
     expect(screen.getByText('Mínimo histórico')).toBeInTheDocument()
     expect(screen.getByText('Ver chollo')).toBeInTheDocument()

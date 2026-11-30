@@ -87,15 +87,6 @@ export function DealCard({ deal, now }: Props) {
           )}
         </div>
         )}
-        {deal.coupon && (
-          <div
-            data-testid="coupon"
-            className="truncate rounded-md bg-surface px-2 py-1 text-[11px] text-muted sm:text-xs"
-            title={deal.coupon}
-          >
-            {deal.coupon}
-          </div>
-        )}
         <span className="flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-primary-soft text-sm font-semibold text-primary group-hover:bg-[#e3e9fa]">
           Ver chollo
           <ArrowUpRight size={16} aria-hidden="true" />

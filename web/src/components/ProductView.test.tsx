@@ -223,3 +223,16 @@ describe('ProductView ended deal', () => {
     expect(container.textContent).not.toContain('Oferta caducada')
   })
 })
+
+describe('ProductView coupon button', () => {
+  it('turns the buy button into "Copiar código e ir a …" when the coupon has a code, with no separate copy button', () => {
+    render(<ProductView deal={{ ...deal, store: 'aliexpress', coupon: 'Código PATO5', status: 'active', endedAt: null }} related={[]} now={now} />)
+    expect(screen.getByRole('link', { name: /Copiar código e ir a AliExpress/ })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Copiar/ })).toBeNull()
+  })
+
+  it('keeps the store label when the coupon is free text', () => {
+    render(<ProductView deal={{ ...deal, store: 'aliexpress', coupon: 'pagando con PayPal', status: 'active', endedAt: null }} related={[]} now={now} />)
+    expect(screen.queryByRole('link', { name: /Copiar código/ })).toBeNull()
+  })
+})
