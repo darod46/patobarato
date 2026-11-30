@@ -43,3 +43,9 @@ describe('next.config', () => {
     })
   })
 })
+
+describe('next.config CSS', () => {
+  it('inlines the stylesheet in the HTML (no render-blocking CSS request)', () => {
+    expect(nextConfig.experimental?.inlineCss).toBe(true)
+  })
+})

@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+  // The whole stylesheet (~12 KiB) goes inside the HTML instead of a render-blocking <link>: the first paint
+  // no longer waits for a second request (PageSpeed «Solicitudes que bloquean el renderizado»).
+  experimental: { inlineCss: true },
   // Code reads NEXT_PUBLIC_*; fall back to the v1 VITE_* names so existing Vercel env keeps working.
   env: {
     NEXT_PUBLIC_SUPABASE_URL:
