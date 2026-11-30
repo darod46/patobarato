@@ -76,6 +76,8 @@ describe('product description and category', () => {
   })
 
   it('structured data includes the description', async () => {
-    expect(productJsonLd(await dealFrom('aliexpress'), 'https://www.patobarato.com/x')).toMatchObject({ description: ABOUT })
+    expect(
+      productJsonLd(await dealFrom('aliexpress', { image_url: 'https://ae01.alicdn.com/kf/x.jpg' }), 'https://www.patobarato.com/x'),
+    ).toMatchObject({ description: ABOUT })
   })
 })

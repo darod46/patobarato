@@ -46,9 +46,15 @@ describe('productJsonLd', () => {
     expect(ld.offers.seller.name).toBe('Amazon España')
   })
 
-  it('omits absent fields instead of emitting null', () => {
-    const ld = productJsonLd(bare, url) as Record<string, unknown>
-    expect(ld).not.toHaveProperty('image')
+  it('emits no Product without a real image (Google requires one)', () => {
+    expect(productJsonLd(bare, url)).toBeNull()
+  })
+
+  it('caps the name at 150 characters and falls back to the meta description', () => {
+    const long = { ...deal, title: 'Producto '.repeat(30), description: null }
+    const ld = productJsonLd(long, url) as Record<string, string>
+    expect(ld.name.length).toBeLessThanOrEqual(150)
+    expect(ld.description).toMatch(/en Amazon/)
     expect(JSON.stringify(ld)).not.toContain('null')
   })
 })

@@ -14,6 +14,7 @@ import { FLAGS } from './flags'
 import { SITE_URL, productPath } from './urls'
 
 export const MAX_DESCRIPTION = 160
+const MAX_PRODUCT_NAME = 150
 /** Category and store pages with fewer deals than this and no editorial copy are kept out of the index. */
 export const MIN_INDEXABLE_DEALS = 3
 
@@ -115,14 +116,18 @@ export function productMetadata(deal: Deal, now: Date = new Date()): Metadata {
  */
 export function productJsonLd(deal: Deal, url: string): Record<string, unknown> | null {
   if (deal.priceHidden) return null
+  // Google requires an image for product results: without a real one, no Product either.
   const image = shareableImage(deal.imageUrl)
+  if (!image) return null
   return {
     '@context': 'https://schema.org',
     '@type': 'Product',
-    name: deal.title,
+    // Google rejects very long names (some store titles run past 200 characters).
+    name: truncate(deal.title, MAX_PRODUCT_NAME),
     url,
-    ...(deal.description && { description: deal.description }),
-    ...(image && { image }),
+    // The DeepSeek description, or the page's meta description until there is one.
+    description: deal.description || productDescription(deal),
+    image,
     sku: deal.asin,
     offers: {
       '@type': 'Offer',
