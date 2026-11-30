@@ -31,6 +31,8 @@ class Settings(BaseSettings):
     web_revalidate_url: str | None = None
     revalidate_secret: str | None = None
     admin_jobs_poll_seconds: float = 3.0
+    # Idle polling of admin_jobs (no job in the last 5 minutes): fewer API requests and Supabase log lines.
+    admin_jobs_idle_poll_seconds: float = 15.0
     # Public web, for the guide links and covers announced in the channel.
     site_url: str = "https://www.patobarato.com"
     # While Amazon Associates reviews the web (the only registered site), Amazon posts link to the deal

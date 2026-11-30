@@ -2,6 +2,7 @@
 
 import asyncio
 import logging
+import time
 from collections.abc import Awaitable, Callable
 from typing import Any
 
@@ -15,6 +16,8 @@ from patobarato.storage.repository import Repository
 logger = logging.getLogger("patobarato.admin.jobs")
 
 CLAIM_LIMIT = 10
+# After a job, keep polling fast for this long: the admin user usually queues several in a row.
+BUSY_WINDOW_SECONDS = 300.0
 INTERNAL_ERROR = "Error interno del bot"
 INTERRUPTED_ERROR = "Trabajo interrumpido; reinténtalo"
 UNKNOWN_TYPE = "Tipo de trabajo desconocido"
@@ -31,6 +34,8 @@ class JobRunner:
         revalidator: Any,
         poll_seconds: float,
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        idle_poll_seconds: float | None = None,
+        clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self._repo = repo
         self._posts = posts
@@ -38,7 +43,12 @@ class JobRunner:
         self._users = users
         self._revalidator = revalidator
         self._poll_seconds = poll_seconds
+        # Each poll is one API request (and one Supabase log line): idle, the bot polls slowly; after a
+        # job it polls fast for BUSY_WINDOW_SECONDS. Without idle_poll_seconds it always polls fast.
+        self._idle_poll_seconds = poll_seconds if idle_poll_seconds is None else idle_poll_seconds
         self._sleep = sleep
+        self._clock = clock
+        self._last_job_at: float | None = None
 
     async def run(self) -> None:
         try:
@@ -50,10 +60,15 @@ class JobRunner:
                 logger.warning("Marked %d interrupted admin job(s) as failed", interrupted)
         while True:
             try:
-                await self.run_once()
+                if await self.run_once():
+                    self._last_job_at = self._clock()
             except Exception:
                 logger.exception("Admin job loop failed; retrying")
-            await self._sleep(self._poll_seconds)
+            await self._sleep(self.next_delay())
+
+    def next_delay(self) -> float:
+        busy = self._last_job_at is not None and self._clock() - self._last_job_at < BUSY_WINDOW_SECONDS
+        return self._poll_seconds if busy else self._idle_poll_seconds
 
     async def run_once(self) -> int:
         jobs = await self._repo.claim_jobs(CLAIM_LIMIT)

@@ -254,6 +254,7 @@ async def run(settings: Settings) -> int:
             UserAdmin(supabase_client, repo, settings.admin_url),
             WebRevalidator(http, settings.web_revalidate_url, settings.revalidate_secret),
             settings.admin_jobs_poll_seconds,
+            idle_poll_seconds=settings.admin_jobs_idle_poll_seconds,
         )
         listener = TelegramListener(
             reader,

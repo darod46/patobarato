@@ -211,3 +211,20 @@ async def test_finish_job_failure_does_not_abandon_batch():
     assert await runner.run_once() == 2
     assert posts.calls == [("publish", 1), ("publish", 2)]
     assert repo.jobs()[1]["status"] == "done"
+
+
+def test_polls_fast_only_for_five_minutes_after_a_job():
+    now = [1000.0]
+    runner = JobRunner(None, None, None, None, None, 3.0, idle_poll_seconds=15.0, clock=lambda: now[0])
+    assert runner.next_delay() == 15.0  # idle from the start
+    runner._last_job_at = now[0]
+    assert runner.next_delay() == 3.0
+    now[0] += 299
+    assert runner.next_delay() == 3.0
+    now[0] += 2
+    assert runner.next_delay() == 15.0
+
+
+def test_without_idle_setting_always_polls_at_the_base_rate():
+    runner = JobRunner(None, None, None, None, None, 3.0)
+    assert runner.next_delay() == 3.0

@@ -94,6 +94,7 @@ def test_settings_admin_defaults(monkeypatch):
     assert settings.web_revalidate_url is None
     assert settings.revalidate_secret is None
     assert settings.admin_jobs_poll_seconds == 3.0
+    assert settings.admin_jobs_idle_poll_seconds == 15.0
 
 
 def test_site_url_default_and_env(monkeypatch):
