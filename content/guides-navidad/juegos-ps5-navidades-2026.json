@@ -1,0 +1,175 @@
+{
+  "slug": "juegos-ps5-navidades-2026",
+  "title": "10 juegos de PS5 para regalar en Navidades 2026",
+  "subtitle": "GTA VI, Ghost of Yōtei, Marvel Lobezno, EA Sports FC 27 y seis juegos más de PlayStation 5, con su edad recomendada, para acertar con el regalo.",
+  "category": "Gaming",
+  "ranking": true,
+  "reading_minutes": 8,
+  "intro_md": "La PS5 llega a estas Navidades con el lanzamiento más esperado de los últimos años, GTA VI, y con un catálogo de exclusivos y grandes sagas difícil de abarcar. Para que el regalo encaje, conviene saber qué le gusta a quien lo va a recibir y, sobre todo si es joven, la edad recomendada de cada juego, porque muchos de los más vendidos son para adultos.\n\nPara esta lista hemos repasado las fichas de Amazon de los juegos de PS5 más vendidos y mejor valorados por los compradores y hemos elegido diez de géneros distintos: mundo abierto, acción, fútbol, rol, plataformas, cooperativo y disparos. En cada uno indicamos el tipo de juego, la edad recomendada cuando la ficha la da, la fecha de salida y el formato.\n\nSi buscas más cosas para jugar, en [los chollos de gaming](/chollos/gaming) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Edad recomendada\n\nLa calificación PEGI de la caja indica la edad mínima recomendada por el contenido. En PS5 muchos de los juegos más populares son +16 o +18 por su violencia. Si el regalo es para un menor, Astro Bot (+7) es la opción más clara de esta lista.\n\n## Disco o código de descarga\n\nAlgunos juegos se venden en caja con un código de descarga en lugar de un disco, como GTA VI en esta guía. El código se canjea en la tienda de PlayStation y el juego queda en la cuenta. Si la consola es una PS5 Digital, sin lector de disco, solo sirven los códigos: un juego en disco no se puede usar en ella sin el lector que se vende aparte.\n\n## Para jugar solo o acompañado\n\nGTA VI, Ghost of Yōtei, Lobezno o 007 First Light son aventuras para un jugador. Split Fiction está hecho para dos y EA Sports FC o Battlefield 6 se disfrutan sobre todo online. Para jugar online en PS5 hace falta PlayStation Plus, salvo en los juegos gratuitos.\n\n## Conexión a internet\n\nAlgunos juegos piden internet y una cuenta del editor incluso para jugar solo, como Battlefield 6 y Split Fiction. Si la consola no está conectada, revísalo en la ficha antes de comprar.",
+  "faq": [
+    {
+      "q": "¿Funcionan en PS4?",
+      "a_md": "No. Los juegos de esta lista son las versiones de PS5 y no funcionan en PS4. Al revés sí: la PS5 puede jugar a la mayoría de juegos de PS4."
+    },
+    {
+      "q": "¿Necesito PlayStation Plus?",
+      "a_md": "Solo para jugar online con otras personas en la mayoría de juegos. Las campañas para un jugador y el modo cooperativo local funcionan sin suscripción."
+    },
+    {
+      "q": "¿GTA VI viene en disco?",
+      "a_md": "La edición de esta guía es una caja con código de descarga y un póster dentro, no un disco. El juego se descarga en la consola al canjear el código."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0GZH9BJYD",
+      "name": "Grand Theft Auto VI",
+      "award": "El lanzamiento del año",
+      "summary_md": "El nuevo GTA salió el 19 de noviembre de 2026. La historia sigue a Jason y Lucía, una pareja que acaba metida en una conspiración criminal en Vice City y el estado de Leónida tras un golpe que sale mal. Esta edición estándar es una caja con un código de descarga y un póster de doble cara. Por su contenido es un juego para adultos. Lo que pega: no trae disco, y en la ficha la clasificación por edades aparecía todavía como pendiente.",
+      "pros": ["El juego más esperado del año", "Mundo abierto enorme en Vice City y Leónida", "Incluye póster de doble cara"],
+      "cons": ["Código de descarga, no disco", "Para adultos"],
+      "specs": [
+        { "label": "Género", "value": "Acción en mundo abierto" },
+        { "label": "Salida", "value": "19 de noviembre de 2026" },
+        { "label": "Formato", "value": "Código de descarga en caja" },
+        { "label": "Para", "value": "Adultos" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0F6D5BS17",
+      "name": "Ghost of Yōtei",
+      "award": "Exclusivo de PlayStation",
+      "summary_md": "Ambientado 300 años después de Ghost of Tsushima, sigue a Atsu, una mercenaria que busca venganza en el Japón rural del siglo XVII. Se recorre a pie o a caballo un mundo abierto de praderas, cumbres nevadas y campos de flores, con combates de katana, varias armas y maestros que enseñan técnicas nuevas. También hay actividades tranquilas como los baños en onsen o la pintura sumi-e. Lo que pega: es para mayores de 16 años y no necesita haber jugado al anterior, pero quien lo jugó apreciará más el mundo.",
+      "pros": ["Mundo abierto muy cuidado", "Combate con katana y varias armas", "Historia independiente del anterior"],
+      "cons": ["Para mayores de 16 años", "Solo para un jugador"],
+      "specs": [
+        { "label": "Género", "value": "Acción y aventura" },
+        { "label": "Edad recomendada", "value": "+16" },
+        { "label": "Salida", "value": "Octubre 2025" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0H3W4B63R",
+      "name": "Marvel: Lobezno",
+      "award": "Para fans de Marvel",
+      "summary_md": "El juego de Lobezno de Insomniac Games, el estudio de los Marvel's Spider-Man, salió el 15 de septiembre de 2026 con una historia original: Logan creía haber dejado atrás su etapa como Lobezno, hasta que el pasado vuelve a por él. Aprovecha el audio 3D, la respuesta háptica y los gatillos adaptativos del mando DualSense, y tiene mejoras para PS5 Pro. Lo que pega: el combate es brutal, y en la ficha la clasificación por edades aparecía todavía como pendiente.",
+      "pros": ["Del estudio de Marvel's Spider-Man", "Historia original", "Mejoras para PS5 Pro"],
+      "cons": ["Combate muy violento", "Solo para un jugador"],
+      "specs": [
+        { "label": "Género", "value": "Acción y aventura" },
+        { "label": "Salida", "value": "15 de septiembre de 2026" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0H7KH6117",
+      "name": "EA Sports FC 27",
+      "award": "Para futboleros",
+      "summary_md": "El fútbol de EA de esta temporada, a la venta desde el 25 de septiembre de 2026. La novedad es The Grounds, un espacio social donde se juegan partidillos, uno contra uno y Clubs con amigos; además vuelven Carrera de Mánager, con mercado de traspasos renovado, y Ultimate Team. Es la edición en disco para PS5, que no funciona en PS4. Lo que pega: gran parte de la gracia está en los modos online, que necesitan PlayStation Plus.",
+      "pros": ["Nuevo modo The Grounds", "Carrera de Mánager y Ultimate Team", "Disco físico"],
+      "cons": ["Lo mejor es online, con PlayStation Plus", "Se renueva cada temporada"],
+      "specs": [
+        { "label": "Género", "value": "Deportes (fútbol)" },
+        { "label": "Edad recomendada", "value": "+16 según la ficha" },
+        { "label": "Salida", "value": "25 de septiembre de 2026" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0DLGNT4V3",
+      "name": "Clair Obscur: Expedition 33",
+      "award": "Para amantes del rol",
+      "summary_md": "Un juego de rol con un punto de partida original: cada año, la Pintora pinta un número y todas las personas de esa edad desaparecen. La Expedición 33 parte a destruirla antes de que llegue su turno. El combate es por turnos, pero reactivo: hay que esquivar y contraatacar en el momento justo. Es uno de los juegos con mejor valoración media de la lista. Lo que pega: el combate por turnos no es para todo el mundo, y es para mayores de 16 años.",
+      "pros": ["Historia y ambientación muy originales", "Combate por turnos con reflejos", "Muy bien valorado"],
+      "cons": ["Turnos: no es acción directa", "Para mayores de 16 años"],
+      "specs": [
+        { "label": "Género", "value": "Rol por turnos" },
+        { "label": "Edad recomendada", "value": "+16" },
+        { "label": "Salida", "value": "Abril 2025" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 6,
+      "asin": "B0D63D729Q",
+      "name": "Astro Bot",
+      "award": "Para los más pequeños",
+      "summary_md": "Un juego de plataformas de PlayStation en el que Astro recorre más de 50 planetas (81 niveles) para rescatar a su tripulación, con poderes nuevos y apariciones de personajes clásicos de PlayStation. Aprovecha mucho el mando DualSense. Es la opción de la lista para menores: la ficha lo recomienda a partir de 7 años. Lo que pega: salió en 2024, así que quien tenga la PS5 desde hace tiempo puede tenerlo ya.",
+      "pros": ["Para toda la familia (+7)", "Más de 50 planetas", "Aprovecha el mando DualSense"],
+      "cons": ["Salió en 2024", "Para un jugador"],
+      "specs": [
+        { "label": "Género", "value": "Plataformas" },
+        { "label": "Edad recomendada", "value": "+7" },
+        { "label": "Salida", "value": "Septiembre 2024" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 7,
+      "asin": "B0DQ5WMN4H",
+      "name": "Split Fiction",
+      "award": "Para jugar en pareja",
+      "summary_md": "Una aventura cooperativa hecha para dos, del estudio de It Takes Two: Mio y Zoe, dos escritoras de ciencia ficción y fantasía, quedan atrapadas dentro de sus propias historias y tienen que ayudarse para salir. Cada nivel cambia de mecánicas, de las plataformas a los puzles o las persecuciones. Con el Pase de amigo, la otra persona puede jugar gratis, incluso desde otra plataforma. Tiene más de 1.300 valoraciones en Amazon, con una media de 4,8. Lo que pega: no se puede jugar en solitario y requiere conexión a internet.",
+      "pros": ["Pensado para jugar dos", "Pase de amigo gratis y juego cruzado", "Cada nivel es distinto"],
+      "cons": ["Solo para dos jugadores", "Requiere internet"],
+      "specs": [
+        { "label": "Género", "value": "Aventura cooperativa" },
+        { "label": "Jugadores", "value": "2 (local u online)" },
+        { "label": "Salida", "value": "Marzo 2025" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 8,
+      "asin": "B0GXL8QVM6",
+      "name": "Assassin's Creed Black Flag Resynced",
+      "award": "Aventura de piratas",
+      "summary_md": "La versión renovada de Assassin's Creed IV: Black Flag, a la venta desde el 9 de julio de 2026. Vuelve Edward Kenway, capitán del Jackdaw, a navegar por el Caribe en la edad de oro de la piratería, con gráficos nuevos, combate rediseñado, sigilo y parkour mejorados y contenido añadido sobre personajes como Barbanegra. Es para mayores de 18 años. Lo que pega: quien jugó al original en su día conoce ya la historia.",
+      "pros": ["Batallas navales y abordajes", "Combate y sigilo mejorados", "Contenido nuevo"],
+      "cons": ["Historia conocida para quien jugó el original", "Para mayores de 18 años"],
+      "specs": [
+        { "label": "Género", "value": "Acción y aventura" },
+        { "label": "Edad recomendada", "value": "+18" },
+        { "label": "Salida", "value": "9 de julio de 2026" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 9,
+      "asin": "B0FJXWB78M",
+      "name": "Battlefield 6",
+      "award": "Disparos online",
+      "summary_md": "El Battlefield de 2025 recupera la campaña (por el Sáhara, Gibraltar o Nueva York) y apuesta por los combates a gran escala con tanques, cazas y escenarios destructibles, en modos como Conquista o Asalto, más el editor Portal. Es el juego de la lista con más valoraciones. Lo que pega: pide conexión a internet y una cuenta de EA incluso para la campaña, y para jugar online hace falta PlayStation Plus.",
+      "pros": ["Combates a gran escala con vehículos", "Vuelve la campaña", "Escenarios destructibles"],
+      "cons": ["Internet y cuenta EA obligatorias", "Para mayores de 16 años"],
+      "specs": [
+        { "label": "Género", "value": "Disparos en primera persona" },
+        { "label": "Edad recomendada", "value": "+16" },
+        { "label": "Salida", "value": "Octubre 2025" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    },
+    {
+      "position": 10,
+      "asin": "B0FPNJZWTL",
+      "name": "007 First Light (Edición Especialista)",
+      "award": "Espionaje",
+      "summary_md": "Una historia nueva sobre los orígenes de James Bond: un joven recluta del MI6 en el programa 00, en misiones por lugares exóticos con vehículos clásicos de la saga. Cada situación se puede resolver con sigilo, con gadgets o a tiros. Esta Edición Especialista es exclusiva de Amazon: trae una caja propia y un traje de esmoquin para el juego. Es para mayores de 16 años. Lo que pega: el extra de esta edición es solo estético.",
+      "pros": ["Historia original de los inicios de Bond", "Sigilo o acción, a elegir", "Caja exclusiva de Amazon"],
+      "cons": ["El extra de la edición es solo un traje", "Para mayores de 16 años"],
+      "specs": [
+        { "label": "Género", "value": "Acción y sigilo" },
+        { "label": "Edad recomendada", "value": "+16" },
+        { "label": "Salida", "value": "Marzo 2026" },
+        { "label": "Formato", "value": "Disco" }
+      ]
+    }
+  ]
+}

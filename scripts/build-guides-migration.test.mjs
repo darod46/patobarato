@@ -72,3 +72,11 @@ test('rejects any $ in the text, which could close the $pb$ quote early', () => 
     assert.throws(() => guideSql({ week: 1, monday: '2026-11-23' }, { ...base, title, widget: 'neumaticos', items: [] }), /contains \$/)
   }
 })
+
+test('rankings take up to 10 items and a calendar hour', () => {
+  const items = Array.from({ length: 10 }, (_, i) => item({ position: i + 1, asin: `B00000001${i}` }))
+  assert.throws(() => guideSql({ week: 1, day: '2026-12-01' }, { ...base, items }), /10 items/)
+  const sql = guideSql({ week: 1, day: '2026-12-01', hour: 10 }, { ...base, ranking: true, items })
+  assert.ok(sql.includes('$pb$2026-12-01T09:00:00Z$pb$::timestamptz'))
+  assert.throws(() => guideSql({ week: 1, day: '2026-12-01' }, { ...base, ranking: true, items: [...items, item({ position: 11, asin: 'B0000000XX' })] }), /11 items/)
+})

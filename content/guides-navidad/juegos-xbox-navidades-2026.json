@@ -1,0 +1,176 @@
+{
+  "slug": "juegos-xbox-navidades-2026",
+  "title": "10 juegos de Xbox para regalar en Navidades 2026",
+  "subtitle": "GTA VI, Gears of War: E-Day, Forza Horizon 6, Call of Duty: Modern Warfare 4 y seis juegos más de Xbox Series X|S, con su formato y edad recomendada.",
+  "category": "Gaming",
+  "ranking": true,
+  "reading_minutes": 8,
+  "intro_md": "En Xbox, antes de elegir el juego hay que saber qué consola tiene quien lo va a recibir: la Xbox Series S no tiene lector de discos, así que solo sirven los juegos en código de descarga. Con eso claro, el catálogo de estas Navidades viene cargado: GTA VI, el regreso de Gears of War con E-Day, Forza Horizon 6 en Japón y un nuevo Call of Duty.\n\nPara esta lista hemos repasado las fichas de Amazon de los juegos de Xbox más vendidos y mejor valorados por los compradores y hemos elegido diez de géneros distintos. En cada uno indicamos el tipo de juego, la edad recomendada cuando la ficha la da, la fecha de salida y si viene en disco o en código.\n\nSi buscas más cosas para jugar, en [los chollos de gaming](/chollos/gaming) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Series X o Series S\n\nLa Xbox Series X tiene lector de discos; la Series S, no. Para una Series S, compra siempre la versión en código de descarga. En esta guía, GTA VI y Forza Horizon 6 vienen en código y sirven para las dos; el resto son discos para Series X.\n\n## Disco que pide descarga\n\nAlgunos discos, como los de Gears of War: E-Day y Call of Duty: Modern Warfare 4, necesitan descargar contenido adicional para poder jugar. Ten en cuenta la conexión y el espacio libre en la consola.\n\n## Game Pass\n\nAlgunos juegos de Microsoft están incluidos en las suscripciones de Xbox Game Pass. Si quien recibe el regalo está suscrito, comprueba antes si ya puede jugar a ese juego con su suscripción, para no regalarle algo que ya tiene.\n\n## Edad recomendada\n\nLa calificación PEGI de la caja indica la edad mínima recomendada por el contenido. Casi todos los juegos de esta lista son para mayores de 16 o 18 años; si el regalo es para un menor, revisa la edad antes de comprar.",
+  "faq": [
+    {
+      "q": "¿Funcionan en Xbox One?",
+      "a_md": "Los juegos de esta lista son para Xbox Series X|S. Algunos títulos tienen versión de Xbox One, pero no es el caso de la mayoría de los lanzamientos recientes. Revisa la compatibilidad en la ficha."
+    },
+    {
+      "q": "¿Hace falta suscripción para jugar online?",
+      "a_md": "Para el multijugador online de la mayoría de juegos de pago hace falta una suscripción de Game Pass que incluya el juego online. Las campañas para un jugador no la necesitan."
+    },
+    {
+      "q": "¿Forza Horizon 6 se puede jugar en PC?",
+      "a_md": "La edición de esta guía indica que sirve para Xbox Series X|S y para dispositivos Windows. Revisa los requisitos de PC en la ficha antes de comprarlo para un ordenador."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0GZVXB4DX",
+      "name": "Grand Theft Auto VI",
+      "award": "El lanzamiento del año",
+      "summary_md": "El nuevo GTA salió el 19 de noviembre de 2026. La historia sigue a Jason y Lucía, una pareja que acaba metida en una conspiración criminal en Vice City y el estado de Leónida tras un golpe que sale mal. Esta edición estándar es una caja con un código de descarga y un póster de doble cara, así que sirve tanto para Series X como para Series S. Por su contenido es un juego para adultos. Lo que pega: no trae disco, y en la ficha la clasificación por edades aparecía todavía como pendiente.",
+      "pros": ["El juego más esperado del año", "Código: vale para Series X y Series S", "Incluye póster de doble cara"],
+      "cons": ["Sin disco", "Para adultos"],
+      "specs": [
+        { "label": "Género", "value": "Acción en mundo abierto" },
+        { "label": "Salida", "value": "19 de noviembre de 2026" },
+        { "label": "Formato", "value": "Código de descarga en caja" },
+        { "label": "Series S", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0H4GPPKLD",
+      "name": "Gears of War: E-Day",
+      "award": "Exclusivo de Xbox",
+      "summary_md": "La nueva entrega de Gears of War cuenta el Día de la Emergencia, catorce años antes del primer juego, con Marcus Fenix y Dom Santiago enfrentándose a la llegada de los Locust. Mantiene el combate a cubierto de la saga con movimientos modernizados y un tono más oscuro. Se puede jugar la campaña, Horde Siege y Versus online hasta con cuatro jugadores, y a pantalla partida para dos en la misma consola. Salió el 6 de octubre de 2026. Lo que pega: el disco necesita descargar contenido para jugar, y su clasificación por edades aparecía como pendiente en la ficha.",
+      "pros": ["Cooperativo online hasta 4 jugadores", "Pantalla partida para dos", "Historia de los orígenes de la saga"],
+      "cons": ["El disco requiere descarga", "Muy violento"],
+      "specs": [
+        { "label": "Género", "value": "Disparos en tercera persona" },
+        { "label": "Jugadores", "value": "1-2 local, hasta 4 online" },
+        { "label": "Salida", "value": "6 de octubre de 2026" },
+        { "label": "Formato", "value": "Disco + descarga" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0GSXVSQBK",
+      "name": "Forza Horizon 6",
+      "award": "Para quien le gustan los coches",
+      "summary_md": "El Forza Horizon de esta generación se va a Japón, con el mapa más grande de la saga según su ficha: desde el centro de Tokio hasta montañas y zonas industriales. Tiene más de 550 coches reales que se pueden personalizar, propiedades con garaje y eventos con amigos. Es la opción de la lista para quien prefiere conducir a disparar. Esta edición es un código digital que sirve para Xbox Series X|S y dispositivos Windows. Lo que pega: al ser código, no hay caja física para envolver.",
+      "pros": ["Más de 550 coches reales", "Japón y Tokio como escenario", "Vale para Series X, Series S y PC"],
+      "cons": ["Solo código digital", "Pocas valoraciones de esta edición en Amazon"],
+      "specs": [
+        { "label": "Género", "value": "Carreras en mundo abierto" },
+        { "label": "Formato", "value": "Código digital" },
+        { "label": "Plataformas", "value": "Xbox Series X|S y Windows" },
+        { "label": "Series S", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0H37G83HF",
+      "name": "Call of Duty: Modern Warfare 4",
+      "award": "Disparos con campaña",
+      "summary_md": "El Call of Duty de este año, a la venta desde el 23 de octubre de 2026, arranca con una invasión de Corea del Norte a gran escala y una campaña que pasa por las trincheras de Corea, Nueva York y París. Tiene multijugador clásico y DMZ, un modo de extracción tras las líneas enemigas. Lo que pega: el disco necesita descargar contenido adicional, y tiene todavía pocas valoraciones en Amazon.",
+      "pros": ["Campaña, multijugador y DMZ", "Ambientación en Corea, Nueva York y París", "Disco físico"],
+      "cons": ["El disco requiere descarga", "Pocas valoraciones todavía"],
+      "specs": [
+        { "label": "Género", "value": "Disparos en primera persona" },
+        { "label": "Salida", "value": "23 de octubre de 2026" },
+        { "label": "Formato", "value": "Disco + descarga" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0H7K6SJ73",
+      "name": "EA Sports FC 27",
+      "award": "Para futboleros",
+      "summary_md": "El fútbol de EA de esta temporada, a la venta desde el 25 de septiembre de 2026. Incluye The Grounds, un espacio social para partidillos y Clubs con amigos, la Carrera de Mánager con el mercado de traspasos renovado y Ultimate Team. Es la edición en disco para Xbox Series X: la ficha avisa de que no es compatible con Series S. Lo que pega: lo mejor está en los modos online, que necesitan suscripción.",
+      "pros": ["Nuevo modo The Grounds", "Carrera de Mánager y Ultimate Team", "Disco físico"],
+      "cons": ["No sirve para Series S", "Lo mejor es online, con suscripción"],
+      "specs": [
+        { "label": "Género", "value": "Deportes (fútbol)" },
+        { "label": "Edad recomendada", "value": "+16 según la ficha" },
+        { "label": "Salida", "value": "25 de septiembre de 2026" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 6,
+      "asin": "B0DK61BM3R",
+      "name": "Clair Obscur: Expedition 33",
+      "award": "Para amantes del rol",
+      "summary_md": "Un juego de rol con un punto de partida original: cada año, la Pintora pinta un número y todas las personas de esa edad desaparecen. La Expedición 33 parte a destruirla antes de que llegue su turno. El combate es por turnos, pero reactivo: hay que esquivar y contraatacar en el momento justo. Tiene una valoración media de 4,8 sobre 5 en Amazon. Lo que pega: el combate por turnos no es para todo el mundo.",
+      "pros": ["Historia y ambientación muy originales", "Combate por turnos con reflejos", "Muy bien valorado"],
+      "cons": ["Turnos: no es acción directa", "Disco: no sirve en Series S"],
+      "specs": [
+        { "label": "Género", "value": "Rol por turnos" },
+        { "label": "Salida", "value": "Abril 2025" },
+        { "label": "Formato", "value": "Disco" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 7,
+      "asin": "B0DQ5NDT75",
+      "name": "Split Fiction",
+      "award": "Para jugar en pareja",
+      "summary_md": "Una aventura cooperativa hecha para dos, del estudio de It Takes Two: Mio y Zoe, dos escritoras de ciencia ficción y fantasía, quedan atrapadas dentro de sus propias historias y tienen que ayudarse para salir. Cada nivel cambia de mecánicas, de las plataformas a los puzles o las persecuciones. Con el Pase de amigo, la otra persona puede jugar gratis, incluso desde PlayStation o PC. Lo que pega: no se puede jugar en solitario y requiere conexión a internet.",
+      "pros": ["Pensado para jugar dos", "Pase de amigo gratis y juego cruzado", "Cada nivel es distinto"],
+      "cons": ["Solo para dos jugadores", "Requiere internet"],
+      "specs": [
+        { "label": "Género", "value": "Aventura cooperativa" },
+        { "label": "Jugadores", "value": "2 (local u online)" },
+        { "label": "Salida", "value": "Marzo 2025" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 8,
+      "asin": "B0GXKXMN3X",
+      "name": "Assassin's Creed Black Flag Resynced",
+      "award": "Aventura de piratas",
+      "summary_md": "La versión renovada de Assassin's Creed IV: Black Flag, a la venta desde el 9 de julio de 2026. Vuelve Edward Kenway, capitán del Jackdaw, a navegar por el Caribe en la edad de oro de la piratería, con gráficos nuevos, combate rediseñado, sigilo y parkour mejorados y contenido añadido sobre personajes como Barbanegra. Es para mayores de 18 años. Lo que pega: quien jugó al original en su día conoce ya la historia.",
+      "pros": ["Batallas navales y abordajes", "Combate y sigilo mejorados", "Contenido nuevo"],
+      "cons": ["Historia conocida para quien jugó el original", "Para mayores de 18 años"],
+      "specs": [
+        { "label": "Género", "value": "Acción y aventura" },
+        { "label": "Edad recomendada", "value": "+18" },
+        { "label": "Salida", "value": "9 de julio de 2026" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 9,
+      "asin": "B0FJXZYXS4",
+      "name": "Battlefield 6",
+      "award": "Guerra a gran escala",
+      "summary_md": "El Battlefield de 2025 recupera la campaña (por el Sáhara, Gibraltar o Nueva York) y apuesta por los combates a gran escala con tanques, cazas y escenarios destructibles, en modos como Conquista o Asalto, más el editor Portal. Es el juego de esta lista con más valoraciones en Amazon. Lo que pega: pide conexión a internet y una cuenta de EA incluso para la campaña.",
+      "pros": ["Combates a gran escala con vehículos", "Vuelve la campaña", "Escenarios destructibles"],
+      "cons": ["Internet y cuenta EA obligatorias", "Para mayores de 16 años"],
+      "specs": [
+        { "label": "Género", "value": "Disparos en primera persona" },
+        { "label": "Edad recomendada", "value": "+16" },
+        { "label": "Salida", "value": "Octubre 2025" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    },
+    {
+      "position": 10,
+      "asin": "B0FBJ1D4J1",
+      "name": "007 First Light (Edición Especializada)",
+      "award": "Espionaje",
+      "summary_md": "Una historia nueva sobre los orígenes de James Bond: un joven recluta del MI6 en el programa 00, en misiones por lugares exóticos con vehículos clásicos de la saga. Cada situación se puede resolver con sigilo, con gadgets o a tiros, y hay un modo para repetir misiones con modificadores. Esta edición es exclusiva de Amazon y trae una caja propia y un traje de esmoquin para el juego. Lo que pega: el extra de esta edición es solo estético.",
+      "pros": ["Historia original de los inicios de Bond", "Sigilo o acción, a elegir", "Caja exclusiva de Amazon"],
+      "cons": ["El extra de la edición es solo un traje", "Disco: no sirve en Series S"],
+      "specs": [
+        { "label": "Género", "value": "Acción y sigilo" },
+        { "label": "Salida", "value": "Marzo 2026" },
+        { "label": "Formato", "value": "Disco" },
+        { "label": "Series S", "value": "No (disco)" }
+      ]
+    }
+  ]
+}

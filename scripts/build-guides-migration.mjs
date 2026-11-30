@@ -9,8 +9,11 @@ const DEFAULT_DIR = join(process.cwd(), 'content', 'guides')
 const DEFAULT_HEADER = '-- Guías programadas: 24 guías de compra, una cada lunes (generado por scripts/build-guides-migration.mjs).'
 const TAG = '$pb$'
 
-/** 07:00 Europe/Madrid for a calendar day: CET (UTC+1) until the last Sunday of March, CEST (UTC+2) after. */
-export function publishedAt(day) {
+/**
+ * `hour`:00 Europe/Madrid (07:00 by default) for a calendar day: CET (UTC+1) until the last Sunday of March,
+ * CEST (UTC+2) after.
+ */
+export function publishedAt(day, hour = 7) {
   const [y, m, d] = day.split('-').map(Number)
   const lastSundayMarch = new Date(Date.UTC(y, 2, 31))
   lastSundayMarch.setUTCDate(31 - lastSundayMarch.getUTCDay())
@@ -18,7 +21,7 @@ export function publishedAt(day) {
   lastSundayOctober.setUTCDate(31 - lastSundayOctober.getUTCDay())
   const date = new Date(Date.UTC(y, m - 1, d))
   const summer = date >= lastSundayMarch && date < lastSundayOctober
-  return `${day}T${summer ? '05' : '06'}:00:00Z`
+  return `${day}T${String(hour - (summer ? 2 : 1)).padStart(2, '0')}:00:00Z`
 }
 
 function q(text) {
@@ -49,7 +52,8 @@ export function guideSql(entry, guide) {
   for (const it of guide.items) {
     if (!it.asin && !(Array.isArray(it.stores) && it.stores.length > 0)) throw new Error(`${guide.slug}: item ${it.position} has neither asin nor stores`)
   }
-  const [minItems, maxItems] = guide.widget ? [0, 5] : [4, 5]
+  // Rankings («los 10 mejores…») may list up to 10 products; the other guides, 4 or 5.
+  const [minItems, maxItems] = guide.widget ? [0, 5] : guide.ranking ? [4, 10] : [4, 5]
   if (guide.items.length < minItems || guide.items.length > maxItems) throw new Error(`${guide.slug}: ${guide.items.length} items`)
   const day = entry.day ?? entry.monday
   const widgetCol = guide.widget ? ', widget' : ''
@@ -59,7 +63,7 @@ export function guideSql(entry, guide) {
   const lines = [
     `-- ${entry.week}. ${guide.slug} → ${day}`,
     `insert into guides (slug, title, subtitle, category, intro_md, how_to_choose_md, faq, reading_minutes, status, published_at${widgetCol})`,
-    `values (${q(guide.slug)}, ${q(guide.title)}, ${q(guide.subtitle)}, ${q(guide.category)}, ${q(guide.intro_md)}, ${q(guide.how_to_choose_md)}, ${json(guide.faq)}, ${guide.reading_minutes}, 'published', ${q(publishedAt(day))}::timestamptz${widgetVal})`,
+    `values (${q(guide.slug)}, ${q(guide.title)}, ${q(guide.subtitle)}, ${q(guide.category)}, ${q(guide.intro_md)}, ${q(guide.how_to_choose_md)}, ${json(guide.faq)}, ${guide.reading_minutes}, 'published', ${q(publishedAt(day, entry.hour))}::timestamptz${widgetVal})`,
     `on conflict (slug) do update set title = excluded.title, subtitle = excluded.subtitle, category = excluded.category, intro_md = excluded.intro_md, how_to_choose_md = excluded.how_to_choose_md, faq = excluded.faq, reading_minutes = excluded.reading_minutes, status = 'published', published_at = excluded.published_at${widgetSet}, updated_at = now();`,
     `delete from guide_items where guide_id = ${bySlug};`,
   ]

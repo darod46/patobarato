@@ -83,3 +83,29 @@ Fichero: `web/public/guias/cajas-de-herramientas-para-casa.jpeg`
 ```
 Same duck superhero character as the reference image, same style. Scene: the duck holding a screwdriver like a hero, standing next to an open toolbox full of neatly arranged tools, a half-assembled shelf behind it. Product: an open hard-shell tool case with screwdrivers, pliers, a hammer, hex keys and a tape measure in fitted slots. Landscape 16:9, warm cream background with a pale-yellow glow, no text, no logos.
 ```
+
+## Guías de videojuegos (Navidades 2026)
+
+### Juegos de Switch 2 (1 dic, 10:00)
+
+Fichero: `web/public/guias/juegos-switch-2-navidades-2026.jpeg`
+
+```
+Same duck superhero character as the reference image, same style. Scene: the duck sitting cross-legged on a rug next to a decorated Christmas tree, holding a generic hybrid handheld game console with two detachable coloured controllers, a few wrapped present boxes shaped like game cases around it. Product: a generic hybrid handheld console with a large screen and detachable side controllers (no logos, no console brand). Landscape 16:9, warm cream background with a pale-yellow glow, no text, no logos.
+```
+
+### Juegos de PS5 (2 dic, 10:00)
+
+Fichero: `web/public/guias/juegos-ps5-navidades-2026.jpeg`
+
+```
+Same duck superhero character as the reference image, same style. Scene: the duck on a sofa holding a generic white-and-black gamepad, excited, with a stack of wrapped game cases with a red bow beside it and Christmas lights in the background. Product: a generic two-tone white and black gamepad and blank game cases (no logos, no console brand, no game covers). Landscape 16:9, warm cream background with a pale-yellow glow, no text, no logos.
+```
+
+### Juegos de Xbox (3 dic, 10:00)
+
+Fichero: `web/public/guias/juegos-xbox-navidades-2026.jpeg`
+
+```
+Same duck superhero character as the reference image, same style. Scene: the duck unwrapping a Christmas present that contains a generic black gamepad and a blank game case, ribbons and wrapping paper flying, a small Christmas tree behind. Product: a generic black gamepad with a green accent and a blank game case (no logos, no console brand, no game covers). Landscape 16:9, warm cream background with a pale-yellow glow, no text, no logos.
+```
