@@ -61,7 +61,7 @@ export function GuideView({ guide, now, stores }: Props) {
         <header
           className={
             cover
-              ? 'mt-4 grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]'
+              ? 'theme-light mt-4 grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]'
               : 'mt-4 max-w-[720px]'
           }
           style={cover ? { backgroundColor: GUIDE_COVER_BG } : undefined}

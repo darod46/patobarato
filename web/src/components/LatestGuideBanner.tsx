@@ -17,7 +17,7 @@ export function LatestGuideBanner({ guide, now }: Props) {
   return (
     <section aria-labelledby="ultima-guia" className="mx-auto max-w-[1200px] px-4 pb-12 md:px-8">
       <div
-        className="relative grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]"
+        className="theme-light relative grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]"
         style={{ backgroundColor: GUIDE_COVER_BG }}
       >
         <div className="order-2 flex flex-col justify-center gap-3 p-6 md:order-1 md:p-10">

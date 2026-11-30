@@ -40,3 +40,14 @@ describe('dark theme', () => {
     for (const name of dark) expect(light).toContain(`${name}:`)
   })
 })
+
+describe('theme-light scope', () => {
+  it('repeats the light value of every color the dark theme changes', () => {
+    const body = (re: RegExp) => css.match(re)?.[1] ?? ''
+    const values = (b: string) => Object.fromEntries([...b.matchAll(/(--color-[\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]))
+    const light = values(body(/@theme \{([^}]*)\}/))
+    const dark = values(body(/:root\[data-theme='dark'\] \{([^}]*)\}/))
+    const scope = values(body(/\.theme-light \{([^}]*)\}/))
+    for (const name of Object.keys(dark)) expect(scope[name], name).toBe(light[name])
+  })
+})
