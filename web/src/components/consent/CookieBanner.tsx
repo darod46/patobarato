@@ -20,7 +20,7 @@ export function CookieBanner() {
     <div
       role="region"
       aria-label="Aviso de cookies"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[720px] rounded-2xl border border-line bg-white p-4 shadow-[0_12px_32px_rgba(20,22,26,.16)] sm:inset-x-6"
+      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-[720px] rounded-2xl border border-line bg-card p-4 shadow-[0_12px_32px_rgba(20,22,26,.16)] sm:inset-x-6"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
         <p className="flex gap-2 text-sm leading-relaxed text-muted">
@@ -34,10 +34,10 @@ export function CookieBanner() {
           </span>
         </p>
         <div className="flex shrink-0 gap-2">
-          <button type="button" onClick={() => writeConsent('no')} className={`${BUTTON} border border-line bg-white text-ink hover:bg-surface`}>
+          <button type="button" onClick={() => writeConsent('no')} className={`${BUTTON} border border-line bg-card text-ink hover:bg-surface`}>
             Rechazar
           </button>
-          <button type="button" onClick={() => writeConsent('yes')} className={`${BUTTON} bg-primary text-white hover:bg-primary-hover`}>
+          <button type="button" onClick={() => writeConsent('yes')} className={`${BUTTON} bg-primary text-on-primary hover:bg-primary-hover`}>
             Aceptar
           </button>
         </div>

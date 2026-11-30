@@ -43,14 +43,14 @@ export function MobileNav({ links, search = true }: Props) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex size-11 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface aria-expanded:border-ink aria-expanded:bg-ink aria-expanded:text-white ${FOCUS}`}
+        className={`inline-flex size-11 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors hover:bg-surface aria-expanded:border-ink aria-expanded:bg-ink aria-expanded:text-card ${FOCUS}`}
       >
         {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
       </button>
       {open && (
         <div
           id={panelId}
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-[0_16px_32px_rgba(20,22,26,.12)]"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-card shadow-[0_16px_32px_rgba(20,22,26,.12)]"
         >
           <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-4 pt-4 pb-5">
             {search && (
@@ -69,7 +69,7 @@ export function MobileNav({ links, search = true }: Props) {
                     placeholder="Buscar chollos…"
                     autoComplete="off"
                     enterKeyHint="search"
-                    className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-base text-ink placeholder:text-muted focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
+                    className="h-12 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-base text-ink placeholder:text-muted focus:border-primary focus:bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
                   />
                 </label>
               </form>

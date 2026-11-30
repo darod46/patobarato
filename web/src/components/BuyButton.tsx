@@ -30,11 +30,11 @@ function copyOnClick(code: string | null | undefined) {
 }
 
 const BASE =
-  'flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+  'flex items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
 const STYLES: Record<Variant, string> = {
-  primary: `${BASE} bg-accent font-extrabold shadow-sm hover:bg-accent/90`,
-  secondary: `${BASE} border border-line bg-white font-semibold hover:bg-surface`,
+  primary: `${BASE} bg-accent font-extrabold text-on-accent shadow-sm hover:bg-accent/90`,
+  secondary: `${BASE} border border-line bg-card font-semibold text-ink hover:bg-surface`,
 }
 
 /** Buy button: Amazon keeps the per-platform behaviour; every other store is a plain new-tab link. */

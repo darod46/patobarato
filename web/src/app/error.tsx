@@ -7,7 +7,7 @@ const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visi
 // `retry` re-fetches the server data and re-renders; `reset` alone would show the same failed render.
 export default function ErrorPage({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-24">
         <div className="flex flex-col items-center gap-4 py-8 text-center">
@@ -18,13 +18,13 @@ export default function ErrorPage({ retry }: { error: unknown; retry: () => void
             <button
               type="button"
               onClick={() => retry()}
-              className={`h-12 rounded-xl bg-primary px-6 text-[15px] font-semibold text-white hover:bg-primary-hover ${FOCUS}`}
+              className={`h-12 rounded-xl bg-primary px-6 text-[15px] font-semibold text-on-primary hover:bg-primary-hover ${FOCUS}`}
             >
               Reintentar
             </button>
             <a
               href="/"
-              className={`inline-flex h-12 items-center rounded-xl border border-[#d7dae0] bg-white px-6 text-[15px] font-semibold text-ink hover:bg-surface ${FOCUS}`}
+              className={`inline-flex h-12 items-center rounded-xl border border-line-strong bg-card px-6 text-[15px] font-semibold text-ink hover:bg-surface ${FOCUS}`}
             >
               Volver al inicio
             </a>

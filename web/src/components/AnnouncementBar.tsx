@@ -19,7 +19,7 @@ export function AnnouncementBar({ event, second = null, latestPublishedAt, now }
   const next = second && !second.approximate ? ` · ${second.name} el ${eventLongDateLabel(second)}` : ''
   const latest = latestPublishedAt ? ` · Última oferta publicada ${timeAgo(latestPublishedAt, now)}` : ''
   return (
-    <div className="bg-ink px-4 text-center text-[13px] font-medium text-white">
+    <div className="bg-night px-4 text-center text-[13px] font-medium text-white">
       <Link
         href={eventPath(event.slug)}
         className="flex min-h-11 items-center justify-center py-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

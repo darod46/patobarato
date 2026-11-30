@@ -11,7 +11,7 @@ export function GuideCard({ guide, headingLevel = 2 }: { guide: GuideSummary; he
   return (
     // With a cover the card takes the cover's cream background, like the guide's own header.
     <article
-      className={`relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border p-5 focus-within:border-primary hover:border-primary ${cover ? 'border-warm-line' : 'border-line bg-white'}`}
+      className={`relative flex h-full flex-col gap-2 overflow-hidden rounded-2xl border p-5 focus-within:border-primary hover:border-primary ${cover ? 'border-warm-line' : 'border-line bg-card'}`}
       style={cover ? { backgroundColor: GUIDE_COVER_BG } : undefined}
     >
       {cover && (

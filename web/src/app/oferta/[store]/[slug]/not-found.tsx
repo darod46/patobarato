@@ -26,7 +26,7 @@ export default async function ProductNotFound() {
   const now = new Date()
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-24">
         <div className="flex flex-col items-center gap-4 py-8 text-center">
@@ -35,7 +35,7 @@ export default async function ProductNotFound() {
           <p className="text-muted">Pero el pato sigue cazando: mira los chollos de hoy.</p>
           <a
             href="/"
-            className="inline-flex h-12 items-center rounded-xl bg-primary px-6 text-[15px] font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex h-12 items-center rounded-xl bg-primary px-6 text-[15px] font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Ver los chollos de hoy
           </a>

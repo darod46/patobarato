@@ -42,7 +42,7 @@ export function TyreFinder() {
       {accepted ? (
         <>
           {/* The configurator draws its fields edge to edge: the white frame around it gives it side margins. */}
-          <div className="bg-white px-4 py-2 md:rounded-xl md:border md:border-line md:px-6 md:py-4">
+          <div className="bg-card px-4 py-2 md:rounded-xl md:border md:border-line md:px-6 md:py-4">
             <iframe
               src={AWIN_FINDER}
               width="100%"
@@ -63,7 +63,7 @@ export function TyreFinder() {
           </p>
         </>
       ) : (
-        <div className="mx-4 flex flex-col gap-3 rounded-xl border border-dashed border-line bg-white p-4 md:mx-0">
+        <div className="mx-4 flex flex-col gap-3 rounded-xl border border-dashed border-line bg-card p-4 md:mx-0">
           <p className="flex gap-2 text-sm leading-relaxed text-muted">
             <Cookie size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-muted" />
             <span>
@@ -79,7 +79,7 @@ export function TyreFinder() {
             type="button"
             onClick={() => decide(true)}
             disabled={consent === undefined}
-            className="inline-flex min-h-11 items-center justify-center self-start rounded-xl bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
+            className="inline-flex min-h-11 items-center justify-center self-start rounded-xl bg-primary px-4 text-sm font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60"
           >
             Aceptar y mostrar el buscador
           </button>

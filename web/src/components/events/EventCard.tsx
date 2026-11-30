@@ -13,7 +13,7 @@ export function EventCard({ event, now }: { event: SiteEvent; now: Date }) {
   const stores = storeNames(event.stores)
   const intro = stripMarkdown(event.introMd.split('\n')[0])
   return (
-    <li className="relative flex h-full flex-col gap-2 rounded-2xl border border-line bg-white p-5 focus-within:border-primary hover:border-primary">
+    <li className="relative flex h-full flex-col gap-2 rounded-2xl border border-line bg-card p-5 focus-within:border-primary hover:border-primary">
       <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary uppercase">
         <CalendarDays size={14} aria-hidden="true" />
         {PHASE_LABEL[phase]}

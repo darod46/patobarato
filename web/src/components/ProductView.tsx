@@ -92,7 +92,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
             />
           )}
           {discount !== null && (
-            <span className="absolute top-3 left-3 rounded-lg bg-danger px-3 py-1 text-sm font-bold text-white">
+            <span className="absolute top-3 left-3 rounded-lg bg-danger px-3 py-1 text-sm font-bold text-on-danger">
               -{discount}%
             </span>
           )}
@@ -175,7 +175,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
             </div>
           ) : (
             /* Mobile: solid fixed bottom bar (above the home indicator); desktop: inline. */
-            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(20,22,26,0.06)] md:static md:z-auto md:w-full md:max-w-sm md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+            <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(20,22,26,0.06)] md:static md:z-auto md:w-full md:max-w-sm md:border-0 md:bg-transparent md:p-0 md:shadow-none">
               <BuyButton
                 url={deal.affiliateUrl}
                 store={deal.store}

@@ -19,7 +19,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onClear}
-          className="h-12 rounded-xl bg-primary px-6 text-[15px] font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="h-12 rounded-xl bg-primary px-6 text-[15px] font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           Quitar filtros
         </button>

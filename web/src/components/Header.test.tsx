@@ -18,7 +18,7 @@ describe('Header', () => {
 
   it('is solid white so it reads the same over the dark hero and over light pages', () => {
     render(<Header />)
-    expect(screen.getByRole('banner')).toHaveClass('bg-white')
+    expect(screen.getByRole('banner')).toHaveClass('bg-card')
     expect(screen.getByRole('banner')).not.toHaveClass('backdrop-blur')
   })
 

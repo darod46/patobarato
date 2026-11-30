@@ -18,13 +18,13 @@ describe('ChannelButton', () => {
         Unirme
       </ChannelButton>,
     )
-    expect(screen.getByRole('link', { name: 'Unirme' })).toHaveClass('bg-white', 'text-ink', 'h-14')
+    expect(screen.getByRole('link', { name: 'Unirme' })).toHaveClass('bg-card', 'text-ink', 'h-14')
     rerender(
       <ChannelButton placement="block" variant="inverse" size="lg">
         Unirme
       </ChannelButton>,
     )
-    expect(screen.getByRole('link', { name: 'Unirme' })).toHaveClass('bg-white', 'text-primary', 'focus-visible:outline-white')
+    expect(screen.getByRole('link', { name: 'Unirme' })).toHaveClass('bg-white', 'text-[#1f4fd1]', 'focus-visible:outline-white')
   })
 
   it('can hide its label on some breakpoints while keeping an accessible name', () => {

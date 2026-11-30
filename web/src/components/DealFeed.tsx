@@ -107,7 +107,7 @@ export function DealFeed({
               type="button"
               onClick={loadMore}
               disabled={loadingMore}
-              className="mx-auto h-12 rounded-xl border border-[#d7dae0] bg-white px-8 text-[15px] font-semibold text-ink hover:bg-surface disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="mx-auto h-12 rounded-xl border border-line-strong bg-card px-8 text-[15px] font-semibold text-ink hover:bg-surface disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               {loadingMore ? 'Cargando…' : 'Cargar más chollos'}
             </button>

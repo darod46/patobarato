@@ -6,7 +6,7 @@ export function TelegramPreview({ deal }: { deal: Deal }) {
     deal.previousPrice !== null ? discountPercent(deal.price, deal.previousPrice) : null
   return (
     <div className="rounded-2xl bg-[#2b3039] p-5 text-sm text-white">
-      <div className="flex flex-col gap-1.5 rounded-xl bg-ink p-4 leading-relaxed">
+      <div className="flex flex-col gap-1.5 rounded-xl bg-night p-4 leading-relaxed">
         <p data-line className="font-bold">
           {deal.title}
         </p>

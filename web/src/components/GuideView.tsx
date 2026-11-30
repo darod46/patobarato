@@ -35,7 +35,7 @@ export function GuideView({ guide, now, stores }: Props) {
   const finder = guide.widget === 'neumaticos'
   const howToChoose = splitSections(guide.howToChooseMd)
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-32">
         <nav aria-label="Ruta de navegación" className="text-sm text-muted">
@@ -127,10 +127,10 @@ export function GuideView({ guide, now, stores }: Props) {
                 {howToChoose.sections.length > 0 && (
                   <ol className="mt-5 flex flex-col gap-3 rounded-3xl border border-warm-line bg-warm p-3 md:p-4">
                     {howToChoose.sections.map((s, i) => (
-                      <li key={s.title} className="flex gap-4 rounded-2xl bg-white p-4 md:p-5">
+                      <li key={s.title} className="flex gap-4 rounded-2xl bg-card p-4 md:p-5">
                         <span
                           aria-hidden="true"
-                          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-display text-sm font-bold text-accent-ink"
+                          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent font-display text-sm font-bold text-on-accent"
                         >
                           {i + 1}
                         </span>

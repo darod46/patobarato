@@ -2,7 +2,7 @@ export function DealCardSkeleton() {
   return (
     <div
       aria-hidden="true"
-      className="animate-pulse overflow-hidden rounded-xl border border-line bg-white"
+      className="animate-pulse overflow-hidden rounded-xl border border-line bg-card"
     >
       <div className="aspect-square bg-surface" />
       <div className="flex flex-col gap-2 p-2.5 sm:p-3">

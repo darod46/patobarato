@@ -1,6 +1,7 @@
 import { MobileNav } from './MobileNav'
 import { SearchTrigger } from './SearchTrigger'
 import { ChannelButton } from './ChannelButton'
+import { ThemeSwitch } from './ThemeSwitch'
 
 import { NAV_LINKS } from '../lib/nav'
 import { FLAGS } from '../lib/flags'
@@ -15,7 +16,7 @@ type Props = {
 /** Fixed header: logo, main navigation (collapsed into a menu on small screens), the search entry and the channel button. */
 export function Header({ searchTrigger = true }: Props) {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white shadow-[0_1px_8px_rgba(20,22,26,0.06)]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-card shadow-[0_1px_8px_rgba(20,22,26,0.06)]">
       <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-x-5 px-4 py-2 md:px-8 md:py-3">
         <a href="/" className={`shrink-0 rounded-md ${FOCUS}`}>
           <img src="/logo.svg" alt="PatoBarato" className="h-8 w-auto md:h-11" />
@@ -39,6 +40,7 @@ export function Header({ searchTrigger = true }: Props) {
             Unirme al canal
           </ChannelButton>
           )}
+          <ThemeSwitch variant="compact" />
           <MobileNav links={NAV_LINKS} search={searchTrigger} />
         </div>
       </div>

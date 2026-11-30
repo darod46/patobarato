@@ -49,7 +49,7 @@ describe('BuyButton', () => {
     expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer')
     expect(link).toHaveAttribute('target', '_blank')
     expect(link.className).toContain('border-line')
-    expect(link.className).toContain('bg-white')
+    expect(link.className).toContain('bg-card')
     expect(link.className).not.toContain('bg-accent')
   })
 

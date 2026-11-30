@@ -71,7 +71,7 @@ export function HomeClient({
   const renderTime = new Date(now)
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="pt-[60px] md:pt-[72px]">
         <AnnouncementBar

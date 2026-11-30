@@ -40,7 +40,7 @@ export function HowItWorks() {
         </div>
         <div className="grid gap-4 md:grid-cols-3 md:gap-6">
           {STEPS.map((step) => (
-            <div key={step.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+            <div key={step.slug} className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
               <img
                 src={`/como-funciona/${step.slug}.jpeg`}
                 width={IMAGE_WIDTH}

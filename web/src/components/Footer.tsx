@@ -2,6 +2,7 @@ import { storeNames } from '../lib/stores'
 import { TELEGRAM_URL } from '../lib/telegram'
 import { joinNames } from '../lib/text'
 import { TelegramCta } from './TelegramCta'
+import { ThemeSwitch } from './ThemeSwitch'
 import { FLAGS } from '../lib/flags'
 
 const FOCUS = 'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
@@ -48,7 +49,7 @@ type Props = {
 export function Footer({ year, stores = [] }: Props) {
   const others = storeNames(stores.filter((s) => s !== 'amazon'))
   return (
-    <footer className="border-t border-line bg-white py-12">
+    <footer className="border-t border-line bg-card py-12">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 md:px-8">
         <div className="grid gap-8 md:grid-cols-[2fr_repeat(3,minmax(0,1fr))]">
           <div className="flex max-w-sm flex-col gap-3">
@@ -82,7 +83,10 @@ export function Footer({ year, stores = [] }: Props) {
             </nav>
           ))}
         </div>
-        <p className="border-t border-line pt-5 text-[13px] text-muted">© {year} PatoBarato</p>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+          <p className="text-[13px] text-muted">© {year} PatoBarato</p>
+          <ThemeSwitch />
+        </div>
       </div>
     </footer>
   )

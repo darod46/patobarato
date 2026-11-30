@@ -23,3 +23,20 @@ describe('design tokens', () => {
     expect(css).not.toContain('plus-jakarta-sans')
   })
 })
+
+describe('dark theme', () => {
+  const block = (re: RegExp) => (css.match(re)?.[1] ?? '').replace(/\s+/g, ' ').trim()
+
+  it('the explicit and the automatic dark blocks define the same values', () => {
+    const explicit = block(/:root\[data-theme='dark'\] \{([^}]*)\}/)
+    const auto = block(/:root:not\(\[data-theme='light'\]\) \{([^}]*)\}/)
+    expect(explicit).toContain('--color-card:')
+    expect(auto).toBe(explicit)
+  })
+
+  it('every color redefined for dark exists in the light theme', () => {
+    const dark = [...block(/:root\[data-theme='dark'\] \{([^}]*)\}/).matchAll(/(--color-[\w-]+):/g)].map((m) => m[1])
+    const light = block(/@theme \{([^}]*)\}/)
+    for (const name of dark) expect(light).toContain(`${name}:`)
+  })
+})

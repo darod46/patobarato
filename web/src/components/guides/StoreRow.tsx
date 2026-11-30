@@ -41,7 +41,7 @@ export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOf
   const store = storeInfo(offer.store)
   if (!isRecent(offer, now) || offer.price === null) {
     return (
-      <li className="flex flex-col gap-3 rounded-xl border border-line bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+      <li className="flex flex-col gap-3 rounded-xl border border-line bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
         <StoreName offer={offer} />
         {/* Same yellow button as the deal pages. */}
         <BuyButton
@@ -60,7 +60,7 @@ export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOf
   const showCoupon = offer.coupon !== null && (value === '' || final !== null)
   return (
     <li
-      className={`flex flex-col gap-3 rounded-xl border bg-white p-3 sm:flex-row sm:items-center sm:justify-between ${cheapest ? 'border-success ring-1 ring-success/30' : 'border-line'}`}
+      className={`flex flex-col gap-3 rounded-xl border bg-card p-3 sm:flex-row sm:items-center sm:justify-between ${cheapest ? 'border-success ring-1 ring-success/30' : 'border-line'}`}
     >
       <div className="flex flex-col gap-1.5">
         <div className="flex flex-wrap items-center gap-2">

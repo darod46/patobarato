@@ -94,7 +94,7 @@ export function EventView({ event, phase, next, deals, coupons, promos, now, sto
     : [dealsBlock, couponsBlock, promosBlock, guidance]
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="flex flex-col gap-12 pt-24 md:pt-32">
         <div className={`${CONTAINER} w-full`}>

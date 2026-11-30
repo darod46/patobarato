@@ -13,11 +13,11 @@ export function GuideFaq({ faq }: { faq: { q: string; aMd: string }[] }) {
         {faq.map((f) => (
           <details
             key={f.q}
-            className="group rounded-xl border border-line bg-white px-4 transition-colors open:border-primary/30 open:bg-primary-soft/40"
+            className="group rounded-xl border border-line bg-card px-4 transition-colors open:border-primary/30 open:bg-primary-soft/40"
           >
             <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold">
               {f.q}
-              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface group-open:bg-white">
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-surface group-open:bg-card">
                 <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
               </span>
             </summary>

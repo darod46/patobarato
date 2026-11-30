@@ -25,7 +25,7 @@ export function TyreStoreBanner() {
         href={NEUMATICOS_HOME}
         target="_blank"
         rel="sponsored noopener noreferrer"
-        className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-extrabold text-ink shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="flex shrink-0 items-center justify-center gap-2 rounded-xl bg-accent px-6 py-3.5 text-base font-extrabold text-on-accent shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         Ir a Neumaticos.es
         <ArrowRight size={18} aria-hidden="true" />

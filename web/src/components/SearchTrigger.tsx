@@ -20,7 +20,7 @@ export function SearchTrigger() {
           placeholder="Buscar chollos…"
           autoComplete="off"
           enterKeyHint="search"
-          className="h-11 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[15px] text-ink placeholder:text-muted transition-colors hover:border-[#c9cdd4] focus:border-primary focus:bg-white focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
+          className="h-11 w-full rounded-full border border-line bg-surface pr-4 pl-11 text-[15px] text-ink placeholder:text-muted transition-colors hover:border-line-strong focus:border-primary focus:bg-card focus:outline-none focus:ring-4 focus:ring-primary/15 [&::-webkit-search-cancel-button]:hidden"
         />
       </label>
     </form>

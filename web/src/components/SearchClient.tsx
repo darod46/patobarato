@@ -66,7 +66,7 @@ export function SearchClient({
   const catalog = useCatalogSearch(term, fetchCatalog)
 
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header searchTrigger={false} />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-12 md:px-8 md:pt-24 md:pb-16">
         <h1 className="mb-5 font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">

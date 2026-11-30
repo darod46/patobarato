@@ -37,7 +37,7 @@ export default async function AboutPage() {
     ...aboutJsonLd(`${SITE_URL}/sobre-nosotros`),
   ]
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       {jsonLd.map((data, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(data)} />
       ))}

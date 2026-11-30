@@ -15,7 +15,7 @@ export function CatalogCard({ product }: { product: CatalogProduct }) {
   const chip = product.origin === 'aliexpress' ? 'AliExpress' : storeInfo(product.store).short
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(20,22,26,.08)]">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-[0_8px_24px_rgba(20,22,26,.08)]">
       <div className="relative aspect-square overflow-hidden bg-white">
         <img
           src={src}
@@ -33,7 +33,7 @@ export function CatalogCard({ product }: { product: CatalogProduct }) {
           }
         />
         {product.originalPrice !== null && product.discountPct !== null && (
-          <span className="absolute top-3 left-3 rounded-lg bg-danger px-2.5 py-1 text-[13px] font-bold text-white">
+          <span className="absolute top-3 left-3 rounded-lg bg-danger px-2.5 py-1 text-[13px] font-bold text-on-danger">
             -{product.discountPct} %
           </span>
         )}

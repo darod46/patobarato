@@ -20,7 +20,7 @@ export function StoresBlock({ stores }: { stores: StoreStats[] }) {
               <li key={s.store}>
                 <a
                   href={`/tiendas/${info.slug}`}
-                  className="flex min-h-11 items-center gap-4 rounded-2xl border border-line bg-white p-5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  className="flex min-h-11 items-center gap-4 rounded-2xl border border-line bg-card p-5 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface text-primary">
                     <Store size={22} aria-hidden="true" />

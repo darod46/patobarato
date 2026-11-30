@@ -21,7 +21,7 @@ export function QuickPicks({ items, now }: { items: GuideItem[]; now: Date }) {
             >
               <span
                 aria-hidden="true"
-                className="absolute -top-3 left-4 flex size-7 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-white shadow-sm"
+                className="absolute -top-3 left-4 flex size-7 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-on-primary shadow-sm"
               >
                 {i + 1}
               </span>

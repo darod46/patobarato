@@ -37,7 +37,7 @@ export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]
         {groups.length > MAX && (
           <a
             href={href}
-            className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-xl border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-xl border border-line bg-card px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {`Ver todos los cupones (${coupons.length})`}
             <ArrowRight size={16} aria-hidden="true" />

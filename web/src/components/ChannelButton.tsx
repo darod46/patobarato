@@ -27,18 +27,18 @@ type Props = {
 
 const VARIANTS: Record<Variant, { button: string; icon: string; focus: string }> = {
   primary: {
-    button: 'bg-primary text-white shadow-sm shadow-primary/30 hover:bg-primary-hover',
-    icon: 'bg-white/15 text-white',
+    button: 'bg-primary text-on-primary shadow-sm shadow-primary/30 hover:bg-primary-hover',
+    icon: 'bg-on-primary/15 text-on-primary',
     focus: 'focus-visible:outline-primary',
   },
   light: {
-    button: 'border border-[#d7dae0] bg-white text-ink hover:border-primary/40 hover:bg-primary-soft/40',
-    icon: 'bg-primary text-white',
+    button: 'border border-line-strong bg-card text-ink hover:border-primary/40 hover:bg-primary-soft/40',
+    icon: 'bg-primary text-on-primary',
     focus: 'focus-visible:outline-primary',
   },
   inverse: {
-    button: 'bg-white text-primary shadow-sm hover:bg-primary-soft',
-    icon: 'bg-primary text-white',
+    button: 'bg-white text-[#1f4fd1] shadow-sm hover:bg-[#e8eefc]',
+    icon: 'bg-primary text-on-primary',
     focus: 'focus-visible:outline-white',
   },
 }

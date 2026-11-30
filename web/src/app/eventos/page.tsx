@@ -55,7 +55,7 @@ export default async function EventsPage() {
     },
   ].filter((s) => s.items.length > 0)
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(crumbs)} />
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-32">

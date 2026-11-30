@@ -20,12 +20,12 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
   const discountBadge = discount !== null && (
     <span
       aria-label={`Descuento del ${discount} %`}
-      className="absolute top-2 right-2 rounded-lg bg-danger px-2 py-0.5 text-xs font-bold text-white sm:right-auto sm:left-2"
+      className="absolute top-2 right-2 rounded-lg bg-danger px-2 py-0.5 text-xs font-bold text-on-danger sm:right-auto sm:left-2"
     >{`-${discount} %`}</span>
   )
 
   return (
-    <section id={guideItemAnchor(item)} aria-labelledby={`${guideItemAnchor(item)}-titulo`} className={`scroll-mt-24 rounded-3xl border bg-white p-5 shadow-[0_2px_12px_rgba(20,22,26,0.05)] md:p-6 ${index === 1 ? 'border-accent ring-2 ring-accent/30' : 'border-line'}`}>
+    <section id={guideItemAnchor(item)} aria-labelledby={`${guideItemAnchor(item)}-titulo`} className={`scroll-mt-24 rounded-3xl border bg-card p-5 shadow-[0_2px_12px_rgba(20,22,26,0.05)] md:p-6 ${index === 1 ? 'border-accent ring-2 ring-accent/30' : 'border-line'}`}>
       <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
         {item.imageUrl ? (
           <div className="relative mx-auto aspect-square w-full max-w-40 overflow-hidden rounded-xl border border-line bg-white">
@@ -117,7 +117,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
             </div>
           )}
           {item.cons.length > 0 && (
-            <div className="rounded-2xl bg-[#fdecea]/70 p-4">
+            <div className="rounded-2xl bg-danger-soft/70 p-4">
               <h4 className="flex items-center gap-1.5 text-sm font-bold text-danger">
                 <ThumbsDown size={16} aria-hidden="true" />
                 Lo peor

@@ -19,7 +19,7 @@ export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: strin
       <a href="/" className="mb-5 shrink-0 rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         <img src="/logo.svg" alt="PatoBarato" className="h-8 w-auto" />
       </a>
-      <main className="flex w-full max-w-md flex-col items-center gap-5 rounded-3xl border border-line bg-white p-5 text-center shadow-[0_2px_12px_rgba(20,22,26,0.05)]">
+      <main className="flex w-full max-w-md flex-col items-center gap-5 rounded-3xl border border-line bg-card p-5 text-center shadow-[0_2px_12px_rgba(20,22,26,0.05)]">
         <div className="relative aspect-square w-full max-w-72 overflow-hidden rounded-2xl border border-line bg-white">
           <img
             src={image}

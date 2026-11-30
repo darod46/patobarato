@@ -15,7 +15,7 @@ export function ComparisonTable({ items }: { items: GuideItem[] }) {
         tabIndex={0}
         role="region"
         aria-label="Comparativa de productos"
-        className="mt-5 overflow-x-auto rounded-2xl border border-line bg-white shadow-[0_2px_12px_rgba(20,22,26,0.05)]"
+        className="mt-5 overflow-x-auto rounded-2xl border border-line bg-card shadow-[0_2px_12px_rgba(20,22,26,0.05)]"
       >
         <table className="w-full min-w-[32rem] text-left text-sm">
           <thead>
@@ -38,7 +38,7 @@ export function ComparisonTable({ items }: { items: GuideItem[] }) {
               <tr key={label} className="group border-t border-line">
                 <th
                   scope="row"
-                  className="sticky left-0 bg-white px-3 py-3 font-semibold text-muted group-even:bg-surface"
+                  className="sticky left-0 bg-card px-3 py-3 font-semibold text-muted group-even:bg-surface"
                 >
                   {label}
                 </th>

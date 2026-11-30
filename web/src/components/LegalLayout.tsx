@@ -7,7 +7,7 @@ type Props = { title: string; updated: string; year: number; children: ReactNode
 /** Static text pages: header without search, a prose column and the footer. */
 export function LegalLayout({ title, updated, year, children }: Props) {
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-32">
         <h1 className="font-display text-4xl font-bold tracking-[-0.03em] md:text-5xl">{title}</h1>

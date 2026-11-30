@@ -20,7 +20,7 @@ export function DealCard({ deal, now }: Props) {
   return (
     <Link
       href={productPath(deal)}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-white transition-shadow hover:shadow-[0_8px_24px_rgba(20,22,26,.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card transition-shadow hover:shadow-[0_8px_24px_rgba(20,22,26,.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
     >
       {/* Square box whatever the image's aspect ratio; the image never sizes it.
           White box + multiply blends the white background of Amazon photos. */}
@@ -42,14 +42,14 @@ export function DealCard({ deal, now }: Props) {
           }
         />
         {deal.discountPct !== null && (
-          <span className="absolute top-3 left-3 rounded-lg bg-danger px-2.5 py-1 text-[13px] font-bold text-white">
+          <span className="absolute top-3 left-3 rounded-lg bg-danger px-2.5 py-1 text-[13px] font-bold text-on-danger">
             -{deal.discountPct}%
           </span>
         )}
         {deal.coupon && (
           <span
             data-testid="coupon-chip"
-            className="absolute top-3 right-3 rounded-lg bg-accent px-2.5 py-1 text-xs font-semibold text-accent-ink"
+            className="absolute top-3 right-3 rounded-lg bg-accent px-2.5 py-1 text-xs font-semibold text-on-accent"
           >
             Cupón
           </span>
@@ -87,7 +87,7 @@ export function DealCard({ deal, now }: Props) {
           )}
         </div>
         )}
-        <span className="flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-primary-soft text-sm font-semibold text-primary group-hover:bg-[#e3e9fa]">
+        <span className="flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-primary-soft text-sm font-semibold text-primary group-hover:bg-primary-soft-hover">
           Ver chollo
           <ArrowUpRight size={16} aria-hidden="true" />
         </span>

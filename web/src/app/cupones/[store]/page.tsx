@@ -72,7 +72,7 @@ export default async function StoreCouponsPage({ params }: Props) {
     { name: short, path: storeCouponsPath(store) },
   ])
   return (
-    <div className="min-h-screen bg-white font-sans text-ink">
+    <div className="min-h-screen bg-card font-sans text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(crumbs)} />
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-32">
@@ -114,14 +114,14 @@ export default async function StoreCouponsPage({ params }: Props) {
         <div className="mt-12 flex flex-wrap gap-3">
           <Link
             href={`/tiendas/${slug}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-card px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Chollos de {short}
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link
             href="/cupones"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-card px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             Cupones de otras tiendas
             <ArrowRight size={16} aria-hidden="true" />

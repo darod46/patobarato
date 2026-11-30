@@ -43,18 +43,18 @@ export function CouponCard({ coupon: first, others = [] }: { coupon: Coupon; oth
   }
 
   const BUTTON =
-    'flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-extrabold text-ink shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
+    'flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-extrabold text-on-accent shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
   const label = copied ? 'Código copiado' : coupon.url ? `Copiar código e ir a ${store.short}` : 'Copiar código'
   const icon = copied ? <Check size={16} aria-hidden="true" /> : coupon.url ? <ExternalLink size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />
   return (
-    <article className="flex flex-col gap-2.5 rounded-2xl border border-line bg-white p-4 md:p-5">
+    <article className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
         <span className="font-display text-lg leading-tight font-bold tracking-[-0.02em] text-primary md:text-2xl">{coupon.title}</span>
         {/* Not selectable: the code is meant to go through the button (it copies it and opens the store with
             our affiliate link). It can still be read and typed. */}
         <code
           translate="no"
-          className="shrink-0 rounded-lg border border-dashed border-[#b7bcc6] bg-[#fafbfc] px-2 py-1 font-display text-sm font-semibold tracking-[0.04em] text-ink select-none [-webkit-touch-callout:none]"
+          className="shrink-0 rounded-lg border border-dashed border-chip-line bg-surface px-2 py-1 font-display text-sm font-semibold tracking-[0.04em] text-ink select-none [-webkit-touch-callout:none]"
         >
           {coupon.code}
         </code>
@@ -78,7 +78,7 @@ export function CouponCard({ coupon: first, others = [] }: { coupon: Coupon; oth
                   setCopied(false)
                 }}
                 translate="no"
-                className={`min-h-9 rounded-lg border border-dashed px-2 py-1 font-display text-xs font-semibold tracking-[0.04em] select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === selected ? 'border-primary bg-primary-soft text-primary' : 'border-[#b7bcc6] bg-[#fafbfc] text-ink hover:border-primary'}`}
+                className={`min-h-9 rounded-lg border border-dashed px-2 py-1 font-display text-xs font-semibold tracking-[0.04em] select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === selected ? 'border-primary bg-primary-soft text-primary' : 'border-chip-line bg-surface text-ink hover:border-primary'}`}
               >
                 {c.code}
               </button>

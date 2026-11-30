@@ -9,7 +9,7 @@ type Props = { deals: Deal[]; now: Date }
 
 const MAX_DEALS = 10
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-const ARROW = `hidden size-11 items-center disabled:cursor-default disabled:opacity-40 justify-center rounded-full border border-line bg-white text-ink shadow-sm enabled:hover:bg-surface md:inline-flex ${FOCUS}`
+const ARROW = `hidden size-11 items-center disabled:cursor-default disabled:opacity-40 justify-center rounded-full border border-line bg-card text-ink shadow-sm enabled:hover:bg-surface md:inline-flex ${FOCUS}`
 
 /** Home carousel: the newest deals in a snap-scrolling row (the link to `/chollos` is in the section header). */
 export function DealCarousel({ deals, now }: Props) {

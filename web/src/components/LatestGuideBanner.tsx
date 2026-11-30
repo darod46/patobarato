@@ -27,7 +27,7 @@ export function LatestGuideBanner({ guide, now }: Props) {
               {`Última guía · ${guide.category}`}
             </span>
             {isNew && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] text-white">
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] text-on-primary">
                 <Sparkles size={12} aria-hidden="true" />
                 Nueva
               </span>
@@ -41,7 +41,7 @@ export function LatestGuideBanner({ guide, now }: Props) {
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={href}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-white hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:inset-0 after:content-['']"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 font-semibold text-on-primary hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary after:absolute after:inset-0 after:content-['']"
             >
               Leer la guía
               <ArrowRight size={18} aria-hidden="true" />

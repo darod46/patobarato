@@ -26,6 +26,80 @@
   --color-success-soft: #e3f6ea;
   --color-warm: #fffbe8;
   --color-warm-line: #f3e4a6;
+
+  /* Theme tokens: light values here, dark values below. */
+  --color-card: #ffffff;
+  --color-line-strong: #d7dae0;
+  --color-chip-line: #b7bcc6;
+  --color-primary-soft-hover: #e3e9fa;
+  --color-on-primary: #ffffff;
+  --color-on-accent: #3d2e00;
+  --color-on-danger: #ffffff;
+  --color-danger-soft: #fdecea;
+  --color-night: #14161a;
+}
+
+/* Dark theme. `data-theme` on <html> is set only when the visitor chose light or dark (see
+   lib/theme.ts); without it the system setting decides. Both blocks must stay identical. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-ink: #e8eaee;
+  --color-muted: #9ba3af;
+  --color-line: #2a2e36;
+  --color-surface: #1c1f26;
+  --color-primary: #7ea2ff;
+  --color-primary-hover: #a3bdff;
+  --color-primary-soft: #1d2a4a;
+  --color-accent-ink: #ffd76a;
+  --color-danger: #ff7b72;
+  --color-success: #5bd08c;
+  --color-success-soft: #15301f;
+  --color-warm: #262214;
+  --color-warm-line: #4a4124;
+  --color-card: #15171c;
+  --color-line-strong: #3a404b;
+  --color-chip-line: #4a515c;
+  --color-primary-soft-hover: #24345c;
+  --color-on-primary: #0b1220;
+  --color-on-danger: #2a0705;
+  --color-danger-soft: #3a1a1a;
+  --color-night: #0c0d10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-ink: #e8eaee;
+    --color-muted: #9ba3af;
+    --color-line: #2a2e36;
+    --color-surface: #1c1f26;
+    --color-primary: #7ea2ff;
+    --color-primary-hover: #a3bdff;
+    --color-primary-soft: #1d2a4a;
+    --color-accent-ink: #ffd76a;
+    --color-danger: #ff7b72;
+    --color-success: #5bd08c;
+    --color-success-soft: #15301f;
+    --color-warm: #262214;
+    --color-warm-line: #4a4124;
+    --color-card: #15171c;
+    --color-line-strong: #3a404b;
+    --color-chip-line: #4a515c;
+    --color-primary-soft-hover: #24345c;
+    --color-on-primary: #0b1220;
+    --color-on-danger: #2a0705;
+    --color-danger-soft: #3a1a1a;
+    --color-night: #0c0d10;
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-card);
+  color: var(--color-ink);
 }
 
 @utility price {
