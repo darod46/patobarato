@@ -44,12 +44,25 @@ describe('PageIntro', () => {
     expect(screen.getByRole('link', { name: 'Black Friday 2026' })).toHaveClass('inline-block', 'py-3', '-my-3')
   })
 
-  it('renders the intro markers but leaves the FAQ to PageFaq', () => {
+  it('shows only the first paragraph above the listing and leaves the FAQ to PageFaq', () => {
     const { container } = render(<PageIntro h1="X" copy={copy()} values={{ deals: 42 }} />)
     expect(screen.getByText('42')).toBeInTheDocument()
-    expect(screen.getByText('Texto fijo.')).toBeInTheDocument()
+    expect(screen.queryByText('Texto fijo.')).toBeNull()
     expect(screen.queryByText('¿Cada cuánto se actualiza?')).toBeNull()
     expect(container.querySelector('script')).toBeNull()
+  })
+
+  it('full shows the whole intro (pages whose text is the content)', () => {
+    render(<PageIntro h1="X" copy={copy()} values={{ deals: 42 }} full />)
+    expect(screen.getByText('Texto fijo.')).toBeInTheDocument()
+  })
+
+  it('PageFaq puts the rest of the intro before the questions', () => {
+    render(<PageFaq faq={copy().faq} copy={copy()} values={{ deals: 42 }} />)
+    const rest = screen.getByText('Texto fijo.')
+    const question = screen.getByText('¿Cada cuánto se actualiza?')
+    expect(rest.compareDocumentPosition(question) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(screen.queryByText('42')).toBeNull()
   })
 
   it('PageFaq renders the FAQ and its FAQPage JSON-LD', () => {

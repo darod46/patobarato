@@ -102,7 +102,7 @@ export default async function StorePage({ params }: Props) {
         faq={
           <>
             <RelatedGuides guides={data.related} title={`Guías de compra con productos de ${name}`} />
-            <PageFaq faq={data.copy?.faq} />
+            <PageFaq faq={data.copy?.faq} copy={data.copy} values={data.values} />
           </>
         }
       />

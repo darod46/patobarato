@@ -94,7 +94,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
             nextEvent={events ? nextEvent(new Date(), events, ANNOUNCE_WINDOW_DAYS) : null}
           />
         }
-        faq={<PageFaq faq={copy?.faq} />}
+        faq={<PageFaq faq={copy?.faq} copy={copy} values={copyValues(stores)} />}
       />
     </>
   )

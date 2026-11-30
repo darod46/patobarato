@@ -13,13 +13,26 @@ type IntroProps = {
   values: CopyValues
   nextEvent?: SiteEvent | null
   className?: string
+  /** Show the whole intro here (pages whose text is the content, like «Sobre nosotros»). */
+  full?: boolean
+}
+
+/**
+ * The editorial intro split for listings: its first paragraph goes above the listing, the rest below it
+ * (with the FAQ), so on mobile the deals or guides are not pushed down by several paragraphs of text.
+ */
+export function splitIntro(md: string): { lead: string; rest: string } {
+  const blocks = md.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean)
+  return { lead: blocks[0] ?? '', rest: blocks.slice(1).join('\n\n') }
 }
 
 /**
  * Listing heading, next-event line and editorial intro. Rendered on the server and handed to client
  * listings as a ready `ReactNode` slot, so neither the Markdown renderer nor the raw copy reaches the browser.
  */
-export function PageIntro({ h1, copy, values, nextEvent, className }: IntroProps) {
+export function PageIntro({ h1, copy, values, nextEvent, className, full = false }: IntroProps) {
+  const rendered = copy ? renderCopy(copy.introMd, values) : ''
+  const shown = full ? rendered : splitIntro(rendered).lead
   return (
     <header className={className}>
       <h1 className="font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">{h1}</h1>
@@ -39,7 +52,7 @@ export function PageIntro({ h1, copy, values, nextEvent, className }: IntroProps
           </p>
         </div>
       )}
-      {copy && copy.introMd.trim() !== '' && <Markdown source={renderCopy(copy.introMd, values)} className="mt-3" />}
+      {shown.trim() !== '' && <Markdown source={shown} className="mt-3" />}
     </header>
   )
 }
@@ -47,15 +60,25 @@ export function PageIntro({ h1, copy, values, nextEvent, className }: IntroProps
 type FaqProps = {
   faq: PageCopy['faq'] | null | undefined
   className?: string
+  /** With the page copy, the rest of its intro (all but the first paragraph) goes here, before the questions. */
+  copy?: PageCopy | null
+  values?: CopyValues
 }
 
 /** The editorial FAQ and its FAQPage JSON-LD, placed below the listing. Nothing without questions. */
-export function PageFaq({ faq, className = 'mt-12' }: FaqProps) {
-  if (!faq || faq.length === 0) return null
+export function PageFaq({ faq, className = 'mt-12', copy, values = {} }: FaqProps) {
+  const rest = copy ? splitIntro(renderCopy(copy.introMd, values)).rest : ''
+  const hasFaq = !!faq && faq.length > 0
+  if (!hasFaq && rest.trim() === '') return null
   return (
     <div className={className}>
-      <GuideFaq faq={faq} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faq))} />
+      {rest.trim() !== '' && <Markdown source={rest} className={`max-w-[75ch] text-muted ${hasFaq ? 'mb-10' : ''}`} />}
+      {hasFaq && (
+        <>
+          <GuideFaq faq={faq} />
+          <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(faqJsonLd(faq))} />
+        </>
+      )}
     </div>
   )
 }

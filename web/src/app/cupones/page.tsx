@@ -79,7 +79,7 @@ export default async function CouponsPage() {
             </section>
           ))
         )}
-        <PageFaq faq={copy?.faq} />
+        <PageFaq faq={copy?.faq} copy={copy} />
       </main>
       <Footer year={year} stores={coupons.map((c) => c.store)} />
     </div>

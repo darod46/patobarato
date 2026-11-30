@@ -98,7 +98,7 @@ export default async function HashtagPage({ params }: Props) {
         faq={
           <>
             <RelatedGuides guides={guidesForCategory(guides ?? [], data.tag)} />
-            <PageFaq faq={data.copy?.faq} />
+            <PageFaq faq={data.copy?.faq} copy={data.copy} values={{ deals: data.count }} />
           </>
         }
       />

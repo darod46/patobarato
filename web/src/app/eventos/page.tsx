@@ -74,7 +74,7 @@ export default async function EventsPage() {
         ) : (
           <p className="mt-10 rounded-2xl border border-line bg-surface p-6 text-muted">Todavía no hay eventos en el calendario.</p>
         )}
-        <PageFaq faq={copy?.faq} />
+        <PageFaq faq={copy?.faq} copy={copy} />
       </main>
       <Footer year={now.getUTCFullYear()} stores={(stores ?? []).map((s) => s.store)} />
     </div>

@@ -89,7 +89,7 @@ export default async function StoresPage() {
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-16 md:px-8 md:pt-32">
         <PageIntro h1={copy?.h1 ?? defaultH1('static', 'tiendas')} copy={copy} values={copyValues(stores)} />
         <StoresIndex stores={stores} />
-        <PageFaq faq={copy?.faq} />
+        <PageFaq faq={copy?.faq} copy={copy} values={copyValues(stores)} />
       </main>
       <Footer year={new Date().getUTCFullYear()} stores={stores.map((s) => s.store)} />
     </div>

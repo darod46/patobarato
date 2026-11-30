@@ -43,7 +43,7 @@ export default async function AboutPage() {
       ))}
       <Header />
       <main className="mx-auto max-w-[800px] px-4 pt-24 pb-16 md:px-8 md:pt-32">
-        <PageIntro h1={copy?.h1 ?? defaultH1('static', 'sobre-nosotros')} copy={copy} values={{}} />
+        <PageIntro h1={copy?.h1 ?? defaultH1('static', 'sobre-nosotros')} copy={copy} values={{}} full />
         {!copy && <p className="mt-3 text-muted">PatoBarato es un proyecto independiente de caza de chollos.</p>}
         <PageFaq faq={copy?.faq} className="mt-8" />
       </main>
