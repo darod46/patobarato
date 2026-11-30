@@ -21,7 +21,7 @@ describe('categories', () => {
     expect(categoryLabel('tecnologia')).toBe('Tecnología')
     expect(categoryLabel('gaming')).toBe('Gaming')
     expect(categoryCover('hogar')).toBe('/categorias/hogar.jpeg')
-    expect(categoryCover('gaming')).toBeNull()
+    expect(categoryCover('gaming')).toBe('/categorias/gaming.jpeg')
     expect(categoryCover('general')).toBeNull()
   })
 })

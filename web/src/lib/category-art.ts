@@ -3,7 +3,7 @@
 // Amazon products get the duck illustration of their category instead. Other stores keep their own images
 // (AliExpress and Awin images come from their official APIs/feeds).
 
-export const ART_KEYS = ['tecnologia', 'hogar', 'belleza', 'juguetes', 'alimentacion', 'deporte', 'moda', 'bricolaje', 'general'] as const
+export const ART_KEYS = ['tecnologia', 'hogar', 'belleza', 'juguetes', 'alimentacion', 'deporte', 'moda', 'bricolaje', 'gaming', 'mascotas', 'general'] as const
 export type ArtKey = (typeof ART_KEYS)[number]
 
 /** Illustrations present in `public/categorias/<key>.jpeg` (640×640). A key not listed here uses the generic placeholder duck. */
@@ -70,6 +70,8 @@ export const CATEGORY_NAMES: Record<Exclude<ArtKey, 'general'>, string> = {
   deporte: 'Deporte',
   moda: 'Moda',
   bricolaje: 'Bricolaje',
+  gaming: 'Gaming',
+  mascotas: 'Mascotas',
 }
 
 /**
