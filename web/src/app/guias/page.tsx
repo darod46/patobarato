@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
     values: {},
     // Always indexable: with no guides the page keeps its copy and an honest message (spec §6).
     indexable: true,
-    fallbackDescription: 'Guías de compra con los mejores productos, sus precios revisados y los cupones que aplican, por PatoBarato.',
+    fallbackDescription: 'Guías de compra con productos comparados, sus precios revisados y los cupones que aplican, por PatoBarato.',
   })
 }
 

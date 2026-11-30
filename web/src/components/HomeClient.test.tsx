@@ -44,7 +44,7 @@ it('renders header, hero, carousel, telegram block and footer', () => {
     'https://t.me/patobarato',
   )
   expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(/chollos/)
-  expect(screen.getByRole('heading', { name: 'Chollos de hoy' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Chollos y ofertas de hoy' })).toBeInTheDocument()
   expect(screen.getByRole('region', { name: 'Últimos chollos' })).toBeInTheDocument()
   expect(screen.getAllByText(/Auriculares Sony/).length).toBeGreaterThan(0)
   expect(screen.getByRole('link', { name: 'Todos los chollos' })).toHaveAttribute('href', '/chollos')

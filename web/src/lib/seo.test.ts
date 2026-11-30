@@ -151,11 +151,15 @@ describe('homeMetadata with stores', () => {
   const st = (store: string, deals: number, coupons: number) => ({ store, deals, coupons })
   it('mentions coupons and other stores only when the data shows them', () => {
     expect(homeMetadata({}).title).toBeUndefined()
-    expect(homeMetadata({ stores: [st('amazon', 5, 0)] }).title).toBe('PatoBarato · Chollos de Amazon')
-    expect(homeMetadata({ stores: [st('amazon', 5, 2)] }).title).toBe('PatoBarato · Chollos y cupones de Amazon')
-    expect(homeMetadata({ stores: [st('amazon', 5, 0), st('aliexpress', 2, 0)] }).title).toBe('PatoBarato · Chollos de Amazon y otras tiendas')
-    expect(homeMetadata({ stores: [st('aliexpress', 0, 3)] }).title).toBe('PatoBarato · Chollos y cupones de Amazon y otras tiendas')
+    expect(homeMetadata({ stores: [st('amazon', 5, 0)] }).title).toBe('Chollos y ofertas de Amazon · PatoBarato')
+    expect(homeMetadata({ stores: [st('amazon', 5, 2)] }).title).toBe('Chollos, ofertas y cupones de Amazon · PatoBarato')
+    expect(homeMetadata({ stores: [st('amazon', 5, 0), st('aliexpress', 2, 0)] }).title).toBe('Chollos y ofertas de Amazon y otras tiendas · PatoBarato')
+    expect(homeMetadata({ stores: [st('aliexpress', 0, 3)] }).title).toBe('Chollos, ofertas y cupones de Amazon y otras tiendas · PatoBarato')
     expect(homeMetadata({ stores: [st('amazon', 5, 0)] }).description).not.toContain('cupones')
+    expect(homeMetadata({ stores: [st('aliexpress', 0, 3)] }).description).toBe(
+      'Chollos y ofertas de Amazon y otras tiendas, con los cupones vigentes, seleccionados cada día por PatoBarato.',
+    )
+    expect(String(homeMetadata({ stores: [st('aliexpress', 0, 3)] }).description)).not.toMatch(/mejor/i)
   })
 })
 

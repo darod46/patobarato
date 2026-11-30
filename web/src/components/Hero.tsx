@@ -52,7 +52,7 @@ export function Hero({ highlights, storeNames, activeEvent = null, members = nul
             Vigilante de precios · Ofertas que vuelan
           </span>
           <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-[-0.03em] text-ink md:text-6xl">
-            El pato que caza los chollos antes de que vuelen
+            El pato que caza chollos, ofertas y cupones antes de que vuelen
           </h1>
           <p className="max-w-xl text-base leading-relaxed text-muted md:text-lg">
             {joinNames(storeNames.length > 0 ? storeNames : ['Amazon'])}.{' '}

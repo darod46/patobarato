@@ -91,7 +91,7 @@ export function HomeClient({
           {/* Same header as the coupons block: title on the left, «Todos los …» link on the right. */}
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">Chollos de hoy</h2>
+              <h2 className="font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">Chollos y ofertas de hoy</h2>
               <p className="mt-1.5 text-muted">Se actualiza automáticamente</p>
             </div>
             <a

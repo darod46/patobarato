@@ -21,7 +21,7 @@ describe('Hero', () => {
   it('uses the redesign copy and has no invented figures', () => {
     const { container } = render(<Hero highlights={none} storeNames={['Amazon']} />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'El pato que caza los chollos antes de que vuelen',
+      'El pato que caza chollos, ofertas y cupones antes de que vuelen',
     )
     expect(
       screen.getByText(

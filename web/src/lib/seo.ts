@@ -163,8 +163,9 @@ function storeCopy(stores: StoreStats[]) {
   const coupons = stores.some((s) => s.coupons > 0)
   const others = stores.some((s) => s.store !== 'amazon' && (s.deals > 0 || s.coupons > 0))
   return {
-    title: `PatoBarato · Chollos${coupons ? ' y cupones' : ''} de Amazon${others ? ' y otras tiendas' : ''}`,
-    description: `Los mejores chollos de Amazon${coupons ? ' y cupones' : ''}${others ? ' de otras tiendas' : ''}, seleccionados cada día por PatoBarato.`,
+    // Keywords first («chollos», «ofertas», «cupones»), the brand at the end.
+    title: `${coupons ? 'Chollos, ofertas y cupones' : 'Chollos y ofertas'} de Amazon${others ? ' y otras tiendas' : ''} · PatoBarato`,
+    description: `Chollos y ofertas de Amazon${others ? ' y otras tiendas' : ''}${coupons ? ', con los cupones vigentes' : ''}, seleccionados cada día por PatoBarato.`,
   }
 }
 
