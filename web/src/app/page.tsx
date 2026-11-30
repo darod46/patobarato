@@ -17,7 +17,9 @@ import { fetchChannelRecent, fetchChannelStats } from '../lib/telegram'
 export const revalidate = 300
 
 
-const loadCoupons = () => optional('home', () => fetchCoupons(getSupabase(), 4))
+// Enough rows to find four different discounts: identical codes are grouped (CouponsBlock shows one per group).
+const HOME_COUPONS = 100
+const loadCoupons = () => optional('home', () => fetchCoupons(getSupabase(), HOME_COUPONS))
 const loadStores = () => optional('home', () => fetchStores(getSupabase()))
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -31,3 +31,15 @@ describe('CouponsBlock see-all button', () => {
     expect(screen.getByRole('link', { name: 'Ver todos los cupones (6)' })).toHaveAttribute('href', '/cupones')
   })
 })
+
+describe('CouponsBlock groups', () => {
+  it('shows one card per discount with only its first code, smallest minimum purchase first', () => {
+    const make = (id: number, min: number): Coupon => ({
+      id, store: 'aliexpress', code: `C${id}`, title: `−2 € en ${min} €`, conditions: null, url: null,
+      startsAt: '2026-11-01T00:00:00Z', expiresAt: null, discountAmount: 2, discountPct: null, minPurchase: min, eventId: null,
+    })
+    const { container } = render(<CouponsBlock coupons={[make(1, 39), make(2, 13), make(3, 13), make(4, 65), make(5, 99), make(6, 120)]} />)
+    expect([...container.querySelectorAll('code')].map((n) => n.textContent)).toEqual(['C2', 'C1', 'C4', 'C5'])
+    expect(screen.queryByText(/códigos con este descuento/)).toBeNull()
+  })
+})

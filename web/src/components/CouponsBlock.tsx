@@ -2,6 +2,7 @@ import { ArrowRight } from 'lucide-react'
 import { storeNames } from '../lib/stores'
 import { joinNames } from '../lib/text'
 import { groupCoupons } from '../lib/coupons'
+import { sortStoreCoupons } from '../lib/store-coupons'
 import type { Coupon } from '../lib/types'
 import { CouponCard } from './CouponCard'
 
@@ -11,7 +12,9 @@ const MAX = 4
 export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]; href?: string }) {
   if (coupons.length === 0) return null
   const names = joinNames(storeNames(coupons.map((c) => c.store)))
-  const groups = groupCoupons(coupons)
+  // One card per discount, from the smallest minimum purchase, each with only its first code: a short
+  // preview; the coupon pages list every code.
+  const groups = groupCoupons(sortStoreCoupons(coupons))
   return (
     <section id="cupones" className="scroll-mt-32 bg-surface py-14 md:py-16">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:px-8">
@@ -27,8 +30,8 @@ export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]
           </a>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {groups.slice(0, MAX).map(([first, ...others]) => (
-            <CouponCard key={first.id} coupon={first} others={others} />
+          {groups.slice(0, MAX).map(([first]) => (
+            <CouponCard key={first.id} coupon={first} />
           ))}
         </div>
         {groups.length > MAX && (
