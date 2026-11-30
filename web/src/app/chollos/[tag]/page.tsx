@@ -3,7 +3,7 @@ import { notFound, permanentRedirect } from 'next/navigation'
 import { cache } from 'react'
 import { HashtagClient } from '../../../components/HashtagClient'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
-import { RelatedGuides } from '../../../components/RelatedGuides'
+import { GuideLinks, RelatedGuides } from '../../../components/RelatedGuides'
 import { fetchDeals, fetchHashtagCount, fetchHashtags } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
 import { guidesForCategory } from '../../../lib/guides'
@@ -75,6 +75,7 @@ export default async function HashtagPage({ params }: Props) {
     optional('chollos-tag', () => fetchEvents(getSupabase())),
     optional('chollos-tag', () => fetchGuides(getSupabase())),
   ])
+  const related = guidesForCategory(guides ?? [], data.tag)
   const crumbs = breadcrumbJsonLd([
     { name: 'Inicio', path: '/' },
     { name: `#${data.tag}`, path: tagPath(data.tag) },
@@ -88,16 +89,19 @@ export default async function HashtagPage({ params }: Props) {
         initialDeals={{ q: '', tag: data.tag, ...data.page }}
         initialTags={tags.map((h) => h.tag)}
         intro={
-          <PageIntro
-            h1={data.copy?.h1 ?? defaultH1('category', data.tag)}
-            copy={data.copy}
-            values={{ deals: data.count }}
-            nextEvent={events ? nextEvent(new Date(), events, ANNOUNCE_WINDOW_DAYS) : null}
-          />
+          <>
+            <PageIntro
+              h1={data.copy?.h1 ?? defaultH1('category', data.tag)}
+              copy={data.copy}
+              values={{ deals: data.count }}
+              nextEvent={events ? nextEvent(new Date(), events, ANNOUNCE_WINDOW_DAYS) : null}
+            />
+            <GuideLinks guides={related} />
+          </>
         }
         faq={
           <>
-            <RelatedGuides guides={guidesForCategory(guides ?? [], data.tag)} />
+            <RelatedGuides guides={related} />
             <PageFaq faq={data.copy?.faq} copy={data.copy} values={{ deals: data.count }} />
           </>
         }

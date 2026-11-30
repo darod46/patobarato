@@ -8,6 +8,7 @@ import { storeFromSlug, storeInfo } from './stores'
 import { storeCouponsPath } from './store-coupons'
 import { productPath, tagPath } from './urls'
 import { pricesVisible } from './flags'
+import { listedCategories } from './categories'
 
 export type DealRef = Pick<Deal, 'store' | 'asin' | 'title' | 'publishedAt'> & Partial<Pick<Deal, 'status' | 'endedAt' | 'slug'>>
 
@@ -26,7 +27,7 @@ export const STATIC_PATHS = ['/cookies', '/afiliados', '/contacto', '/sobre-noso
  * Listing pages, always indexable. All but `/buscar` have an editorial copy (kind `static`, slug = path
  * without `/`) whose `updated_at` is their lastmod; `/buscar` has none and goes without lastmod.
  */
-const LISTING_PATHS = ['/chollos', '/buscar', '/tiendas', '/cupones', '/guias']
+const LISTING_PATHS = ['/chollos', '/categorias', '/buscar', '/tiendas', '/cupones', '/guias']
 
 const XML_HEAD = '<?xml version="1.0" encoding="UTF-8"?>'
 const XMLNS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
@@ -109,10 +110,7 @@ export function pageEntries({
     return c ? { lastModified: new Date(c.updatedAt) } : {}
   }
   const staticEntry = (path: string) => ({ url: siteUrl + path, ...updated('static', path.slice(1)) })
-  // Same rule as the category page: it exists with at least one deal (404 otherwise) and is indexable only
-  // with an editorial copy (promo hashtags are noindex); store hashtags redirect to the store page.
-  const categoryListed = (t: HashtagCount) =>
-    t.count >= 1 && storeFromSlug(t.tag) === null && copies.some((c) => c.kind === 'category' && c.slug === t.tag)
+  // Categories: same rule as the category page (see listedCategories).
   // Same rule as the store page (spec §6): indexable with an editorial copy or with at least 3 deals.
   // Only stores known to STORES: an unknown id would be a 404.
   const storeIds = [
@@ -122,7 +120,7 @@ export function pageEntries({
   return [
     { url: `${siteUrl}/` },
     ...LISTING_PATHS.map(staticEntry),
-    ...tags.filter(categoryListed).map((t) => ({ url: siteUrl + tagPath(t.tag), ...updated('category', t.tag) })),
+    ...listedCategories(tags, copies).map((t) => ({ url: siteUrl + tagPath(t.tag), ...updated('category', t.tag) })),
     ...storeIds.map((id) => ({ url: `${siteUrl}/tiendas/${storeInfo(id).slug}`, ...updated('store', id) })),
     // A store's coupon page is indexable only while it has coupons (same rule as its robots).
     ...stores.filter((s) => s.coupons > 0 && storeFromSlug(s.store) !== null).map((s) => ({ url: siteUrl + storeCouponsPath(s.store) })),

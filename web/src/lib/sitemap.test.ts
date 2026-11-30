@@ -123,6 +123,7 @@ describe('pageEntries', () => {
     expect(urls({})).toEqual([
       'https://www.patobarato.com/',
       'https://www.patobarato.com/chollos',
+      'https://www.patobarato.com/categorias',
       'https://www.patobarato.com/buscar',
       'https://www.patobarato.com/tiendas',
       'https://www.patobarato.com/cupones',

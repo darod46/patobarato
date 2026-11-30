@@ -103,6 +103,7 @@ export function renderCopy(introMd: string, values: CopyValues): string {
 
 const STATIC_TITLES: Record<string, string> = {
   tiendas: 'Tiendas con chollos',
+  categorias: 'Categorías de chollos',
   cupones: 'Cupones de descuento vigentes',
   guias: 'Guías de compra',
   eventos: 'Eventos de compras: Black Friday, 11.11, Cyber Monday',

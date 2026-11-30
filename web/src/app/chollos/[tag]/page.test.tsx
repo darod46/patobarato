@@ -6,7 +6,7 @@ import * as pageCopy from '../../../lib/page-copy'
 import type { Deal, PageCopy } from '../../../lib/types'
 import { HashtagClient } from '../../../components/HashtagClient'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
-import { RelatedGuides } from '../../../components/RelatedGuides'
+import { GuideLinks, RelatedGuides } from '../../../components/RelatedGuides'
 import { payloadKeys, propsOf } from '../../../test-utils/clientProps'
 import HashtagPage, { generateMetadata } from './page'
 
@@ -154,7 +154,8 @@ describe('/chollos/[tag]', () => {
     given({ n: 3, withCopy: true })
     vi.mocked(pageCopy.fetchPageCopy).mockResolvedValue({ ...copy, faq: [{ q: '¿Cada cuánto?', aMd: 'Cada hora.' }] })
     const client = propsOf(await HashtagPage(props()), HashtagClient)
-    expect((client.intro as { type: unknown }).type).toBe(PageIntro)
+    const intro = (client.intro as { props: { children: { type: unknown }[] } }).props.children
+    expect(intro.map((c) => c.type)).toEqual([PageIntro, GuideLinks])
     const slots = (client.faq as { props: { children: { type: unknown }[] } }).props.children
     expect(slots.map((c) => c.type)).toEqual([RelatedGuides, PageFaq])
     const keys = payloadKeys(client)

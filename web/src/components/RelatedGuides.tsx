@@ -1,4 +1,5 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, BookOpen } from 'lucide-react'
+import { guidePath } from '../lib/guides'
 import type { GuideSummary } from '../lib/types'
 import { GuideCard } from './GuideCard'
 
@@ -27,5 +28,25 @@ export function RelatedGuides({ guides, title = 'Guías de compra relacionadas' 
         ))}
       </ul>
     </section>
+  )
+}
+
+/** Compact line of guide links under a category's intro, so they show before the long deal list. Nothing without guides. */
+export function GuideLinks({ guides }: { guides: GuideSummary[] }) {
+  if (guides.length === 0) return null
+  return (
+    <nav aria-label="Guías de compra de esta categoría" className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+      <span className="font-semibold text-muted">Guías de compra:</span>
+      {guides.map((g) => (
+        <a
+          key={g.slug}
+          href={guidePath(g.slug)}
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line bg-surface px-3 font-medium text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <BookOpen size={14} aria-hidden="true" className="text-primary" />
+          {g.title}
+        </a>
+      ))}
+    </nav>
   )
 }

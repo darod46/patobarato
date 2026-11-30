@@ -6,7 +6,7 @@ import { Search } from 'lucide-react'
  */
 export function SearchTrigger() {
   return (
-    <form action="/buscar" method="get" role="search" aria-label="Buscar chollos" className="hidden w-full max-w-[300px] min-w-[200px] md:block">
+    <form action="/buscar" method="get" role="search" aria-label="Buscar chollos" className="hidden w-full max-w-[300px] min-w-[170px] md:block">
       <label className="group relative flex items-center">
         <span className="sr-only">Buscar chollos</span>
         <Search

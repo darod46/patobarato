@@ -21,9 +21,9 @@ export function Header({ searchTrigger = true }: Props) {
         <a href="/" className={`shrink-0 rounded-md ${FOCUS}`}>
           <img src="/logo.svg" alt="PatoBarato" className="h-8 w-auto md:h-11" />
         </a>
-        <nav aria-label="Principal" className="hidden shrink-0 items-center gap-1 text-[15px] font-medium lg:flex">
+        <nav aria-label="Principal" className="hidden shrink-0 items-center gap-0 text-[15px] font-medium lg:flex xl:gap-1">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className={`rounded-full px-3 py-2 text-ink transition-colors hover:bg-surface hover:text-primary ${FOCUS}`}>
+            <a key={link.href} href={link.href} className={`rounded-full px-2.5 py-2 text-ink transition-colors hover:bg-surface hover:text-primary xl:px-3 ${FOCUS}`}>
               {link.label}
             </a>
           ))}
