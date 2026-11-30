@@ -38,3 +38,14 @@ export const THEME_EVENT = 'pb-theme-change'
 
 /** Runs in <head> before the first paint, so a stored choice shows without a flash of the other theme. */
 export const THEME_INIT_SCRIPT = `try{var t=localStorage.getItem('${THEME_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`
+
+/** Dark page background (--color-card in the dark theme of globals.css). */
+export const DARK_BACKGROUND = '#15171c'
+
+/**
+ * Inline in <head>: paints the dark background as soon as the HTML arrives, before the stylesheet
+ * loads, so a reload in dark mode never flashes white. Same selectors as the dark blocks of globals.css.
+ */
+export const THEME_INIT_STYLE =
+  `html[data-theme='dark']{color-scheme:dark;background:${DARK_BACKGROUND}}` +
+  `@media (prefers-color-scheme:dark){html:not([data-theme='light']){color-scheme:dark;background:${DARK_BACKGROUND}}}`

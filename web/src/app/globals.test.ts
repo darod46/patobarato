@@ -51,3 +51,10 @@ describe('theme-light scope', () => {
     for (const name of Object.keys(dark)) expect(scope[name], name).toBe(light[name])
   })
 })
+
+describe('inline theme style', () => {
+  it('uses the dark page background of globals.css', async () => {
+    const { DARK_BACKGROUND } = await import('../lib/theme')
+    expect(css).toMatch(new RegExp(`:root\\[data-theme='dark'\\] \\{[^}]*--color-card: ${DARK_BACKGROUND};`))
+  })
+})

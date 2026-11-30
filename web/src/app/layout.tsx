@@ -1,8 +1,8 @@
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { CookieBanner } from '../components/consent/CookieBanner'
-import { THEME_INIT_SCRIPT } from '../lib/theme'
+import { THEME_INIT_SCRIPT, THEME_INIT_STYLE } from '../lib/theme'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -21,12 +21,16 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
 }
 
+/** Lets the browser draw its own default canvas dark when the system is dark, before any CSS. */
+export const viewport: Viewport = { colorScheme: 'light dark' }
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     // suppressHydrationWarning: the theme script may set data-theme on <html> before React hydrates.
     <html lang="es" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: THEME_INIT_STYLE }} />
       </head>
       <body>
         {children}
