@@ -1,0 +1,140 @@
+{
+  "slug": "termos-y-botellas-termicas",
+  "title": "Termos y botellas térmicas: cuál comprar",
+  "subtitle": "Dos termos clásicos de Stanley y Thermos, un vaso de café de Contigo y dos botellas de Owala y Otto Koning, comparados por capacidad, horas de calor y frío y limpieza.",
+  "category": "Deporte",
+  "reading_minutes": 5,
+  "intro_md": "Un buen termo sirve para mucho más que la excursión del domingo: el café de camino al trabajo, la sopa caliente en la obra o en la nieve, o el agua fría en el gimnasio. Lo que cambia entre unos y otros es cuánto tiempo mantienen la temperatura, cómo se bebe de ellos y lo fáciles que son de limpiar.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco recipientes térmicos: dos termos grandes para compartir, un vaso de viaje para el café y dos botellas para llevar encima todo el día.\n\nSi buscas más cosas para hacer deporte o salir al monte, en [los chollos de deporte](/chollos/deporte) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Termo, vaso o botella\n\nEl termo clásico, con tapón de rosca y tapa que hace de taza, es el que más tiempo mantiene el calor y el mejor para compartir. El vaso de viaje está pensado para el café: se bebe con una mano y cabe en el soporte del coche. La botella es para llevar agua o una bebida fría todo el día.\n\n## Horas de calor y de frío\n\nLas horas que indica cada fabricante se miden en sus condiciones, así que tómalas como referencia para comparar. En general, cuanto más grande es el recipiente y más pequeña su boca, más tiempo aguanta la temperatura. Y aguanta mejor el frío que el calor.\n\n## ¿Sirve para bebidas calientes?\n\nNo todas las botellas sirven: algunas con pajita están pensadas solo para bebidas frías, porque un líquido caliente puede salir disparado por la boquilla. Compruébalo en la ficha antes de echar café.\n\n## Limpieza\n\nLa boca ancha permite meter hielo y limpiar el interior con un cepillo. Mira también qué piezas van al lavavajillas: en muchos modelos solo la tapa, y el cuerpo hay que lavarlo a mano.",
+  "faq": [
+    {
+      "q": "¿Por qué mi termo no mantiene el calor tanto como dice?",
+      "a_md": "Ayuda llenarlo con agua caliente unos minutos antes de echar la bebida, para que el acero no le robe temperatura, y llenarlo casi hasta arriba: el aire que queda dentro hace que se enfríe antes. Abrirlo a menudo también le resta horas."
+    },
+    {
+      "q": "¿Se puede meter el termo en el lavavajillas?",
+      "a_md": "Depende del modelo. En esta guía, el Stanley y el Thermos se pueden lavar en la bandeja superior; en el Owala y el Contigo, solo la tapa. Si no lo indica la ficha, lávalo a mano para no dañar el aislamiento."
+    },
+    {
+      "q": "¿Coge sabor el acero inoxidable?",
+      "a_md": "El acero inoxidable de calidad alimentaria no transmite sabor. Si un termo huele a café, un lavado con agua caliente y bicarbonato suele quitarlo."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B06XRZRPCY",
+      "name": "Thermos King 1,2 L",
+      "award": "Mejor en general",
+      "summary_md": "Un termo clásico de acero inoxidable sin revestimiento interior, con tapón de rosca hermético y una tapa que hace de vaso. El fabricante indica hasta 24 horas de calor y 24 de frío con 1,2 litros, y se puede lavar en la bandeja superior del lavavajillas. Pesa unos 650 g. Es el termo con más valoraciones de la guía. Lo que pega: para la mochila de un día es algo grande; si lo quieres solo para ti, hay versiones más pequeñas.",
+      "pros": [
+        "24 h de calor según el fabricante",
+        "Tapa que sirve de vaso",
+        "Apto para lavavajillas"
+      ],
+      "cons": [
+        "Grande para una sola persona",
+        "Pesa unos 650 g vacío"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "1,2 L" },
+        { "label": "Calor / frío", "value": "Hasta 24 h / 24 h" },
+        { "label": "Peso", "value": "Unos 650 g" },
+        { "label": "Medidas", "value": "9,5 x 31,3 cm" },
+        { "label": "Lavavajillas", "value": "Sí, bandeja superior" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B07P7B2XHT",
+      "name": "Stanley Classic Legendary 1,9 L",
+      "award": "Para compartir",
+      "summary_md": "El termo verde (aquí en negro mate) de toda la vida, en su versión grande: 1,9 litros, acero inoxidable 18/8, tapa antifugas y una tapa grande que hace de taza. Stanley indica hasta 45 horas de calor o dos días de frío, la cifra más alta de la guía, y una garantía de por vida contra defectos de fabricación. Todas las piezas van al lavavajillas, en la bandeja superior. Lo que pega: mide más de 37 cm y pesa más de 1 kg vacío.",
+      "pros": [
+        "Hasta 45 h de calor según Stanley",
+        "1,9 L para varias personas",
+        "Garantía de por vida contra defectos"
+      ],
+      "cons": [
+        "Más de 1 kg vacío",
+        "Muy alto para una mochila pequeña"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "1,9 L" },
+        { "label": "Calor / frío", "value": "Hasta 45 h / 2 días" },
+        { "label": "Peso", "value": "1,13 kg" },
+        { "label": "Medidas", "value": "13,1 x 37,3 cm" },
+        { "label": "Lavavajillas", "value": "Sí, bandeja superior" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B07TRG2Y57",
+      "name": "Contigo West Loop Autoseal 470 ml",
+      "award": "Para el café",
+      "summary_md": "Un vaso de viaje para el café con el sistema Autoseal: se abre al pulsar el botón mientras bebes y se cierra solo al soltarlo, y tiene un bloqueo para que no se abra en la mochila. Mantiene el calor hasta 5 horas y el frío hasta 12, cabe en la mayoría de soportes del coche y la tapa va al lavavajillas. Lo que pega: son 470 ml y su aislamiento dura mucho menos que el de un termo.",
+      "pros": [
+        "Se bebe con una mano",
+        "Cierre automático antiderrames",
+        "Cabe en el soporte del coche"
+      ],
+      "cons": [
+        "Calor solo hasta 5 horas",
+        "El cuerpo se lava a mano"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "470 ml" },
+        { "label": "Calor / frío", "value": "Hasta 5 h / 12 h" },
+        { "label": "Peso", "value": "Unos 340 g" },
+        { "label": "Medidas", "value": "8 x 9 x 20,5 cm" },
+        { "label": "Lavavajillas", "value": "Solo la tapa" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0C59BYVTQ",
+      "name": "Owala FreeSip 710 ml",
+      "award": "Botella para el día a día",
+      "summary_md": "La botella con más valoraciones de la guía, casi 40.000. Su boquilla FreeSip permite beber en vertical con la pajita integrada o inclinarla para beber por la abertura más ancha, y la tapa se abre con un botón y se bloquea con el asa. Mantiene el frío hasta 24 horas y tiene boca ancha para meter hielo. Lo que pega: es solo para bebidas frías y el cuerpo se lava a mano.",
+      "pros": [
+        "Dos formas de beber",
+        "Tapa con bloqueo",
+        "Frío hasta 24 horas"
+      ],
+      "cons": [
+        "No apta para líquidos calientes",
+        "El cuerpo no va al lavavajillas"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "710 ml" },
+        { "label": "Frío", "value": "Hasta 24 h" },
+        { "label": "Bebidas calientes", "value": "No" },
+        { "label": "Medidas", "value": "8,2 x 27,1 cm" },
+        { "label": "Lavavajillas", "value": "Solo la tapa" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CHHVC7HP",
+      "name": "Otto Koning 1 L",
+      "award": "Botella sencilla",
+      "summary_md": "Una botella de acero inoxidable 18/8 de doble pared y un litro, con tapón de rosca hermético. Sirve para frío y para caliente: según el fabricante, mantiene las bebidas calientes hasta 12 horas y frías hasta 24, y el exterior no se moja ni quema. Pesa unos 500 g. Lo que pega: el tapón de rosca obliga a desenroscar para cada trago, y la marca es menos conocida.",
+      "pros": [
+        "Frío y caliente",
+        "Un litro de capacidad",
+        "Tapón hermético sencillo"
+      ],
+      "cons": [
+        "Hay que desenroscar para beber",
+        "Marca menos conocida"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "1 L" },
+        { "label": "Calor / frío", "value": "Hasta 12 h / 24 h" },
+        { "label": "Peso", "value": "Unos 500 g" },
+        { "label": "Medidas", "value": "9 x 34 cm" },
+        { "label": "Material", "value": "Acero inoxidable 18/8" }
+      ]
+    }
+  ]
+}

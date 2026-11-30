@@ -1,0 +1,140 @@
+{
+  "slug": "altavoces-bluetooth-menos-50",
+  "title": "Altavoces bluetooth portátiles por menos de 50 €",
+  "subtitle": "Cinco altavoces bluetooth de Soundcore, Xiaomi y JBL para la ducha, la mochila o el salón, comparados por potencia, batería y resistencia al agua.",
+  "category": "Tecnología",
+  "reading_minutes": 5,
+  "intro_md": "Un altavoz bluetooth pequeño es de esos regalos que se usan a diario: en la ducha, en la cocina mientras se cocina, en la mochila de excursión o en la mesa del salón cuando el móvil se queda corto. Por debajo de 50 € hay muchos, y las diferencias de verdad están en tres datos: potencia, horas de batería y resistencia al agua.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco altavoces, de los más pequeños, que caben en la palma de la mano, a uno de 16 W que ya llena una habitación.\n\nSi buscas más ideas de tecnología, en [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Potencia: para qué lo quieres\n\nLos de unos 5 W suenan bien de cerca: en la ducha, en la mesilla o colgado de la mochila. Para una habitación o una comida con amigos, mejor a partir de 12 W. La cifra de vatios no lo es todo, pero dentro de una misma marca sirve para comparar.\n\n## Batería\n\nLas horas que indica el fabricante se miden a volumen medio; a tope, dura menos. Entre 10 y 24 horas, todos los de esta guía aguantan una tarde entera. Fíjate también en el conector de carga: USB-C es lo cómodo hoy; micro USB obliga a guardar otro cable.\n\n## Resistencia al agua y al polvo\n\nIPX7 significa que aguanta salpicaduras e inmersiones breves en agua. IP67 e IP68 añaden protección completa contra el polvo, útil en la playa. Para la ducha, cualquiera de los de esta guía sirve.\n\n## Emparejar dos altavoces\n\nVarios modelos permiten conectar dos unidades iguales para escuchar en estéreo. Si piensas comprar dos, comprueba que el modelo lo admite; normalmente solo funciona entre altavoces del mismo modelo o de la misma familia.",
+  "faq": [
+    {
+      "q": "¿Puedo usar el altavoz para hablar por teléfono?",
+      "a_md": "Algunos modelos llevan micrófono y permiten contestar llamadas, pero no todos. Si te importa, búscalo en la ficha del producto como «manos libres» o «micrófono integrado»."
+    },
+    {
+      "q": "¿Se puede conectar a la tele o al ordenador?",
+      "a_md": "Sí, a cualquier aparato con bluetooth. Con la tele puede haber un pequeño retraso entre imagen y sonido que depende sobre todo del televisor; para ver películas a diario, una barra de sonido suele ir mejor."
+    },
+    {
+      "q": "¿Qué significa IPX7?",
+      "a_md": "Que el altavoz resiste la inmersión en agua hasta un metro durante un tiempo limitado. No significa que se pueda usar bajo el agua ni que aguante el agua salada sin enjuagarlo después."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B08BCHKY52",
+      "name": "Soundcore 3",
+      "award": "Mejor en general",
+      "summary_md": "El más potente de la guía: 16 W en estéreo con dos diafragmas de titanio, dos radiadores pasivos y la tecnología BassUp de Anker para reforzar los graves. Promete hasta 24 horas de batería, tiene certificación IPX7 y se carga por USB-C. Desde la app se puede ajustar el ecualizador. Lo que pega: es el más grande y pesado, menos cómodo de colgar de la mochila.",
+      "pros": [
+        "16 W, el que más suena",
+        "Hasta 24 horas de batería",
+        "Ecualizador en la app y carga USB-C"
+      ],
+      "cons": [
+        "El más voluminoso de la guía",
+        "IPX7, sin protección contra el polvo"
+      ],
+      "specs": [
+        { "label": "Potencia", "value": "16 W" },
+        { "label": "Batería", "value": "Hasta 24 h" },
+        { "label": "Protección", "value": "IPX7" },
+        { "label": "Carga", "value": "USB-C" },
+        { "label": "Medidas", "value": "16,8 x 4,7 x 5,6 cm" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B01MTB55WH",
+      "name": "Anker Soundcore 2",
+      "award": "El más vendido",
+      "summary_md": "Un clásico con más de 150.000 valoraciones en Amazon. Da 12 W con dos altavoces de 6 W y BassUp, más de 20 horas de batería y certificación IPX7, en 360 g. Es la opción de equilibrio si quieres algo que suene en una habitación sin pasar al tamaño del Soundcore 3. Lo que pega: se carga por micro USB y no incluye cargador.",
+      "pros": [
+        "12 W con graves reforzados",
+        "Más de 20 horas de batería",
+        "Muchísimas valoraciones de compradores"
+      ],
+      "cons": [
+        "Carga por micro USB",
+        "Sin app ni ecualizador"
+      ],
+      "specs": [
+        { "label": "Potencia", "value": "12 W" },
+        { "label": "Batería", "value": "Más de 20 h" },
+        { "label": "Protección", "value": "IPX7" },
+        { "label": "Carga", "value": "Micro USB" },
+        { "label": "Peso", "value": "360 g" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0GPPRPRM5",
+      "name": "JBL Go 5",
+      "award": "El más resistente",
+      "summary_md": "El más pequeño de JBL cabe en la palma de la mano y es el único de la guía con protección IP68 contra agua y polvo, además de un diseño resistente a caídas. Tiene luz ambiental en el borde, empareja dos unidades en estéreo acercándolas (AirTouch) y es compatible con Auracast. Lo que pega: la batería es la más corta, 8 horas más 2 con el modo Playtime Boost, y su potencia es la de un altavoz de bolsillo.",
+      "pros": [
+        "IP68 contra agua y polvo",
+        "Muy compacto y resistente a caídas",
+        "Estéreo con dos unidades y Auracast"
+      ],
+      "cons": [
+        "Batería de 8 h, ampliable a 10 h",
+        "Poca potencia para una habitación grande"
+      ],
+      "specs": [
+        { "label": "Potencia", "value": "4,8 W" },
+        { "label": "Batería", "value": "8 h + 2 h (Playtime Boost)" },
+        { "label": "Protección", "value": "IP68" },
+        { "label": "Medidas", "value": "10,1 x 7,7 x 4,3 cm" },
+        { "label": "Emparejamiento", "value": "AirTouch y Auracast" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0DB1753RZ",
+      "name": "Soundcore Select 4 Go",
+      "award": "Mejor relación calidad-precio",
+      "summary_md": "Un altavoz mini con 5 W, hasta 20 horas de batería y protección IP67, con la particularidad de que flota en el agua. Lleva correa para colgarlo de la bici o la mochila y permite emparejar dos unidades en estéreo. Para la ducha o una excursión, es de los que más horas dan por su tamaño. Lo que pega: con 5 W se queda corto para llenar un salón.",
+      "pros": [
+        "Hasta 20 horas de batería",
+        "IP67 y flota en el agua",
+        "Correa para colgarlo"
+      ],
+      "cons": [
+        "Solo 5 W",
+        "Sonido de altavoz pequeño, pocos graves"
+      ],
+      "specs": [
+        { "label": "Potencia", "value": "5 W" },
+        { "label": "Batería", "value": "Hasta 20 h" },
+        { "label": "Protección", "value": "IP67" },
+        { "label": "Medidas", "value": "12 x 8,2 x 4,8 cm" },
+        { "label": "Emparejamiento", "value": "Estéreo con dos unidades" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CZRLRGM5",
+      "name": "Xiaomi Portable Bluetooth Speaker 5 W",
+      "award": "El más ligero",
+      "summary_md": "El altavoz pequeño de Xiaomi pesa unos 200 g, da 5 W y tiene protección IP67 contra polvo y agua. Su ficha indica 10 horas de batería y un alcance bluetooth de hasta 25 metros. Es una alternativa sencilla al Select 4 Go si prefieres la marca. Lo que pega: la mitad de batería que el Soundcore de su mismo tamaño y una ficha con muy poca información.",
+      "pros": [
+        "Unos 200 g",
+        "IP67 contra polvo y agua",
+        "Alcance bluetooth de hasta 25 m"
+      ],
+      "cons": [
+        "10 horas de batería",
+        "Ficha técnica escueta"
+      ],
+      "specs": [
+        { "label": "Potencia", "value": "5 W" },
+        { "label": "Batería", "value": "10 h" },
+        { "label": "Protección", "value": "IP67" },
+        { "label": "Peso", "value": "200 g" },
+        { "label": "Medidas", "value": "9,1 x 4,3 x 7,4 cm" }
+      ]
+    }
+  ]
+}

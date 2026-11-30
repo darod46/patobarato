@@ -1,0 +1,141 @@
+[
+  {
+    "week": 1,
+    "day": "2026-12-01",
+    "slug": "mantas-electricas-y-calientacamas",
+    "title": "Mantas eléctricas y calientacamas para el invierno",
+    "category": "Hogar",
+    "asins": [
+      "B08G1HWSW7",
+      "B075LG1P79",
+      "B0FKTLL3R2",
+      "B0DJD6RFXR",
+      "B0C7BJ5JRV"
+    ]
+  },
+  {
+    "week": 2,
+    "day": "2026-12-02",
+    "slug": "deshumidificadores-para-casa",
+    "title": "Deshumidificadores para casa: para armario o para pisos",
+    "category": "Hogar",
+    "asins": [
+      "B08291ZSXV",
+      "B0FJS7WWR7",
+      "B073XPF4JD",
+      "B095HJY2JJ",
+      "B0CMTKCZZ2"
+    ]
+  },
+  {
+    "week": 3,
+    "day": "2026-12-03",
+    "slug": "altavoces-bluetooth-menos-50",
+    "title": "Altavoces bluetooth portátiles por menos de 50 €",
+    "category": "Tecnología",
+    "asins": [
+      "B08BCHKY52",
+      "B01MTB55WH",
+      "B0GPPRPRM5",
+      "B0DB1753RZ",
+      "B0CZRLRGM5"
+    ]
+  },
+  {
+    "week": 4,
+    "day": "2026-12-05",
+    "slug": "lego-para-adultos",
+    "title": "LEGO para adultos: cinco sets para regalar",
+    "category": "Juguetes",
+    "asins": [
+      "B08G4PCG8F",
+      "B0DWDGVHM6",
+      "B01J41MPF8",
+      "B01N6CJ1QW",
+      "B0DHSFBRPB"
+    ]
+  },
+  {
+    "week": 5,
+    "day": "2026-12-06",
+    "slug": "cepillos-de-dientes-electricos",
+    "title": "Cepillos de dientes eléctricos: oscilantes o sónicos",
+    "category": "Belleza",
+    "asins": [
+      "B0C6M9XL5D",
+      "B0B4SCYCLS",
+      "B0DP1HYJP2",
+      "B0G7KR88LP",
+      "B0G5YMZBYX"
+    ]
+  },
+  {
+    "week": 6,
+    "day": "2026-12-08",
+    "slug": "mandos-inalambricos-pc-y-consola",
+    "title": "Mandos inalámbricos para PC, PS5, Xbox y Switch",
+    "category": "Gaming",
+    "asins": [
+      "B08H99BPJN",
+      "B0F2Q8S4HN",
+      "B01N4ND1T2",
+      "B0D736BCNM",
+      "B0FRFRMDRP"
+    ]
+  },
+  {
+    "week": 7,
+    "day": "2026-12-09",
+    "slug": "baterias-externas-power-bank",
+    "title": "Baterías externas (power bank): cuál comprar",
+    "category": "Tecnología",
+    "asins": [
+      "B0DSZKKJTK",
+      "B08VD632WJ",
+      "B0DSPVDYQ9",
+      "B0CH33F5P2",
+      "B0CXDXP8VR"
+    ]
+  },
+  {
+    "week": 8,
+    "day": "2026-12-10",
+    "slug": "fuentes-de-agua-para-gatos",
+    "title": "Fuentes de agua para gatos: cuál elegir",
+    "category": "Mascotas",
+    "asins": [
+      "B0BG7N7PKZ",
+      "B096WB6PBD",
+      "B0B4W8FDBV",
+      "B0BWJ6JNXM",
+      "B0BGL2GTTM"
+    ]
+  },
+  {
+    "week": 9,
+    "day": "2026-12-12",
+    "slug": "termos-y-botellas-termicas",
+    "title": "Termos y botellas térmicas: cuál comprar",
+    "category": "Deporte",
+    "asins": [
+      "B06XRZRPCY",
+      "B07P7B2XHT",
+      "B07TRG2Y57",
+      "B0C59BYVTQ",
+      "B0CHHVC7HP"
+    ]
+  },
+  {
+    "week": 10,
+    "day": "2026-12-13",
+    "slug": "cajas-de-herramientas-para-casa",
+    "title": "Cajas de herramientas completas para casa",
+    "category": "Bricolaje",
+    "asins": [
+      "B07V4TFJC9",
+      "B0051E16LW",
+      "B0BQB4MKD5",
+      "B08J3TG4NF"
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "slug": "fuentes-de-agua-para-gatos",
+  "title": "Fuentes de agua para gatos: cuál elegir",
+  "subtitle": "Cinco fuentes de Catit, PETKIT, FEELNEEDY y GIOTOHUN, con y sin cable, comparadas por capacidad, filtro, ruido y facilidad de limpieza.",
+  "category": "Mascotas",
+  "reading_minutes": 5,
+  "intro_md": "Muchos gatos beben poco del cuenco y prefieren el grifo o el agua que se mueve. Una fuente mantiene el agua en circulación y filtrada, y para algunos gatos es la forma de animarles a beber más. Hay decenas de modelos casi iguales; las diferencias están en la capacidad, el ruido de la bomba, el filtro y lo fácil que es desmontarla para limpiarla.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco fuentes: tres con cable de marcas conocidas en el mundo de las mascotas, una con app y una sin cable con sensor de movimiento.\n\nSi buscas más cosas para tu mascota, en [los chollos de mascotas](/chollos/mascotas) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Capacidad\n\nEntre 1,8 y 2,5 litros es lo normal para uno o dos gatos: dan para varios días sin rellenar. Más capacidad no siempre es mejor, porque el agua se cambia igual cada pocos días para que esté fresca.\n\n## Con cable o sin cable\n\nLas fuentes con cable funcionan de forma continua y hay que ponerlas cerca de un enchufe. Las que llevan batería se colocan donde quieras y, con sensor de movimiento, solo bombean agua cuando el gato se acerca, pero hay que recargarlas. En casi todas, la bomba ya no lleva cable dentro del agua.\n\n## Ruido\n\nUna bomba que zumba puede asustar al gato o molestar si la fuente está en el dormitorio. Las fichas indican desde menos de 25 dB hasta 40 dB; además, el ruido suele aumentar cuando el nivel de agua baja.\n\n## Limpieza y filtros\n\nHay que desmontarla y lavarla cada semana o cada dos, y cambiar el filtro según indique el fabricante (normalmente cada dos a cuatro semanas). Antes de comprar, comprueba que se vendan filtros de recambio de ese modelo y que las piezas sean fáciles de separar.",
+  "faq": [
+    {
+      "q": "¿Cada cuánto hay que cambiar el agua de la fuente?",
+      "a_md": "Aunque el filtro ayuda, lo recomendable es cambiar el agua cada dos o tres días y lavar la fuente al menos una vez a la semana o cada dos, sobre todo la bomba, donde se acumulan pelos."
+    },
+    {
+      "q": "¿Mi gato va a beber más con una fuente?",
+      "a_md": "A muchos gatos les atrae el agua en movimiento, pero no a todos. Deja el cuenco de siempre al lado unos días mientras se acostumbra. Si te preocupa cuánto bebe, coméntalo con tu veterinario."
+    },
+    {
+      "q": "¿Sirven también para perros?",
+      "a_md": "Para perros pequeños, sí; varias de estas fuentes lo indican en su ficha. Para perros medianos o grandes se quedan pequeñas y conviene buscar una de más capacidad."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0BG7N7PKZ",
+      "name": "PETKIT Eversweet 1,85 L",
+      "award": "Mejor en general",
+      "summary_md": "Con casi 15.000 valoraciones en Amazon: 1,85 litros, bomba inalámbrica (sin cable dentro del agua) fácil de sacar y limpiar, depósito translúcido para ver cuánto bebe el gato y una luz LED que avisa cuando se está quedando sin agua. Usa el filtro 3.0 de PETKIT, con algodón, carbón activado y resina, y funciona a unos 35 dB. Lo que pega: va con cable, así que necesita un enchufe cerca, y los filtros de recambio son de la marca.",
+      "pros": [
+        "Bomba sin cable dentro del agua",
+        "Depósito translúcido y aviso de poca agua",
+        "Filtros de recambio fáciles de encontrar"
+      ],
+      "cons": [
+        "Necesita enchufe",
+        "1,85 L, la más pequeña con cable"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "1,85 L" },
+        { "label": "Alimentación", "value": "Cable" },
+        { "label": "Ruido", "value": "Unos 35 dB" },
+        { "label": "Filtro", "value": "PETKIT 3.0" },
+        { "label": "Medidas", "value": "18 x 17 x 17 cm" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B096WB6PBD",
+      "name": "Catit Pixi 2,5 L",
+      "award": "Con tapa de acero inoxidable",
+      "summary_md": "La fuente de Catit tiene la parte superior de acero inoxidable, que se puede meter en el lavavajillas, una capacidad de 2,5 litros y un diseño pensado para que el gato beba en una postura cómoda. Lleva triple filtración, LED de estado y apagado automático. Lo que pega: solo la tapa es de acero; el resto del cuerpo es de plástico.",
+      "pros": [
+        "Tapa de acero apta para lavavajillas",
+        "2,5 L de capacidad",
+        "LED de estado y apagado automático"
+      ],
+      "cons": [
+        "Cuerpo de plástico",
+        "Necesita enchufe"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "2,5 L" },
+        { "label": "Alimentación", "value": "Cable" },
+        { "label": "Material", "value": "Acero inoxidable y plástico" },
+        { "label": "Filtro", "value": "Triple" },
+        { "label": "Lavavajillas", "value": "La tapa" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0B4W8FDBV",
+      "name": "PETKIT Eversweet Solo 2",
+      "award": "Con app",
+      "summary_md": "La versión con app de PETKIT: 2 litros, bomba inalámbrica de menos de 25 dB y control por bluetooth desde el móvil, que avisa cuando el nivel de agua está bajo. Tiene tres modos (inteligente, normal y nocturno) y el cuerpo se separa de la base, que es la parte eléctrica, para rellenar o lavar sin mojarla. Lo que pega: la app es por bluetooth, así que solo funciona cerca de la fuente.",
+      "pros": [
+        "La más silenciosa: menos de 25 dB",
+        "Tres modos, uno nocturno",
+        "Base eléctrica separable"
+      ],
+      "cons": [
+        "App solo por bluetooth",
+        "Menos valoraciones que la Eversweet básica"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "2 L" },
+        { "label": "Alimentación", "value": "Cable USB" },
+        { "label": "Ruido", "value": "Menos de 25 dB" },
+        { "label": "Conexión", "value": "App por bluetooth" },
+        { "label": "Medidas", "value": "21,5 x 21,5 x 20 cm" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0BWJ6JNXM",
+      "name": "FEELNEEDY sin cable con sensor",
+      "award": "Sin cable",
+      "summary_md": "Para ponerla lejos de un enchufe: una fuente con batería de 4000 mAh que se recarga por USB-C y un sensor de movimiento que activa el agua cuando el gato se acerca. Tiene tres modos de funcionamiento, 4 litros de capacidad y una superficie de bebida de acero inoxidable. Incluye dos filtros. Lo que pega: hay que recargar la batería, que no se puede cambiar, y la marca es menos conocida.",
+      "pros": [
+        "Sin cable, con batería recargable",
+        "Sensor de movimiento",
+        "4 L de capacidad"
+      ],
+      "cons": [
+        "Batería no reemplazable",
+        "Hay que acordarse de cargarla"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "4 L" },
+        { "label": "Alimentación", "value": "Batería 4000 mAh (USB-C)" },
+        { "label": "Modos", "value": "3, con sensor de movimiento" },
+        { "label": "Bandeja", "value": "Acero inoxidable" },
+        { "label": "Medidas", "value": "24,5 x 23 x 12,7 cm" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0BGL2GTTM",
+      "name": "GIOTOHUN 2 L",
+      "award": "La que más valoraciones tiene",
+      "summary_md": "Una fuente sencilla de 2 litros con más de 26.000 valoraciones en Amazon, la que más tiene de la guía. Tiene depósito translúcido con luz LED, triple filtro (carbón activado, algodón y esponja) y dos modos de salida de agua: tipo grifo o tipo fuente. La marca da 2 años de garantía en la bomba. Lo que pega: según la ficha funciona a 40 dB, la más ruidosa de las cinco.",
+      "pros": [
+        "Muchísimas valoraciones de compradores",
+        "Dos modos de salida de agua",
+        "2 años de garantía en la bomba"
+      ],
+      "cons": [
+        "40 dB, la más ruidosa",
+        "Marca menos conocida"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "2 L" },
+        { "label": "Alimentación", "value": "Cable" },
+        { "label": "Ruido", "value": "40 dB" },
+        { "label": "Filtro", "value": "Triple" },
+        { "label": "Medidas", "value": "18,5 x 18,5 x 11,5 cm" }
+      ]
+    }
+  ]
+}

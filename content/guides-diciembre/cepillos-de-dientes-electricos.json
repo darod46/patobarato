@@ -1,0 +1,140 @@
+{
+  "slug": "cepillos-de-dientes-electricos",
+  "title": "Cepillos de dientes eléctricos: oscilantes o sónicos",
+  "subtitle": "Tres Oral-B oscilantes y dos Philips Sonicare sónicos, desde el más básico hasta los que avisan si aprietas demasiado, comparados por modos, batería y extras.",
+  "category": "Belleza",
+  "reading_minutes": 6,
+  "intro_md": "Pasar a un cepillo de dientes eléctrico es de los cambios pequeños que más se notan: limpia con un movimiento constante, marca los dos minutos recomendados y, en los modelos que lo tienen, avisa cuando aprietas demasiado contra las encías. La duda habitual es entre Oral-B y Philips, que en realidad es una duda entre dos formas de limpiar.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco cepillos: tres Oral-B de cabezal redondo que oscila y rota, y dos Philips Sonicare sónicos de cabezal alargado. Están ordenados de menos a más funciones dentro de cada marca.\n\nSi buscas otras cosas de cuidado personal, en [los chollos de belleza](/chollos/belleza) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Oscilante o sónico\n\nLos Oral-B tienen un cabezal redondo pequeño que gira a un lado y a otro, y se va pasando diente a diente. Los Philips Sonicare tienen un cabezal alargado, parecido al de un cepillo manual, que vibra muy deprisa. Los dos tipos limpian bien si se usan bien; es más una cuestión de qué sensación te resulta más cómoda.\n\n## Sensor de presión\n\nApretar demasiado es el error más común al pasar a eléctrico y puede irritar las encías. Si tienes tendencia a cepillar con fuerza o encías sensibles, merece la pena un modelo con sensor de presión. El más básico de la guía no lo tiene.\n\n## Temporizador y modos\n\nTodos los de esta guía avisan cada 30 segundos para cambiar de zona y marcan los dos minutos. Los modos suaves o «sensible» son útiles al principio; los Philips, además, suben la potencia poco a poco durante los primeros usos.\n\n## Batería y recambios\n\nLa batería va de unos días a varias semanas según el modelo; si viajas, una que dure más y un estuche de viaje se agradecen. Ten en cuenta también el precio de los cabezales de recambio, que se cambian cada tres meses: es el gasto que se repite.",
+  "faq": [
+    {
+      "q": "¿Cada cuánto hay que cambiar el cabezal?",
+      "a_md": "Los fabricantes recomiendan cada tres meses, o antes si las cerdas se abren. Algunos cabezales tienen cerdas de color que se van aclarando con el uso para recordarlo."
+    },
+    {
+      "q": "¿Sirven los cabezales de otras marcas?",
+      "a_md": "Los cabezales de Oral-B solo encajan en mangos Oral-B, y los de Philips Sonicare en mangos Sonicare. Hay cabezales compatibles de otras marcas más baratos, pero su calidad varía mucho."
+    },
+    {
+      "q": "¿Pueden usarlo los niños?",
+      "a_md": "Estos modelos están pensados para adultos. Para niños existen versiones infantiles con cabezales más pequeños y cerdas más suaves; consulta con el dentista desde qué edad conviene."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0C6M9XL5D",
+      "name": "Oral-B Pro Series 1",
+      "award": "Mejor en general",
+      "summary_md": "El Oral-B más equilibrado de la guía: cabezal redondo oscilante, tres modos de limpieza, temporizador que avisa cada 30 segundos y control de presión que detiene las pulsaciones si aprietas demasiado. Tiene indicador LED de carga. Para quien pasa del cepillo manual y quiere el sensor de presión sin pagar extras que no va a usar. Lo que pega: sin estuche de viaje y sin indicador de la batería restante en días.",
+      "pros": [
+        "Control de presión",
+        "3 modos de limpieza",
+        "Temporizador de 2 minutos por cuadrantes"
+      ],
+      "cons": [
+        "Sin estuche de viaje",
+        "Duración de batería sin indicar en la ficha"
+      ],
+      "specs": [
+        { "label": "Tecnología", "value": "Oscilante-rotatoria" },
+        { "label": "Modos", "value": "3" },
+        { "label": "Sensor de presión", "value": "Sí" },
+        { "label": "Temporizador", "value": "Aviso cada 30 s" },
+        { "label": "Cabezal", "value": "Redondo" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0B4SCYCLS",
+      "name": "Oral-B Vitality Pro",
+      "award": "Para empezar",
+      "summary_md": "El eléctrico más sencillo de Oral-B, con más de 45.000 valoraciones en Amazon. Oscila y rota como los demás Oral-B, tiene tres modos (limpieza diaria, sensible y sensible plus), temporizador y batería recargable. Lo que pega: no tiene sensor de presión, así que hay que tener cuidado de no apretar.",
+      "pros": [
+        "El más asequible de la guía",
+        "3 modos, uno extra suave",
+        "Muchísimas valoraciones de compradores"
+      ],
+      "cons": [
+        "Sin sensor de presión",
+        "Sin indicador de batería detallado"
+      ],
+      "specs": [
+        { "label": "Tecnología", "value": "Oscilante-rotatoria" },
+        { "label": "Modos", "value": "3" },
+        { "label": "Sensor de presión", "value": "No" },
+        { "label": "Temporizador", "value": "Sí" },
+        { "label": "Cabezal", "value": "Redondo" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0DP1HYJP2",
+      "name": "Oral-B iO 2",
+      "award": "El Oral-B más silencioso",
+      "summary_md": "La puerta de entrada a la gama iO de Oral-B, su tecnología más reciente: un motor más silencioso, tres niveles de intensidad y un sensor de presión que reduce la velocidad y se ilumina en rojo cuando aprietas demasiado. La batería dura hasta 4 semanas con una carga y tiene un solo botón. Lo que pega: los cabezales iO no son compatibles con los de los otros Oral-B.",
+      "pros": [
+        "Batería de hasta 4 semanas",
+        "Más silencioso que los Oral-B clásicos",
+        "Sensor de presión con luz roja"
+      ],
+      "cons": [
+        "Cabezales iO específicos",
+        "Menos valoraciones que el Vitality"
+      ],
+      "specs": [
+        { "label": "Tecnología", "value": "Oscilante (iO)" },
+        { "label": "Intensidades", "value": "3" },
+        { "label": "Sensor de presión", "value": "Sí, con luz roja" },
+        { "label": "Batería", "value": "Hasta 4 semanas" },
+        { "label": "Temporizador", "value": "Aviso cada 30 s" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0G7KR88LP",
+      "name": "Philips Sonicare Serie 3100",
+      "award": "Mejor sónico",
+      "summary_md": "El Sonicare de entrada ya incluye sensor de presión (vibra si aprietas), tres intensidades, aviso cada 30 segundos y la función EasyStart, que sube la potencia poco a poco durante los 14 primeros usos. La batería dura hasta 14 días y viene con estuche de viaje. Lo que pega: es una versión nueva con pocas valoraciones todavía, y la batería dura la mitad que la del iO 2.",
+      "pros": [
+        "Sensor de presión y 3 intensidades",
+        "EasyStart para acostumbrarse",
+        "Estuche de viaje incluido"
+      ],
+      "cons": [
+        "Batería de 14 días",
+        "Pocas valoraciones por ser reciente"
+      ],
+      "specs": [
+        { "label": "Tecnología", "value": "Sónica" },
+        { "label": "Intensidades", "value": "3" },
+        { "label": "Sensor de presión", "value": "Sí" },
+        { "label": "Batería", "value": "Hasta 14 días" },
+        { "label": "Incluye", "value": "1 cabezal y estuche" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0G5YMZBYX",
+      "name": "Philips Sonicare Serie 4100",
+      "award": "Más batería en sónico",
+      "summary_md": "Un paso por encima del 3100: dos modos (Clean y Gentle) con dos intensidades, sensor de presión, EasyStart y una batería que llega a 21 días. Viene con dos cabezales W Optimal White y estuche de viaje. Lo que pega: la diferencia con el 3100 está en la batería y en el segundo cabezal; si no viajas mucho, el 3100 hace lo mismo en el día a día.",
+      "pros": [
+        "Batería de hasta 21 días",
+        "Dos cabezales incluidos",
+        "Sensor de presión y estuche"
+      ],
+      "cons": [
+        "Poca diferencia práctica con el 3100",
+        "Cabezal alargado, distinto al de Oral-B"
+      ],
+      "specs": [
+        { "label": "Tecnología", "value": "Sónica" },
+        { "label": "Modos", "value": "2 (Clean y Gentle), 2 intensidades" },
+        { "label": "Sensor de presión", "value": "Sí" },
+        { "label": "Batería", "value": "Hasta 21 días" },
+        { "label": "Incluye", "value": "2 cabezales y estuche" }
+      ]
+    }
+  ]
+}

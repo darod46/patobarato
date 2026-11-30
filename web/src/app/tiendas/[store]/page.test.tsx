@@ -7,6 +7,7 @@ import { fetchPageCopy } from '../../../lib/page-copy'
 import { fetchStores } from '../../../lib/stores-data'
 import type { Deal, PageCopy } from '../../../lib/types'
 import { siteEvent } from '../../../test-utils/siteEvent'
+import { RelatedGuides } from '../../../components/RelatedGuides'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
 import { StoreClient } from '../../../components/StoreClient'
 import { payloadKeys, propsOf } from '../../../test-utils/clientProps'
@@ -159,7 +160,8 @@ describe('StorePage', () => {
     vi.mocked(fetchPageCopy).mockResolvedValue(copy({ faq: [{ q: '¿Envía a España?', aMd: 'Sí.' }] }))
     const client = propsOf(await StorePage(params('aliexpress')), StoreClient)
     expect((client.intro as { type: unknown }).type).toBe(PageIntro)
-    expect((client.faq as { type: unknown }).type).toBe(PageFaq)
+    const slots = (client.faq as { props: { children: { type: unknown }[] } }).props.children
+    expect(slots.map((c) => c.type)).toEqual([RelatedGuides, PageFaq])
     const keys = payloadKeys(client)
     for (const key of ['introMd', 'aMd', 'copy']) expect(keys.has(key)).toBe(false)
   })

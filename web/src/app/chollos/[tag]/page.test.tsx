@@ -6,6 +6,7 @@ import * as pageCopy from '../../../lib/page-copy'
 import type { Deal, PageCopy } from '../../../lib/types'
 import { HashtagClient } from '../../../components/HashtagClient'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
+import { RelatedGuides } from '../../../components/RelatedGuides'
 import { payloadKeys, propsOf } from '../../../test-utils/clientProps'
 import HashtagPage, { generateMetadata } from './page'
 
@@ -77,22 +78,30 @@ describe('/chollos/[tag]', () => {
     expect((await generateMetadata(props())).robots).toEqual({ index: false, follow: true })
   })
 
-  it('is indexable without copy and with 3 deals', async () => {
-    given({ n: 3, withCopy: false })
+  it('is noindex without an editorial copy, whatever the number of deals (promo hashtags)', async () => {
+    given({ n: 3, count: 400, withCopy: false })
     const meta = await generateMetadata(props())
-    expect(meta.robots).toBeUndefined()
-    expect(meta.title).toBe('Chollos de tecnologia: 3 ofertas hoy · PatoBarato')
+    expect(meta.robots).toEqual({ index: false, follow: true })
+  })
+
+  it('is indexable with an editorial copy', async () => {
+    given({ n: 2, withCopy: true })
+    expect((await generateMetadata(props())).robots).toBeUndefined()
+  })
+
+  it('redirects a store hashtag to the store page', async () => {
+    given({ n: 3, withCopy: false })
+    await expect(generateMetadata({ params: Promise.resolve({ tag: 'amazon' }) })).rejects.toThrow(/NEXT_REDIRECT/)
   })
 
   it('uses the live count over the loaded page size', async () => {
     given({ n: 2, count: 40, withCopy: false })
-    expect((await generateMetadata(props())).robots).toBeUndefined()
+    expect((await generateMetadata(props())).title).toBe('Chollos de tecnologia: 40 ofertas hoy · PatoBarato')
   })
 
   it('falls back to the loaded deals when the count read fails (never noindex for that)', async () => {
     given({ n: 3, count: new Error('down'), withCopy: false })
     const meta = await generateMetadata(props())
-    expect(meta.robots).toBeUndefined()
     expect(meta.title).toBe('Chollos de tecnologia: 3 ofertas hoy · PatoBarato')
   })
 
@@ -146,7 +155,8 @@ describe('/chollos/[tag]', () => {
     vi.mocked(pageCopy.fetchPageCopy).mockResolvedValue({ ...copy, faq: [{ q: '¿Cada cuánto?', aMd: 'Cada hora.' }] })
     const client = propsOf(await HashtagPage(props()), HashtagClient)
     expect((client.intro as { type: unknown }).type).toBe(PageIntro)
-    expect((client.faq as { type: unknown }).type).toBe(PageFaq)
+    const slots = (client.faq as { props: { children: { type: unknown }[] } }).props.children
+    expect(slots.map((c) => c.type)).toEqual([RelatedGuides, PageFaq])
     const keys = payloadKeys(client)
     for (const key of ['introMd', 'aMd', 'copy']) expect(keys.has(key)).toBe(false)
   })

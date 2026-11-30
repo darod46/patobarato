@@ -1,0 +1,140 @@
+{
+  "slug": "mandos-inalambricos-pc-y-consola",
+  "title": "Mandos inalámbricos para PC, PS5, Xbox y Switch",
+  "subtitle": "Los mandos oficiales de PlayStation, Xbox y Nintendo frente a dos alternativas con joysticks de efecto Hall de 8BitDo y EasySMX, para consola, PC y móvil.",
+  "category": "Gaming",
+  "reading_minutes": 6,
+  "intro_md": "Un segundo mando es de los regalos más prácticos para alguien que juega: para partidas a dos en el sofá, para jugar en el PC sin teclado o para sustituir uno que ya empieza a fallar. La primera pregunta no es cuál es mejor, sino en qué se va a usar, porque no todos funcionan en todas partes.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco mandos: los tres oficiales de PS5, Xbox y Switch, y dos alternativas pensadas sobre todo para PC con joysticks de efecto Hall, que no se desgastan igual que los tradicionales.\n\nSi buscas más cosas para jugar, en [los chollos de gaming](/chollos/gaming) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Compatibilidad, lo primero\n\nEl DualSense es el mando de PS5 y también funciona en PC, Mac y móviles. El mando de Xbox funciona en Xbox Series, Xbox One, PC y móviles. El Pro Controller es para Switch. Las alternativas de esta guía están pensadas para PC y, en algún caso, Switch y móvil, pero no para PlayStation ni Xbox. Revisa siempre la lista de compatibilidad de la ficha.\n\n## Joysticks de efecto Hall\n\nEl problema más habitual de los mandos con el tiempo es el «drift»: el personaje se mueve solo porque el joystick ya no vuelve al centro. Los joysticks de efecto Hall miden la posición con imanes en lugar de por contacto, y por eso se desgastan menos. De momento, los mandos oficiales de esta guía no los llevan.\n\n## Conexión y batería\n\nBluetooth es lo más cómodo con móviles y consolas. Para PC, un receptor de 2,4 GHz suele dar menos retraso; los 1000 Hz de frecuencia de sondeo de algunos mandos de PC se notan sobre todo en juegos rápidos. Fíjate también en si lleva batería recargable o funciona con pilas.\n\n## Extras\n\nBotones traseros o adicionales reasignables, gatillos con tope o modo turbo son útiles en ciertos juegos. La vibración háptica y los gatillos adaptativos del DualSense solo se aprovechan en los juegos compatibles.",
+  "faq": [
+    {
+      "q": "¿Puedo usar el mando de PS5 en el PC?",
+      "a_md": "Sí, por cable USB-C o por bluetooth. Steam lo reconoce directamente; la vibración háptica y los gatillos adaptativos dependen del juego y pueden necesitar conexión por cable."
+    },
+    {
+      "q": "¿El mando de Xbox lleva batería?",
+      "a_md": "El mando inalámbrico estándar de Xbox funciona con pilas AA y permite usar baterías recargables aparte. Este pack incluye un cable USB-C de 2,7 m para jugar con cable."
+    },
+    {
+      "q": "¿Qué es la frecuencia de sondeo de 1000 Hz?",
+      "a_md": "Es cuántas veces por segundo el mando envía su estado al ordenador. A 1000 Hz lo hace cada milisegundo, lo que reduce un poco el retraso. Solo aplica en PC, con cable o con el receptor de 2,4 GHz."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B08H99BPJN",
+      "name": "Sony DualSense (PS5)",
+      "award": "Para PS5",
+      "summary_md": "El mando oficial de PS5, con retroalimentación háptica, gatillos adaptativos, micrófono integrado y botón Crear. Además funciona en PC, Mac, iPhone e iPad por USB-C o bluetooth, así que sirve también fuera de la consola. Junto al de Switch, es el que más valoraciones tiene de la guía. Lo que pega: sus joysticks son tradicionales, sin efecto Hall, y la ficha no indica cuánto dura la batería.",
+      "pros": [
+        "Háptica y gatillos adaptativos",
+        "Micrófono integrado",
+        "También vale para PC, Mac y móvil"
+      ],
+      "cons": [
+        "Joysticks sin efecto Hall",
+        "Duración de batería sin indicar en la ficha"
+      ],
+      "specs": [
+        { "label": "Plataformas", "value": "PS5, PC, Mac, iOS" },
+        { "label": "Conexión", "value": "Bluetooth y USB-C" },
+        { "label": "Batería", "value": "Recargable" },
+        { "label": "Extras", "value": "Háptica, gatillos adaptativos, micrófono" },
+        { "label": "Joysticks", "value": "Tradicionales" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0F2Q8S4HN",
+      "name": "Mando inalámbrico Xbox + cable USB-C",
+      "award": "Para Xbox y PC",
+      "summary_md": "El mando oficial de Xbox con un cable USB-C de 2,7 m en la caja para jugar con cable si se acaban las pilas. Funciona en Xbox Series X|S, Xbox One, PC con Windows, iOS y Android, tiene cruceta híbrida, agarre texturizado, botón Compartir, toma de auriculares de 3,5 mm y reasignación de botones desde la app Accesorios de Xbox. Lo que pega: funciona con pilas AA, sin batería recargable incluida.",
+      "pros": [
+        "Compatible con Xbox, PC y móvil",
+        "Cable USB-C de 2,7 m incluido",
+        "Toma de auriculares de 3,5 mm"
+      ],
+      "cons": [
+        "Funciona con pilas AA",
+        "Joysticks sin efecto Hall"
+      ],
+      "specs": [
+        { "label": "Plataformas", "value": "Xbox Series, Xbox One, PC, iOS, Android" },
+        { "label": "Conexión", "value": "Inalámbrica, bluetooth y USB-C" },
+        { "label": "Alimentación", "value": "Pilas AA" },
+        { "label": "Incluye", "value": "Cable USB-C de 2,7 m" },
+        { "label": "Extras", "value": "Botón Compartir, jack 3,5 mm" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B01N4ND1T2",
+      "name": "Nintendo Switch Pro Controller",
+      "award": "Para Switch",
+      "summary_md": "El mando oficial más cómodo para jugar a la Switch en la tele o en modo sobremesa durante mucho rato, con más de 50.000 valoraciones y la nota media más alta de la guía. Se sincroniza y se carga con el cable USB incluido conectado a la base, y después se usa sin cables. Lo que pega: solo sirve para Switch y no tiene joysticks de efecto Hall.",
+      "pros": [
+        "Mejor valorado de la guía",
+        "Cómodo para sesiones largas",
+        "Cable USB de carga incluido"
+      ],
+      "cons": [
+        "Pensado solo para Switch",
+        "Joysticks sin efecto Hall"
+      ],
+      "specs": [
+        { "label": "Plataformas", "value": "Nintendo Switch" },
+        { "label": "Conexión", "value": "Bluetooth" },
+        { "label": "Batería", "value": "Recargable" },
+        { "label": "Incluye", "value": "Cable USB de carga" },
+        { "label": "Modos", "value": "TV y sobremesa" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0D736BCNM",
+      "name": "8BitDo Ultimate 2C",
+      "award": "Mejor para PC",
+      "summary_md": "Un mando para Windows y Android con joysticks y gatillos de efecto Hall, anillos metálicos alrededor de los sticks y dos botones extra (L4 y R4) que se reasignan sin instalar programas. En PC se conecta por receptor de 2,4 GHz o cable con 1000 Hz de frecuencia de sondeo, y por bluetooth con Android. Tiene función turbo. Lo que pega: no es compatible con PlayStation ni Xbox, y la versión para Switch es otro modelo.",
+      "pros": [
+        "Joysticks y gatillos de efecto Hall",
+        "1000 Hz en PC",
+        "Botones L4/R4 reasignables sin software"
+      ],
+      "cons": [
+        "Solo Windows y Android",
+        "Sin vibración háptica avanzada"
+      ],
+      "specs": [
+        { "label": "Plataformas", "value": "Windows 10+, Android 9+" },
+        { "label": "Conexión", "value": "2,4 GHz, cable y bluetooth" },
+        { "label": "Sondeo", "value": "1000 Hz (2,4 GHz y cable)" },
+        { "label": "Joysticks", "value": "Efecto Hall" },
+        { "label": "Extras", "value": "L4/R4, turbo" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0FRFRMDRP",
+      "name": "EasySMX X05 Pro",
+      "award": "Más versátil fuera de consola",
+      "summary_md": "Funciona en PC, Switch y Switch 2, Android e iOS, con joysticks de efecto Hall, 1000 Hz en PC, gatillos de dos etapas con tope ajustable y cuatro motores de vibración. Tiene botones silenciosos, dos botones extra programables arriba y batería de 1000 mAh. Lo que pega: la marca indica expresamente que no es compatible con Xbox ni PlayStation, y tiene menos valoraciones que el 8BitDo.",
+      "pros": [
+        "PC, Switch, Android e iOS",
+        "Gatillos de dos etapas y botones silenciosos",
+        "Joysticks de efecto Hall"
+      ],
+      "cons": [
+        "No funciona en Xbox ni PlayStation",
+        "Marca menos conocida"
+      ],
+      "specs": [
+        { "label": "Plataformas", "value": "PC, Switch, Switch 2, Android, iOS" },
+        { "label": "Conexión", "value": "2,4 GHz, cable y bluetooth" },
+        { "label": "Sondeo", "value": "1000 Hz en PC" },
+        { "label": "Batería", "value": "1000 mAh" },
+        { "label": "Joysticks", "value": "Efecto Hall" }
+      ]
+    }
+  ]
+}

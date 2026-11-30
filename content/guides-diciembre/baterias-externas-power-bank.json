@@ -1,0 +1,140 @@
+{
+  "slug": "baterias-externas-power-bank",
+  "title": "Baterías externas (power bank): cuál comprar",
+  "subtitle": "Cinco baterías externas de INIU, Anker y UGREEN, de 10.000 y 20.000 mAh, con cable integrado, carga inalámbrica o potencia para un portátil.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Una batería externa es de esas cosas que no echas de menos hasta el día que el móvil se queda al 5 % lejos de casa. Hoy son más pequeñas y cargan bastante más rápido que hace unos años, y algunas ya llevan el cable integrado para no tener que acordarte de él.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco baterías: una pequeña de 10.000 mAh para el bolsillo, una magnética para iPhone y tres de 20.000 mAh, una de ellas capaz de cargar un portátil.\n\nSi buscas más cosas de tecnología, en [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Capacidad: 10.000 o 20.000 mAh\n\nUna de 10.000 mAh da para una o dos cargas completas de un móvil actual y cabe en un bolsillo. Una de 20.000 mAh da para unas cuatro, pero pesa el doble, unos 350-470 g. Si solo la quieres para un día largo fuera, la pequeña basta; para viajes o varios dispositivos, la grande.\n\n## Potencia de carga\n\nPara un móvil, 20-25 W ya es carga rápida. A partir de 45 W puedes cargar también una tablet o un portátil ligero, y por encima de 60 W un portátil más exigente. Fíjate en la potencia por puerto: cuando cargas varios aparatos a la vez, se reparte.\n\n## Cable integrado o carga inalámbrica\n\nEl cable USB-C integrado evita olvidar el cable. Las baterías magnéticas (MagSafe) se pegan a la parte trasera del iPhone y cargan sin cable, aunque más despacio que con él.\n\n## En el avión\n\nLas compañías aéreas suelen permitir llevar baterías externas solo en el equipaje de mano y con un límite de capacidad. Las de esta guía están por debajo del límite habitual, pero consulta siempre las normas de tu aerolínea antes de volar.",
+  "faq": [
+    {
+      "q": "¿Cuántas veces carga un móvil una batería de 20.000 mAh?",
+      "a_md": "Menos de lo que sugiere la cifra, porque parte de la energía se pierde en la conversión. Como referencia, los fabricantes de esta guía hablan de unas cuatro cargas completas de un iPhone reciente con una batería de 20.000 mAh."
+    },
+    {
+      "q": "¿Puedo dejar el móvil cargando con la batería toda la noche?",
+      "a_md": "Sí, las baterías de esta guía cortan la carga cuando el dispositivo está lleno y tienen protecciones contra sobrecarga y sobrecalentamiento. Aun así, no la dejes tapada ni al sol."
+    },
+    {
+      "q": "¿Con qué cargador recargo la batería externa?",
+      "a_md": "Con un cargador USB-C. Cuanto más potente sea (dentro de lo que admite la batería), antes se recarga: una de 20.000 mAh puede tardar desde hora y media hasta cinco horas según el modelo y el cargador."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0DSZKKJTK",
+      "name": "Anker Zolo 20.000 mAh 45 W (2 cables)",
+      "award": "Mejor en general",
+      "summary_md": "Lleva dos cables USB-C integrados, además de un puerto USB-C y otro USB-A, así que puede cargar cuatro aparatos a la vez. Da hasta 45 W, suficiente para cargar deprisa un móvil o una tablet, y pesa unos 360 g para sus 20.000 mAh. Es la que más valoraciones tiene de la guía. Lo que pega: tarda unas 5 horas en recargarse entera y 45 W se quedan cortos para un portátil exigente.",
+      "pros": [
+        "Dos cables USB-C integrados",
+        "Carga 4 dispositivos a la vez",
+        "45 W de carga rápida"
+      ],
+      "cons": [
+        "Unas 5 horas para recargarla",
+        "No llega para portátiles potentes"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "20.000 mAh" },
+        { "label": "Potencia máxima", "value": "45 W" },
+        { "label": "Salidas", "value": "2 cables USB-C, 1 USB-C, 1 USB-A" },
+        { "label": "Peso", "value": "Unos 360 g" },
+        { "label": "Recarga", "value": "Unas 5 h" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B08VD632WJ",
+      "name": "INIU 10.000 mAh 22,5 W",
+      "award": "La más pequeña",
+      "summary_md": "Una batería fina y pequeña, de unos 10.000 mAh, que cabe en un bolsillo. Tiene un puerto USB-C de entrada y salida y dos USB-A, carga hasta tres dispositivos a la vez y da 22,5 W, suficiente para la carga rápida de la mayoría de móviles. Lleva casi 25.000 valoraciones en Amazon. Lo que pega: no tiene cable integrado y su potencia no da para portátiles.",
+      "pros": [
+        "Muy compacta",
+        "USB-C de entrada y salida",
+        "Carga hasta 3 dispositivos"
+      ],
+      "cons": [
+        "Sin cable integrado",
+        "22,5 W, solo para móviles"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "10.000 mAh" },
+        { "label": "Potencia máxima", "value": "22,5 W" },
+        { "label": "Salidas", "value": "1 USB-C, 2 USB-A" },
+        { "label": "Entrada", "value": "USB-C" },
+        { "label": "Recarga", "value": "Unas 3 h" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0DSPVDYQ9",
+      "name": "UGREEN Nexode 20.000 mAh 45 W",
+      "award": "Cable trenzado integrado",
+      "summary_md": "Una alternativa a la Anker Zolo con un cable USB-C de nailon trenzado integrado, un puerto USB-C (los dos hasta 45 W cuando se usan por separado) y un USB-A de 22,5 W. Admite varios protocolos de carga rápida (PD, QC, PPS) y su carcasa usa material ignífugo con sistema de disipación de calor. Lo que pega: pesa unos 470 g, bastante más que la Anker de la misma capacidad, y solo tiene un cable integrado.",
+      "pros": [
+        "Cable trenzado integrado",
+        "45 W por USB-C",
+        "Muchos protocolos de carga rápida"
+      ],
+      "cons": [
+        "Unos 470 g",
+        "Un solo cable integrado"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "20.000 mAh" },
+        { "label": "Potencia máxima", "value": "45 W" },
+        { "label": "Salidas", "value": "1 cable USB-C, 1 USB-C, 1 USB-A" },
+        { "label": "Peso", "value": "Unos 470 g" },
+        { "label": "Medidas", "value": "15,2 x 7,1 x 3 cm" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0CH33F5P2",
+      "name": "UGREEN Zapix MagSafe 10.000 mAh",
+      "award": "Para iPhone",
+      "summary_md": "Una batería magnética que se pega a la parte trasera del iPhone y lo carga sin cables a 7,5 W, con un puerto USB-C que da hasta 20 W en ambos sentidos para cargar otros aparatos o recargarla. Mide 10,5 x 6,8 x 1,9 cm y pesa unos 220 g. Tiene un modo de bajo consumo para auriculares o relojes. Lo que pega: la carga inalámbrica es lenta, y el imán solo encaja con iPhone compatibles con MagSafe o con una funda magnética.",
+      "pros": [
+        "Se pega al iPhone y carga sin cable",
+        "USB-C de 20 W bidireccional",
+        "Modo de bajo consumo"
+      ],
+      "cons": [
+        "Carga inalámbrica lenta, 7,5 W",
+        "Pensada para iPhone con MagSafe"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "10.000 mAh" },
+        { "label": "Inalámbrica", "value": "7,5 W (Qi, magnética)" },
+        { "label": "Por cable", "value": "USB-C 20 W" },
+        { "label": "Peso", "value": "Unos 220 g" },
+        { "label": "Medidas", "value": "10,5 x 6,8 x 1,9 cm" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CXDXP8VR",
+      "name": "Anker 20.000 mAh 87 W",
+      "award": "Para portátiles",
+      "summary_md": "La más potente de la guía: 87 W repartidos entre tres dispositivos, con hasta 65 W en uno solo, suficiente para cargar un portátil con USB-C. Tiene cable USB-C integrado y pantalla digital, y se recarga entera en 1,5 horas con un cargador adecuado. Es la mejor valorada de las cinco. Lo que pega: para cargar solo un móvil es más batería y más potencia de la que hace falta.",
+      "pros": [
+        "Hasta 65 W en un solo dispositivo",
+        "Recarga completa en 1,5 h",
+        "Cable integrado y pantalla"
+      ],
+      "cons": [
+        "Excesiva si solo cargas el móvil",
+        "Necesita un cargador potente para recargarla rápido"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "20.000 mAh" },
+        { "label": "Potencia total", "value": "87 W (65 W en un puerto)" },
+        { "label": "Salidas", "value": "Cable USB-C y puertos adicionales" },
+        { "label": "Pantalla", "value": "Sí" },
+        { "label": "Recarga", "value": "1,5 h con cargador adecuado" }
+      ]
+    }
+  ]
+}

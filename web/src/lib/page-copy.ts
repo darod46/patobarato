@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { FLAGS } from './flags'
 import { jsonList } from './guides-data'
 import { storeInfo, storeNames } from './stores'
 import { joinNames } from './text'
@@ -18,8 +19,22 @@ export type CopyValues = { deals?: number | null; stores?: string[] }
 
 const SUFFIX = ' · PatoBarato'
 
+const TELEGRAM_RE = /telegram|t\.me\//i
+
+/**
+ * While the web hides the Telegram channel (FLAGS.telegram, Amazon review), the editorial copy must not
+ * mention it either: FAQ entries about it are dropped, and so is every intro sentence that names it.
+ */
+export function withoutTelegram(copy: PageCopy): PageCopy {
+  const introMd = copy.introMd
+    .split('\n')
+    .map((line) => (TELEGRAM_RE.test(line) ? sentences(line).filter((s) => !TELEGRAM_RE.test(s)).join('').trimEnd() : line))
+    .join('\n')
+  return { ...copy, introMd, faq: copy.faq.filter((f) => !TELEGRAM_RE.test(f.q) && !TELEGRAM_RE.test(f.aMd)) }
+}
+
 function toCopy(row: PageCopyRow): PageCopy {
-  return {
+  const copy: PageCopy = {
     kind: row.kind,
     slug: row.slug,
     title: row.title,
@@ -28,6 +43,7 @@ function toCopy(row: PageCopyRow): PageCopy {
     faq: jsonList<{ q: string; a_md: string }>(row.faq).map((f) => ({ q: f.q, aMd: f.a_md })),
     updatedAt: row.updated_at,
   }
+  return FLAGS.telegram ? copy : withoutTelegram(copy)
 }
 
 /** The published copy of one page, or null when there is none. Throws when the read fails. */

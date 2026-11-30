@@ -3,7 +3,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { fakeClient } from '../test-utils/fakeClient'
-import { defaultH1, defaultTitle, fetchPageCopies, fetchPageCopy, pageTitle, renderCopy } from './page-copy'
+import { defaultH1, defaultTitle, fetchPageCopies, fetchPageCopy, pageTitle, renderCopy, withoutTelegram } from './page-copy'
 import type { PageCopy } from './types'
 
 const row = {
@@ -116,5 +116,27 @@ describe('page_copy seed', () => {
   it.each(titles)('$slug: the title plus « · PatoBarato» fits in 60 characters', ({ title }) => {
     expect(title.length).toBeLessThanOrEqual(47)
     expect(pageTitle({ title } as PageCopy, 'static', 'x', {}).length).toBeLessThanOrEqual(60)
+  })
+})
+
+describe('withoutTelegram', () => {
+  const base = {
+    kind: 'category' as const,
+    slug: 'hogar',
+    title: 't',
+    h1: 'h',
+    updatedAt: '2026-11-20T00:00:00Z',
+  }
+  it('drops the FAQ entries and the intro sentences that mention the channel, keeping the rest', () => {
+    const out = withoutTelegram({
+      ...base,
+      introMd: 'Un bot revisa canales. Publica aquí y en nuestro canal de Telegram. Hay {deals} chollos.\n\nSegundo párrafo.',
+      faq: [
+        { q: '¿Cada cuánto?', aMd: 'Cada hora.' },
+        { q: '¿Al momento?', aMd: 'Sí, en el [canal](https://t.me/patobarato).' },
+      ],
+    })
+    expect(out.introMd).toBe('Un bot revisa canales. Hay {deals} chollos.\n\nSegundo párrafo.')
+    expect(out.faq).toEqual([{ q: '¿Cada cuánto?', aMd: 'Cada hora.' }])
   })
 })

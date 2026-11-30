@@ -93,10 +93,10 @@ export function pageEntries({
     return c ? { lastModified: new Date(c.updatedAt) } : {}
   }
   const staticEntry = (path: string) => ({ url: siteUrl + path, ...updated('static', path.slice(1)) })
-  // Same rule as the category page (spec §6): it exists with at least one deal (404 otherwise) and is
-  // indexable with an editorial copy or with at least 3 deals.
+  // Same rule as the category page: it exists with at least one deal (404 otherwise) and is indexable only
+  // with an editorial copy (promo hashtags are noindex); store hashtags redirect to the store page.
   const categoryListed = (t: HashtagCount) =>
-    t.count >= 1 && (t.count >= MIN_INDEXABLE_DEALS || copies.some((c) => c.kind === 'category' && c.slug === t.tag))
+    t.count >= 1 && storeFromSlug(t.tag) === null && copies.some((c) => c.kind === 'category' && c.slug === t.tag)
   // Same rule as the store page (spec §6): indexable with an editorial copy or with at least 3 deals.
   // Only stores known to STORES: an unknown id would be a 404.
   const storeIds = [

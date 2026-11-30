@@ -98,3 +98,18 @@ export function splitSections(md: string): { lead: string; sections: { title: st
   })
   return { lead, sections }
 }
+
+/** URL-style key of a guide category label: «Tecnología» → `tecnologia`, «Gaming» → `gaming`. */
+export function guideCategoryKey(category: string): string {
+  return category
+    .normalize('NFD')
+    .replace(/\p{Diacritic}/gu, '')
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-')
+}
+
+/** Up to `max` guides of a category page's tag (matched by `guideCategoryKey`), in the given order (newest first). */
+export function guidesForCategory<T extends { category: string }>(guides: T[], tag: string, max = 3): T[] {
+  return guides.filter((g) => guideCategoryKey(g.category) === tag).slice(0, max)
+}

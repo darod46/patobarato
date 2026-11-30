@@ -50,6 +50,9 @@ describe('GET /sitemaps/[name]', () => {
   })
 
   it('serves the pages sitemap with categories and indexable stores', async () => {
+    vi.mocked(fetchPageCopies).mockImplementation(async (_client, kind) =>
+      kind === 'category' ? [{ kind: 'category', slug: 'hogar', title: 't', h1: 'h', introMd: '', faq: [], updatedAt: '2026-11-20T00:00:00Z' }] : [],
+    )
     const xml = await (await get('paginas.xml')).text()
     expect(xml).toContain('<loc>https://www.patobarato.com/chollos/hogar</loc>')
     expect(xml).not.toContain('/chollos/poco')

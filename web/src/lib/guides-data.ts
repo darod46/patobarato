@@ -184,6 +184,13 @@ export async function fetchGuide(client: SupabaseClient, slug: string): Promise<
   }
 }
 
+/** Slugs of the published guides with at least one product of `store`. */
+export async function fetchGuideSlugsByStore(client: SupabaseClient, store: string): Promise<Set<string>> {
+  const { data, error } = await client.from('web_guide_items').select('guide_slug').eq('store', store)
+  if (error) throw new Error(error.message)
+  return new Set(((data ?? []) as { guide_slug: string }[]).map((r) => r.guide_slug))
+}
+
 /** Guides that feature a product (for the "Featured in" links on deal pages). */
 export async function fetchGuidesByProduct(
   client: SupabaseClient,

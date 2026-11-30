@@ -133,22 +133,27 @@ describe('pageEntries', () => {
     ])
   })
 
-  it('lists categories with a published copy or at least 3 deals', () => {
+  it('lists only categories with a published copy and at least one deal, never store hashtags', () => {
     const u = urls({
       tags: [
-        { tag: 'hogar', count: 3 },
-        { tag: 'poco', count: 2 },
+        { tag: 'hogar', count: 30 },
         { tag: 'uno', count: 1 },
         { tag: 'vacía', count: 0 },
-        { tag: 'cañas', count: 10 },
+        { tag: 'blackfriday', count: 700 },
+        { tag: 'amazon', count: 800 },
       ],
-      copies: [copy('category', 'uno', '2026-11-20T10:00:00Z')],
+      copies: [
+        copy('category', 'hogar', '2026-11-20T10:00:00Z'),
+        copy('category', 'uno', '2026-11-20T10:00:00Z'),
+        copy('category', 'vacía', '2026-11-20T10:00:00Z'),
+        copy('category', 'amazon', '2026-11-20T10:00:00Z'),
+      ],
     })
     expect(u).toContain('https://www.patobarato.com/chollos/hogar')
-    expect(u).toContain(`https://www.patobarato.com/chollos/${encodeURIComponent('cañas')}`)
     expect(u).toContain('https://www.patobarato.com/chollos/uno')
-    expect(u).not.toContain('https://www.patobarato.com/chollos/poco')
-    expect(u.some((x) => x.includes(encodeURIComponent('vacía')))).toBe(false)
+    expect(u.some((x) => x.includes('/chollos/vac'))).toBe(false)
+    expect(u).not.toContain('https://www.patobarato.com/chollos/blackfriday')
+    expect(u).not.toContain('https://www.patobarato.com/chollos/amazon')
   })
 
   it('lists stores with a published copy or at least 3 deals, never unknown ones', () => {

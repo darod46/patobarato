@@ -1,0 +1,140 @@
+{
+  "slug": "deshumidificadores-para-casa",
+  "title": "Deshumidificadores para casa: para armario o para pisos",
+  "subtitle": "Cinco deshumidificadores de Cecotec, AROEVE, Pro Breeze y Comfee, desde los pequeños para un armario hasta los de 20 litros al día para un piso entero.",
+  "category": "Hogar",
+  "reading_minutes": 6,
+  "intro_md": "En invierno, la humedad se nota en los cristales empañados por la mañana, en la ropa que tarda días en secarse dentro de casa y en esas manchas negras que salen en las esquinas del baño o detrás de los armarios. Un deshumidificador saca agua del aire y ayuda a frenarlo, pero no todos sirven para lo mismo: uno pequeño no puede con un salón y uno grande es excesivo para un armario.\n\nPara esta guía hemos repasado las fichas técnicas y la valoración media de los compradores de cinco modelos, ordenados de menor a mayor capacidad: dos pequeños para armarios y habitaciones, y tres de compresor que ya sirven para estancias grandes o para secar ropa.\n\nSi buscas otras cosas para la casa, en [los chollos de hogar](/chollos/hogar) publicamos las bajadas de precio en cuanto aparecen.",
+  "how_to_choose_md": "## Litros al día: el dato que importa\n\nLa capacidad se mide en litros de agua que saca al día (en condiciones de laboratorio, así que en casa suele ser menos). Los pequeños, de tipo Peltier, se quedan por debajo de medio litro al día: sirven para un armario, un baño pequeño o una habitación. Para un dormitorio grande, un salón o para secar ropa hace falta uno de compresor, a partir de 10 litros al día.\n\n## Depósito y desagüe\n\nCuanto más pequeño es el depósito, más veces hay que vaciarlo. Si lo vas a tener funcionando muchas horas, busca uno con salida de desagüe continuo: conectas una manguera a un desagüe y te olvidas. Todos los de esta guía se paran solos cuando el depósito está lleno.\n\n## Humidostato y modos\n\nLos de compresor dejan elegir la humedad que quieres (entre el 40 y el 60 % es una referencia habitual en casa) y se paran al llegar. Un modo de secado de ropa y un temporizador son útiles; el wifi, una comodidad.\n\n## Ruido y temperatura\n\nLos de compresor hacen más ruido que los pequeños, así que piensa dónde va a estar. Además, en estancias muy frías rinden menos: si la casa está por debajo de unos 15 ºC, comprueba en la ficha que tenga descongelación automática.",
+  "faq": [
+    {
+      "q": "¿Qué humedad es la adecuada en casa?",
+      "a_md": "Como referencia general, entre el 40 y el 60 % de humedad relativa. Por encima de ese rango es más fácil que aparezcan condensación y moho; por debajo, el ambiente se nota seco. Un higrómetro barato te dice en qué punto está tu casa."
+    },
+    {
+      "q": "¿Un deshumidificador elimina el moho que ya tengo?",
+      "a_md": "No: ayuda a que no vuelva a salir al bajar la humedad, pero el moho que ya hay hay que limpiarlo. Si aparece siempre en el mismo sitio, puede haber una filtración o un puente térmico que conviene revisar."
+    },
+    {
+      "q": "¿Sirve para secar la ropa dentro de casa?",
+      "a_md": "Sí, si es de compresor y lo pones en la misma habitación que el tendedero con la puerta cerrada. Los modelos pequeños sacan demasiada poca agua para que se note."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B08291ZSXV",
+      "name": "Cecotec BigDry 2000 Light",
+      "award": "Para armarios y baños pequeños",
+      "summary_md": "Un deshumidificador pequeño de 23 W que saca hasta 300 ml al día y guarda el agua en un depósito extraíble de 600 ml. Se apaga solo cuando el depósito se llena, hace poco ruido y tiene asa para moverlo de una habitación a otra. Lo que pega: su capacidad es para un armario, un baño o una habitación pequeña; en un salón no se va a notar.",
+      "pros": [
+        "Solo 23 W de consumo",
+        "Silencioso",
+        "Ligero y con asa"
+      ],
+      "cons": [
+        "Saca poca agua al día",
+        "Depósito pequeño, hay que vaciarlo a menudo"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "300 ml/día" },
+        { "label": "Depósito", "value": "0,6 L" },
+        { "label": "Consumo", "value": "23 W" },
+        { "label": "Tipo", "value": "Peltier" },
+        { "label": "Medidas", "value": "13,5 x 10,5 x 22 cm" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0FJS7WWR7",
+      "name": "AROEVE 990 ml",
+      "award": "Pequeño con más depósito",
+      "summary_md": "Un paso por encima del anterior: también consume 23 W, pero el fabricante indica hasta 450 ml al día y un depósito de 990 ml, así que se vacía menos. Funciona a 28 dB, se para al llenarse y tiene descongelación automática para estancias frías, además de una luz de siete colores. Indicado para espacios de 5 a 15 m². Lo que pega: sigue siendo un modelo para habitaciones, no para un piso.",
+      "pros": [
+        "Depósito de casi un litro",
+        "28 dB, apto para el dormitorio",
+        "Descongelación automática"
+      ],
+      "cons": [
+        "Para estancias de hasta 15 m²",
+        "Sin desagüe continuo"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "Hasta 450 ml/día" },
+        { "label": "Depósito", "value": "990 ml" },
+        { "label": "Consumo", "value": "23 W" },
+        { "label": "Ruido", "value": "28 dB" },
+        { "label": "Estancia", "value": "5 a 15 m²" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B073XPF4JD",
+      "name": "Pro Breeze 12 L",
+      "award": "Mejor en general",
+      "summary_md": "El salto a un deshumidificador de compresor: hasta 12 litros al día para habitaciones de unos 20 m², con depósito de 1,8 L y manguera incluida para desagüe continuo. La pantalla muestra la humedad actual, deja fijarla entre el 30 y el 80 % y tiene tres modos y temporizador de 24 horas. Lleva cuatro ruedas. Es el más valorado de la guía. Lo que pega: el depósito es pequeño para su capacidad, así que sin manguera toca vaciarlo a menudo.",
+      "pros": [
+        "12 L/día con desagüe continuo",
+        "Humedad ajustable del 30 al 80 %",
+        "Ruedas para moverlo"
+      ],
+      "cons": [
+        "Depósito de solo 1,8 L",
+        "Más ruidoso que los pequeños"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "12 L/día" },
+        { "label": "Depósito", "value": "1,8 L" },
+        { "label": "Consumo", "value": "220 W" },
+        { "label": "Estancia", "value": "Hasta 20 m²" },
+        { "label": "Desagüe continuo", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B095HJY2JJ",
+      "name": "Cecotec Big Dry 4000 Expert Connected",
+      "award": "Con wifi",
+      "summary_md": "Un compresor de 10 litros al día con depósito de 2,5 L, que se controla desde el móvil por wifi. Permite elegir la humedad entre el 40 y el 80 %, tiene dos velocidades y una pantalla con la temperatura y la humedad del momento. Cecotec lo indica para estancias de hasta 40 m² y usa gas R290. Lo que pega: saca algo menos al día que el Pro Breeze y pesa más de 6,5 kg.",
+      "pros": [
+        "Control por wifi desde el móvil",
+        "Depósito de 2,5 L",
+        "Muestra temperatura y humedad"
+      ],
+      "cons": [
+        "10 L/día, algo menos que el Pro Breeze",
+        "Pesa 6,65 kg"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "10 L/día" },
+        { "label": "Depósito", "value": "2,5 L" },
+        { "label": "Consumo", "value": "205 W" },
+        { "label": "Estancia", "value": "Hasta 40 m²" },
+        { "label": "Control", "value": "Wifi y panel táctil" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CMTKCZZ2",
+      "name": "Comfee Easy Dry 20",
+      "award": "Para pisos grandes",
+      "summary_md": "El más capaz de la guía: hasta 20 litros al día, depósito de 3 L y manguera de desagüe incluida, para espacios de hasta 52 m². Tiene modos normal, inteligente, secado y continuo, ionizador, app y se para al llegar a la humedad elegida. Usa gas R290. Lo que pega: consume 440 W, el doble que los otros de compresor, y es el más voluminoso.",
+      "pros": [
+        "20 L/día, el que más saca",
+        "Modo de secado de ropa",
+        "App y desagüe continuo"
+      ],
+      "cons": [
+        "440 W de consumo",
+        "Grande para un piso pequeño"
+      ],
+      "specs": [
+        { "label": "Capacidad", "value": "20 L/día" },
+        { "label": "Depósito", "value": "3 L" },
+        { "label": "Consumo", "value": "440 W" },
+        { "label": "Estancia", "value": "Hasta 52 m²" },
+        { "label": "Desagüe continuo", "value": "Sí" }
+      ]
+    }
+  ]
+}

@@ -2,10 +2,12 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { cache } from 'react'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
+import { RelatedGuides } from '../../../components/RelatedGuides'
 import { StoreClient } from '../../../components/StoreClient'
 import { MAX_STORE_COUPONS, fetchCoupons } from '../../../lib/coupons'
 import { fetchDeals, fetchHashtags } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
+import { fetchGuideSlugsByStore, fetchGuides } from '../../../lib/guides-data'
 import { ANNOUNCE_WINDOW_DAYS, nextEvent } from '../../../lib/events'
 import { defaultH1, fetchPageCopy } from '../../../lib/page-copy'
 import { MIN_INDEXABLE_DEALS, breadcrumbJsonLd, jsonLdScript, listingMetadata } from '../../../lib/seo'
@@ -31,14 +33,18 @@ const loadStore = cache(async (slug: string) => {
   const store = storeFromSlug(slug)
   if (!store) return null
   const client = getSupabase()
-  const [page, stores, coupons, tags, copyRead, events] = await Promise.all([
+  const [page, stores, coupons, tags, copyRead, events, guides, guideSlugs] = await Promise.all([
     fetchDeals(client, { page: 0, store }),
     optional('tienda', () => fetchStores(client)),
     optional('tienda', () => fetchCoupons(client, MAX_STORE_COUPONS, store)),
     optional('tienda', () => fetchHashtags(client, 12)),
     optional('tienda', () => fetchPageCopy(client, 'store', store)),
     optional('tienda', () => fetchEvents(client)),
+    optional('tienda', () => fetchGuides(client)),
+    optional('tienda', () => fetchGuideSlugsByStore(client, store)),
   ])
+  // Newest guides with products of this store; nothing when either read failed.
+  const related = guides && guideSlugs ? guides.filter((g) => guideSlugs.has(g.slug)).slice(0, 3) : []
   // Live count from `web_stores`; without its row (read failed, or no deals nor coupons) use the deals loaded.
   const live = stores?.find((s) => s.store === store)?.deals
   const deals = live ?? page.deals.length
@@ -47,7 +53,7 @@ const loadStore = cache(async (slug: string) => {
   const values = { deals: shown !== null && shown > 0 ? shown : null }
   // A failed copy read (undefined) is not "no copy": the DB did not answer, so it never makes the page noindex.
   const copyFailed = copyRead === undefined
-  return { store, page, stores: stores ?? [], coupons, tags: tags ?? [], deals, values, copy: copyRead ?? null, copyFailed, events }
+  return { store, page, stores: stores ?? [], coupons, tags: tags ?? [], deals, values, copy: copyRead ?? null, copyFailed, events, related }
 })
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -93,7 +99,12 @@ export default async function StorePage({ params }: Props) {
             nextEvent={data.events ? nextEvent(new Date(), data.events, ANNOUNCE_WINDOW_DAYS) : null}
           />
         }
-        faq={<PageFaq faq={data.copy?.faq} />}
+        faq={
+          <>
+            <RelatedGuides guides={data.related} title={`Guías de compra con productos de ${name}`} />
+            <PageFaq faq={data.copy?.faq} />
+          </>
+        }
       />
     </>
   )
