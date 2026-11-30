@@ -6,6 +6,9 @@ import type { GuideItem } from '../../lib/types'
 import { Markdown } from '../Markdown'
 import { StoreRow } from './StoreRow'
 
+/** Spec chips on each card: the first ones (the main features); the full list is in the comparison table. */
+const MAX_SPEC_CHIPS = 3
+
 export function GuideItemCard({ item, index, now }: { item: GuideItem; index: number; now: Date }) {
   const best = bestOffer(item.stores, now)
   // Badge and lowest tag use the winning offer's listed price (never the coupon price) against its own history.
@@ -77,7 +80,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
           )}
           {item.specs.length > 0 && (
             <ul aria-label="Características" className="flex flex-wrap gap-2">
-              {item.specs.map((s) => (
+              {item.specs.slice(0, MAX_SPEC_CHIPS).map((s) => (
                 <li key={s.label} className="rounded-full border border-line bg-surface px-3 py-1 text-xs text-ink">{`${s.label}: ${s.value}`}</li>
               ))}
             </ul>

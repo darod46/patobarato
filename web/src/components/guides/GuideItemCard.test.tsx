@@ -90,3 +90,13 @@ describe('GuideItemCard cheapest store', () => {
     expect(screen.queryByText('Precio más bajo')).toBeNull()
   })
 })
+
+describe('GuideItemCard spec chips', () => {
+  it('shows only the first three specs (the comparison table has them all)', () => {
+    const specs = ['Tipo', 'Cancelación', 'Autonomía', 'Peso', 'Códec'].map((label) => ({ label, value: 'x' }))
+    render(<GuideItemCard item={item(1, { specs })} index={0} now={NOW} />)
+    expect(screen.getByText(/Autonomía/)).toBeInTheDocument()
+    expect(screen.queryByText(/Peso/)).toBeNull()
+    expect(screen.queryByText(/Códec/)).toBeNull()
+  })
+})
