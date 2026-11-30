@@ -19,7 +19,9 @@ export default function PrivacidadPage() {
         Navegar por patobarato.com no requiere registro ni facilitar datos personales. El sitio no tiene
         formularios ni cuentas de usuario. El proveedor de alojamiento (Vercel) registra de forma automática
         datos técnicos de las conexiones (dirección IP, navegador, páginas visitadas) con la única finalidad
-        de prestar el servicio, garantizar su seguridad y obtener estadísticas agregadas.
+        de prestar el servicio, garantizar su seguridad y obtener estadísticas agregadas. También mide, sin
+        cookies, la velocidad de carga de las páginas (Vercel Speed Insights), de forma agregada y sin datos
+        que te identifiquen.
         {FLAGS.telegram && ' Contamos los clics en los botones de Telegram (botón y página) sin guardar ningún dato que te identifique.'}
       </p>
       {FLAGS.telegram && (

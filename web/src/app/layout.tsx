@@ -1,3 +1,4 @@
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import { CookieBanner } from '../components/consent/CookieBanner'
@@ -25,6 +26,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <CookieBanner />
+        {/* Core Web Vitals of real visits (Vercel Speed Insights): no cookies and no personal data, so it needs
+            no consent. Search Console only shows them once Chrome has enough traffic (CrUX). */}
+        <SpeedInsights />
       </body>
     </html>
   )
