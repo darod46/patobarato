@@ -1,3 +1,5 @@
+import { dealCategory } from './category-art'
+import { storeInfo } from './stores'
 import type { Deal } from './types'
 
 export const SITE_URL = 'https://www.patobarato.com'
@@ -54,4 +56,15 @@ export function parseTagParam(raw: string): string | null {
   }
   const tag = decoded.normalize('NFC').toLowerCase()
   return TAG_RE.test(tag) ? tag : null
+}
+
+/**
+ * The level between «Inicio» and a deal in its breadcrumbs: its category page, or its store page when it has
+ * no category. Promo hashtags (#blackfriday…) and store hashtags (#aliexpress) never are a level.
+ */
+export function dealParentCrumb(deal: Pick<Deal, 'hashtags' | 'store'> & { category?: string | null }): { name: string; path: string } {
+  const category = dealCategory(deal)
+  if (category) return { name: category.name, path: tagPath(category.key) }
+  const store = storeInfo(deal.store)
+  return { name: store.name, path: `/tiendas/${store.slug}` }
 }

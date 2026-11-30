@@ -9,7 +9,7 @@ import { fetchDealByProduct, fetchRelatedDeals } from '../../../../lib/deals'
 import { fetchGuidesByProduct } from '../../../../lib/guides-data'
 import { breadcrumbJsonLd, jsonLdScript, productJsonLd, productMetadata, type BreadcrumbItem } from '../../../../lib/seo'
 import { getSupabase } from '../../../../lib/supabase'
-import { SITE_URL, parseProductSlug, productPath, tagPath } from '../../../../lib/urls'
+import { SITE_URL, dealParentCrumb, parseProductSlug, productPath } from '../../../../lib/urls'
 
 // Rendered on every request, without ISR: there are thousands of deal pages and crawlers visit each one
 // about once, so ISR wrote far more than it served (≈2.100 writes for 180 reads in 12 h) and used up
@@ -64,12 +64,8 @@ export default async function ProductPage({ params, searchParams }: Props) {
     .catch(() => [])
   const now = new Date().toISOString()
   const productLd = productJsonLd(deal, SITE_URL + canonical)
-  const tag = deal.hashtags[0]
-  const crumbs: BreadcrumbItem[] = [
-    { name: 'Inicio', path: '/' },
-    ...(tag ? [{ name: `#${tag}`, path: tagPath(tag) }] : []),
-    { name: deal.title, path: canonical },
-  ]
+  // Inicio › category (or store) › product: the same levels as the visible breadcrumbs.
+  const crumbs: BreadcrumbItem[] = [{ name: 'Inicio', path: '/' }, dealParentCrumb(deal), { name: deal.title, path: canonical }]
 
   return (
     // Bottom padding on mobile keeps the footer clear of the fixed buy bar (active deals only).

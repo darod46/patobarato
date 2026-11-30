@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { categoryArt, categoryKey, displayImage } from './category-art'
+import { categoryArt, categoryKey, dealCategory, displayImage } from './category-art'
 import { madridDayBounds } from './events'
 import { pricesVisible } from './flags'
 import { escapeIlike } from './format'
@@ -203,7 +203,7 @@ export async function fetchDealByProduct(
   return fetchTrackedProduct(client, store, id)
 }
 
-async function fetchOthers(client: SupabaseClient, deal: Deal, limit: number, tag?: string) {
+async function fetchOthers(client: SupabaseClient, deal: Deal, limit: number, category?: string) {
   let query = client
     .from('web_deals')
     .select('*')
@@ -211,20 +211,22 @@ async function fetchOthers(client: SupabaseClient, deal: Deal, limit: number, ta
     .order('published_at', { ascending: false })
     .order('publication_id', { ascending: false })
     .limit(limit)
-  if (tag) query = query.contains('hashtags', [tag])
+  // Same category: assigned to the product, or tagged with the category hashtag.
+  if (category) query = query.or(`category.eq.${category},hashtags.cs.{${category}}`)
   const { data, error } = await query
   if (error) throw new Error(error.message)
   return ((data ?? []) as DealRow[]).map(toDeal)
 }
 
+/** Deals of the same category (see `dealCategory`), else the latest deals. */
 export async function fetchRelatedDeals(
   client: SupabaseClient,
   deal: Deal,
   limit = 10,
 ): Promise<Deal[]> {
-  const tag = deal.hashtags[0]
-  if (tag) {
-    const related = await fetchOthers(client, deal, limit, tag)
+  const category = dealCategory(deal)?.key
+  if (category) {
+    const related = await fetchOthers(client, deal, limit, category)
     if (related.length) return related
   }
   return fetchOthers(client, deal, limit)

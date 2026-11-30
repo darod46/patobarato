@@ -261,13 +261,23 @@ describe('fetchRelatedDeals', () => {
       affiliateUrl: '', title: 't', imageUrl: null, asin: 'B000000000', country: 'ES', store: 'amazon', productId: 5, discountPct: null, previousMinPrice: null, isLowest: false, priceBeforeCoupon: false, status: 'active' as const, endedAt: null,
     }
   }
-  it('filters by first hashtag and excludes itself', async () => {
+  it('filters by the deal category (assigned or hashtag) and excludes itself', async () => {
     const { client, calls } = fakeClient({ data: [row(1), row(2)], error: null })
-    const out = await fetchRelatedDeals(client, deal, 10)
+    const out = await fetchRelatedDeals(client, { ...deal, hashtags: ['blackfriday', 'hogar'] }, 10)
     expect(out).toHaveLength(2)
-    expect(calls).toContainEqual(['contains', ['hashtags', ['lego']]])
+    expect(calls).toContainEqual(['or', ['category.eq.hogar,hashtags.cs.{hogar}']])
     expect(calls).toContainEqual(['neq', ['publication_id', 5]])
     expect(calls).toContainEqual(['limit', [10]])
+  })
+  it('uses the assigned category over the hashtags', async () => {
+    const { client, calls } = fakeClient({ data: [row(1)], error: null })
+    await fetchRelatedDeals(client, { ...deal, hashtags: ['aliexpress'], category: 'tecnologia' })
+    expect(calls).toContainEqual(['or', ['category.eq.tecnologia,hashtags.cs.{tecnologia}']])
+  })
+  it('without a category (store or promo hashtags only) lists the latest deals', async () => {
+    const { client, calls } = fakeClient({ data: [row(1)], error: null })
+    await fetchRelatedDeals(client, { ...deal, hashtags: ['aliexpress', 'blackfriday'] })
+    expect(calls.find((c) => c[0] === 'or')).toBeUndefined()
   })
   it('falls back to latest deals without hashtags', async () => {
     const { client, calls } = fakeClient({ data: [row(1)], error: null })
@@ -275,14 +285,14 @@ describe('fetchRelatedDeals', () => {
     expect(calls.find((c) => c[0] === 'contains')).toBeUndefined()
     expect(calls).toContainEqual(['neq', ['publication_id', 5]])
   })
-  it('falls back to latest when the tag has no other deals', async () => {
+  it('falls back to latest when the category has no other deals', async () => {
     let n = 0
     const results = [[], [row(9)]]
     const { client } = fakeClient({ data: [], error: null })
     const builder = (client.from as unknown as () => Record<string, unknown>)()
     builder.then = (resolve: (r: Result) => unknown) =>
       Promise.resolve({ data: results[n++], error: null }).then(resolve)
-    const out = await fetchRelatedDeals(client, deal)
+    const out = await fetchRelatedDeals(client, { ...deal, hashtags: ['hogar'] })
     expect(out.map((d) => d.publicationId)).toEqual([9])
   })
 })

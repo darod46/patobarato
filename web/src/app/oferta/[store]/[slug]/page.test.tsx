@@ -164,4 +164,12 @@ describe('?preview (links from Telegram)', () => {
     }).catch((e: unknown) => e)
     expect(String((error as { digest?: string }).digest)).toContain(`${productPath(deal)}?preview`)
   })
+
+  it('marks up the breadcrumbs as Inicio › category › product', async () => {
+    const slug = productPath(deal).split('/').pop()!
+    const { container } = render(await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }) }))
+    const lds = [...container.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.innerHTML))
+    const crumbs = lds.find((l) => l['@type'] === 'BreadcrumbList')
+    expect(crumbs.itemListElement.map((i: { name: string }) => i.name)).toEqual(['Inicio', 'Hogar', deal.title])
+  })
 })

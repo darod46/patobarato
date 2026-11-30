@@ -59,3 +59,24 @@ export function displayImage(url: string | null, key: ArtKey): string | null {
   if (url === null || url === '') return null
   return isAmazonImage(url) ? categoryArt(key) : url
 }
+
+/** Display names of the categories (the eight hashtag keys of the category pages). */
+export const CATEGORY_NAMES: Record<Exclude<ArtKey, 'general'>, string> = {
+  tecnologia: 'Tecnología',
+  hogar: 'Hogar',
+  belleza: 'Belleza',
+  juguetes: 'Juguetes',
+  alimentacion: 'Alimentación',
+  deporte: 'Deporte',
+  moda: 'Moda',
+  bricolaje: 'Bricolaje',
+}
+
+/**
+ * A deal's category for breadcrumbs and related deals: its assigned category (DeepSeek or the admin), else its
+ * first category hashtag; null when it has none (promo or store hashtags such as #aliexpress never count).
+ */
+export function dealCategory(deal: { hashtags: string[]; category?: string | null }): { key: string; name: string } | null {
+  const key = categoryKey(deal.hashtags, deal.category)
+  return key === 'general' ? null : { key, name: CATEGORY_NAMES[key] }
+}

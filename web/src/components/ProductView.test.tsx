@@ -92,12 +92,12 @@ describe('ProductView', () => {
     render(<ProductView deal={deal} related={related} now={now} />)
     const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' })
     expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/')
-    expect(within(nav).getByRole('link', { name: '#hogar' })).toHaveAttribute('href', tagPath('hogar'))
+    expect(within(nav).getByRole('link', { name: 'Hogar' })).toHaveAttribute('href', tagPath('hogar'))
   })
 
   it('lists related deals under the first hashtag', () => {
     render(<ProductView deal={deal} related={related} now={now} />)
-    const heading = screen.getByRole('heading', { level: 2, name: 'Más chollos de #hogar' })
+    const heading = screen.getByRole('heading', { level: 2, name: 'Más chollos de hogar' })
     const section = heading.closest('section')!
     expect(within(section).getByRole('link', { name: /Sartén antiadherente/ })).toHaveAttribute(
       'href',
@@ -131,7 +131,7 @@ describe('ProductView', () => {
     render(<ProductView deal={deal} related={related} now={now} />)
     const cta = screen.getByRole('heading', { level: 2, name: '¿Se te ha escapado?' })
     const buy = screen.getByRole('link', { name: 'Ver en Amazon' })
-    const more = screen.getByRole('heading', { level: 2, name: 'Más chollos de #hogar' })
+    const more = screen.getByRole('heading', { level: 2, name: 'Más chollos de hogar' })
     expect(buy.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(cta.compareDocumentPosition(more) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
   })
@@ -214,7 +214,7 @@ describe('ProductView ended deal', () => {
   it('keeps the Telegram card and the related deals', () => {
     render(<ProductView deal={ended} related={related} now={now} />)
     expect(screen.getByRole('heading', { level: 2, name: '¿Se te ha escapado?' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { level: 2, name: 'Más chollos de #hogar' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Más chollos de hogar' })).toBeInTheDocument()
   })
 
   it('keeps the fixed bar and no warning for an active deal', () => {
@@ -234,5 +234,19 @@ describe('ProductView coupon button', () => {
   it('keeps the store label when the coupon is free text', () => {
     render(<ProductView deal={{ ...deal, store: 'aliexpress', coupon: 'pagando con PayPal', status: 'active', endedAt: null }} related={[]} now={now} />)
     expect(screen.queryByRole('link', { name: /Copiar código/ })).toBeNull()
+  })
+})
+
+describe('ProductView breadcrumbs', () => {
+  it('goes through the store page when the deal has no category (only promo or store hashtags)', () => {
+    render(<ProductView deal={{ ...deal, store: 'aliexpress', hashtags: ['aliexpress', 'blackfriday'], category: null }} related={[]} now={now} />)
+    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' })
+    expect(within(nav).getByRole('link', { name: 'AliExpress' })).toHaveAttribute('href', '/tiendas/aliexpress')
+    expect(within(nav).queryByRole('link', { name: '#aliexpress' })).toBeNull()
+  })
+  it('uses the assigned category over the hashtags', () => {
+    render(<ProductView deal={{ ...deal, hashtags: ['blackfriday'], category: 'tecnologia' }} related={[]} now={now} />)
+    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' })
+    expect(within(nav).getByRole('link', { name: 'Tecnología' })).toHaveAttribute('href', tagPath('tecnologia'))
   })
 })

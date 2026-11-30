@@ -1,10 +1,10 @@
 import { ChevronRight, Clock, Store, TrendingDown } from 'lucide-react'
-import { isCategoryArt } from '../lib/category-art'
+import { dealCategory, isCategoryArt } from '../lib/category-art'
 import { discountPercent, formatDayMonth, formatPrice, timeAgo } from '../lib/format'
 import { guidePath } from '../lib/guides'
 import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
-import { tagPath } from '../lib/urls'
+import { dealParentCrumb, tagPath } from '../lib/urls'
 import { BuyButton } from './BuyButton'
 import { CouponCode, couponCode } from './CouponCode'
 import { DealCard } from './DealCard'
@@ -38,9 +38,10 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
   const discount =
     !ended && deal.previousPrice !== null ? discountPercent(deal.price, deal.previousPrice) : null
   const saving = discount !== null ? deal.previousPrice! - deal.price : null
-  const tag = deal.hashtags[0]
-  // fetchRelatedDeals falls back to the latest deals when the tag has no others.
-  const relatedByTag = !!tag && related.every((d) => d.hashtags.includes(tag))
+  const parent = dealParentCrumb(deal)
+  const category = dealCategory(deal)
+  // fetchRelatedDeals falls back to the latest deals when the category has no others.
+  const relatedByCategory = !!category && related.every((d) => dealCategory(d)?.key === category.key)
 
   return (
     <>
@@ -51,14 +52,12 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
               Inicio
             </a>
           </li>
-          {tag && (
-            <li className="flex shrink-0 items-center gap-1.5">
-              <ChevronRight size={14} aria-hidden="true" />
-              <a href={tagPath(tag)} className={`hover:underline ${FOCUS}`}>
-                #{tag}
-              </a>
-            </li>
-          )}
+          <li className="flex shrink-0 items-center gap-1.5">
+            <ChevronRight size={14} aria-hidden="true" />
+            <a href={parent.path} className={`hover:underline ${FOCUS}`}>
+              {parent.name}
+            </a>
+          </li>
           <li className="flex min-w-0 items-center gap-1.5">
             <ChevronRight size={14} aria-hidden="true" />
             <span aria-current="page" className="truncate">
@@ -224,7 +223,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
       {related.length > 0 && (
         <section className="mt-12">
           <h2 className="mb-5 font-display text-2xl font-bold tracking-[-0.02em]">
-            {relatedByTag ? `Más chollos de #${tag}` : 'Más chollos de hoy'}
+            {relatedByCategory ? `Más chollos de ${category.name.toLowerCase()}` : 'Más chollos de hoy'}
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
             {related.map((d) => (
