@@ -1,3 +1,4 @@
+import { guideItemAnchor } from '../../lib/guides'
 import { Table2 } from 'lucide-react'
 import type { GuideItem } from '../../lib/types'
 import { SectionHeading } from './SectionHeading'
@@ -24,7 +25,7 @@ export function ComparisonTable({ items }: { items: GuideItem[] }) {
               </th>
               {items.map((it, i) => (
                 <th key={it.id} scope="col" className="px-3 py-3 align-bottom font-semibold">
-                  <a href={`#producto-${it.position}`} className="flex flex-col gap-0.5 hover:text-primary">
+                  <a href={`#${guideItemAnchor(it)}`} className="flex flex-col gap-0.5 hover:text-primary">
                     <span className="font-display text-xs font-bold text-primary">{`#${i + 1}`}</span>
                     {it.name}
                   </a>

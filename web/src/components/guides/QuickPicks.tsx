@@ -1,6 +1,6 @@
 import { Sparkles, Trophy } from 'lucide-react'
 import { formatPrice } from '../../lib/format'
-import { bestOffer } from '../../lib/guides'
+import { bestOffer, guideItemAnchor } from '../../lib/guides'
 import { storeInfo } from '../../lib/stores'
 import type { GuideItem } from '../../lib/types'
 import { SectionHeading } from './SectionHeading'
@@ -32,7 +32,7 @@ export function QuickPicks({ items, now }: { items: GuideItem[]; now: Date }) {
                 </span>
               )}
               <a
-                href={`#producto-${it.position}`}
+                href={`#${guideItemAnchor(it)}`}
                 className="inline-flex min-h-11 items-center font-semibold text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {it.name}

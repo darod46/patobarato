@@ -1,3 +1,4 @@
+import { guideItemAnchor } from '../../lib/guides'
 import { ChevronDown } from 'lucide-react'
 import type { GuideItem } from '../../lib/types'
 
@@ -10,7 +11,7 @@ type Props = { items: GuideItem[]; hasQuickPicks?: boolean; hasComparison?: bool
 export function GuideToc({ items, hasQuickPicks = items.length > 0, hasComparison = true, hasHowToChoose = true, hasFaq = true }: Props) {
   const links = [
     ...(hasQuickPicks ? [{ href: '#eleccion-rapida', label: 'Nuestra elección rápida' }] : []),
-    ...items.map((it, i) => ({ href: `#producto-${it.position}`, label: `${i + 1}. ${it.name}` })),
+    ...items.map((it, i) => ({ href: `#${guideItemAnchor(it)}`, label: `${i + 1}. ${it.name}` })),
     ...(hasComparison ? [{ href: '#comparativa', label: 'Comparativa' }] : []),
     ...(hasHowToChoose ? [{ href: '#como-elegir', label: 'Cómo elegir' }] : []),
     ...(hasFaq ? [{ href: '#faq', label: 'Preguntas frecuentes' }] : []),

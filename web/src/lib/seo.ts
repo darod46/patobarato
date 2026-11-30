@@ -3,7 +3,7 @@ import { discountPercent, formatPrice } from './format'
 import { isDealIndexable } from './deals'
 import { eventPath, eventYear } from './events'
 import { guideCover } from './guide-covers'
-import { guidePath } from './guides'
+import { guidePath, guideItemAnchor } from './guides'
 import { storeInfo } from './stores'
 import { renderCopy, pageTitle, type CopyValues } from './page-copy'
 import { stripMarkdown } from './text'
@@ -277,13 +277,17 @@ export function faqJsonLd(faq: { q: string; aMd: string }[]): Record<string, unk
 /** Article, ItemList (when there are products) and FAQPage (when there are questions) structured data for a guide page. */
 export function guideJsonLd(guide: Guide, url: string): Record<string, unknown>[] {
   const cover = guideCover(guide.slug, guide.title)
+  const org = { '@type': 'Organization', name: 'PatoBarato', url: SITE_URL }
   const data: Record<string, unknown>[] = [
     {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: guide.title,
-      ...(cover && { image: SITE_URL + cover.url }),
-      author: { '@type': 'Organization', name: 'PatoBarato' },
+      ...(guide.subtitle && { description: guide.subtitle }),
+      image: SITE_URL + (cover?.url ?? OG_IMAGE.url),
+      author: org,
+      publisher: { ...org, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.svg` } },
+      // updated_at changes only when the guide's content is edited (or re-imported), not with prices.
       datePublished: guide.publishedAt,
       dateModified: guide.updatedAt,
       mainEntityOfPage: url,
@@ -293,11 +297,14 @@ export function guideJsonLd(guide: Guide, url: string): Record<string, unknown>[
     data.push({
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      itemListElement: guide.items.map((it) => ({
+      name: guide.title,
+      itemListOrder: 'https://schema.org/ItemListOrderAscending',
+      numberOfItems: guide.items.length,
+      itemListElement: guide.items.map((it, i) => ({
         '@type': 'ListItem',
-        position: it.position,
+        position: i + 1,
         name: it.name,
-        url: `${url}#producto-${it.position}`,
+        url: `${url}#${guideItemAnchor(it)}`,
       })),
     })
   }

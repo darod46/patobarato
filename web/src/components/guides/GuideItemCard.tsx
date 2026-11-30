@@ -1,6 +1,6 @@
 import { Check, ThumbsDown, ThumbsUp, Trophy, X } from 'lucide-react'
 import { formatPrice } from '../../lib/format'
-import { bestOffer, discountPct, isLowest } from '../../lib/guides'
+import { bestOffer, discountPct, isLowest, guideItemAnchor } from '../../lib/guides'
 import { storeInfo } from '../../lib/stores'
 import type { GuideItem } from '../../lib/types'
 import { Markdown } from '../Markdown'
@@ -20,7 +20,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
   )
 
   return (
-    <section id={`producto-${item.position}`} aria-labelledby={`producto-${item.position}-titulo`} className={`scroll-mt-24 rounded-3xl border bg-white p-5 shadow-[0_2px_12px_rgba(20,22,26,0.05)] md:p-6 ${index === 1 ? 'border-accent ring-2 ring-accent/30' : 'border-line'}`}>
+    <section id={guideItemAnchor(item)} aria-labelledby={`${guideItemAnchor(item)}-titulo`} className={`scroll-mt-24 rounded-3xl border bg-white p-5 shadow-[0_2px_12px_rgba(20,22,26,0.05)] md:p-6 ${index === 1 ? 'border-accent ring-2 ring-accent/30' : 'border-line'}`}>
       <div className="grid gap-4 sm:grid-cols-[160px_1fr]">
         {item.imageUrl ? (
           <div className="relative mx-auto aspect-square w-full max-w-40 overflow-hidden rounded-xl border border-line bg-white">
@@ -59,7 +59,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
               {item.award}
             </span>
           )}
-          <h3 id={`producto-${item.position}-titulo`} className="font-display text-xl font-bold tracking-[-0.02em]">
+          <h3 id={`${guideItemAnchor(item)}-titulo`} className="font-display text-xl font-bold tracking-[-0.02em]">
             {/* The rank tile already shows the number; screen readers still get it. */}
             <span className={item.imageUrl ? undefined : 'sr-only'}>{`${index}.`}</span> {item.name}
           </h3>

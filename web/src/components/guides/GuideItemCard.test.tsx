@@ -12,7 +12,7 @@ describe('GuideItemCard', () => {
         now={NOW}
       />,
     )
-    expect(container.querySelector('section#producto-2')).not.toBeNull()
+    expect(container.querySelector('section#freidora-2')).not.toBeNull()
     expect(screen.getByRole('heading', { name: '2. Freidora 2' })).toBeInTheDocument()
     expect(screen.getByText('Más barata')).toBeInTheDocument()
     expect(screen.getByText('Mejor precio hoy')).toBeInTheDocument()

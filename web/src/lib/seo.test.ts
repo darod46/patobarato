@@ -220,10 +220,13 @@ describe('guideJsonLd', () => {
     const url = `${SITE_URL}/guias/freidoras`
     const [article, list, faq] = guideJsonLd(guide, url) as Record<string, any>[]
     expect(article['@type']).toBe('Article')
-    expect(article.author).toEqual({ '@type': 'Organization', name: 'PatoBarato' })
+    expect(article.author).toEqual({ '@type': 'Organization', name: 'PatoBarato', url: SITE_URL })
+    expect(article.publisher.logo.url).toBe(`${SITE_URL}/logo.svg`)
+    expect(article.image).toMatch(/^https:\/\/www\.patobarato\.com\//)
     expect(article.mainEntityOfPage).toBe(url)
     expect(list['@type']).toBe('ItemList')
-    expect(list.itemListElement[1]).toMatchObject({ '@type': 'ListItem', position: 2, name: 'Cosori', url: `${url}#producto-2` })
+    expect(list).toMatchObject({ numberOfItems: 2, itemListOrder: 'https://schema.org/ItemListOrderAscending' })
+    expect(list.itemListElement[1]).toMatchObject({ '@type': 'ListItem', position: 2, name: 'Cosori', url: `${url}#cosori` })
     expect(faq['@type']).toBe('FAQPage')
     expect(faq.mainEntity).toHaveLength(2)
     expect(faq.mainEntity[0].acceptedAnswer.text).toBe('Sí claro')

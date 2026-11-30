@@ -1,3 +1,4 @@
+import { slugify } from './urls'
 import { discountPercent, timeAgo } from './format'
 import type { GuideCoupon, GuideStoreOffer } from './types'
 
@@ -112,4 +113,12 @@ export function guideCategoryKey(category: string): string {
 /** Up to `max` guides of a category page's tag (matched by `guideCategoryKey`), in the given order (newest first). */
 export function guidesForCategory<T extends { category: string }>(guides: T[], tag: string, max = 3): T[] {
   return guides.filter((g) => guideCategoryKey(g.category) === tag).slice(0, max)
+}
+
+/**
+ * Anchor of a guide item (its section id): the slug of its name («Soundcore Life Q30» → `soundcore-life-q30`),
+ * so the ItemList URLs and any jump links are readable; `producto-N` if the name has no usable characters.
+ */
+export function guideItemAnchor(item: { name: string; position: number }): string {
+  return slugify(item.name) || `producto-${item.position}`
 }

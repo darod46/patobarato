@@ -6,7 +6,7 @@ import { GuideToc } from './GuideToc'
 describe('GuideToc', () => {
   it('links to every section and product in both layouts', () => {
     const { container } = render(<GuideToc items={[item(1), item(2)]} />)
-    const expected = ['#eleccion-rapida', '#producto-1', '#producto-2', '#comparativa', '#como-elegir', '#faq']
+    const expected = ['#eleccion-rapida', '#freidora-1', '#freidora-2', '#comparativa', '#como-elegir', '#faq']
     const desktop = container.querySelector('.hidden.lg\\:block') as HTMLElement
     const mobile = container.querySelector('details') as HTMLElement
     for (const root of [desktop, mobile]) {
@@ -34,6 +34,6 @@ describe('GuideToc', () => {
   it('omits anchors for missing sections', () => {
     const { container } = render(<GuideToc items={[item(1)]} hasComparison={false} hasHowToChoose={false} hasFaq={false} />)
     const hrefs = [...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))
-    expect(hrefs).toEqual(['#eleccion-rapida', '#producto-1', '#eleccion-rapida', '#producto-1'])
+    expect(hrefs).toEqual(['#eleccion-rapida', '#freidora-1', '#eleccion-rapida', '#freidora-1'])
   })
 })
