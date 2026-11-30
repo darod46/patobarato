@@ -36,7 +36,18 @@ function StoreName({ offer }: { offer: GuideStoreOffer }) {
  * One store of a guide item. `cheapest`: this store has the lowest price of the item and at least one other
  * store is priced too, so the row is highlighted with «Precio más bajo».
  */
-export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOffer; now: Date; cheapest?: boolean }) {
+export function StoreRow({
+  offer,
+  now,
+  cheapest = false,
+  subtag,
+}: {
+  offer: GuideStoreOffer
+  now: Date
+  cheapest?: boolean
+  /** Product slug for Amazon's tracking subtag. */
+  subtag?: string
+}) {
   if (!hasAffiliate(offer)) return null
   const store = storeInfo(offer.store)
   if (!isRecent(offer, now) || offer.price === null) {
@@ -47,6 +58,7 @@ export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOf
         <BuyButton
           url={buyUrl(offer)}
           store={offer.store}
+          subtag={subtag}
           label={offer.price === null ? `Ver precio en ${store.short}` : `Ver en ${store.short}`}
           className="sm:min-h-11 sm:px-5 sm:py-2.5"
         />
@@ -85,7 +97,8 @@ export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOf
           </div>
         )}
       </div>
-      <BuyButton url={buyUrl(offer)} store={offer.store} className="sm:min-h-11 sm:px-5 sm:py-2.5" />
+      <BuyButton url={buyUrl(offer)} store={offer.store}
+          subtag={subtag} className="sm:min-h-11 sm:px-5 sm:py-2.5" />
     </li>
   )
 }

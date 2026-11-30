@@ -91,7 +91,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
       {item.stores.length > 0 && (
         <ul aria-label="Dónde comprarlo" className="mt-4 flex flex-col gap-2">
           {item.stores.map((o) => (
-            <StoreRow key={`${o.store}-${o.externalId}`} offer={o} now={now} cheapest={comparable && o === winner} />
+            <StoreRow key={`${o.store}-${o.externalId}`} offer={o} now={now} cheapest={comparable && o === winner} subtag={guideItemAnchor(item)} />
           ))}
         </ul>
       )}

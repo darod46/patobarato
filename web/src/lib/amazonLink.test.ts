@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { androidIntentUrl, detectPlatform, linkTarget, openAmazon } from './amazonLink'
+import { SUBTAG_MAX, amazonSubtag, androidIntentUrl, detectPlatform, linkTarget, openAmazon, withAmazonSubtag } from './amazonLink'
 
 const URL_ES = 'https://www.amazon.es/dp/B0GS1K5XQ8?tag=patobarato-21'
 const ANDROID =
@@ -63,5 +63,29 @@ describe('openAmazon', () => {
       expect(preventDefault).not.toHaveBeenCalled()
       expect(assign).not.toHaveBeenCalled()
     }
+  })
+})
+
+describe('ascsubtag', () => {
+  it('builds pb-{slug}, cleaned and cut at a hyphen within the limit', () => {
+    expect(amazonSubtag('auriculares-soundcore-q30')).toBe('pb-auriculares-soundcore-q30')
+    expect(amazonSubtag('Echo Dot (5ª)')).toBe('pb-echo-dot-5')
+    expect(amazonSubtag('')).toBeNull()
+    expect(amazonSubtag(null)).toBeNull()
+    const long = amazonSubtag('palabra-'.repeat(12) + 'fin')!
+    expect(long.length).toBeLessThanOrEqual(SUBTAG_MAX)
+    expect(long.endsWith('palabra')).toBe(true)
+  })
+
+  it('adds or replaces ascsubtag only on amazon links', () => {
+    expect(withAmazonSubtag('https://www.amazon.es/dp/B0TEST0000?tag=patobarato-21', 'pb-x')).toBe(
+      'https://www.amazon.es/dp/B0TEST0000?tag=patobarato-21&ascsubtag=pb-x',
+    )
+    expect(withAmazonSubtag('https://www.amazon.es/dp/B0TEST0000?tag=patobarato-21&ascsubtag=old', 'pb-x')).toBe(
+      'https://www.amazon.es/dp/B0TEST0000?tag=patobarato-21&ascsubtag=pb-x',
+    )
+    expect(withAmazonSubtag('https://s.click.aliexpress.com/e/_abc', 'pb-x')).toBe('https://s.click.aliexpress.com/e/_abc')
+    expect(withAmazonSubtag('https://amzn.to/abc', 'pb-x')).toBe('https://amzn.to/abc')
+    expect(withAmazonSubtag('https://www.amazon.es/dp/B0TEST0000', null)).toBe('https://www.amazon.es/dp/B0TEST0000')
   })
 })

@@ -1,6 +1,7 @@
 import { isCategoryArt } from '../lib/category-art'
 import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
+import { slugify } from '../lib/urls'
 import { BuyButton } from './BuyButton'
 import { AFFILIATE_DISCLAIMER, GENERIC_DISCLAIMER } from './ProductView'
 
@@ -38,6 +39,7 @@ export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: strin
         <BuyButton
           url={deal.affiliateUrl}
           store={deal.store}
+          subtag={deal.slug || slugify(deal.title)}
           label={ended ? `Ver precio actual en ${store.short}` : `Ir a ${store.short}`}
           className="w-full"
         />

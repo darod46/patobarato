@@ -76,4 +76,12 @@ describe('BuyButton copyCode', () => {
     expect(writeText).toHaveBeenCalledWith('PATO5')
     vi.unstubAllGlobals()
   })
+
+  it('adds ascsubtag=pb-{slug} to Amazon links and leaves other stores alone', () => {
+    const { unmount } = render(<BuyButton url="https://www.amazon.es/dp/B0ABCDEF12?tag=x-21" store="amazon" subtag="echo-dot-5" />)
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://www.amazon.es/dp/B0ABCDEF12?tag=x-21&ascsubtag=pb-echo-dot-5')
+    unmount()
+    render(<BuyButton url="https://s.click.aliexpress.com/e/_x" store="aliexpress" subtag="echo-dot-5" />)
+    expect(screen.getByRole('link')).toHaveAttribute('href', 'https://s.click.aliexpress.com/e/_x')
+  })
 })

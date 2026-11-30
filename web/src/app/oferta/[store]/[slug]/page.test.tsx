@@ -143,7 +143,7 @@ describe('?preview (links from Telegram)', () => {
       await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }), searchParams: Promise.resolve({ preview: '' }) }),
     )
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(deal.title)
-    expect(screen.getByRole('link', { name: /Ir a Amazon/ })).toHaveAttribute('href', deal.affiliateUrl)
+    expect(screen.getByRole('link', { name: /Ir a Amazon/ })).toHaveAttribute('href', `${deal.affiliateUrl}&ascsubtag=pb-cecotec-accesorios-freidora-de-aire`)
     expect(screen.getByRole('link', { name: 'Ver la ficha completa' })).toHaveAttribute('href', productPath(deal))
     expect(container.querySelector('header')).toBeNull()
     expect(screen.queryByText(/Más chollos|Publicado/)).toBeNull()

@@ -15,6 +15,39 @@ export function amazonProductUrl(asin: string): string {
   return `https://www.amazon.es/dp/${asin.toUpperCase()}?tag=${AMAZON_TAG}`
 }
 
+/** Longest subtag we send; Amazon's reports show it in full up to this length. */
+export const SUBTAG_MAX = 50
+
+/**
+ * Tracking subtag for Amazon's reports: `pb-` plus the product's slug («pb-auriculares-soundcore-q30»),
+ * cut at a hyphen so it stays within SUBTAG_MAX. Null when the slug has no usable characters.
+ */
+export function amazonSubtag(slug: string | null | undefined): string | null {
+  const clean = (slug ?? '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')
+  if (!clean) return null
+  let tag = `pb-${clean}`
+  if (tag.length > SUBTAG_MAX) {
+    tag = tag.slice(0, SUBTAG_MAX)
+    const cut = tag.lastIndexOf('-')
+    tag = cut > 3 ? tag.slice(0, cut) : tag
+  }
+  return tag
+}
+
+/** Adds (or replaces) `ascsubtag` on an amazon.* link; any other URL, and a null subtag, is returned as is. */
+export function withAmazonSubtag(url: string, subtag: string | null | undefined): string {
+  if (!subtag) return url
+  let parsed: URL
+  try {
+    parsed = new URL(url)
+  } catch {
+    return url
+  }
+  if (!/(^|\.)amazon\.[a-z.]+$/i.test(parsed.hostname)) return url
+  parsed.searchParams.set('ascsubtag', subtag)
+  return parsed.toString()
+}
+
 const AMAZON_ANDROID_PACKAGE = 'com.amazon.mShop.android.shopping'
 
 export function detectPlatform(userAgent: string, maxTouchPoints: number): Platform {

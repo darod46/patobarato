@@ -2,7 +2,7 @@
 
 import { ShoppingCart } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { currentPlatform, linkTarget, openAmazon, type Platform } from '../lib/amazonLink'
+import { amazonSubtag, currentPlatform, linkTarget, openAmazon, withAmazonSubtag, type Platform } from '../lib/amazonLink'
 import { storeInfo } from '../lib/stores'
 
 type Variant = 'primary' | 'secondary'
@@ -17,6 +17,8 @@ type Props = {
   label?: string
   /** A coupon code copied to the clipboard on tap, before the store opens (paste it at checkout). */
   copyCode?: string | null
+  /** Product slug for Amazon's tracking subtag (`ascsubtag=pb-{slug}`); other stores ignore it. */
+  subtag?: string | null
 }
 
 /** Starts the copy inside the click, while the page still has the user gesture; never blocks the link. */
@@ -38,7 +40,7 @@ const STYLES: Record<Variant, string> = {
 }
 
 /** Buy button: Amazon keeps the per-platform behaviour; every other store is a plain new-tab link. */
-export function BuyButton({ url, store, className = '', variant = 'primary', label, copyCode }: Props) {
+export function BuyButton({ url, store, className = '', variant = 'primary', label, copyCode, subtag }: Props) {
   const style = `${STYLES[variant]} ${className}`
   const text = label ?? storeInfo(store).cta
   if (store !== 'amazon') {
@@ -49,7 +51,7 @@ export function BuyButton({ url, store, className = '', variant = 'primary', lab
       </a>
     )
   }
-  return <AmazonLink url={url} className={style} label={text} copyCode={copyCode} />
+  return <AmazonLink url={withAmazonSubtag(url, amazonSubtag(subtag))} className={style} label={text} copyCode={copyCode} />
 }
 
 /** Keeps the v1 per-platform behaviour (Android intent, iOS same tab, desktop new tab). */

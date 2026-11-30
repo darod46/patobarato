@@ -4,7 +4,7 @@ import { discountPercent, formatDayMonth, formatPrice, timeAgo } from '../lib/fo
 import { guidePath } from '../lib/guides'
 import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
-import { dealParentCrumb, tagPath } from '../lib/urls'
+import { dealParentCrumb, slugify, tagPath } from '../lib/urls'
 import { BuyButton } from './BuyButton'
 import { CouponCode, couponCode } from './CouponCode'
 import { DealCard } from './DealCard'
@@ -168,6 +168,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
               <BuyButton
                 url={deal.affiliateUrl}
                 store={deal.store}
+                subtag={deal.slug || slugify(deal.title)}
                 variant="secondary"
                 label={deal.store === 'amazon' ? 'Ver precio actual en Amazon' : 'Ver precio actual'}
                 className="w-full"
@@ -179,6 +180,7 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
               <BuyButton
                 url={deal.affiliateUrl}
                 store={deal.store}
+                subtag={deal.slug || slugify(deal.title)}
                 className="w-full"
                 {...(deal.priceHidden && { label: `Ver precio en ${store.short}` })}
                 {...(code && { label: `Copiar código e ir a ${store.short}`, copyCode: code })}

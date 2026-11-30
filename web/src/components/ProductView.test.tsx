@@ -48,7 +48,7 @@ describe('ProductView', () => {
     expect(container.textContent).toContain('Publicado hace 41 min · El precio puede cambiar')
 
     const button = screen.getByRole('link', { name: 'Ver en Amazon' })
-    expect(button).toHaveAttribute('href', deal.affiliateUrl)
+    expect(button).toHaveAttribute('href', `${deal.affiliateUrl}&ascsubtag=pb-cecotec-accesorios-freidora-de-aire`)
     expect(button.getAttribute('rel')?.split(' ')).toEqual(
       expect.arrayContaining(['sponsored', 'noopener', 'noreferrer']),
     )
@@ -201,7 +201,7 @@ describe('ProductView ended deal', () => {
     expect(container.querySelector('.fixed')).toBeNull()
     expect(screen.queryByRole('link', { name: 'Ver en Amazon' })).toBeNull()
     const link = screen.getByRole('link', { name: 'Ver precio actual en Amazon' })
-    expect(link).toHaveAttribute('href', deal.affiliateUrl)
+    expect(link).toHaveAttribute('href', `${deal.affiliateUrl}&ascsubtag=pb-cecotec-accesorios-freidora-de-aire`)
     expect(link.getAttribute('rel')?.split(' ')).toEqual(expect.arrayContaining(['sponsored', 'noopener']))
   })
 
