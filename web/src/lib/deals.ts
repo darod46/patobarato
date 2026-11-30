@@ -7,12 +7,28 @@ import type { Deal, HashtagCount } from './types'
 
 export const PAGE_SIZE = 24
 
-export const ENDED_INDEXABLE_DAYS = 30
+// Short: an ended deal is a page Google can no longer send anyone to buy from. A week covers the crawl lag.
+export const ENDED_INDEXABLE_DAYS = 7
 
-/** Active deals, and ended ones for `ENDED_INDEXABLE_DAYS` after they ended, may be indexed. */
-export function isDealIndexable(deal: Pick<Deal, 'status' | 'endedAt' | 'tracked'>, now: Date): boolean {
+/**
+ * Thin deal page: no price shown (Amazon in review mode, or none read) and no product description yet,
+ * so it holds little more than a title and an image.
+ */
+export function isThinDeal(deal: { priceHidden?: boolean; description?: string | null }): boolean {
+  return Boolean(deal.priceHidden) && !deal.description?.trim()
+}
+
+/**
+ * Active deals, and ended ones for `ENDED_INDEXABLE_DAYS` after they ended, may be indexed; thin pages
+ * (see `isThinDeal`) never are.
+ */
+export function isDealIndexable(
+  deal: Pick<Deal, 'status' | 'endedAt' | 'tracked'> & Partial<Pick<Deal, 'priceHidden' | 'description'>>,
+  now: Date,
+): boolean {
   // Pages of products only followed by price alerts are not deals: reachable, not indexed.
   if (deal.tracked) return false
+  if (isThinDeal(deal)) return false
   if (deal.status === 'active') return true
   if (!deal.endedAt) return false
   return now.getTime() - new Date(deal.endedAt).getTime() <= ENDED_INDEXABLE_DAYS * 86400000
@@ -237,13 +253,15 @@ export async function fetchAllDealRefs(
   const rows = await fetchAllPages<DealRow>((from, to) =>
     client
       .from('web_deal_pages')
-      .select('store, asin, title, slug, published_at, status, ended_at')
+      .select('store, asin, title, slug, published_at, status, ended_at, price, description')
       .or(`status.eq.active,ended_at.gt.${cutoff}`)
       .order('published_at', { ascending: false })
       .order('publication_id', { ascending: false })
       .range(from, to),
   )
-  return rows.map((r) => ({
+  // Same rule as the page's robots: thin pages are noindex, so they stay out of the sitemap too.
+  const listed = rows.filter((r) => !isThinDeal({ priceHidden: !pricesVisible(r.store) || r.price === null, description: r.description }))
+  return listed.map((r) => ({
     store: r.store,
     asin: r.asin,
     title: r.title,

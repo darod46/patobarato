@@ -5,6 +5,7 @@ import { daysUntil, eventPath, eventPhase } from './events'
 import type { Deal, GuideSummary, HashtagCount, PageCopy, SiteEvent } from './types'
 import { guidePath, isGuideIndexable } from './guides'
 import { storeFromSlug, storeInfo } from './stores'
+import { storeCouponsPath } from './store-coupons'
 import { productPath, tagPath } from './urls'
 
 export type DealRef = Pick<Deal, 'store' | 'asin' | 'title' | 'publishedAt'> & Partial<Pick<Deal, 'status' | 'endedAt' | 'slug'>>
@@ -107,6 +108,8 @@ export function pageEntries({
     ...LISTING_PATHS.map(staticEntry),
     ...tags.filter(categoryListed).map((t) => ({ url: siteUrl + tagPath(t.tag), ...updated('category', t.tag) })),
     ...storeIds.map((id) => ({ url: `${siteUrl}/tiendas/${storeInfo(id).slug}`, ...updated('store', id) })),
+    // A store's coupon page is indexable only while it has coupons (same rule as its robots).
+    ...stores.filter((s) => s.coupons > 0 && storeFromSlug(s.store) !== null).map((s) => ({ url: siteUrl + storeCouponsPath(s.store) })),
     ...guides.filter((g) => isGuideIndexable(g.items, g.pricesCheckedAt, now)).map((g) => ({ url: siteUrl + guidePath(g.slug), lastModified: new Date(g.updatedAt) })),
     ...STATIC_PATHS.map(staticEntry),
   ]

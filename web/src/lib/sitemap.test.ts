@@ -173,6 +173,19 @@ describe('pageEntries', () => {
     )
   })
 
+  it('lists the coupon page of each known store with coupons', () => {
+    const u = urls({
+      stores: [
+        { store: 'aliexpress', deals: 0, coupons: 51 },
+        { store: 'amazon', deals: 10, coupons: 0 },
+        { store: 'desconocida', deals: 0, coupons: 3 },
+      ],
+    })
+    expect(u).toContain('https://www.patobarato.com/cupones/aliexpress')
+    expect(u).not.toContain('https://www.patobarato.com/cupones/amazon')
+    expect(u.some((x) => x.includes('desconocida'))).toBe(false)
+  })
+
   it('uses the guide updatedAt and the copies updated_at as lastmod', () => {
     const entries = pageEntries({
       ...base,

@@ -6,6 +6,7 @@ import type { DealsFetcher, InitialDeals } from '../hooks/useDeals'
 import { useUrlFilters } from '../hooks/useUrlFilters'
 import { MAX_STORE_COUPONS } from '../lib/coupons'
 import * as api from '../lib/deals'
+import { storeCouponsPath } from '../lib/store-coupons'
 import { storeInfo } from '../lib/stores'
 import type { StoreStats } from '../lib/stores-data'
 import { countLabel } from '../lib/text'
@@ -65,7 +66,7 @@ export function StoreClient({ store, now, initialDeals, initialTags, stores, cou
         )}
         <p className="mt-1.5 mb-5 text-muted">{summary}</p>
         </div>
-        <CouponsBlock coupons={coupons ?? []} />
+        <CouponsBlock coupons={coupons ?? []} href={storeCouponsPath(store)} />
         <div className="mx-auto max-w-[1200px] px-4 pb-12 md:px-8 md:pb-16">
         <DealFeed
           q=""

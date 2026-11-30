@@ -6,8 +6,8 @@ import { CouponCard } from './CouponCard'
 
 const MAX = 4
 
-/** Home block with the first valid coupons; renders nothing when there are none. */
-export function CouponsBlock({ coupons }: { coupons: Coupon[] }) {
+/** Coupons block (home, store, event) with the first valid coupons and a link to `href`; with the first valid coupons; renders nothing when there are none. */
+export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]; href?: string }) {
   if (coupons.length === 0) return null
   const names = joinNames(storeNames(coupons.map((c) => c.store)))
   return (
@@ -19,7 +19,7 @@ export function CouponsBlock({ coupons }: { coupons: Coupon[] }) {
             <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-ink md:text-[32px]">Cupones de {names}</h2>
             <p className="mt-1.5 text-muted">Copia el código y aplícalo en el carrito. Indicamos condiciones y caducidad.</p>
           </div>
-          <a href="/cupones" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <a href={href} className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
             Todos los cupones
             <ArrowRight size={16} aria-hidden="true" />
           </a>
@@ -31,7 +31,7 @@ export function CouponsBlock({ coupons }: { coupons: Coupon[] }) {
         </div>
         {coupons.length > MAX && (
           <a
-            href="/cupones"
+            href={href}
             className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-xl border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             {`Ver todos los cupones (${coupons.length})`}

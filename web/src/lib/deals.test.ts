@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { FLAGS } from './flags'
+import { describe, expect, it, onTestFinished } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { fakeClient, type FakeResult as Result } from '../test-utils/fakeClient'
 import {
@@ -290,8 +291,8 @@ describe('fetchAllDealRefs', () => {
   it('paginates by 1000 until a short page', async () => {
     const ranges: unknown[] = []
     const pages = [
-      Array.from({ length: 1000 }, (_, i) => row(i)),
-      [row(1000)],
+      Array.from({ length: 1000 }, (_, i) => ({ ...row(i), description: 'Texto.' })),
+      [{ ...row(1000), description: 'Texto.' }],
     ]
     let n = 0
     const builder: Record<string, unknown> = {}
@@ -306,11 +307,28 @@ describe('fetchAllDealRefs', () => {
     expect(refs).toHaveLength(1001)
     expect(refs[0]).toEqual({ store: 'amazon', asin: 'B000000000', title: 'Item 0', slug: null, publishedAt: '2026-11-04T10:00:00Z', status: 'active', endedAt: null })
   })
+  it('leaves out thin pages: Amazon (prices hidden) without a description', async () => {
+    FLAGS.amazonPrices = false
+    onTestFinished(() => {
+      FLAGS.amazonPrices = true
+    })
+    const { client } = fakeClient({
+      data: [
+        { ...row(1), store: 'amazon', asin: 'B1', description: null },
+        { ...row(2), store: 'amazon', asin: 'B2', description: 'Un texto.' },
+        { ...row(3), store: 'aliexpress', asin: 'A3', description: null, price: '9.99' },
+        { ...row(4), store: 'aliexpress', asin: 'A4', description: null, price: null },
+      ],
+      error: null,
+    })
+    const refs = await fetchAllDealRefs(client, NOW)
+    expect(refs.map((r) => r.asin)).toEqual(['B2', 'A3'])
+  })
   it('reads web_deal_pages keeping active and recently ended deals', async () => {
-    const { client, calls } = fakeClient({ data: [{ ...row(1), status: 'ended', ended_at: '2026-11-20T00:00:00Z' }], error: null })
+    const { client, calls } = fakeClient({ data: [{ ...row(1), description: 'Texto.', status: 'ended', ended_at: '2026-11-20T00:00:00Z' }], error: null })
     const refs = await fetchAllDealRefs(client, NOW)
     expect(calls).toContainEqual(['from', ['web_deal_pages']])
-    expect(calls).toContainEqual(['or', [`status.eq.active,ended_at.gt.${new Date(NOW.getTime() - 30 * 86400000).toISOString()}`]])
+    expect(calls).toContainEqual(['or', [`status.eq.active,ended_at.gt.${new Date(NOW.getTime() - 7 * 86400000).toISOString()}`]])
     expect(refs[0]).toMatchObject({ status: 'ended', endedAt: '2026-11-20T00:00:00Z' })
   })
 })
@@ -350,12 +368,20 @@ describe('isDealIndexable', () => {
   it('is true for active deals', () => {
     expect(isDealIndexable({ status: 'active', endedAt: null }, NOW)).toBe(true)
   })
-  it('is true when ended 29 days ago and exactly 30 days ago', () => {
-    expect(isDealIndexable(ended(29 * DAY), NOW)).toBe(true)
-    expect(isDealIndexable(ended(30 * DAY), NOW)).toBe(true)
+  it('is true when ended 6 days ago and exactly 7 days ago', () => {
+    expect(isDealIndexable(ended(6 * DAY), NOW)).toBe(true)
+    expect(isDealIndexable(ended(7 * DAY), NOW)).toBe(true)
   })
-  it('is false when ended 30 days and one second ago', () => {
-    expect(isDealIndexable(ended(30 * DAY + 1000), NOW)).toBe(false)
+  it('is false when ended 7 days and one second ago', () => {
+    expect(isDealIndexable(ended(7 * DAY + 1000), NOW)).toBe(false)
+  })
+  it('is false for a thin page: price hidden and no description', () => {
+    expect(isDealIndexable({ status: 'active', endedAt: null, priceHidden: true, description: null }, NOW)).toBe(false)
+    expect(isDealIndexable({ status: 'active', endedAt: null, priceHidden: true, description: '  ' }, NOW)).toBe(false)
+  })
+  it('is true with the price hidden but a description, or with a price and no description', () => {
+    expect(isDealIndexable({ status: 'active', endedAt: null, priceHidden: true, description: 'Texto.' }, NOW)).toBe(true)
+    expect(isDealIndexable({ status: 'active', endedAt: null, priceHidden: false, description: null }, NOW)).toBe(true)
   })
   it('is false when ended without a date', () => {
     expect(isDealIndexable({ status: 'ended', endedAt: null }, NOW)).toBe(false)

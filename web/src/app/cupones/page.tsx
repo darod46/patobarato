@@ -1,4 +1,6 @@
+import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
+import Link from 'next/link'
 import { cache } from 'react'
 import { CouponCard } from '../../components/CouponCard'
 import { Footer } from '../../components/Footer'
@@ -9,6 +11,7 @@ import { optional } from '../../lib/optional'
 import { primary } from '../../lib/primary'
 import { defaultH1, fetchPageCopy } from '../../lib/page-copy'
 import { listingMetadata } from '../../lib/seo'
+import { storeCouponsPath } from '../../lib/store-coupons'
 import { storeInfo } from '../../lib/stores'
 import { getSupabase } from '../../lib/supabase'
 import type { Coupon } from '../../lib/types'
@@ -58,7 +61,16 @@ export default async function CouponsPage() {
         ) : (
           groupByStore(coupons).map(([store, list]) => (
             <section key={store} className="mt-10">
-              <h2 className="font-display text-2xl font-bold tracking-[-0.02em]">{storeInfo(store).name}</h2>
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <h2 className="font-display text-2xl font-bold tracking-[-0.02em]">{storeInfo(store).name}</h2>
+                <Link
+                  href={storeCouponsPath(store)}
+                  className="inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  {`Cupones de ${storeInfo(store).short}`}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
                 {list.map((coupon) => (
                   <CouponCard key={coupon.id} coupon={coupon} />
