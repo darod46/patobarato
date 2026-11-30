@@ -72,3 +72,21 @@ describe('GuideItemCard', () => {
     expect(screen.getByText('1.')).not.toHaveClass('sr-only')
   })
 })
+
+describe('GuideItemCard cheapest store', () => {
+  it('marks «Precio más bajo» on the cheaper store only when two stores have a price', () => {
+    const two = item(1, {
+      stores: [
+        offer({ store: 'amazon', externalId: 'B1', price: 39.99 }),
+        offer({ store: 'aliexpress', externalId: '100', price: 34.5 }),
+      ],
+    })
+    const { unmount } = render(<GuideItemCard item={two} index={0} now={NOW} />)
+    const badges = screen.getAllByText('Precio más bajo')
+    expect(badges).toHaveLength(1)
+    expect(badges[0].closest('li')).toHaveTextContent('AliExpress')
+    unmount()
+    render(<GuideItemCard item={item(1, { stores: [offer({ store: 'aliexpress', externalId: '100', price: 34.5 })] })} index={0} now={NOW} />)
+    expect(screen.queryByText('Precio más bajo')).toBeNull()
+  })
+})

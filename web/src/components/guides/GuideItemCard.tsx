@@ -1,6 +1,6 @@
 import { Check, ThumbsDown, ThumbsUp, Trophy, X } from 'lucide-react'
 import { formatPrice } from '../../lib/format'
-import { bestOffer, discountPct, isLowest, guideItemAnchor } from '../../lib/guides'
+import { bestOffer, discountPct, guideItemAnchor, hasAffiliate, isLowest, isRecent } from '../../lib/guides'
 import { storeInfo } from '../../lib/stores'
 import type { GuideItem } from '../../lib/types'
 import { Markdown } from '../Markdown'
@@ -10,6 +10,8 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
   const best = bestOffer(item.stores, now)
   // Badge and lowest tag use the winning offer's listed price (never the coupon price) against its own history.
   const winner = best?.offer
+  // «Precio más bajo» only means something when two or more stores show a current price.
+  const comparable = item.stores.filter((o) => hasAffiliate(o) && isRecent(o, now) && o.price !== null).length >= 2
   const discount = winner ? discountPct(winner.price, winner.previousPrice) : null
   const lowest = winner && winner.price !== null ? isLowest(winner.price, winner.previousMinPrice) : false
   const discountBadge = discount !== null && (
@@ -86,7 +88,7 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
       {item.stores.length > 0 && (
         <ul aria-label="Dónde comprarlo" className="mt-4 flex flex-col gap-2">
           {item.stores.map((o) => (
-            <StoreRow key={`${o.store}-${o.externalId}`} offer={o} now={now} />
+            <StoreRow key={`${o.store}-${o.externalId}`} offer={o} now={now} cheapest={comparable && o === winner} />
           ))}
         </ul>
       )}

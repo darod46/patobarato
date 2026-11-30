@@ -15,6 +15,7 @@ from patobarato.models import (
     DealToCheck,
     EventPromoRow,
     EventRef,
+    GuideItemToMatch,
     GuideProduct,
     GuideToAnnounce,
     LastPublication,
@@ -548,6 +549,72 @@ class SupabaseRepository:
 
         response = await asyncio.to_thread(run)
         return len(response.data)
+
+    _MATCH_COLUMNS = {"aliexpress": "aliexpress_checked_at"}
+
+    async def list_guide_items_to_match(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideItemToMatch]:
+        column = self._MATCH_COLUMNS[store]
+
+        def run():
+            return (
+                self._client.table("guide_items")
+                .select(f"id, name, {column}, guides!inner(status), guide_item_stores(store)")
+                .eq("guides.status", "published")
+                .or_(f"{column}.is.null,{column}.lt.{checked_before.isoformat()}")
+                .order("id")
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        out: list[GuideItemToMatch] = []
+        for row in response.data:
+            stores = {s["store"] for s in row.get("guide_item_stores") or []}
+            if "amazon" in stores and store not in stores:
+                out.append(GuideItemToMatch(item_id=int(row["id"]), name=row["name"]))
+            if len(out) >= limit:
+                break
+        return out
+
+    async def add_guide_item_store(
+        self, item_id: int, store: str, external_id: str, url: str, note: str | None
+    ) -> None:
+        def run():
+            existing = (
+                self._client.table("guide_item_stores")
+                .select("position")
+                .eq("guide_item_id", item_id)
+                .order("position", desc=True)
+                .limit(1)
+                .execute()
+            )
+            position = (existing.data[0]["position"] + 1) if existing.data else 0
+            return (
+                self._client.table("guide_item_stores")
+                .upsert(
+                    {
+                        "guide_item_id": item_id,
+                        "store": store,
+                        "external_id": external_id,
+                        "url": url,
+                        "note": note,
+                        "position": position,
+                    },
+                    on_conflict="guide_item_id,store",
+                )
+                .execute()
+            )
+
+        await asyncio.to_thread(run)
+
+    async def mark_guide_item_match_checked(self, item_id: int, store: str, at: datetime) -> None:
+        column = self._MATCH_COLUMNS[store]
+
+        def run():
+            return self._client.table("guide_items").update({column: at.isoformat()}).eq("id", item_id).execute()
+
+        await asyncio.to_thread(run)
 
     async def list_guide_products(self) -> list[GuideProduct]:
         def run():

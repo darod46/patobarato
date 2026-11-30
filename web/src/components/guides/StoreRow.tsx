@@ -32,7 +32,11 @@ function StoreName({ offer }: { offer: GuideStoreOffer }) {
   )
 }
 
-export function StoreRow({ offer, now }: { offer: GuideStoreOffer; now: Date }) {
+/**
+ * One store of a guide item. `cheapest`: this store has the lowest price of the item and at least one other
+ * store is priced too, so the row is highlighted with «Precio más bajo».
+ */
+export function StoreRow({ offer, now, cheapest = false }: { offer: GuideStoreOffer; now: Date; cheapest?: boolean }) {
   if (!hasAffiliate(offer)) return null
   const store = storeInfo(offer.store)
   if (!isRecent(offer, now) || offer.price === null) {
@@ -55,9 +59,16 @@ export function StoreRow({ offer, now }: { offer: GuideStoreOffer; now: Date }) 
   // A coupon with a structured value that does not apply is hidden; one without a value still shows its code.
   const showCoupon = offer.coupon !== null && (value === '' || final !== null)
   return (
-    <li className="flex flex-col gap-3 rounded-xl border border-line bg-white p-3 sm:flex-row sm:items-center sm:justify-between">
+    <li
+      className={`flex flex-col gap-3 rounded-xl border bg-white p-3 sm:flex-row sm:items-center sm:justify-between ${cheapest ? 'border-success ring-1 ring-success/30' : 'border-line'}`}
+    >
       <div className="flex flex-col gap-1.5">
-        <StoreName offer={offer} />
+        <div className="flex flex-wrap items-center gap-2">
+          <StoreName offer={offer} />
+          {cheapest && (
+            <span className="rounded-lg bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">Precio más bajo</span>
+          )}
+        </div>
         <div className="flex flex-wrap items-baseline gap-2">
           <span className="price font-display text-xl font-bold">{formatPrice(offer.price)}</span>
           {offer.previousPrice !== null && offer.previousPrice > offer.price && (

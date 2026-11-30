@@ -172,6 +172,14 @@ class GuideProduct:
 
 
 @dataclass(frozen=True)
+class GuideItemToMatch:
+    """A guide item that still has no product of the store being matched (e.g. AliExpress)."""
+
+    item_id: int
+    name: str
+
+
+@dataclass(frozen=True)
 class GuideToAnnounce:
     """A published guide not yet announced in the Telegram channel."""
 

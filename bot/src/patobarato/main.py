@@ -39,6 +39,7 @@ from patobarato.sources.deal_check import DealChecker
 from patobarato.sources.ended_posts import EndedPostsSource
 from patobarato.sources.event_promos import EventPromosSource
 from patobarato.sources.guide_announce import GuideAnnouncer
+from patobarato.sources.guide_aliexpress import GuideAliExpressMatcher
 from patobarato.sources.guide_prices import GuidePriceRefresher
 from patobarato.sources.product_enrich import ProductEnricher
 from patobarato.sources.telegram_listener import TelegramListener, make_photo_provider
@@ -143,6 +144,11 @@ def build_runners(
     if isinstance(ali_store, AliExpressStore):
         runners.append(AliExpressSource(ali_store.client, repo, settings, clock))
         runners.append(EventPromosSource(ali_store.client, repo, clock))
+        runners.append(
+            GuideAliExpressMatcher(
+                ali_store.client, repo, lambda pid: ali_store.canonical_url(pid, "ES"), clock
+            )
+        )
     # Merchant ids may come from settings or from each source row's config.merchants;
     # the source itself warns and does nothing when it ends up with none.
     if settings.awin_publisher_id and settings.awin_api_token:

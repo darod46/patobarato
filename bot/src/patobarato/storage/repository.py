@@ -13,6 +13,7 @@ from patobarato.models import (
     DealToCheck,
     EventPromoRow,
     EventRef,
+    GuideItemToMatch,
     GuideProduct,
     GuideToAnnounce,
     LastPublication,
@@ -210,6 +211,23 @@ class Repository(Protocol):
         """
         ...
 
+    async def list_guide_items_to_match(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideItemToMatch]:
+        """Items of published guides (any date) with an Amazon product but none of ``store``,
+        never searched for it or last searched before ``checked_before``; at most ``limit``."""
+        ...
+
+    async def add_guide_item_store(
+        self, item_id: int, store: str, external_id: str, url: str, note: str | None
+    ) -> None:
+        """Adds ``store`` as one more store of the guide item, after the existing ones."""
+        ...
+
+    async def mark_guide_item_match_checked(self, item_id: int, store: str, at: datetime) -> None:
+        """Records when the item was last searched in ``store`` (only AliExpress is tracked)."""
+        ...
+
     async def list_guide_products(self) -> list[GuideProduct]:
         """Products of guides that are published OR scheduled within the next 7 days.
 
@@ -358,6 +376,8 @@ class InMemoryRepository(Repository):
         self.source_runs: dict[int, tuple[datetime, str | None]] = {}
         self.coupons: dict[int, dict] = {}
         self._guide_products: list[tuple[GuideProduct, bool, datetime | None]] = []
+        # item_id -> {"name", "published", "stores": [(store, external_id, url, note)], "ali_checked_at"}
+        self.guide_items: dict[int, dict] = {}
         self._guides: list[dict] = []
         self.prices: dict[int, dict] = {}
         self.catalog: dict[tuple[str, str], CatalogRow] = {}
@@ -857,6 +877,33 @@ class InMemoryRepository(Repository):
         published_at: datetime | None = None,
     ) -> None:
         self._guide_products.append((product, published, published_at))
+
+    def add_guide_item(self, item_id: int, name: str, stores: list[str], published: bool = True) -> None:
+        self.guide_items[item_id] = {
+            "name": name,
+            "published": published,
+            "stores": [(st, f"x{item_id}", "u", None) for st in stores],
+            "ali_checked_at": None,
+        }
+
+    async def list_guide_items_to_match(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideItemToMatch]:
+        out = []
+        for item_id, it in sorted(self.guide_items.items()):
+            stores = {st for st, *_ in it["stores"]}
+            checked = it["ali_checked_at"]
+            if it["published"] and "amazon" in stores and store not in stores and (checked is None or checked < checked_before):
+                out.append(GuideItemToMatch(item_id, it["name"]))
+        return out[:limit]
+
+    async def add_guide_item_store(
+        self, item_id: int, store: str, external_id: str, url: str, note: str | None
+    ) -> None:
+        self.guide_items[item_id]["stores"].append((store, external_id, url, note))
+
+    async def mark_guide_item_match_checked(self, item_id: int, store: str, at: datetime) -> None:
+        self.guide_items[item_id]["ali_checked_at"] = at
 
     async def list_guide_products(self) -> list[GuideProduct]:
         from patobarato.core import pipeline  # lazy: pipeline imports this module

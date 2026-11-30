@@ -133,6 +133,8 @@ function groupItems(rows: GuideItemRow[]): GuideItem[] {
       }
       items.set(id, item)
     }
+    // Amazon's photo is never shown (licence): the first other store with one (AliExpress) gives the image.
+    if (item.imageUrl === null && row.image_url && !isAmazonImage(row.image_url)) item.imageUrl = row.image_url
     item.stores.push(toOffer(row))
   }
   return [...items.values()]

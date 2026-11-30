@@ -135,6 +135,17 @@ describe('fetchGuides', () => {
 })
 
 describe('fetchGuide', () => {
+  it('takes the item photo from AliExpress when the only other one is Amazon-hosted', async () => {
+    const rows = [
+      { ...base, item_id: 7, position: 1, name: 'A', award: null, store: 'amazon', url: 'u', store_position: 0, image_url: 'https://m.media-amazon.com/images/I/x.jpg' },
+      { ...base, item_id: 7, position: 1, name: 'A', award: null, store: 'aliexpress', url: 'v', store_position: 1, image_url: 'https://ae-pic-a1.aliexpress-media.com/kf/y.jpg' },
+    ]
+    const m = multiClient({ web_guides: { data: [summaryRow], error: null }, web_guide_items: { data: rows, error: null } })
+    const guide = await fetchGuide(m.client, 'mejores-aspiradoras')
+    expect(guide!.items[0].imageUrl).toBe('https://ae-pic-a1.aliexpress-media.com/kf/y.jpg')
+    expect(guide!.items[0].stores.map((st) => st.store)).toEqual(['amazon', 'aliexpress'])
+  })
+
   it('review mode: Amazon offers come without any price, other stores keep theirs', async () => {
     FLAGS.amazonPrices = false
     const m = multiClient({

@@ -54,6 +54,8 @@ class AliProduct:
     url: str
     promotion_link: str | None
     promo_code: AliPromoCode | None = None
+    # The seller's store name («Anker Official Store»); empty when the API does not send it.
+    shop_name: str = ""
 
 
 @dataclass
@@ -132,6 +134,7 @@ def _product(raw: dict[str, Any]) -> AliProduct:
         url=raw.get("product_detail_url", ""),
         promotion_link=raw.get("promotion_link") or None,
         promo_code=_promo_code(raw.get("promo_code_info")),
+        shop_name=str(raw.get("shop_name") or "").strip(),
     )
 
 
