@@ -7,6 +7,7 @@ import { guidePath, isGuideIndexable } from './guides'
 import { storeFromSlug, storeInfo } from './stores'
 import { storeCouponsPath } from './store-coupons'
 import { productPath, tagPath } from './urls'
+import { pricesVisible } from './flags'
 
 export type DealRef = Pick<Deal, 'store' | 'asin' | 'title' | 'publishedAt'> & Partial<Pick<Deal, 'status' | 'endedAt' | 'slug'>>
 
@@ -57,6 +58,21 @@ export function buildSitemapXml(entries: MetadataRoute.Sitemap): string {
     return item + '</url>'
   })
   return `${XML_HEAD}\n<urlset xmlns="${XMLNS}">\n${items.join('\n')}${items.length ? '\n' : ''}</urlset>\n`
+}
+
+/** Days a deal without visible price (Amazon in review mode) stays in the `chollos` sitemap. */
+export const HIDDEN_PRICE_SITEMAP_DAYS = 3
+
+/**
+ * Deals worth listing in the sitemap. While a store's prices are hidden (lib/flags.ts) its pages cannot get
+ * product rich results, so only its active deals of the last HIDDEN_PRICE_SITEMAP_DAYS are listed: Google's
+ * small crawl budget then goes to the pages with a price (AliExpress and others). The rest stay indexable.
+ */
+export function sitemapDeals<T extends DealRef>(deals: T[], now: Date): T[] {
+  const since = now.getTime() - HIDDEN_PRICE_SITEMAP_DAYS * 86_400_000
+  return deals.filter(
+    (d) => pricesVisible(d.store) || (d.status !== 'ended' && new Date(d.publishedAt).getTime() >= since),
+  )
 }
 
 /** `chollos` sitemap: one entry per deal page (active, or ended within the indexable window); lastmod = `endedAt ?? publishedAt`. */

@@ -4,7 +4,7 @@ import { fetchAllDealRefs, fetchHashtagCounts, fetchLatestDeal } from './deals'
 import { fetchEvents } from './events-data'
 import { fetchGuides } from './guides-data'
 import { fetchPageCopies } from './page-copy'
-import { buildSitemapIndex, buildSitemapXml, dealEntries, eventEntries, latest, pageEntries, type SitemapName } from './sitemap'
+import { buildSitemapIndex, buildSitemapXml, dealEntries, eventEntries, latest, pageEntries, sitemapDeals, type SitemapName } from './sitemap'
 import { fetchStores } from './stores-data'
 import { getSupabase } from './supabase'
 import { SITE_URL } from './urls'
@@ -21,7 +21,7 @@ async function fetchAllCopies(client: SupabaseClient) {
 
 /** XML of one sitemap. Every read is primary: a failure throws. */
 export async function loadSitemapXml(name: SitemapName, client: SupabaseClient, now: Date): Promise<string> {
-  if (name === 'chollos') return buildSitemapXml(dealEntries(await fetchAllDealRefs(client, now), SITE_URL))
+  if (name === 'chollos') return buildSitemapXml(dealEntries(sitemapDeals(await fetchAllDealRefs(client, now), now), SITE_URL))
   if (name === 'eventos') return buildSitemapXml(eventEntries(await fetchEvents(client), SITE_URL, now))
   const [tags, stores, guides, copies] = await Promise.all([
     fetchHashtagCounts(client),

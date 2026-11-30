@@ -2,10 +2,11 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it, vi } from 'vitest'
 import { fetchAllDealRefs } from './deals'
 import { loadSitemapXml } from './sitemap-data'
-import { buildRobots, buildSitemapIndex, buildSitemapXml, dealEntries, eventEntries, pageEntries, SITEMAP_NAMES } from './sitemap'
+import { buildRobots, buildSitemapIndex, buildSitemapXml, dealEntries, eventEntries, pageEntries, SITEMAP_NAMES, sitemapDeals } from './sitemap'
 import { siteEvent } from '../test-utils/siteEvent'
 import type { GuideSummary, PageCopy } from './types'
 import { SITE_URL } from './urls'
+import { FLAGS } from './flags'
 
 vi.mock('./deals', async (orig) => ({ ...(await orig<typeof import('./deals')>()), fetchAllDealRefs: vi.fn(async () => []) }))
 
@@ -266,5 +267,35 @@ describe('buildRobots', () => {
     const robots = buildRobots(SITE_URL)
     expect(robots.rules).toEqual({ userAgent: '*', allow: '/', disallow: ['/api/'] })
     expect(robots.sitemap).toBe('https://www.patobarato.com/sitemap.xml')
+  })
+})
+
+describe('sitemapDeals', () => {
+  const now = new Date('2026-11-30T12:00:00Z')
+  const ref = (store: string, asin: string, publishedAt: string, status: 'active' | 'ended' = 'active') => ({
+    store,
+    asin,
+    title: asin,
+    publishedAt,
+    status,
+  })
+  const deals = [
+    ref('amazon', 'B0NEW00001', '2026-11-29T10:00:00Z'),
+    ref('amazon', 'B0OLD00001', '2026-11-20T10:00:00Z'),
+    ref('amazon', 'B0END00001', '2026-11-29T10:00:00Z', 'ended'),
+    ref('aliexpress', '1005000000000001', '2026-11-10T10:00:00Z'),
+  ]
+
+  it('lists every deal when prices are visible', () => {
+    expect(sitemapDeals(deals, now)).toHaveLength(4)
+  })
+
+  it('in review mode keeps only the active Amazon deals of the last days, and every other store', () => {
+    FLAGS.amazonPrices = false
+    try {
+      expect(sitemapDeals(deals, now).map((d) => d.asin)).toEqual(['B0NEW00001', '1005000000000001'])
+    } finally {
+      FLAGS.amazonPrices = true
+    }
   })
 })
