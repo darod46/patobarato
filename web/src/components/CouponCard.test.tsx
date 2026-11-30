@@ -58,3 +58,21 @@ describe('CouponCard', () => {
     expect(screen.queryByText(/Caduca/)).toBeNull()
   })
 })
+
+describe('CouponCard with a group of codes', () => {
+  const other = (id: number, code: string): Coupon => ({ ...coupon, id, code })
+  it('lists every code and the button copies the one selected', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined)
+    vi.stubGlobal('navigator', { clipboard: { writeText } })
+    render(<CouponCard coupon={coupon} others={[other(2, 'PATO6B'), other(3, 'PATO6C')]} />)
+    expect(screen.getByText(/3 códigos con este descuento/)).toBeInTheDocument()
+    const chip = screen.getByRole('button', { name: 'PATO6B' })
+    expect(screen.getByRole('button', { name: 'PATO6' })).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(chip)
+    expect(chip).toHaveAttribute('aria-pressed', 'true')
+    const link = screen.getByRole('link', { name: 'Copiar código e ir a AliExpress' })
+    link.addEventListener('click', (e) => e.preventDefault())
+    await userEvent.click(link)
+    expect(writeText).toHaveBeenCalledWith('PATO6B')
+  })
+})

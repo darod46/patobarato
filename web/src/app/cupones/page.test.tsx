@@ -6,7 +6,7 @@ import type { Coupon, PageCopy } from '../../lib/types'
 import CouponsPage, { generateMetadata } from './page'
 
 vi.mock('../../lib/supabase', () => ({ getSupabase: () => ({}) }))
-vi.mock('../../lib/coupons', () => ({ fetchCoupons: vi.fn() }))
+vi.mock('../../lib/coupons', async (orig) => ({ ...(await orig<typeof import('../../lib/coupons')>()), fetchCoupons: vi.fn() }))
 vi.mock('../../lib/page-copy', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../../lib/page-copy')>()),
   fetchPageCopy: vi.fn(),

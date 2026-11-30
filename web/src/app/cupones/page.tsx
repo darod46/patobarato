@@ -6,7 +6,7 @@ import { CouponCard } from '../../components/CouponCard'
 import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { PageFaq, PageIntro } from '../../components/PageIntro'
-import { fetchCoupons } from '../../lib/coupons'
+import { fetchCoupons, groupCoupons } from '../../lib/coupons'
 import { optional } from '../../lib/optional'
 import { primary } from '../../lib/primary'
 import { defaultH1, fetchPageCopy } from '../../lib/page-copy'
@@ -72,8 +72,8 @@ export default async function CouponsPage() {
                 </Link>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-                {list.map((coupon) => (
-                  <CouponCard key={coupon.id} coupon={coupon} />
+                {groupCoupons(list).map(([first, ...others]) => (
+                  <CouponCard key={first.id} coupon={first} others={others} />
                 ))}
               </div>
             </section>

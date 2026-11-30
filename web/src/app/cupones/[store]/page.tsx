@@ -7,7 +7,7 @@ import { CouponCard } from '../../../components/CouponCard'
 import { Footer } from '../../../components/Footer'
 import { Header } from '../../../components/Header'
 import { PageFaq } from '../../../components/PageIntro'
-import { MAX_STORE_COUPONS, fetchCoupons } from '../../../lib/coupons'
+import { MAX_STORE_COUPONS, fetchCoupons, groupCoupons } from '../../../lib/coupons'
 import { primary } from '../../../lib/primary'
 import { OG_IMAGE, breadcrumbJsonLd, jsonLdScript, withHreflang } from '../../../lib/seo'
 import {
@@ -62,6 +62,7 @@ export default async function StoreCouponsPage({ params }: Props) {
   const data = await loadCoupons((await params).store)
   if (!data) notFound()
   const { store, coupons } = data
+  const groups = groupCoupons(coupons)
   const { short, slug } = storeInfo(store)
   const now = new Date()
   const faq = storeCouponsFaq(store)
@@ -85,14 +86,14 @@ export default async function StoreCouponsPage({ params }: Props) {
         <h1 className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] md:text-[32px]">{storeCouponsHeading(store, now)}</h1>
         <p className="mt-3 max-w-[70ch] text-muted">
           {coupons.length > 0
-            ? `${coupons.length === 1 ? 'Hay 1 código de descuento vigente' : `Hay ${coupons.length} códigos de descuento vigentes`} de ${short}. Están ordenados de menor a mayor compra mínima: elige el que encaje con tu carrito, pulsa el botón y pega el código al pagar.`
+            ? `${coupons.length === 1 ? 'Hay 1 código de descuento vigente' : `Hay ${coupons.length} códigos de descuento vigentes`} de ${short}${groups.length < coupons.length ? `, agrupados en ${groups.length} descuentos` : ''}. Están ordenados de menor a mayor compra mínima: elige el que encaje con tu carrito, pulsa el botón y pega el código al pagar.`
             : `Ahora mismo no hay códigos de descuento vigentes de ${short}. Los publicamos aquí en cuanto salen.`}
         </p>
 
         {coupons.length > 0 && (
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {coupons.map((coupon) => (
-              <CouponCard key={coupon.id} coupon={coupon} />
+            {groups.map(([first, ...others]) => (
+              <CouponCard key={first.id} coupon={first} others={others} />
             ))}
           </div>
         )}

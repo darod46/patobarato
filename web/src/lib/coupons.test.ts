@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { fakeClient } from '../test-utils/fakeClient'
-import { fetchCoupons } from './coupons'
+import { fetchCoupons, groupCoupons } from './coupons'
 import { storeNames } from './stores'
 
 const row = {
@@ -86,5 +86,14 @@ describe('storeNames', () => {
   })
   it('uses the raw id for unknown stores', () => {
     expect(storeNames(['fnac'])).toEqual(['fnac'])
+  })
+})
+
+describe('groupCoupons', () => {
+  const c = (id: number, title: string, code = `C${id}`) =>
+    ({ id, store: 'aliexpress', code, title, conditions: null, url: 'u', startsAt: 's', expiresAt: null, discountAmount: 2, discountPct: null, minPurchase: 13, eventId: null }) as const
+  it('groups the same discount keeping the first-appearance order', () => {
+    const groups = groupCoupons([c(1, 'A'), c(2, 'B'), c(3, 'A'), c(4, 'A')])
+    expect(groups.map((g) => g.map((x) => x.id))).toEqual([[1, 3, 4], [2]])
   })
 })

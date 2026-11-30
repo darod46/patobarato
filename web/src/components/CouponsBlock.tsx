@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { storeNames } from '../lib/stores'
 import { joinNames } from '../lib/text'
+import { groupCoupons } from '../lib/coupons'
 import type { Coupon } from '../lib/types'
 import { CouponCard } from './CouponCard'
 
@@ -10,6 +11,7 @@ const MAX = 4
 export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]; href?: string }) {
   if (coupons.length === 0) return null
   const names = joinNames(storeNames(coupons.map((c) => c.store)))
+  const groups = groupCoupons(coupons)
   return (
     <section id="cupones" className="scroll-mt-32 bg-surface py-14 md:py-16">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:px-8">
@@ -25,11 +27,11 @@ export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]
           </a>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {coupons.slice(0, MAX).map((coupon) => (
-            <CouponCard key={coupon.id} coupon={coupon} />
+          {groups.slice(0, MAX).map(([first, ...others]) => (
+            <CouponCard key={first.id} coupon={first} others={others} />
           ))}
         </div>
-        {coupons.length > MAX && (
+        {groups.length > MAX && (
           <a
             href={href}
             className="inline-flex min-h-11 items-center justify-center gap-2 self-center rounded-xl border border-line bg-white px-5 text-sm font-semibold text-ink hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"

@@ -24,7 +24,7 @@ describe('CouponsBlock', () => {
 describe('CouponsBlock see-all button', () => {
   it('links to /cupones with the count when there are more coupons than shown', () => {
     const make = (id: number): Coupon => ({
-      id, store: 'aliexpress', code: `C${id}`, title: 't', conditions: null, url: null,
+      id, store: 'aliexpress', code: `C${id}`, title: `t${id}`, conditions: null, url: null,
       startsAt: '2026-11-01T00:00:00Z', expiresAt: null, discountAmount: null, discountPct: null, minPurchase: null, eventId: null,
     })
     render(<CouponsBlock coupons={[1, 2, 3, 4, 5, 6].map(make)} />)

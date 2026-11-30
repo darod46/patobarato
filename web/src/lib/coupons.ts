@@ -58,3 +58,19 @@ export async function fetchCoupons(client: SupabaseClient, limit?: number,
   if (error) throw new Error(error.message)
   return ((data ?? []) as CouponRow[]).map(toCoupon)
 }
+
+/**
+ * Coupons that give the same discount (same store, title, amounts, expiry and link) grouped together, in the
+ * order of their first appearance: the page shows one card per group with all its codes, so a run of
+ * identical «−2 € en 13 €» codes takes one card instead of five.
+ */
+export function groupCoupons(coupons: Coupon[]): Coupon[][] {
+  const groups = new Map<string, Coupon[]>()
+  for (const c of coupons) {
+    const key = [c.store, c.title, c.discountAmount, c.discountPct, c.minPurchase, c.expiresAt, c.url].join('|')
+    const group = groups.get(key)
+    if (group) group.push(c)
+    else groups.set(key, [c])
+  }
+  return [...groups.values()]
+}

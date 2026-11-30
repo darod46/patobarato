@@ -15,7 +15,14 @@ function expiryLabel(iso: string): string {
   return `${Number(parts[2])} ${MONTHS[Number(parts[1]) - 1]}`
 }
 
-export function CouponCard({ coupon }: { coupon: Coupon }) {
+/**
+ * One coupon, or a group of coupons with the same discount (`others`): the card then lists every code and
+ * the button copies the one selected, so if a code runs out the user picks another without leaving the card.
+ */
+export function CouponCard({ coupon: first, others = [] }: { coupon: Coupon; others?: Coupon[] }) {
+  const codes = [first, ...others]
+  const [selected, setSelected] = useState(0)
+  const coupon = codes[selected] ?? first
   const store = storeInfo(coupon.store)
   const [copied, setCopied] = useState(false)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
@@ -57,6 +64,28 @@ export function CouponCard({ coupon }: { coupon: Coupon }) {
         {coupon.expiresAt && ` · Caduca ${expiryLabel(coupon.expiresAt)}`}
       </p>
       {coupon.conditions && <p className="line-clamp-2 text-xs leading-relaxed text-muted">{coupon.conditions}</p>}
+      {codes.length > 1 && (
+        <div>
+          <p className="text-xs text-muted">{`${codes.length} códigos con este descuento; si uno se agota, elige otro:`}</p>
+          <div role="group" aria-label="Códigos con este descuento" className="mt-1.5 flex flex-wrap gap-1.5">
+            {codes.map((c, i) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={i === selected}
+                onClick={() => {
+                  setSelected(i)
+                  setCopied(false)
+                }}
+                translate="no"
+                className={`min-h-9 rounded-lg border border-dashed px-2 py-1 font-display text-xs font-semibold tracking-[0.04em] select-none [-webkit-touch-callout:none] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${i === selected ? 'border-primary bg-primary-soft text-primary' : 'border-[#b7bcc6] bg-[#fafbfc] text-ink hover:border-primary'}`}
+              >
+                {c.code}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
       <div className="mt-auto pt-1">
         {coupon.url ? (
           // One tap: the code goes to the clipboard and the store opens in a new tab with our affiliate link,
