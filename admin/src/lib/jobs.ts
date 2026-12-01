@@ -4,14 +4,18 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { useEffect, useRef, useState } from 'react'
 import { createBrowserSupabase } from './supabase/browser'
 
-export type JobType =
-  | 'create_offer_from_url'
-  | 'publish_draft'
-  | 'sync_post'
-  | 'invite_user'
-  | 'revoke_user'
-  | 'revalidate'
-  | 'write_offer_text'
+/** Job types the bot runs; each must be allowed by the admin_jobs_type_check constraint in supabase/migrations. */
+export const JOB_TYPES = [
+  'create_offer_from_url',
+  'publish_draft',
+  'sync_post',
+  'invite_user',
+  'revoke_user',
+  'revalidate',
+  'write_offer_text',
+] as const
+
+export type JobType = (typeof JOB_TYPES)[number]
 
 export type JobStatusValue = 'pending' | 'running' | 'done' | 'error'
 
