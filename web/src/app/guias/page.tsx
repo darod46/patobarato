@@ -12,8 +12,8 @@ import { getSupabase } from '../../lib/supabase'
 import { optional } from '../../lib/optional'
 import { primary } from '../../lib/primary'
 
-// Regenerated at most every 60 s, like the listings.
-export const revalidate = 3600
+// Regenerated at most every 5 min, like the home: guides go out at set times and must show up soon after.
+export const revalidate = 300
 
 // Shared by generateMetadata and the page within one request. Optional: a failure renders the default h1.
 const loadCopy = cache(async () => (await optional('guias', () => fetchPageCopy(getSupabase(), 'static', 'guias'))) ?? null)
