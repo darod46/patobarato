@@ -1,0 +1,140 @@
+{
+  "slug": "relojes-gps-running-menos-200",
+  "title": "Relojes deportivos con GPS por menos de 200 €",
+  "subtitle": "Garmin Forerunner 165 y 55, Polar Pacer Pro y Amazfit Active 2 y Cheetah: pantalla, batería, mapas y GPS de doble banda para empezar a correr con buen pie.",
+  "category": "Deporte",
+  "reading_minutes": 6,
+  "intro_md": "Para correr no hace falta un reloj de 500 €. Por menos de 200 € hay relojes con GPS integrado, pulso en la muñeca, planes de entrenamiento y batería para una semana o más, de marcas especializadas como Garmin, Polar o Amazfit.\n\nEn esta guía comparamos cinco, con los datos de las fichas oficiales: autonomía real con GPS, tipo de pantalla, si tienen mapas, GPS de doble banda o pagos con el reloj. Llegan a tiempo para Navidad y para los propósitos de enero.\n\nEn [los chollos de deporte](/chollos/deporte) publicamos las bajadas de precio de relojes deportivos en cuanto aparecen.",
+  "how_to_choose_md": "## Autonomía con GPS\n\nEs el dato que más importa para correr: cuántas horas aguanta grabando con el GPS activado. Cualquiera de esta guía da para muchos entrenamientos de una hora entre cargas; para un maratón o una ruta larga de montaña, el Polar Pacer Pro, con hasta 35 horas, es el que más margen da.\n\n## Pantalla AMOLED o MIP\n\nLas AMOLED (Forerunner 165, Amazfit) tienen colores vivos y se ven como la de un móvil, pero gastan más batería. La MIP del Forerunner 55 se ve muy bien al sol y gasta poco, pero es menos vistosa.\n\n## Doble banda y mapas\n\nEl GPS de doble banda mejora la precisión entre edificios altos y en zonas con árboles; en esta guía solo lo tiene el Amazfit Cheetah. Los mapas sin conexión sirven para seguir rutas por la montaña; los tienen los dos Amazfit.\n\n## Garmin o un smartwatch\n\nUn Apple Watch o un Galaxy Watch hacen más cosas del móvil, pero cuestan más y su batería dura uno o dos días. Un reloj deportivo dura una semana o más y su app de entrenamiento suele ser más completa para correr.\n\n## Cuánto pagar\n\nEl Forerunner 165 tiene un precio recomendado de 279,99 € y ha bajado a unos 170 € en ofertas recientes; por debajo de esa cifra es un buen precio.",
+  "faq": [
+    {
+      "q": "¿Necesito banda de pecho?",
+      "a_md": "Para empezar, no: el pulso en la muñeca basta para entrenar por zonas. Si haces series cortas o quieres más precisión, una banda de pecho compatible ayuda."
+    },
+    {
+      "q": "¿Funcionan con iPhone y Android?",
+      "a_md": "Sí, los cinco tienen app para iPhone y para Android. En algunos, funciones como responder mensajes solo están disponibles con Android."
+    },
+    {
+      "q": "¿Puedo nadar con ellos?",
+      "a_md": "Sí: Garmin y Amazfit indican resistencia 5 ATM y Polar WR50, aptas para nadar en piscina. No son relojes de buceo."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0CT3SGHXL",
+      "name": "Garmin Forerunner 165",
+      "award": "Mejor en general",
+      "summary_md": "Un Garmin para empezar a correr con muchas funciones: pantalla AMOLED táctil de 1,2 pulgadas, hasta 11 días de batería y 19 horas con GPS, altímetro barométrico, sugerencias de entrenamiento diarias y pagos con Garmin Pay por NFC. Pesa 39 g y tiene miles de valoraciones. Lo que pega: no tiene mapas ni GPS de doble banda, y esta versión no guarda música (para eso está la 165 Music, más cara).",
+      "pros": [
+        "Pantalla AMOLED táctil",
+        "Pagos con el reloj",
+        "Planes de entrenamiento de Garmin"
+      ],
+      "cons": [
+        "Sin mapas ni doble banda",
+        "No guarda música"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "AMOLED 1,2\"" },
+        { "label": "Autonomía", "value": "Hasta 11 días; 19 h con GPS" },
+        { "label": "GPS de doble banda", "value": "No" },
+        { "label": "Mapas", "value": "No" },
+        { "label": "Pagos NFC", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0953X73TP",
+      "name": "Garmin Forerunner 55",
+      "award": "El Garmin más barato",
+      "summary_md": "El Garmin más sencillo para correr: pantalla MIP de 1,04 pulgadas que se ve muy bien al sol, hasta 14 días de batería y 20 horas con GPS, y las mismas sugerencias de entrenamiento diarias de Garmin. Pesa 37 g y tiene decenas de miles de valoraciones. Lo que pega: no tiene pantalla táctil, barómetro, mapas ni pagos, y la pantalla es pequeña y menos vistosa.",
+      "pros": [
+        "Decenas de miles de valoraciones",
+        "Hasta 20 h con GPS",
+        "Se ve muy bien al sol"
+      ],
+      "cons": [
+        "Sin barómetro ni pagos",
+        "Pantalla pequeña y no táctil"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "MIP 1,04\"" },
+        { "label": "Autonomía", "value": "Hasta 14 días; 20 h con GPS" },
+        { "label": "GPS de doble banda", "value": "No" },
+        { "label": "Mapas", "value": "No" },
+        { "label": "Pagos NFC", "value": "No" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0DSPVK9QJ",
+      "name": "Amazfit Active 2 Premium (44 mm)",
+      "award": "El más barato con mapas",
+      "summary_md": "El más barato de la guía: pantalla AMOLED de 1,32 pulgadas con cristal de zafiro en esta versión Premium, hasta 10 días de batería y 21 horas con GPS, barómetro, mapas sin conexión con indicaciones de giro y pagos por NFC. Lo que pega: no tiene GPS de doble banda, y la versión estándar, más barata, no tiene NFC ni cristal de zafiro.",
+      "pros": [
+        "Mapas sin conexión",
+        "Cristal de zafiro y NFC en la versión Premium",
+        "El más barato"
+      ],
+      "cons": [
+        "La versión estándar no tiene NFC",
+        "Sin doble banda"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "AMOLED 1,32\"" },
+        { "label": "Autonomía", "value": "Hasta 10 días; 21 h con GPS" },
+        { "label": "GPS de doble banda", "value": "No" },
+        { "label": "Mapas", "value": "Sí, sin conexión" },
+        { "label": "Pagos NFC", "value": "Sí (versión Premium)" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B09V7V45XG",
+      "name": "Polar Pacer Pro",
+      "award": "La batería con GPS más larga",
+      "summary_md": "El reloj de Polar para corredores: pantalla en color de 1,2 pulgadas siempre encendida, hasta 7 días en modo reloj y hasta 35 horas con GPS y pulso, la mayor autonomía con GPS de la guía, y barómetro. Incluye las pruebas de rendimiento de Polar, como el test de carrera, y el seguimiento de la carga de entrenamiento. Lo que pega: no tiene pantalla táctil, mapas ni pagos, y su valoración media es la más baja de la guía.",
+      "pros": [
+        "Hasta 35 h con GPS",
+        "Barómetro",
+        "Herramientas de entrenamiento de Polar"
+      ],
+      "cons": [
+        "Sin mapas ni pagos",
+        "Valoración media más baja"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "Color 1,2\", siempre encendida" },
+        { "label": "Autonomía", "value": "Hasta 7 días; 35 h con GPS" },
+        { "label": "GPS de doble banda", "value": "No" },
+        { "label": "Mapas", "value": "No" },
+        { "label": "Pagos NFC", "value": "No" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0C5DM75V1",
+      "name": "Amazfit Cheetah Round",
+      "award": "Para quien quiere precisión",
+      "summary_md": "El único de la guía con GPS de doble banda, más preciso entre edificios y árboles. Tiene pantalla AMOLED de 1,39 pulgadas, hasta 14 días de batería y 26 horas con GPS de precisión, barómetro, mapas sin conexión y 2,3 GB para guardar música. Lo que pega: no tiene pagos por NFC y es el más caro de la guía.",
+      "pros": [
+        "GPS de doble banda",
+        "Mapas y música en el reloj",
+        "Hasta 14 días de batería"
+      ],
+      "cons": [
+        "Sin pagos NFC",
+        "El más caro de la guía"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "AMOLED 1,39\"" },
+        { "label": "Autonomía", "value": "Hasta 14 días; 26 h con GPS" },
+        { "label": "GPS de doble banda", "value": "Sí" },
+        { "label": "Mapas", "value": "Sí, sin conexión" },
+        { "label": "Pagos NFC", "value": "No" }
+      ]
+    }
+  ]
+}
