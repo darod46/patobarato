@@ -37,11 +37,9 @@
         "La ficha de Amazon da poca información técnica"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Bota de caña media"},
-        {"label": "Impermeable", "value": "Sí (Waterproof)"},
-        {"label": "Suela", "value": "Antideslizante"},
-        {"label": "Cierre", "value": "Cordones"},
-        {"label": "Temporada", "value": "Otoño/invierno"}
+        {"label": "Tipo", "value": "Bota de caña media (hombre)"},
+        {"label": "Agua", "value": "Impermeable"},
+        {"label": "Destacado", "value": "Suela antideslizante y cordones"}
       ]
     },
     {
@@ -60,10 +58,9 @@
         "Ficha de Amazon con muy pocos datos"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Zapatilla de senderismo"},
-        {"label": "Membrana", "value": "Gore-Tex"},
-        {"label": "Modelo", "value": "X Ultra Pioneer"},
-        {"label": "Público", "value": "Mujer"}
+        {"label": "Tipo", "value": "Zapatilla de senderismo (mujer)"},
+        {"label": "Agua", "value": "Membrana Gore-Tex"},
+        {"label": "Destacado", "value": "Modelo X Ultra Pioneer"}
       ]
     },
     {
@@ -82,11 +79,9 @@
         "La ficha no menciona compatibilidad con hidratación"
       ],
       "specs": [
-        {"label": "Capacidad", "value": "30 L"},
-        {"label": "Bolsillos", "value": "3"},
-        {"label": "Resistencia al agua", "value": "Resistente al agua"},
-        {"label": "Cierre", "value": "Cremallera"},
-        {"label": "Arnés", "value": "Espalda acolchada, cinturón y compresión"}
+        {"label": "Tipo", "value": "Mochila de 30 L"},
+        {"label": "Agua", "value": "Resistente al agua"},
+        {"label": "Destacado", "value": "580 g, espalda acolchada y cinturón"}
       ]
     },
     {
@@ -105,11 +100,9 @@
         "Marca menos conocida que Salomon"
       ],
       "specs": [
-        {"label": "Capacidad", "value": "30 L"},
-        {"label": "Material", "value": "Nailon ripstop 210D y poliéster 600D"},
-        {"label": "Compartimentos", "value": "4"},
-        {"label": "Hidratación", "value": "Compatible"},
-        {"label": "Carga máx. recomendada", "value": "8 kg"}
+        {"label": "Tipo", "value": "Mochila de 30 L"},
+        {"label": "Agua", "value": "Resistente al agua"},
+        {"label": "Destacado", "value": "4 compartimentos, compatible con bolsa de hidratación"}
       ]
     },
     {
@@ -128,11 +121,9 @@
         "Plegables: algo menos rígidos que uno de una pieza"
       ],
       "specs": [
-        {"label": "Unidades", "value": "2 bastones"},
-        {"label": "Material", "value": "Aluminio"},
-        {"label": "Longitud", "value": "100-120 cm (estatura 150-178 cm)"},
-        {"label": "Plegado", "value": "38 cm"},
-        {"label": "Peso por bastón", "value": "294 g (talla 100-120 cm)"}
+        {"label": "Tipo", "value": "Bastones (pareja)"},
+        {"label": "Agua", "value": "No aplica"},
+        {"label": "Destacado", "value": "Aluminio, 100–120 cm, 294 g cada uno"}
       ]
     }
   ]

@@ -32,7 +32,6 @@
       "cons": ["Para jugar online hace falta Nintendo Switch Online", "La fórmula es la de siempre"],
       "specs": [
         { "label": "Género", "value": "Carreras" },
-        { "label": "Jugadores", "value": "1-4 local, hasta 24 online" },
         { "label": "Salida", "value": "Junio 2025" },
         { "label": "Exclusivo de Switch 2", "value": "Sí" }
       ]
@@ -62,7 +61,6 @@
       "specs": [
         { "label": "Género", "value": "Aventura" },
         { "label": "Salida", "value": "5 de noviembre de 2026" },
-        { "label": "Idioma", "value": "Doblado al español" },
         { "label": "Exclusivo de Switch 2", "value": "Sí" }
       ]
     },
@@ -77,7 +75,7 @@
       "specs": [
         { "label": "Género", "value": "Rol y aventura" },
         { "label": "Salida", "value": "Octubre 2025" },
-        { "label": "Edición", "value": "Nintendo Switch 2 Edition" }
+        { "label": "Exclusivo de Switch 2", "value": "Esta edición, sí" }
       ]
     },
     {
@@ -90,9 +88,8 @@
       "cons": ["Brilla sobre todo en multijugador", "Parecido en concepto a Mario Kart"],
       "specs": [
         { "label": "Género", "value": "Carreras y acción" },
-        { "label": "Jugadores", "value": "Hasta 6 en carreras, 16 online en City Trial" },
         { "label": "Salida", "value": "Noviembre 2025" },
-        { "label": "Edad recomendada", "value": "+7" }
+        { "label": "Exclusivo de Switch 2", "value": "Sí" }
       ]
     },
     {
@@ -106,7 +103,7 @@
       "specs": [
         { "label": "Género", "value": "Fiesta y minijuegos" },
         { "label": "Salida", "value": "Julio 2025" },
-        { "label": "Edición", "value": "Nintendo Switch 2 Edition" }
+        { "label": "Exclusivo de Switch 2", "value": "Esta edición, sí" }
       ]
     },
     {
@@ -119,7 +116,7 @@
       "cons": ["Acción repetitiva para quien busca aventura", "Le saca más partido quien conoce la saga"],
       "specs": [
         { "label": "Género", "value": "Acción" },
-        { "label": "Edad recomendada", "value": "+12" },
+        { "label": "Salida", "value": "Noviembre 2025" },
         { "label": "Exclusivo de Switch 2", "value": "Sí" }
       ]
     },
@@ -133,7 +130,8 @@
       "cons": ["Visitas online con Nintendo Switch Online", "Poca acción"],
       "specs": [
         { "label": "Género", "value": "Simulación y construcción" },
-        { "label": "Online", "value": "Visitas con Nintendo Switch Online" }
+        { "label": "Salida", "value": "Marzo 2026" },
+        { "label": "Exclusivo de Switch 2", "value": "Sí" }
       ]
     },
     {
@@ -161,7 +159,6 @@
       "specs": [
         { "label": "Género", "value": "Construcción y supervivencia" },
         { "label": "Salida", "value": "27 de octubre de 2026" },
-        { "label": "Edad recomendada", "value": "+7" },
         { "label": "Exclusivo de Switch 2", "value": "Esta edición, sí" }
       ]
     }

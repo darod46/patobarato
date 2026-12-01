@@ -40,8 +40,7 @@
         {"label": "Pantalla", "value": "9,7\" 2K, 120 Hz"},
         {"label": "Procesador", "value": "Snapdragon 6s Gen 2"},
         {"label": "Memoria", "value": "4 GB + 64 GB"},
-        {"label": "Batería", "value": "7600 mAh, carga 18 W"},
-        {"label": "Garantía", "value": "4 años"}
+        {"label": "Batería", "value": "7600 mAh, carga 18 W"}
       ]
     },
     {
@@ -63,8 +62,7 @@
         {"label": "Pantalla", "value": "11,45\" 2.2K NXTPAPER 4.0"},
         {"label": "Procesador", "value": "MediaTek Helio G100"},
         {"label": "Memoria", "value": "8 GB + 256 GB"},
-        {"label": "Cámaras", "value": "8 MP frontal y trasera"},
-        {"label": "Sistema", "value": "Android 15"}
+        {"label": "Batería", "value": "8000 mAh"}
       ]
     },
     {
@@ -86,8 +84,7 @@
         {"label": "Pantalla", "value": "11\" 1920 x 1200, 90 Hz"},
         {"label": "Procesador", "value": "Snapdragon 680"},
         {"label": "Memoria", "value": "4 GB + 64 GB"},
-        {"label": "Batería", "value": "8300 mAh"},
-        {"label": "Peso y grosor", "value": "495 g, 7,25 mm"}
+        {"label": "Batería", "value": "8300 mAh"}
       ]
     },
     {
@@ -109,8 +106,7 @@
         {"label": "Pantalla", "value": "10,1\" WUXGA, 60 Hz"},
         {"label": "Procesador", "value": "MediaTek Helio G85"},
         {"label": "Memoria", "value": "4 GB + 64 GB"},
-        {"label": "Batería", "value": "5100 mAh, hasta 9,5 h de vídeo"},
-        {"label": "Conectividad", "value": "Wi-Fi 5, Bluetooth 5.3"}
+        {"label": "Batería", "value": "5100 mAh"}
       ]
     },
     {
@@ -130,10 +126,9 @@
       ],
       "specs": [
         {"label": "Pantalla", "value": "8,7\" LCD 800 x 1340, 60 Hz"},
+        {"label": "Procesador", "value": "MediaTek Helio G99"},
         {"label": "Memoria", "value": "4 GB + 64 GB"},
-        {"label": "Ampliación", "value": "MicroSD hasta 1 TB"},
-        {"label": "Cámaras", "value": "8 MP y 2 MP"},
-        {"label": "Sistema", "value": "Android 13, One UI 5.1.1"}
+        {"label": "Batería", "value": "5100 mAh"}
       ]
     }
   ]

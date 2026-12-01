@@ -37,11 +37,10 @@
         "Hay que usarla cerca de un enchufe"
       ],
       "specs": [
-        {"label": "Tecnología", "value": "IPL con SenseIQ"},
-        {"label": "Accesorios", "value": "2 (cuerpo y cara)"},
-        {"label": "Alimentación", "value": "Cable"},
-        {"label": "App", "value": "Lumea (gratuita)"},
-        {"label": "Modelo", "value": "BRI944/00"}
+        {"label": "Tipo", "value": "Depiladora IPL"},
+        {"label": "Para", "value": "Cuerpo y cara"},
+        {"label": "Accesorios", "value": "2"},
+        {"label": "Extras", "value": "Sensor SenseIQ y app Lumea"}
       ]
     },
     {
@@ -60,10 +59,10 @@
         "La ficha no indica si es con cable o batería"
       ],
       "specs": [
-        {"label": "Tecnología", "value": "IPL"},
-        {"label": "Accesorios", "value": "3 (cuerpo, cara y bikini)"},
-        {"label": "Intensidades", "value": "5"},
-        {"label": "App", "value": "Lumea (gratuita)"}
+        {"label": "Tipo", "value": "Depiladora IPL"},
+        {"label": "Para", "value": "Cuerpo, cara y bikini"},
+        {"label": "Accesorios", "value": "3"},
+        {"label": "Extras", "value": "5 intensidades y app Lumea"}
       ]
     },
     {
@@ -82,11 +81,10 @@
         "Más caro que el Beurer"
       ],
       "specs": [
-        {"label": "Material", "value": "Silicona"},
-        {"label": "Tecnología", "value": "Pulsaciones T-Sonic"},
-        {"label": "Tipo de piel", "value": "Mixta"},
-        {"label": "Funciones", "value": "Limpieza y masaje"},
-        {"label": "Modelo", "value": "LUNA 3 (F9144)"}
+        {"label": "Tipo", "value": "Cepillo facial sónico"},
+        {"label": "Para", "value": "Piel mixta"},
+        {"label": "Accesorios", "value": "Cuerpo de silicona, sin cabezales"},
+        {"label": "Extras", "value": "Limpieza y masaje"}
       ]
     },
     {
@@ -105,11 +103,10 @@
         "Cabezales de recambio aparte"
       ],
       "specs": [
-        {"label": "Cabezales", "value": "4"},
-        {"label": "Movimiento", "value": "Rotación y oscilación"},
-        {"label": "Intensidades", "value": "3"},
-        {"label": "Temporizador", "value": "Aviso cada 20 s"},
-        {"label": "Resistencia al agua", "value": "IPX7"}
+        {"label": "Tipo", "value": "Cepillo facial rotatorio"},
+        {"label": "Para", "value": "Todo tipo de piel"},
+        {"label": "Accesorios", "value": "4 cabezales"},
+        {"label": "Extras", "value": "3 intensidades, IPX7"}
       ]
     }
   ]

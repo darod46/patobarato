@@ -38,10 +38,9 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "Recortadora de barba"},
-        {"label": "Longitudes", "value": "40 (pasos de 0,5 mm)"},
         {"label": "Autonomía", "value": "Hasta 120 min"},
-        {"label": "Batería", "value": "Iones de litio"},
-        {"label": "Resistente al agua", "value": "Sí"}
+        {"label": "Resistencia al agua", "value": "Sí, 100 % resistente"},
+        {"label": "Incluye", "value": "2 peines, cabezal de afeitado y soporte de carga"}
       ]
     },
     {
@@ -61,9 +60,8 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "Afeitadora rotativa"},
-        {"label": "Cuchillas", "value": "27 autoafilables"},
         {"label": "Autonomía", "value": "50 min"},
-        {"label": "Carga", "value": "1 h (rápida de 5 min)"},
+        {"label": "Resistencia al agua", "value": "Sí, en seco y en húmedo"},
         {"label": "Incluye", "value": "Recortador de clic"}
       ]
     },
@@ -84,10 +82,9 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "OneBlade (afeita y recorta)"},
-        {"label": "Peines", "value": "1, 3 y 5 mm"},
         {"label": "Autonomía", "value": "45 min"},
-        {"label": "Batería", "value": "Ni-MH"},
-        {"label": "Duración de la cuchilla", "value": "Hasta 4 meses"}
+        {"label": "Resistencia al agua", "value": "Sí, se puede usar en la ducha"},
+        {"label": "Incluye", "value": "Peines de 1, 3 y 5 mm"}
       ]
     },
     {
@@ -107,10 +104,9 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "Recortadora de barba"},
-        {"label": "Longitudes", "value": "20 (0,5–10 mm)"},
         {"label": "Autonomía", "value": "60 min"},
-        {"label": "Carga", "value": "1 h"},
-        {"label": "Resistencia al agua", "value": "IPX7"}
+        {"label": "Resistencia al agua", "value": "IPX7"},
+        {"label": "Incluye", "value": "Peine de 20 longitudes"}
       ]
     },
     {
@@ -130,9 +126,9 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "Kit recortadora 8 en 1"},
-        {"label": "Longitudes", "value": "14 (3–21 mm)"},
         {"label": "Autonomía", "value": "50 min"},
-        {"label": "Incluye", "value": "Peines, cepillo y funda"}
+        {"label": "Resistencia al agua", "value": "Cabezales lavables"},
+        {"label": "Incluye", "value": "Peines, cepillo de limpieza y funda"}
       ]
     }
   ]

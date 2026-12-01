@@ -37,10 +37,9 @@
         "13,1 kg, más pesado que los Einhell pequeños"
       ],
       "specs": [
-        {"label": "Alimentación", "value": "Cable"},
-        {"label": "Potencia", "value": "1300 W"},
+        {"label": "Tipo", "value": "Cortacésped eléctrico"},
+        {"label": "Alimentación", "value": "Cable, 1300 W"},
         {"label": "Ancho de corte", "value": "34 cm"},
-        {"label": "Cesta", "value": "40 L"},
         {"label": "Peso", "value": "13,1 kg"}
       ]
     },
@@ -60,10 +59,9 @@
         "Piezas de recambio garantizadas solo 2 años según la ficha"
       ],
       "specs": [
-        {"label": "Alimentación", "value": "2 baterías Power X-Change de 4,0 Ah"},
+        {"label": "Tipo", "value": "Cortacésped a batería"},
+        {"label": "Alimentación", "value": "2 baterías de 4,0 Ah incluidas"},
         {"label": "Ancho de corte", "value": "38 cm"},
-        {"label": "Altura de corte", "value": "25-75 mm, 6 niveles"},
-        {"label": "Superficie recomendada", "value": "Hasta 450 m²"},
         {"label": "Peso", "value": "17,3 kg"}
       ]
     },
@@ -84,9 +82,8 @@
       ],
       "specs": [
         {"label": "Tipo", "value": "Robot cortacésped"},
-        {"label": "Superficie máxima", "value": "600 m²"},
+        {"label": "Alimentación", "value": "Batería integrada"},
         {"label": "Ancho de corte", "value": "18 cm"},
-        {"label": "Navegación", "value": "RTK y cámara de 140°"},
         {"label": "Peso", "value": "10,9 kg"}
       ]
     },
@@ -106,10 +103,9 @@
         "Cable y montaje inicial"
       ],
       "specs": [
-        {"label": "Alimentación", "value": "Cable"},
+        {"label": "Tipo", "value": "Cortacésped eléctrico"},
+        {"label": "Alimentación", "value": "Cable, 1200 W"},
         {"label": "Ancho de corte", "value": "32 cm"},
-        {"label": "Cajón de recogida", "value": "30 L"},
-        {"label": "Superficie recomendada", "value": "Hasta 300 m²"},
         {"label": "Peso", "value": "9,2 kg"}
       ]
     },
@@ -129,10 +125,9 @@
         "Solo para superficies pequeñas, hasta 150 m²"
       ],
       "specs": [
-        {"label": "Batería", "value": "No incluida (versión Solo)"},
+        {"label": "Tipo", "value": "Cortacésped a batería"},
+        {"label": "Alimentación", "value": "18 V, batería no incluida"},
         {"label": "Ancho de corte", "value": "30 cm"},
-        {"label": "Altura de corte", "value": "3 niveles"},
-        {"label": "Superficie recomendada", "value": "Hasta 150 m²"},
         {"label": "Peso", "value": "8,87 kg"}
       ]
     }

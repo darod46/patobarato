@@ -38,10 +38,9 @@
       ],
       "specs": [
         { "label": "Tecnología", "value": "Oscilante-rotatoria" },
-        { "label": "Modos", "value": "3" },
+        { "label": "Modos o intensidades", "value": "3 modos" },
         { "label": "Sensor de presión", "value": "Sí" },
-        { "label": "Temporizador", "value": "Aviso cada 30 s" },
-        { "label": "Cabezal", "value": "Redondo" }
+        { "label": "Temporizador", "value": "Aviso cada 30 s" }
       ]
     },
     {
@@ -61,10 +60,9 @@
       ],
       "specs": [
         { "label": "Tecnología", "value": "Oscilante-rotatoria" },
-        { "label": "Modos", "value": "3" },
+        { "label": "Modos o intensidades", "value": "3 modos" },
         { "label": "Sensor de presión", "value": "No" },
-        { "label": "Temporizador", "value": "Sí" },
-        { "label": "Cabezal", "value": "Redondo" }
+        { "label": "Temporizador", "value": "Sí" }
       ]
     },
     {
@@ -84,9 +82,8 @@
       ],
       "specs": [
         { "label": "Tecnología", "value": "Oscilante (iO)" },
-        { "label": "Intensidades", "value": "3" },
+        { "label": "Modos o intensidades", "value": "3 intensidades" },
         { "label": "Sensor de presión", "value": "Sí, con luz roja" },
-        { "label": "Batería", "value": "Hasta 4 semanas" },
         { "label": "Temporizador", "value": "Aviso cada 30 s" }
       ]
     },
@@ -107,10 +104,9 @@
       ],
       "specs": [
         { "label": "Tecnología", "value": "Sónica" },
-        { "label": "Intensidades", "value": "3" },
+        { "label": "Modos o intensidades", "value": "3 intensidades" },
         { "label": "Sensor de presión", "value": "Sí" },
-        { "label": "Batería", "value": "Hasta 14 días" },
-        { "label": "Incluye", "value": "1 cabezal y estuche" }
+        { "label": "Temporizador", "value": "Aviso cada 30 s" }
       ]
     },
     {
@@ -130,10 +126,9 @@
       ],
       "specs": [
         { "label": "Tecnología", "value": "Sónica" },
-        { "label": "Modos", "value": "2 (Clean y Gentle), 2 intensidades" },
+        { "label": "Modos o intensidades", "value": "2 modos y 2 intensidades" },
         { "label": "Sensor de presión", "value": "Sí" },
-        { "label": "Batería", "value": "Hasta 21 días" },
-        { "label": "Incluye", "value": "2 cabezales y estuche" }
+        { "label": "Temporizador", "value": "Aviso cada 30 s" }
       ]
     }
   ]

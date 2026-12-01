@@ -39,9 +39,7 @@
       "specs": [
         { "label": "Piezas", "value": "131" },
         { "label": "Incluye", "value": "Llaves, destornilladores, martillo, alicates, puntas" },
-        { "label": "Material", "value": "Acero cromado" },
-        { "label": "Medidas", "value": "38,3 x 27,4 x 7,6 cm" },
-        { "label": "Peso", "value": "3,6 kg" }
+        { "label": "Destacado", "value": "Acero cromado, 3,6 kg" }
       ]
     },
     {
@@ -62,9 +60,7 @@
       "specs": [
         { "label": "Piezas", "value": "89" },
         { "label": "Incluye", "value": "Martillo 300 g, llave ajustable 200 mm, sierra" },
-        { "label": "Material", "value": "Cromo-vanadio" },
-        { "label": "Maletín", "value": "Plegable" },
-        { "label": "Peso", "value": "4,8 kg" }
+        { "label": "Destacado", "value": "Cromo-vanadio, maletín plegable" }
       ]
     },
     {
@@ -84,10 +80,8 @@
       ],
       "specs": [
         { "label": "Piezas", "value": "126" },
-        { "label": "Taladro", "value": "8 V, 1,5 Ah, hasta 800 rpm" },
-        { "label": "Carga", "value": "USB-C" },
         { "label": "Incluye", "value": "Brocas, puntas, destornilladores, martillo, allen, metro" },
-        { "label": "Material", "value": "Acero Cr-V" }
+        { "label": "Destacado", "value": "Taladro de 8 V con carga USB-C" }
       ]
     },
     {
@@ -108,9 +102,7 @@
       "specs": [
         { "label": "Piezas", "value": "142" },
         { "label": "Incluye", "value": "4 alicates, 7 destornilladores, 61 puntas, nivel, sierra" },
-        { "label": "Maletín", "value": "Aluminio con cierres metálicos" },
-        { "label": "Medidas", "value": "47,5 x 37,5 x 17,5 cm" },
-        { "label": "Garantía", "value": "2 años" }
+        { "label": "Destacado", "value": "Maletín de aluminio, 2 años de garantía" }
       ]
     }
   ]

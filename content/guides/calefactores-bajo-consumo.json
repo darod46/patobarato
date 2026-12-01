@@ -37,11 +37,10 @@
         "El calor se va pronto al apagarlo"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Torre cerámica"},
         {"label": "Potencia", "value": "Hasta 2000 W"},
-        {"label": "Tipo", "value": "Torre"},
-        {"label": "Superficie recomendada", "value": "Hasta 20 m²"},
-        {"label": "Oscilación", "value": "60°"},
-        {"label": "Conectividad", "value": "App Philips Air+"}
+        {"label": "Termostato", "value": "Programable"},
+        {"label": "Extras", "value": "Oscilación de 60° y app Philips Air+"}
       ]
     },
     {
@@ -60,11 +59,10 @@
         "No guarda el calor tras apagarlo"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Cerámico (PTC)"},
         {"label": "Potencia", "value": "1500 W"},
-        {"label": "Elemento calefactor", "value": "Cerámico (PTC)"},
-        {"label": "Temporizador", "value": "12 horas"},
-        {"label": "Modos", "value": "Potente, ECO y solo ventilador"},
-        {"label": "Seguridad", "value": "Antivuelco y bloqueo infantil"}
+        {"label": "Termostato", "value": "Sí"},
+        {"label": "Extras", "value": "Temporizador de 12 h, modo ECO y antivuelco"}
       ]
     },
     {
@@ -83,11 +81,10 @@
         "Sin temporizador ni pantalla"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Radiador de aceite, 9 elementos"},
         {"label": "Potencia", "value": "800 / 1200 / 2000 W"},
-        {"label": "Tipo", "value": "Radiador de aceite"},
-        {"label": "Elementos", "value": "9"},
         {"label": "Termostato", "value": "5–35 °C"},
-        {"label": "Medidas", "value": "57 × 36 × 22,6 cm"}
+        {"label": "Extras", "value": "Mando giratorio"}
       ]
     },
     {
@@ -106,11 +103,10 @@
         "Lento para calentar desde frío"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2000 W"},
-        {"label": "Tipo", "value": "Radiador de aceite"},
-        {"label": "Elementos", "value": "9"},
-        {"label": "Niveles de potencia", "value": "3"},
-        {"label": "Superficie recomendada", "value": "Hasta 20 m²"}
+        {"label": "Tipo", "value": "Radiador de aceite, 9 elementos"},
+        {"label": "Potencia", "value": "2000 W, 3 niveles"},
+        {"label": "Termostato", "value": "Ajustable, con antiheladas"},
+        {"label": "Extras", "value": "Para hasta 20 m²"}
       ]
     },
     {
@@ -129,11 +125,10 @@
         "Ruido de ventilador perceptible"
       ],
       "specs": [
-        {"label": "Potencia", "value": "1000 / 2000 W"},
         {"label": "Tipo", "value": "Calefactor de ventilador"},
+        {"label": "Potencia", "value": "1000 / 2000 W"},
         {"label": "Termostato", "value": "Ajustable"},
-        {"label": "Seguridad", "value": "Protección contra sobrecalentamiento"},
-        {"label": "Extras", "value": "Función ventilador y luz de encendido"}
+        {"label": "Extras", "value": "Modo ventilador y protección contra sobrecalentamiento"}
       ]
     }
   ]

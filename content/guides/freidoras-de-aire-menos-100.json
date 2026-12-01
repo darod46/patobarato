@@ -40,8 +40,7 @@
         {"label": "Capacidad", "value": "5,7 L"},
         {"label": "Potencia", "value": "1700 W"},
         {"label": "Temperatura", "value": "75-205 ºC"},
-        {"label": "Control", "value": "Táctil"},
-        {"label": "Peso", "value": "5,4 kg"}
+        {"label": "Programas", "value": "11"}
       ]
     },
     {
@@ -63,8 +62,7 @@
         {"label": "Capacidad", "value": "6,2 L"},
         {"label": "Potencia", "value": "1700 W"},
         {"label": "Temperatura", "value": "60-200 ºC"},
-        {"label": "Modos", "value": "13"},
-        {"label": "Extras", "value": "Ventana y app HomeID"}
+        {"label": "Programas", "value": "13"}
       ]
     },
     {
@@ -86,8 +84,7 @@
         {"label": "Capacidad", "value": "7,1 L (dos cestas)"},
         {"label": "Potencia", "value": "2450 W"},
         {"label": "Temperatura", "value": "40-200 ºC"},
-        {"label": "Funciones", "value": "10"},
-        {"label": "Ancho", "value": "43,8 cm"}
+        {"label": "Programas", "value": "10"}
       ]
     },
     {
@@ -109,8 +106,7 @@
         {"label": "Capacidad", "value": "8 L"},
         {"label": "Potencia", "value": "1800 W"},
         {"label": "Temperatura", "value": "30-200 ºC"},
-        {"label": "Menús", "value": "10"},
-        {"label": "Peso", "value": "2,75 kg"}
+        {"label": "Programas", "value": "10"}
       ]
     },
     {
@@ -132,8 +128,7 @@
         {"label": "Capacidad", "value": "4 L"},
         {"label": "Potencia", "value": "1400 W"},
         {"label": "Temperatura", "value": "80-200 ºC"},
-        {"label": "Modos", "value": "9"},
-        {"label": "Temporizador", "value": "0-60 min"}
+        {"label": "Programas", "value": "9"}
       ]
     }
   ]

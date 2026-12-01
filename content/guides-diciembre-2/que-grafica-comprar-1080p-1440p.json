@@ -40,8 +40,7 @@
         { "label": "Memoria", "value": "12 GB GDDR6, 192 bits" },
         { "label": "Resolución ideal", "value": "1080p" },
         { "label": "Reescalado", "value": "XeSS 2" },
-        { "label": "Interfaz", "value": "PCIe 4.0 x8" },
-        { "label": "Fuente recomendada", "value": "650 W (según ASRock)" }
+        { "label": "Interfaz", "value": "PCIe 4.0 x8" }
       ]
     },
     {
@@ -63,8 +62,7 @@
         { "label": "Memoria", "value": "8 GB GDDR7, 128 bits" },
         { "label": "Resolución ideal", "value": "1080p" },
         { "label": "Reescalado", "value": "DLSS 4" },
-        { "label": "Interfaz", "value": "PCIe 5.0 x8" },
-        { "label": "Refrigeración", "value": "2 ventiladores TORX 5.0" }
+        { "label": "Interfaz", "value": "PCIe 5.0 x8" }
       ]
     },
     {
@@ -86,8 +84,7 @@
         { "label": "Memoria", "value": "16 GB GDDR6, 128 bits" },
         { "label": "Resolución ideal", "value": "1440p" },
         { "label": "Reescalado", "value": "FSR 4" },
-        { "label": "Interfaz", "value": "PCIe 5.0 x16" },
-        { "label": "Refrigeración", "value": "WINDFORCE, 3 ventiladores" }
+        { "label": "Interfaz", "value": "PCIe 5.0 x16" }
       ]
     },
     {
@@ -109,8 +106,7 @@
         { "label": "Memoria", "value": "16 GB GDDR7, 128 bits" },
         { "label": "Resolución ideal", "value": "1440p" },
         { "label": "Reescalado", "value": "DLSS 4" },
-        { "label": "Interfaz", "value": "PCIe 5.0 x8" },
-        { "label": "Formato", "value": "2,5 ranuras" }
+        { "label": "Interfaz", "value": "PCIe 5.0 x8" }
       ]
     }
   ]

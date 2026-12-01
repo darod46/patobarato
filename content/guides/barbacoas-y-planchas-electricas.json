@@ -37,11 +37,9 @@
         "Necesita un enchufe que aguante 3000 W"
       ],
       "specs": [
-        {"label": "Potencia", "value": "3000 W"},
-        {"label": "Superficie", "value": "30 x 50 cm"},
-        {"label": "Zonas", "value": "2, con termostato propio"},
-        {"label": "Niveles de temperatura", "value": "6 por zona"},
-        {"label": "Placa", "value": "Aluminio fundido antiadherente, extraíble"}
+        {"label": "Tipo", "value": "Plancha de dos zonas"},
+        {"label": "Alimentación", "value": "Eléctrica, 3000 W"},
+        {"label": "Superficie de cocción", "value": "30 x 50 cm"}
       ]
     },
     {
@@ -60,11 +58,9 @@
         "La ficha no indica la superficie de la rejilla"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2200 W"},
-        {"label": "Rejilla", "value": "Acero inoxidable"},
-        {"label": "Control", "value": "Dial con anillo LED"},
-        {"label": "Uso", "value": "Interior y exterior"},
-        {"label": "Extras", "value": "Protector contra el viento, bandeja con agua"}
+        {"label": "Tipo", "value": "Barbacoa de sobremesa"},
+        {"label": "Alimentación", "value": "Eléctrica, 2200 W"},
+        {"label": "Superficie de cocción", "value": "1161 cm²"}
       ]
     },
     {
@@ -83,12 +79,9 @@
         "Requiere montaje"
       ],
       "specs": [
-        {"label": "Combustible", "value": "Carbón"},
-        {"label": "Superficie de cocción", "value": "44,5 cm de diámetro"},
-        {"label": "Parrilla", "value": "Acero cromado"},
-        {"label": "Cuba y tapa", "value": "Acero vitrificado"},
-        {"label": "Limpieza de ceniza", "value": "Sistema One-Touch"},
-        {"label": "Soporte", "value": "Tres patas con ruedas"}
+        {"label": "Tipo", "value": "Barbacoa de tapa"},
+        {"label": "Alimentación", "value": "Carbón"},
+        {"label": "Superficie de cocción", "value": "44,5 cm de diámetro"}
       ]
     },
     {
@@ -107,11 +100,9 @@
         "Sin zona de grill indicada en la ficha"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2300 W"},
-        {"label": "Comensales", "value": "Hasta 12"},
-        {"label": "Niveles", "value": "5"},
-        {"label": "Medidas", "value": "61,3 x 35,1 x 7,5 cm"},
-        {"label": "Peso", "value": "3,2 kg"}
+        {"label": "Tipo", "value": "Plancha XL"},
+        {"label": "Alimentación", "value": "Eléctrica, 2300 W"},
+        {"label": "Superficie de cocción", "value": "Para hasta 12 comensales"}
       ]
     },
     {
@@ -130,11 +121,9 @@
         "Superficie justa para más de tres personas"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2500 W"},
-        {"label": "Superficie", "value": "46 x 28 cm"},
-        {"label": "Ajustes", "value": "1"},
-        {"label": "Sistema", "value": "Super Diet (plancha inclinada)"},
-        {"label": "Tensión", "value": "230 V"}
+        {"label": "Tipo", "value": "Plancha inclinada Super Diet"},
+        {"label": "Alimentación", "value": "Eléctrica, 2500 W"},
+        {"label": "Superficie de cocción", "value": "46 x 28 cm"}
       ]
     }
   ]

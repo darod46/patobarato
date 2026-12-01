@@ -40,7 +40,6 @@
         {"label": "Voltaje", "value": "18 V"},
         {"label": "Par máximo", "value": "34 Nm"},
         {"label": "Velocidad máxima", "value": "1350 rpm"},
-        {"label": "Portabrocas", "value": "13 mm"},
         {"label": "Batería incluida", "value": "1 × 2,0 Ah"}
       ]
     },
@@ -61,10 +60,9 @@
       ],
       "specs": [
         {"label": "Voltaje", "value": "18 V"},
-        {"label": "Par", "value": "40 Nm"},
-        {"label": "Niveles de par", "value": "21"},
-        {"label": "Portabrocas", "value": "13 mm"},
-        {"label": "Baterías incluidas", "value": "2 × 2,0 Ah"}
+        {"label": "Par máximo", "value": "40 Nm"},
+        {"label": "Velocidad máxima", "value": "1400 rpm"},
+        {"label": "Batería incluida", "value": "2 × 2,0 Ah"}
       ]
     },
     {
@@ -85,9 +83,8 @@
       "specs": [
         {"label": "Voltaje", "value": "12 V"},
         {"label": "Par máximo", "value": "30 Nm"},
-        {"label": "Broca máx. en madera", "value": "19 mm"},
-        {"label": "Portabrocas", "value": "10 mm Autolock"},
-        {"label": "Baterías incluidas", "value": "2 × 2,0 Ah"}
+        {"label": "Velocidad máxima", "value": "1300 rpm"},
+        {"label": "Batería incluida", "value": "2 × 2,0 Ah"}
       ]
     },
     {
@@ -108,9 +105,8 @@
       "specs": [
         {"label": "Voltaje", "value": "12 V"},
         {"label": "Par máximo", "value": "30 Nm"},
-        {"label": "Niveles de par", "value": "20"},
-        {"label": "Batería incluida", "value": "1 × 2,0 Ah"},
-        {"label": "Materiales", "value": "Madera, metal y plástico"}
+        {"label": "Velocidad máxima", "value": "1500 rpm"},
+        {"label": "Batería incluida", "value": "1 × 2,0 Ah"}
       ]
     },
     {
@@ -130,10 +126,9 @@
       ],
       "specs": [
         {"label": "Voltaje", "value": "3,6 V"},
-        {"label": "Par", "value": "5,5 Nm"},
-        {"label": "Batería", "value": "Litio 2,0 Ah"},
-        {"label": "Tornillos por carga", "value": "Hasta 190"},
-        {"label": "Velocidad", "value": "235 rpm"}
+        {"label": "Par máximo", "value": "5,5 Nm"},
+        {"label": "Velocidad máxima", "value": "235 rpm"},
+        {"label": "Batería incluida", "value": "Integrada, 2,0 Ah"}
       ]
     }
   ]

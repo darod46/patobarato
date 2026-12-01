@@ -38,9 +38,9 @@
       ],
       "specs": [
         { "label": "Nivel", "value": "Iniciación" },
-        { "label": "Materiales", "value": "Fibra de vidrio, grafito" },
-        { "label": "Peso", "value": "Unos 365 g" },
-        { "label": "Marca", "value": "Head" }
+        { "label": "Marca", "value": "Head" },
+        { "label": "Gama", "value": "Speed (versión Evo)" },
+        { "label": "Material", "value": "Fibra de vidrio y grafito" }
       ]
     },
     {
@@ -60,9 +60,9 @@
       ],
       "specs": [
         { "label": "Nivel", "value": "Iniciación e intermedio" },
+        { "label": "Marca", "value": "Siux" },
         { "label": "Gama", "value": "Electra ST3" },
-        { "label": "Material", "value": "Fibra de carbono" },
-        { "label": "Marca", "value": "Siux" }
+        { "label": "Material", "value": "Fibra de carbono" }
       ]
     },
     {
@@ -82,9 +82,9 @@
       ],
       "specs": [
         { "label": "Nivel", "value": "Intermedio" },
-        { "label": "Temporada", "value": "2025" },
+        { "label": "Marca", "value": "Adidas" },
         { "label": "Gama", "value": "Metalbone Team" },
-        { "label": "Marca", "value": "Adidas" }
+        { "label": "Material", "value": "No indicado" }
       ]
     },
     {
@@ -104,9 +104,9 @@
       ],
       "specs": [
         { "label": "Nivel", "value": "Intermedio y avanzado" },
-        { "label": "Forma", "value": "Diamante" },
-        { "label": "Material", "value": "Fibra de carbono" },
-        { "label": "Peso", "value": "Unos 360 g" }
+        { "label": "Marca", "value": "Bullpadel" },
+        { "label": "Gama", "value": "Vertex 04 Comfort" },
+        { "label": "Material", "value": "Fibra de carbono" }
       ]
     },
     {
@@ -126,9 +126,9 @@
       ],
       "specs": [
         { "label": "Nivel", "value": "Avanzado" },
-        { "label": "Forma", "value": "Lágrima" },
-        { "label": "Material", "value": "Carbono 18K" },
-        { "label": "Temporada", "value": "2023" }
+        { "label": "Marca", "value": "Nox" },
+        { "label": "Gama", "value": "AT10 Genius 18K (2023)" },
+        { "label": "Material", "value": "Carbono 18K" }
       ]
     }
   ]

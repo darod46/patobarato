@@ -37,11 +37,10 @@
         "Redonda: ocupa más en un patio alargado"
       ],
       "specs": [
-        {"label": "Medidas", "value": "366 x 76 cm"},
+        {"label": "Tipo", "value": "Piscina redonda con depuradora"},
+        {"label": "Medidas o caudal", "value": "366 x 76 cm"},
         {"label": "Capacidad", "value": "6503 L"},
-        {"label": "Depuradora", "value": "Cartucho, 2006 L/h (incluida)"},
-        {"label": "Forma", "value": "Redonda"},
-        {"label": "Usuarios", "value": "4 personas"}
+        {"label": "Destacado", "value": "Depuradora de cartucho de 2006 L/h incluida"}
       ]
     },
     {
@@ -60,11 +59,10 @@
         "Necesita bastante espacio llano"
       ],
       "specs": [
-        {"label": "Medidas", "value": "450 x 220 x 84 cm"},
+        {"label": "Tipo", "value": "Piscina rectangular"},
+        {"label": "Medidas o caudal", "value": "450 x 220 x 84 cm"},
         {"label": "Capacidad", "value": "7127 L"},
-        {"label": "Estructura", "value": "Acero con epoxi antióxido"},
-        {"label": "Conexiones", "value": "32 mm"},
-        {"label": "Peso", "value": "39,05 kg"}
+        {"label": "Destacado", "value": "Estructura de acero con epoxi antióxido"}
       ]
     },
     {
@@ -83,11 +81,10 @@
         "Poca profundidad para adultos"
       ],
       "specs": [
-        {"label": "Medidas", "value": "300 x 200 x 75 cm"},
+        {"label": "Tipo", "value": "Piscina rectangular"},
+        {"label": "Medidas o caudal", "value": "300 x 200 x 75 cm"},
         {"label": "Capacidad", "value": "3834 L"},
-        {"label": "Estructura", "value": "Acero con epoxi antióxido"},
-        {"label": "Conexiones", "value": "32 mm"},
-        {"label": "Forma", "value": "Rectangular"}
+        {"label": "Destacado", "value": "Estructura de acero con epoxi antióxido"}
       ]
     },
     {
@@ -106,11 +103,10 @@
         "Más voluminosa que la de cartucho"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Arena"},
-        {"label": "Caudal", "value": "3500 L/h"},
-        {"label": "Piscinas", "value": "Hasta 17.000 L"},
-        {"label": "Motor", "value": "90 W"},
-        {"label": "Conexiones", "value": "Mangueras de 32 mm incluidas"}
+        {"label": "Tipo", "value": "Depuradora de arena"},
+        {"label": "Medidas o caudal", "value": "3500 L/h"},
+        {"label": "Capacidad", "value": "Para piscinas de hasta 17.000 L"},
+        {"label": "Destacado", "value": "Motor de 90 W"}
       ]
     },
     {
@@ -129,11 +125,10 @@
         "Sin programador horario en la ficha"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Cartucho tipo A"},
-        {"label": "Caudal", "value": "3785 L/h"},
-        {"label": "Piscinas", "value": "Hasta 21.100 L"},
-        {"label": "Peso", "value": "2,95 kg"},
-        {"label": "Conexiones", "value": "32 mm"}
+        {"label": "Tipo", "value": "Depuradora de cartucho"},
+        {"label": "Medidas o caudal", "value": "3785 L/h"},
+        {"label": "Capacidad", "value": "Para piscinas de hasta 21.100 L"},
+        {"label": "Destacado", "value": "Cartucho tipo A, 2,95 kg"}
       ]
     }
   ]

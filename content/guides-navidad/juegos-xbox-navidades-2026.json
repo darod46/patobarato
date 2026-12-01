@@ -47,9 +47,9 @@
       "cons": ["El disco requiere descarga", "Muy violento"],
       "specs": [
         { "label": "Género", "value": "Disparos en tercera persona" },
-        { "label": "Jugadores", "value": "1-2 local, hasta 4 online" },
         { "label": "Salida", "value": "6 de octubre de 2026" },
-        { "label": "Formato", "value": "Disco + descarga" }
+        { "label": "Formato", "value": "Disco + descarga" },
+        { "label": "Series S", "value": "No (disco)" }
       ]
     },
     {
@@ -62,8 +62,8 @@
       "cons": ["Solo código digital", "Pocas valoraciones de esta edición en Amazon"],
       "specs": [
         { "label": "Género", "value": "Carreras en mundo abierto" },
+        { "label": "Salida", "value": "Abril 2026" },
         { "label": "Formato", "value": "Código digital" },
-        { "label": "Plataformas", "value": "Xbox Series X|S y Windows" },
         { "label": "Series S", "value": "Sí" }
       ]
     },
@@ -92,8 +92,8 @@
       "cons": ["No sirve para Series S", "Lo mejor es online, con suscripción"],
       "specs": [
         { "label": "Género", "value": "Deportes (fútbol)" },
-        { "label": "Edad recomendada", "value": "+16 según la ficha" },
         { "label": "Salida", "value": "25 de septiembre de 2026" },
+        { "label": "Formato", "value": "Disco" },
         { "label": "Series S", "value": "No (disco)" }
       ]
     },
@@ -122,8 +122,8 @@
       "cons": ["Solo para dos jugadores", "Requiere internet"],
       "specs": [
         { "label": "Género", "value": "Aventura cooperativa" },
-        { "label": "Jugadores", "value": "2 (local u online)" },
         { "label": "Salida", "value": "Marzo 2025" },
+        { "label": "Formato", "value": "Disco" },
         { "label": "Series S", "value": "No (disco)" }
       ]
     },
@@ -137,8 +137,8 @@
       "cons": ["Historia conocida para quien jugó el original", "Para mayores de 18 años"],
       "specs": [
         { "label": "Género", "value": "Acción y aventura" },
-        { "label": "Edad recomendada", "value": "+18" },
         { "label": "Salida", "value": "9 de julio de 2026" },
+        { "label": "Formato", "value": "Disco" },
         { "label": "Series S", "value": "No (disco)" }
       ]
     },
@@ -152,8 +152,8 @@
       "cons": ["Internet y cuenta EA obligatorias", "Para mayores de 16 años"],
       "specs": [
         { "label": "Género", "value": "Disparos en primera persona" },
-        { "label": "Edad recomendada", "value": "+16" },
         { "label": "Salida", "value": "Octubre 2025" },
+        { "label": "Formato", "value": "Disco" },
         { "label": "Series S", "value": "No (disco)" }
       ]
     },

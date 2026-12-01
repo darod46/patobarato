@@ -37,11 +37,10 @@
         "Más voluminoso para guardar"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2400 W"},
-        {"label": "Motor", "value": "AC"},
+        {"label": "Tipo", "value": "Secador"},
+        {"label": "Potencia o temperatura", "value": "2400 W, motor AC"},
         {"label": "Ajustes", "value": "7 (2 velocidades)"},
-        {"label": "Accesorios", "value": "2 concentradores y difusor"},
-        {"label": "Cable", "value": "3 m"}
+        {"label": "Destacado", "value": "Iónico, 2 concentradores y difusor"}
       ]
     },
     {
@@ -60,11 +59,10 @@
         "Menos ajustes que el Remington"
       ],
       "specs": [
-        {"label": "Potencia", "value": "2300 W"},
+        {"label": "Tipo", "value": "Secador"},
+        {"label": "Potencia o temperatura", "value": "2300 W"},
         {"label": "Ajustes", "value": "5 (2 velocidades)"},
-        {"label": "Accesorios", "value": "Boquilla de precisión y difusor"},
-        {"label": "Cable", "value": "1,8 m"},
-        {"label": "Función", "value": "Iónica y aire frío"}
+        {"label": "Destacado", "value": "Iónico y aire frío, boquilla y difusor"}
       ]
     },
     {
@@ -83,11 +81,10 @@
         "Solo cinco niveles de temperatura"
       ],
       "specs": [
-        {"label": "Placas", "value": "Flotantes, revestimiento de titanio"},
-        {"label": "Temperatura", "value": "150–230 °C (5 ajustes)"},
-        {"label": "Calentamiento", "value": "30 s"},
-        {"label": "Función", "value": "Iónica"},
-        {"label": "Cable", "value": "Giratorio 360°"}
+        {"label": "Tipo", "value": "Plancha"},
+        {"label": "Potencia o temperatura", "value": "150–230 °C"},
+        {"label": "Ajustes", "value": "5"},
+        {"label": "Destacado", "value": "Placas flotantes de titanio, iónica"}
       ]
     },
     {
@@ -106,10 +103,10 @@
         "Las temperaturas altas exigen protector térmico"
       ],
       "specs": [
-        {"label": "Placas", "value": "Cerámica con titanio"},
-        {"label": "Temperatura", "value": "140–235 °C (6 ajustes)"},
-        {"label": "Función", "value": "Iónica"},
-        {"label": "Incluye", "value": "Alfombrilla térmica"}
+        {"label": "Tipo", "value": "Plancha"},
+        {"label": "Potencia o temperatura", "value": "140–235 °C"},
+        {"label": "Ajustes", "value": "6"},
+        {"label": "Destacado", "value": "Placas de cerámica con titanio, iónica"}
       ]
     },
     {
@@ -128,11 +125,10 @@
         "Sin función iónica indicada"
       ],
       "specs": [
-        {"label": "Placas", "value": "Cerámica"},
-        {"label": "Temperatura", "value": "150–230 °C (9 posiciones)"},
-        {"label": "Calentamiento", "value": "10 s"},
-        {"label": "Voltaje", "value": "Universal"},
-        {"label": "Incluye", "value": "Funda y cierre"}
+        {"label": "Tipo", "value": "Plancha"},
+        {"label": "Potencia o temperatura", "value": "150–230 °C"},
+        {"label": "Ajustes", "value": "9"},
+        {"label": "Destacado", "value": "Placas de cerámica, calienta en 10 s"}
       ]
     }
   ]

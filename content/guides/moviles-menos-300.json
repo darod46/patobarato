@@ -40,9 +40,7 @@
         {"label": "Red", "value": "La ficha no lo indica"},
         {"label": "Pantalla", "value": "6,99\" GOLED FHD+"},
         {"label": "Memoria", "value": "6 GB + 256 GB"},
-        {"label": "Batería", "value": "7700 mAh, carga 45 W"},
-        {"label": "Cámaras", "value": "50 MP + 16 MP frontal"},
-        {"label": "Resistencia", "value": "IP65"}
+        {"label": "Batería", "value": "7700 mAh, carga 45 W"}
       ]
     },
     {
@@ -63,10 +61,8 @@
       "specs": [
         {"label": "Red", "value": "5G"},
         {"label": "Pantalla", "value": "6,67\" AMOLED, 120 Hz"},
-        {"label": "Procesador", "value": "MediaTek Dimensity 6300"},
         {"label": "Memoria", "value": "8 GB + 256 GB"},
-        {"label": "Batería", "value": "5130 mAh, carga 45 W"},
-        {"label": "Resistencia", "value": "IP69"}
+        {"label": "Batería", "value": "5130 mAh, carga 45 W"}
       ]
     },
     {
@@ -88,9 +84,7 @@
         {"label": "Red", "value": "5G"},
         {"label": "Pantalla", "value": "6,72\" FHD+, 120 Hz"},
         {"label": "Memoria", "value": "8 GB + 256 GB"},
-        {"label": "Batería", "value": "5200 mAh, TurboPower"},
-        {"label": "Cámara", "value": "50 MP + gran angular"},
-        {"label": "SIM", "value": "Dual SIM"}
+        {"label": "Batería", "value": "5200 mAh, TurboPower"}
       ]
     },
     {
@@ -110,10 +104,9 @@
       ],
       "specs": [
         {"label": "Red", "value": "5G"},
-        {"label": "Procesador", "value": "Exynos 1330"},
+        {"label": "Pantalla", "value": "6,7\""},
         {"label": "Memoria", "value": "4 GB + 128 GB"},
-        {"label": "SIM", "value": "Dual SIM nano"},
-        {"label": "Desbloqueo", "value": "Huella dactilar"}
+        {"label": "Batería", "value": "5000 mAh"}
       ]
     },
     {
@@ -135,8 +128,7 @@
         {"label": "Red", "value": "La ficha no lo indica"},
         {"label": "Pantalla", "value": "6,88\", 120 Hz"},
         {"label": "Memoria", "value": "3 GB + 64 GB"},
-        {"label": "Batería", "value": "5200 mAh"},
-        {"label": "Cámara", "value": "Dual de 32 MP"}
+        {"label": "Batería", "value": "5200 mAh"}
       ]
     }
   ]

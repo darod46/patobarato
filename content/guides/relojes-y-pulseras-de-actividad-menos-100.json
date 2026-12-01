@@ -37,11 +37,10 @@
         "Ficha confusa sobre resistencia al agua"
       ],
       "specs": [
-        {"label": "Peso", "value": "27 g"},
-        {"label": "Grosor", "value": "9,5 mm"},
+        {"label": "Pantalla", "value": "AMOLED 1,82\""},
         {"label": "Batería", "value": "Hasta 10 días"},
         {"label": "GPS", "value": "Integrado"},
-        {"label": "Extras", "value": "Barómetro y NFC"}
+        {"label": "Resistencia al agua", "value": "La ficha no lo aclara"}
       ]
     },
     {
@@ -61,10 +60,9 @@
       ],
       "specs": [
         {"label": "Pantalla", "value": "AMOLED 2,07\""},
-        {"label": "Batería", "value": "Hasta 24 días (550 mAh)"},
+        {"label": "Batería", "value": "Hasta 24 días"},
         {"label": "GPS", "value": "GNSS L1, cinco sistemas"},
-        {"label": "Resistencia al agua", "value": "50 m"},
-        {"label": "Caja", "value": "Aluminio, 9,9 mm"}
+        {"label": "Resistencia al agua", "value": "50 m"}
       ]
     },
     {
@@ -84,10 +82,9 @@
       ],
       "specs": [
         {"label": "Pantalla", "value": "AMOLED 1,43\""},
-        {"label": "GPS", "value": "Doble banda L1 + L5"},
         {"label": "Batería", "value": "Hasta 13 días"},
-        {"label": "Llamadas", "value": "Bluetooth"},
-        {"label": "Caja", "value": "Aluminio"}
+        {"label": "GPS", "value": "Doble banda L1 + L5"},
+        {"label": "Resistencia al agua", "value": "IP68"}
       ]
     },
     {
@@ -108,9 +105,8 @@
       "specs": [
         {"label": "Pantalla", "value": "AMOLED 1,72\""},
         {"label": "Batería", "value": "Hasta 21 días"},
-        {"label": "Resistencia al agua", "value": "5 ATM"},
-        {"label": "Modos deportivos", "value": "Más de 150"},
-        {"label": "Caja", "value": "Aluminio"}
+        {"label": "GPS", "value": "Vía smartphone"},
+        {"label": "Resistencia al agua", "value": "5 ATM"}
       ]
     },
     {
@@ -129,9 +125,8 @@
         "La ficha no detalla la batería"
       ],
       "specs": [
-        {"label": "Peso", "value": "15 g"},
-        {"label": "Grosor", "value": "8,99 mm"},
-        {"label": "Sensores", "value": "Pulso y SpO2"},
+        {"label": "Pantalla", "value": "OLED 1,47\""},
+        {"label": "Batería", "value": "Hasta 14 días"},
         {"label": "GPS", "value": "Vía smartphone"},
         {"label": "Resistencia al agua", "value": "50 m"}
       ]

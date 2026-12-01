@@ -39,7 +39,6 @@
       "specs": [
         { "label": "Capacidad", "value": "1,2 L" },
         { "label": "Calor / frío", "value": "Hasta 24 h / 24 h" },
-        { "label": "Peso", "value": "Unos 650 g" },
         { "label": "Medidas", "value": "9,5 x 31,3 cm" },
         { "label": "Lavavajillas", "value": "Sí, bandeja superior" }
       ]
@@ -62,7 +61,6 @@
       "specs": [
         { "label": "Capacidad", "value": "1,9 L" },
         { "label": "Calor / frío", "value": "Hasta 45 h / 2 días" },
-        { "label": "Peso", "value": "1,13 kg" },
         { "label": "Medidas", "value": "13,1 x 37,3 cm" },
         { "label": "Lavavajillas", "value": "Sí, bandeja superior" }
       ]
@@ -85,7 +83,6 @@
       "specs": [
         { "label": "Capacidad", "value": "470 ml" },
         { "label": "Calor / frío", "value": "Hasta 5 h / 12 h" },
-        { "label": "Peso", "value": "Unos 340 g" },
         { "label": "Medidas", "value": "8 x 9 x 20,5 cm" },
         { "label": "Lavavajillas", "value": "Solo la tapa" }
       ]
@@ -107,8 +104,7 @@
       ],
       "specs": [
         { "label": "Capacidad", "value": "710 ml" },
-        { "label": "Frío", "value": "Hasta 24 h" },
-        { "label": "Bebidas calientes", "value": "No" },
+        { "label": "Calor / frío", "value": "Solo frío, hasta 24 h" },
         { "label": "Medidas", "value": "8,2 x 27,1 cm" },
         { "label": "Lavavajillas", "value": "Solo la tapa" }
       ]
@@ -131,9 +127,8 @@
       "specs": [
         { "label": "Capacidad", "value": "1 L" },
         { "label": "Calor / frío", "value": "Hasta 12 h / 24 h" },
-        { "label": "Peso", "value": "Unos 500 g" },
         { "label": "Medidas", "value": "9 x 34 cm" },
-        { "label": "Material", "value": "Acero inoxidable 18/8" }
+        { "label": "Lavavajillas", "value": "No, lavar a mano" }
       ]
     }
   ]

@@ -37,10 +37,10 @@
         "No apto para el baño"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Muñeco bebé blandito" },
         { "label": "Edad (fabricante)", "value": "12 meses a 5 años" },
-        { "label": "Tamaño", "value": "30 cm" },
-        { "label": "Funciones", "value": "5, con sonidos" },
-        { "label": "Marca", "value": "Famosa" }
+        { "label": "Marca", "value": "Famosa" },
+        { "label": "Destacado", "value": "30 cm, 5 funciones con sonidos" }
       ]
     },
     {
@@ -59,10 +59,10 @@
         "Pocos accesorios incluidos"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Muñeca bebé" },
         { "label": "Edad (fabricante)", "value": "Desde 12 meses" },
-        { "label": "Tamaño", "value": "36 cm" },
-        { "label": "Funciones", "value": "7, mecánicas" },
-        { "label": "Pilas", "value": "No necesita" }
+        { "label": "Marca", "value": "Zapf Creation" },
+        { "label": "Destacado", "value": "36 cm, 7 funciones, sin pilas" }
       ]
     },
     {
@@ -81,10 +81,10 @@
         "Más disfrutable a partir de 5 años"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Muñeca articulada" },
         { "label": "Edad (fabricante)", "value": "Desde 3 años" },
-        { "label": "Articulaciones", "value": "16" },
-        { "label": "Incluye", "value": "Pelota de fitness" },
-        { "label": "Marca", "value": "Famosa" }
+        { "label": "Marca", "value": "Famosa" },
+        { "label": "Destacado", "value": "16 articulaciones, con pelota de fitness" }
       ]
     },
     {
@@ -103,10 +103,10 @@
         "Poco juego por sí sola"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Muñeca con ropa" },
         { "label": "Edad (fabricante)", "value": "Desde 3 años" },
-        { "label": "Colección", "value": "Deluxe Style" },
-        { "label": "Incluye", "value": "Conjunto y accesorios" },
-        { "label": "Marca", "value": "Mattel" }
+        { "label": "Marca", "value": "Mattel" },
+        { "label": "Destacado", "value": "Conjunto y accesorios" }
       ]
     },
     {
@@ -125,10 +125,10 @@
         "Ocupa bastante montada"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Casa de muñecas" },
         { "label": "Edad (fabricante)", "value": "Desde 3 años" },
-        { "label": "Medidas", "value": "72 x 41 x 15 cm" },
-        { "label": "Accesorios", "value": "Más de 25" },
-        { "label": "Muñeca", "value": "No incluida" }
+        { "label": "Marca", "value": "Mattel" },
+        { "label": "Destacado", "value": "72 x 41 x 15 cm, más de 25 accesorios, sin muñeca" }
       ]
     }
   ]

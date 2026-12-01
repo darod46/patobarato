@@ -106,7 +106,7 @@
         { "label": "Tamaño", "value": "50\"" },
         { "label": "Panel", "value": "QNED Mini LED" },
         { "label": "Sistema", "value": "webOS" },
-        { "label": "Procesador", "value": "α7 Gen9" }
+        { "label": "HDR", "value": "HDR10" }
       ]
     }
   ]

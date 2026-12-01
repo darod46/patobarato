@@ -37,11 +37,10 @@
         "No friega"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Escoba sin cable, 18 V"},
+        {"label": "Succión", "value": "La ficha no la indica"},
         {"label": "Autonomía", "value": "Hasta 60 min"},
-        {"label": "Peso en modo mano", "value": "1,4 kg"},
-        {"label": "Tensión", "value": "18 V"},
-        {"label": "Ruido", "value": "82 dB"},
-        {"label": "Recambios", "value": "15 años"}
+        {"label": "Ruido", "value": "82 dB"}
       ]
     },
     {
@@ -60,11 +59,10 @@
         "Marca menos conocida que Rowenta"
       ],
       "specs": [
-        {"label": "Autonomía", "value": "Hasta 80 min"},
+        {"label": "Tipo", "value": "Escoba sin cable"},
         {"label": "Succión", "value": "55 kPa"},
-        {"label": "Depósito", "value": "1,6 L"},
-        {"label": "Ruido", "value": "62 dB"},
-        {"label": "Niveles de potencia", "value": "3"}
+        {"label": "Autonomía", "value": "Hasta 80 min"},
+        {"label": "Ruido", "value": "62 dB"}
       ]
     },
     {
@@ -83,10 +81,9 @@
         "Hay que limpiar también el depósito de agua"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Aspira y friega"},
         {"label": "Succión", "value": "70 kPa"},
-        {"label": "Motor", "value": "680 W sin escobillas"},
         {"label": "Autonomía", "value": "Hasta 70 min"},
-        {"label": "Depósito", "value": "1,5 L"},
         {"label": "Ruido", "value": "59 dB"}
       ]
     },
@@ -106,10 +103,9 @@
         "Depósito de 780 ml"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Aspirador-fregona seco y húmedo"},
+        {"label": "Tipo", "value": "Aspira y friega, seco y húmedo"},
         {"label": "Succión", "value": "18.000 Pa"},
         {"label": "Autonomía", "value": "50 min"},
-        {"label": "Autolimpieza", "value": "Agua y secado a 90 °C"},
         {"label": "Ruido", "value": "76 dB"}
       ]
     },
@@ -129,10 +125,9 @@
         "Solo dos niveles de potencia"
       ],
       "specs": [
+        {"label": "Tipo", "value": "Escoba sin cable"},
         {"label": "Succión", "value": "35 kPa"},
         {"label": "Autonomía", "value": "35 min ECO / 18 min MAX"},
-        {"label": "Depósito", "value": "1,5 L"},
-        {"label": "Filtro", "value": "HEPA"},
         {"label": "Ruido", "value": "52 dB"}
       ]
     }

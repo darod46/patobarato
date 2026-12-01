@@ -61,7 +61,7 @@
       "specs": [
         { "label": "Pantalla", "value": "6,1\", 60 Hz" },
         { "label": "Chip", "value": "A19" },
-        { "label": "Cámara trasera", "value": "48 Mpx" },
+        { "label": "Cámaras traseras", "value": "1 × 48 Mpx" },
         { "label": "Almacenamiento", "value": "256 GB" }
       ]
     },
@@ -83,7 +83,7 @@
       "specs": [
         { "label": "Pantalla", "value": "6,1\" OLED, 60 Hz" },
         { "label": "Chip", "value": "A18" },
-        { "label": "Cámara trasera", "value": "48 Mpx" },
+        { "label": "Cámaras traseras", "value": "1 × 48 Mpx" },
         { "label": "Almacenamiento", "value": "128 GB" }
       ]
     },
@@ -105,7 +105,7 @@
       "specs": [
         { "label": "Pantalla", "value": "6,5\", 120 Hz" },
         { "label": "Chip", "value": "A19 Pro" },
-        { "label": "Grosor", "value": "5,6 mm" },
+        { "label": "Cámaras traseras", "value": "1 × 48 Mpx" },
         { "label": "Almacenamiento", "value": "256 GB" }
       ]
     }

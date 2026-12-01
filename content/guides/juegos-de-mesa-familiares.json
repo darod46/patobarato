@@ -38,10 +38,8 @@
       ],
       "specs": [
         {"label": "Jugadores", "value": "2 a 5"},
-        {"label": "Tipo", "value": "Colocación de losetas"},
-        {"label": "Premio", "value": "Spiel des Jahres 2001"},
-        {"label": "Componentes", "value": "Losetas, cartas, fichas y tablero"},
-        {"label": "Idioma", "value": "Castellano"}
+        {"label": "Edad", "value": "+7 años"},
+        {"label": "Tipo", "value": "Colocación de losetas"}
       ]
     },
     {
@@ -62,9 +60,7 @@
       "specs": [
         {"label": "Jugadores", "value": "3 a 4"},
         {"label": "Edad", "value": "+10 años"},
-        {"label": "Duración", "value": "60-75 min"},
-        {"label": "Género", "value": "Estrategia"},
-        {"label": "Premio", "value": "Spiel des Jahres 1995"}
+        {"label": "Tipo", "value": "Estrategia"}
       ]
     },
     {
@@ -84,10 +80,8 @@
       ],
       "specs": [
         {"label": "Jugadores", "value": "3 a 8"},
-        {"label": "Duración", "value": "30 min"},
-        {"label": "Cartas", "value": "84 ilustradas"},
-        {"label": "Componentes", "value": "8 diales y 8 conejos de madera"},
-        {"label": "Género", "value": "Creativo"}
+        {"label": "Edad", "value": "+8 años"},
+        {"label": "Tipo", "value": "Creativo, con cartas ilustradas"}
       ]
     },
     {
@@ -106,11 +100,9 @@
         "Poco atractivo si no os gusta el formato concurso"
       ],
       "specs": [
-        {"label": "Preguntas", "value": "2400"},
-        {"label": "Categorías", "value": "6"},
-        {"label": "Edad", "value": "A partir de 8 años"},
-        {"label": "Modo", "value": "Individual o por equipos"},
-        {"label": "Idioma", "value": "Español"}
+        {"label": "Jugadores", "value": "2 o más, individual o por equipos"},
+        {"label": "Edad", "value": "+8 años"},
+        {"label": "Tipo", "value": "Preguntas (2400)"}
       ]
     },
     {
@@ -130,10 +122,8 @@
       ],
       "specs": [
         {"label": "Jugadores", "value": "2 a 8"},
-        {"label": "Duración", "value": "15 min"},
         {"label": "Edad", "value": "+8 años"},
-        {"label": "Tipo", "value": "Palabras y deducción por equipos"},
-        {"label": "Edición", "value": "Española"}
+        {"label": "Tipo", "value": "Palabras y deducción por equipos"}
       ]
     }
   ]

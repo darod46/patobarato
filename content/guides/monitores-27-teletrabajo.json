@@ -37,10 +37,9 @@
         "HDMI 1.4, no 2.0"
       ],
       "specs": [
-        {"label": "Tamaño", "value": "27\""},
         {"label": "Resolución", "value": "QHD"},
-        {"label": "Brillo", "value": "350 cd/m²"},
-        {"label": "Contraste", "value": "1500:1"},
+        {"label": "Frecuencia", "value": "100 Hz"},
+        {"label": "Panel", "value": "IPS"},
         {"label": "Conexiones", "value": "HDMI 1.4, USB-C (65 W) y hub USB"}
       ]
     },
@@ -60,11 +59,10 @@
         "75 Hz, justo para juegos"
       ],
       "specs": [
-        {"label": "Tamaño", "value": "27\""},
-        {"label": "Resolución", "value": "2560 × 1440"},
+        {"label": "Resolución", "value": "QHD (2560 × 1440)"},
         {"label": "Frecuencia", "value": "75 Hz"},
-        {"label": "Contraste", "value": "1000:1"},
-        {"label": "HDR", "value": "HDR10"}
+        {"label": "Panel", "value": "IPS"},
+        {"label": "Conexiones", "value": "HDMI 1.4 y DisplayPort 1.4"}
       ]
     },
     {
@@ -83,11 +81,10 @@
         "La ficha no detalla las conexiones"
       ],
       "specs": [
-        {"label": "Tamaño", "value": "27\""},
         {"label": "Resolución", "value": "Full HD"},
         {"label": "Frecuencia", "value": "120 Hz"},
-        {"label": "Contraste", "value": "2000:1"},
-        {"label": "Brillo", "value": "250 cd/m²"}
+        {"label": "Panel", "value": "IPS"},
+        {"label": "Conexiones", "value": "HDMI y VGA"}
       ]
     },
     {
@@ -106,11 +103,10 @@
         "Sin USB-C"
       ],
       "specs": [
-        {"label": "Tamaño", "value": "27\""},
         {"label": "Resolución", "value": "QHD (1440p)"},
         {"label": "Frecuencia", "value": "260 Hz"},
         {"label": "Panel", "value": "Fast IPS"},
-        {"label": "HDR", "value": "HDR10"}
+        {"label": "Conexiones", "value": "HDMI 2.0 y DisplayPort"}
       ]
     },
     {
@@ -129,12 +125,10 @@
         "Solo HDMI 1.4 y VGA"
       ],
       "specs": [
-        {"label": "Tamaño", "value": "27\""},
         {"label": "Resolución", "value": "Full HD"},
         {"label": "Frecuencia", "value": "120 Hz"},
-        {"label": "Conexiones", "value": "HDMI 1.4 y VGA"},
-        {"label": "Altavoces", "value": "2 × 2 W"},
-        {"label": "VESA", "value": "100 × 100"}
+        {"label": "Panel", "value": "IPS"},
+        {"label": "Conexiones", "value": "HDMI 1.4 y VGA"}
       ]
     }
   ]

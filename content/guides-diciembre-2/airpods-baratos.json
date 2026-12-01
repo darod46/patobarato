@@ -39,8 +39,8 @@
       "specs": [
         { "label": "Diseño", "value": "Abierto" },
         { "label": "Cancelación de ruido", "value": "Sí" },
-        { "label": "Estuche", "value": "USB-C" },
-        { "label": "Año", "value": "2026" }
+        { "label": "Autonomía con cancelación", "value": "Hasta 4 h (20 h con estuche)" },
+        { "label": "Resistencia", "value": "IP57" }
       ]
     },
     {
@@ -60,9 +60,9 @@
       ],
       "specs": [
         { "label": "Diseño", "value": "Abierto" },
-        { "label": "Chip", "value": "H2" },
-        { "label": "Resistencia", "value": "IP54" },
-        { "label": "Año", "value": "2024" }
+        { "label": "Cancelación de ruido", "value": "Sí" },
+        { "label": "Autonomía con cancelación", "value": "Hasta 4 h (20 h con estuche)" },
+        { "label": "Resistencia", "value": "IP54" }
       ]
     },
     {
@@ -82,9 +82,9 @@
       ],
       "specs": [
         { "label": "Diseño", "value": "Intraurales con almohadillas" },
-        { "label": "Autonomía", "value": "Hasta 8 h con cancelación" },
-        { "label": "Estuche", "value": "MagSafe (USB-C)" },
-        { "label": "Extra", "value": "Frecuencia cardiaca" }
+        { "label": "Cancelación de ruido", "value": "Sí, sellan el oído" },
+        { "label": "Autonomía con cancelación", "value": "Hasta 8 h" },
+        { "label": "Resistencia", "value": "IP57" }
       ]
     },
     {
@@ -104,9 +104,9 @@
       ],
       "specs": [
         { "label": "Diseño", "value": "Diadema, circumaurales" },
-        { "label": "Chip", "value": "H2" },
-        { "label": "Carga", "value": "USB-C" },
-        { "label": "Incluye", "value": "Funda protectora" }
+        { "label": "Cancelación de ruido", "value": "Sí" },
+        { "label": "Autonomía con cancelación", "value": "Hasta 20 h" },
+        { "label": "Resistencia", "value": "No indicada" }
       ]
     }
   ]

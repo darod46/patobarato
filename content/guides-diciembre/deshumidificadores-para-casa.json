@@ -37,11 +37,10 @@
         "Depósito pequeño, hay que vaciarlo a menudo"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Peltier" },
         { "label": "Capacidad", "value": "300 ml/día" },
         { "label": "Depósito", "value": "0,6 L" },
-        { "label": "Consumo", "value": "23 W" },
-        { "label": "Tipo", "value": "Peltier" },
-        { "label": "Medidas", "value": "13,5 x 10,5 x 22 cm" }
+        { "label": "Consumo", "value": "23 W" }
       ]
     },
     {
@@ -60,11 +59,10 @@
         "Sin desagüe continuo"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Peltier" },
         { "label": "Capacidad", "value": "Hasta 450 ml/día" },
         { "label": "Depósito", "value": "990 ml" },
-        { "label": "Consumo", "value": "23 W" },
-        { "label": "Ruido", "value": "28 dB" },
-        { "label": "Estancia", "value": "5 a 15 m²" }
+        { "label": "Consumo", "value": "23 W" }
       ]
     },
     {
@@ -83,11 +81,10 @@
         "Más ruidoso que los pequeños"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Compresor" },
         { "label": "Capacidad", "value": "12 L/día" },
         { "label": "Depósito", "value": "1,8 L" },
-        { "label": "Consumo", "value": "220 W" },
-        { "label": "Estancia", "value": "Hasta 20 m²" },
-        { "label": "Desagüe continuo", "value": "Sí" }
+        { "label": "Consumo", "value": "220 W" }
       ]
     },
     {
@@ -106,11 +103,10 @@
         "Pesa 6,65 kg"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Compresor" },
         { "label": "Capacidad", "value": "10 L/día" },
         { "label": "Depósito", "value": "2,5 L" },
-        { "label": "Consumo", "value": "205 W" },
-        { "label": "Estancia", "value": "Hasta 40 m²" },
-        { "label": "Control", "value": "Wifi y panel táctil" }
+        { "label": "Consumo", "value": "205 W" }
       ]
     },
     {
@@ -129,11 +125,10 @@
         "Grande para un piso pequeño"
       ],
       "specs": [
+        { "label": "Tipo", "value": "Compresor" },
         { "label": "Capacidad", "value": "20 L/día" },
         { "label": "Depósito", "value": "3 L" },
-        { "label": "Consumo", "value": "440 W" },
-        { "label": "Estancia", "value": "Hasta 52 m²" },
-        { "label": "Desagüe continuo", "value": "Sí" }
+        { "label": "Consumo", "value": "440 W" }
       ]
     }
   ]

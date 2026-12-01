@@ -39,9 +39,7 @@
       "specs": [
         { "label": "Capacidad", "value": "1,85 L" },
         { "label": "Alimentación", "value": "Cable" },
-        { "label": "Ruido", "value": "Unos 35 dB" },
-        { "label": "Filtro", "value": "PETKIT 3.0" },
-        { "label": "Medidas", "value": "18 x 17 x 17 cm" }
+        { "label": "Destacado", "value": "Unos 35 dB, filtro PETKIT 3.0" }
       ]
     },
     {
@@ -62,9 +60,7 @@
       "specs": [
         { "label": "Capacidad", "value": "2,5 L" },
         { "label": "Alimentación", "value": "Cable" },
-        { "label": "Material", "value": "Acero inoxidable y plástico" },
-        { "label": "Filtro", "value": "Triple" },
-        { "label": "Lavavajillas", "value": "La tapa" }
+        { "label": "Destacado", "value": "Acero inoxidable, tapa apta para lavavajillas" }
       ]
     },
     {
@@ -85,9 +81,7 @@
       "specs": [
         { "label": "Capacidad", "value": "2 L" },
         { "label": "Alimentación", "value": "Cable USB" },
-        { "label": "Ruido", "value": "Menos de 25 dB" },
-        { "label": "Conexión", "value": "App por bluetooth" },
-        { "label": "Medidas", "value": "21,5 x 21,5 x 20 cm" }
+        { "label": "Destacado", "value": "Menos de 25 dB, app por bluetooth" }
       ]
     },
     {
@@ -107,10 +101,8 @@
       ],
       "specs": [
         { "label": "Capacidad", "value": "4 L" },
-        { "label": "Alimentación", "value": "Batería 4000 mAh (USB-C)" },
-        { "label": "Modos", "value": "3, con sensor de movimiento" },
-        { "label": "Bandeja", "value": "Acero inoxidable" },
-        { "label": "Medidas", "value": "24,5 x 23 x 12,7 cm" }
+        { "label": "Alimentación", "value": "Batería de 4000 mAh (USB-C)" },
+        { "label": "Destacado", "value": "Sensor de movimiento, bandeja de acero" }
       ]
     },
     {
@@ -131,9 +123,7 @@
       "specs": [
         { "label": "Capacidad", "value": "2 L" },
         { "label": "Alimentación", "value": "Cable" },
-        { "label": "Ruido", "value": "40 dB" },
-        { "label": "Filtro", "value": "Triple" },
-        { "label": "Medidas", "value": "18,5 x 18,5 x 11,5 cm" }
+        { "label": "Destacado", "value": "Filtro triple, 40 dB" }
       ]
     }
   ]

@@ -3,14 +3,15 @@ import assert from 'node:assert/strict'
 import { mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { build, guideSql } from './build-guides-migration.mjs'
+import { readdirSync, readFileSync } from 'node:fs'
+import { build, checkSpecs, guideSql } from './build-guides-migration.mjs'
 
 
 const base = {
   slug: 'g', title: 'Titulo', subtitle: 's', category: 'Motor', intro_md: 'i', how_to_choose_md: 'h',
   faq: [], reading_minutes: 3,
 }
-const item = (extra) => ({ position: 1, name: 'N', award: 'A', summary_md: 'm', pros: ['p'], cons: ['c'], specs: {}, ...extra })
+const item = (extra) => ({ position: 1, name: 'N', award: 'A', summary_md: 'm', pros: ['p'], cons: ['c'], specs: [{ label: 'A', value: '1' }, { label: 'B', value: '2' }, { label: 'C', value: '3' }], ...extra })
 
 // The applied migration 20261124010000 predates later edits to content/guides (dates and texts), so
 // it cannot be compared byte for byte with a fresh build; instead the Amazon SQL shape is pinned.
@@ -79,4 +80,23 @@ test('rankings take up to 10 items and a calendar hour', () => {
   const sql = guideSql({ week: 1, day: '2026-12-01', hour: 10 }, { ...base, ranking: true, items })
   assert.ok(sql.includes('$pb$2026-12-01T09:00:00Z$pb$::timestamptz'))
   assert.throws(() => guideSql({ week: 1, day: '2026-12-01' }, { ...base, ranking: true, items: [...items, item({ position: 11, asin: 'B0000000XX' })] }), /11 items/)
+})
+
+test('every item of a guide has the same spec labels, in the same order, with a value', () => {
+  const specs = (labels) => labels.map((label) => ({ label, value: 'x' }))
+  const guide = (a, b) => ({ ...base, items: [item({ position: 1, specs: specs(a) }), item({ position: 2, specs: specs(b) })] })
+  assert.doesNotThrow(() => checkSpecs(guide(['A', 'B', 'C'], ['A', 'B', 'C'])))
+  assert.throws(() => checkSpecs(guide(['A', 'B', 'C'], ['A', 'C', 'B'])), /differ/)
+  assert.throws(() => checkSpecs(guide(['A', 'B', 'C'], ['A', 'B', 'D'])), /differ/)
+  assert.throws(() => checkSpecs(guide(['A', 'B'], ['A', 'B'])), /fewer than 3/)
+  assert.throws(() => checkSpecs({ ...base, items: [item({ specs: [{ label: 'A', value: ' ' }, { label: 'B', value: 'x' }, { label: 'C', value: 'x' }] })] }), /empty/)
+})
+
+test('all guides in content/ have complete comparison tables', () => {
+  const root = join(import.meta.dirname, '..', 'content')
+  for (const dir of readdirSync(root)) {
+    for (const file of readdirSync(join(root, dir)).filter((f) => f.endsWith('.json') && !f.startsWith('_'))) {
+      checkSpecs(JSON.parse(readFileSync(join(root, dir, file), 'utf8')))
+    }
+  }
 })

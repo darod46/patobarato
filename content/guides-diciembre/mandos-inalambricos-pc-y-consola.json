@@ -39,8 +39,7 @@
       "specs": [
         { "label": "Plataformas", "value": "PS5, PC, Mac, iOS" },
         { "label": "Conexión", "value": "Bluetooth y USB-C" },
-        { "label": "Batería", "value": "Recargable" },
-        { "label": "Extras", "value": "Háptica, gatillos adaptativos, micrófono" },
+        { "label": "Alimentación", "value": "Batería recargable" },
         { "label": "Joysticks", "value": "Tradicionales" }
       ]
     },
@@ -63,8 +62,7 @@
         { "label": "Plataformas", "value": "Xbox Series, Xbox One, PC, iOS, Android" },
         { "label": "Conexión", "value": "Inalámbrica, bluetooth y USB-C" },
         { "label": "Alimentación", "value": "Pilas AA" },
-        { "label": "Incluye", "value": "Cable USB-C de 2,7 m" },
-        { "label": "Extras", "value": "Botón Compartir, jack 3,5 mm" }
+        { "label": "Joysticks", "value": "Tradicionales" }
       ]
     },
     {
@@ -85,9 +83,8 @@
       "specs": [
         { "label": "Plataformas", "value": "Nintendo Switch" },
         { "label": "Conexión", "value": "Bluetooth" },
-        { "label": "Batería", "value": "Recargable" },
-        { "label": "Incluye", "value": "Cable USB de carga" },
-        { "label": "Modos", "value": "TV y sobremesa" }
+        { "label": "Alimentación", "value": "Batería recargable" },
+        { "label": "Joysticks", "value": "Tradicionales" }
       ]
     },
     {
@@ -108,9 +105,8 @@
       "specs": [
         { "label": "Plataformas", "value": "Windows 10+, Android 9+" },
         { "label": "Conexión", "value": "2,4 GHz, cable y bluetooth" },
-        { "label": "Sondeo", "value": "1000 Hz (2,4 GHz y cable)" },
-        { "label": "Joysticks", "value": "Efecto Hall" },
-        { "label": "Extras", "value": "L4/R4, turbo" }
+        { "label": "Alimentación", "value": "Batería recargable" },
+        { "label": "Joysticks", "value": "Efecto Hall" }
       ]
     },
     {
@@ -131,8 +127,7 @@
       "specs": [
         { "label": "Plataformas", "value": "PC, Switch, Switch 2, Android, iOS" },
         { "label": "Conexión", "value": "2,4 GHz, cable y bluetooth" },
-        { "label": "Sondeo", "value": "1000 Hz en PC" },
-        { "label": "Batería", "value": "1000 mAh" },
+        { "label": "Alimentación", "value": "Batería de 1000 mAh" },
         { "label": "Joysticks", "value": "Efecto Hall" }
       ]
     }

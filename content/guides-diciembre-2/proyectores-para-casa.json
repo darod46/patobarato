@@ -38,9 +38,9 @@
       ],
       "specs": [
         { "label": "Resolución nativa", "value": "1920 × 1080" },
+        { "label": "Brillo", "value": "Sin dato ANSI o ISO fiable" },
         { "label": "Sistema", "value": "No (usa TV Stick)" },
-        { "label": "Conexión", "value": "HDMI, USB, Bluetooth 5.1" },
-        { "label": "Uso", "value": "Habitación a oscuras" }
+        { "label": "Sonido", "value": "Altavoces estéreo, Bluetooth 5.1" }
       ]
     },
     {
@@ -83,7 +83,7 @@
       "specs": [
         { "label": "Resolución nativa", "value": "1920 × 1080" },
         { "label": "Brillo", "value": "700 lúmenes" },
-        { "label": "Tecnología", "value": "3LCD, LED" },
+        { "label": "Sistema", "value": "Google TV" },
         { "label": "Sonido", "value": "20 W, Sound by Bose" }
       ]
     },

@@ -39,9 +39,8 @@
       "specs": [
         { "label": "Número de set", "value": "10281" },
         { "label": "Piezas", "value": "878" },
-        { "label": "Medidas de la caja", "value": "26,2 x 38,2 x 7 cm" },
-        { "label": "Colección", "value": "Botanicals" },
-        { "label": "Tema", "value": "Plantas" }
+        { "label": "Edad", "value": "18+" },
+        { "label": "Colección", "value": "Botanicals" }
       ]
     },
     {
@@ -62,9 +61,8 @@
       "specs": [
         { "label": "Número de set", "value": "72046" },
         { "label": "Piezas", "value": "421" },
-        { "label": "Medidas de la caja", "value": "35,4 x 19,1 x 7 cm" },
         { "label": "Edad", "value": "18+" },
-        { "label": "Tema", "value": "Nintendo" }
+        { "label": "Colección", "value": "Nintendo" }
       ]
     },
     {
@@ -85,9 +83,8 @@
       "specs": [
         { "label": "Número de set", "value": "21034" },
         { "label": "Piezas", "value": "468" },
-        { "label": "Medidas de la caja", "value": "26,2 x 19,1 x 6,1 cm" },
-        { "label": "Colección", "value": "Architecture" },
-        { "label": "Edad", "value": "12+" }
+        { "label": "Edad", "value": "12+" },
+        { "label": "Colección", "value": "Architecture" }
       ]
     },
     {
@@ -108,9 +105,8 @@
       "specs": [
         { "label": "Número de set", "value": "10343" },
         { "label": "Piezas", "value": "274" },
-        { "label": "Medidas", "value": "19,1 x 26,2 x 6,1 cm" },
-        { "label": "Colección", "value": "Botanicals" },
-        { "label": "Edad", "value": "18+" }
+        { "label": "Edad", "value": "18+" },
+        { "label": "Colección", "value": "Botanicals" }
       ]
     },
     {
@@ -131,9 +127,8 @@
       "specs": [
         { "label": "Número de set", "value": "77243" },
         { "label": "Piezas", "value": "251" },
-        { "label": "Medidas de la caja", "value": "26,2 x 14,1 x 4,8 cm" },
-        { "label": "Colección", "value": "Speed Champions" },
-        { "label": "Edad", "value": "18+" }
+        { "label": "Edad", "value": "18+" },
+        { "label": "Colección", "value": "Speed Champions" }
       ]
     }
   ]

@@ -39,9 +39,7 @@
       "specs": [
         { "label": "Potencia", "value": "16 W" },
         { "label": "Batería", "value": "Hasta 24 h" },
-        { "label": "Protección", "value": "IPX7" },
-        { "label": "Carga", "value": "USB-C" },
-        { "label": "Medidas", "value": "16,8 x 4,7 x 5,6 cm" }
+        { "label": "Protección", "value": "IPX7" }
       ]
     },
     {
@@ -62,9 +60,7 @@
       "specs": [
         { "label": "Potencia", "value": "12 W" },
         { "label": "Batería", "value": "Más de 20 h" },
-        { "label": "Protección", "value": "IPX7" },
-        { "label": "Carga", "value": "Micro USB" },
-        { "label": "Peso", "value": "360 g" }
+        { "label": "Protección", "value": "IPX7" }
       ]
     },
     {
@@ -85,9 +81,7 @@
       "specs": [
         { "label": "Potencia", "value": "4,8 W" },
         { "label": "Batería", "value": "8 h + 2 h (Playtime Boost)" },
-        { "label": "Protección", "value": "IP68" },
-        { "label": "Medidas", "value": "10,1 x 7,7 x 4,3 cm" },
-        { "label": "Emparejamiento", "value": "AirTouch y Auracast" }
+        { "label": "Protección", "value": "IP68" }
       ]
     },
     {
@@ -108,9 +102,7 @@
       "specs": [
         { "label": "Potencia", "value": "5 W" },
         { "label": "Batería", "value": "Hasta 20 h" },
-        { "label": "Protección", "value": "IP67" },
-        { "label": "Medidas", "value": "12 x 8,2 x 4,8 cm" },
-        { "label": "Emparejamiento", "value": "Estéreo con dos unidades" }
+        { "label": "Protección", "value": "IP67" }
       ]
     },
     {
@@ -131,9 +123,7 @@
       "specs": [
         { "label": "Potencia", "value": "5 W" },
         { "label": "Batería", "value": "10 h" },
-        { "label": "Protección", "value": "IP67" },
-        { "label": "Peso", "value": "200 g" },
-        { "label": "Medidas", "value": "9,1 x 4,3 x 7,4 cm" }
+        { "label": "Protección", "value": "IP67" }
       ]
     }
   ]

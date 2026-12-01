@@ -38,9 +38,9 @@
       ],
       "specs": [
         { "label": "Tipo", "value": "Moldeador multifunción" },
-        { "label": "Rizado", "value": "Automático (efecto Coanda)" },
-        { "label": "Para", "value": "Pelo liso u ondulado" },
-        { "label": "Marca", "value": "Dyson" }
+        { "label": "Potencia", "value": "1700 W" },
+        { "label": "Rizado automático", "value": "Sí, efecto Coanda" },
+        { "label": "Destacado", "value": "Función i.d. Curl" }
       ]
     },
     {
@@ -60,9 +60,9 @@
       ],
       "specs": [
         { "label": "Tipo", "value": "Secador y moldeador" },
-        { "label": "Rizado", "value": "Automático (efecto Coanda)" },
-        { "label": "Accesorios", "value": "2 rizadores, cepillo, concentrador" },
-        { "label": "Peso", "value": "700 g" }
+        { "label": "Potencia", "value": "1400 W" },
+        { "label": "Rizado automático", "value": "Sí, efecto Coanda" },
+        { "label": "Destacado", "value": "2 rizadores, cepillo y concentrador; 700 g" }
       ]
     },
     {
@@ -82,9 +82,9 @@
       ],
       "specs": [
         { "label": "Tipo", "value": "Moldeador multifunción" },
-        { "label": "Potencia", "value": "1.400 W" },
-        { "label": "Cabezales", "value": "14" },
-        { "label": "Temperaturas", "value": "3" }
+        { "label": "Potencia", "value": "1400 W" },
+        { "label": "Rizado automático", "value": "No" },
+        { "label": "Destacado", "value": "14 cabezales, 3 temperaturas" }
       ]
     },
     {
@@ -104,9 +104,9 @@
       ],
       "specs": [
         { "label": "Tipo", "value": "Cepillo de aire" },
-        { "label": "Temperaturas", "value": "2 + aire frío" },
-        { "label": "Tecnología", "value": "Iónica, cerámica" },
-        { "label": "Para", "value": "Media melena y pelo largo" }
+        { "label": "Potencia", "value": "1100 W" },
+        { "label": "Rizado automático", "value": "No" },
+        { "label": "Destacado", "value": "Iónico, 2 temperaturas y aire frío" }
       ]
     }
   ]

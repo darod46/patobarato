@@ -37,9 +37,7 @@
         "Consume 50 W, más que la torre Levoit"
       ],
       "specs": [
-        {"label": "Caudal", "value": "1440 m³/h"},
-        {"label": "Alcance", "value": "13 m"},
-        {"label": "Oscilación", "value": "120° horizontal, 100° vertical"},
+        {"label": "Tipo", "value": "De pie 2 en 1, motor DC"},
         {"label": "Velocidades", "value": "100 (app)"},
         {"label": "Potencia", "value": "50 W"}
       ]
@@ -60,11 +58,9 @@
         "Oscilación limitada a 90°"
       ],
       "specs": [
-        {"label": "Motor", "value": "DC"},
+        {"label": "Tipo", "value": "De pie, motor DC"},
         {"label": "Velocidades", "value": "8"},
-        {"label": "Oscilación", "value": "90°"},
-        {"label": "Altura", "value": "96-106 cm"},
-        {"label": "Caudal", "value": "1444 m³/h"}
+        {"label": "Potencia", "value": "36 W"}
       ]
     },
     {
@@ -83,11 +79,9 @@
         "Formato clásico, menos alcance que un circulador"
       ],
       "specs": [
-        {"label": "Motor", "value": "DC, 28 W"},
-        {"label": "Diámetro", "value": "40 cm, 10 aspas"},
+        {"label": "Tipo", "value": "De pie, motor DC"},
         {"label": "Velocidades", "value": "24"},
-        {"label": "Temporizador", "value": "Hasta 18 h"},
-        {"label": "Altura", "value": "115-135 cm"}
+        {"label": "Potencia", "value": "28 W"}
       ]
     },
     {
@@ -106,11 +100,9 @@
         "La ficha no menciona mando a distancia"
       ],
       "specs": [
-        {"label": "Potencia", "value": "70 W"},
-        {"label": "Palas", "value": "5"},
+        {"label": "Tipo", "value": "De pie, 5 palas"},
         {"label": "Velocidades", "value": "4"},
-        {"label": "Ruido mínimo", "value": "45 dB(A)"},
-        {"label": "Oscilación", "value": "120°"}
+        {"label": "Potencia", "value": "70 W"}
       ]
     },
     {
@@ -129,11 +121,9 @@
         "Pensado para uso cercano"
       ],
       "specs": [
-        {"label": "Formato", "value": "Torre compacta"},
-        {"label": "Potencia", "value": "7,5 W"},
-        {"label": "Ruido", "value": "20-43 dB"},
+        {"label": "Tipo", "value": "Torre compacta"},
         {"label": "Velocidades", "value": "4 + turbo"},
-        {"label": "Temporizador", "value": "Hasta 12 h"}
+        {"label": "Potencia", "value": "7,5 W"}
       ]
     }
   ]

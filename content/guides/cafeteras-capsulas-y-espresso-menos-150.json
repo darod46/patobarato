@@ -39,9 +39,8 @@
       "specs": [
         {"label": "Sistema", "value": "Nespresso Original"},
         {"label": "Presión", "value": "19 bares"},
-        {"label": "Calentamiento", "value": "Thermoblock"},
-        {"label": "Potencia", "value": "1260 W"},
-        {"label": "Soporte de tazas", "value": "Abatible, dos posiciones"}
+        {"label": "Depósito", "value": "1 L"},
+        {"label": "Potencia", "value": "1260 W"}
       ]
     },
     {
@@ -63,8 +62,7 @@
         {"label": "Sistema", "value": "Nespresso Original"},
         {"label": "Presión", "value": "19 bares"},
         {"label": "Depósito", "value": "0,7 L"},
-        {"label": "Calentamiento", "value": "Thermoblock (25 s)"},
-        {"label": "Autoapagado", "value": "9 minutos"}
+        {"label": "Potencia", "value": "1260 W"}
       ]
     },
     {
@@ -86,8 +84,7 @@
         {"label": "Sistema", "value": "Dolce Gusto"},
         {"label": "Presión", "value": "15 bares"},
         {"label": "Depósito", "value": "0,8 L"},
-        {"label": "Control", "value": "LED, cantidad ajustable"},
-        {"label": "Autoapagado", "value": "5 minutos"}
+        {"label": "Potencia", "value": "1600 W"}
       ]
     },
     {
@@ -106,11 +103,10 @@
         "Más limpieza que una de cápsulas"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Espresso manual"},
+        {"label": "Sistema", "value": "Espresso manual (molido y E.S.E.)"},
         {"label": "Presión", "value": "15 bares"},
-        {"label": "Café", "value": "Molido y monodosis E.S.E."},
-        {"label": "Caldera", "value": "Acero inoxidable"},
-        {"label": "Altura de taza", "value": "80 a 110 mm"}
+        {"label": "Depósito", "value": "1 L"},
+        {"label": "Potencia", "value": "1100 W"}
       ]
     },
     {
@@ -130,10 +126,9 @@
       ],
       "specs": [
         {"label": "Sistema", "value": "Tassimo"},
-        {"label": "Potencia", "value": "1400 W"},
-        {"label": "Medidas", "value": "32 × 17,1 × 26,5 cm"},
-        {"label": "Peso", "value": "2,5 kg"},
-        {"label": "Clase energética", "value": "A+"}
+        {"label": "Presión", "value": "Baja, no es de bomba"},
+        {"label": "Depósito", "value": "0,7 L"},
+        {"label": "Potencia", "value": "1400 W"}
       ]
     }
   ]

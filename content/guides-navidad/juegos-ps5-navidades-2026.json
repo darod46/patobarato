@@ -33,8 +33,7 @@
       "specs": [
         { "label": "Género", "value": "Acción en mundo abierto" },
         { "label": "Salida", "value": "19 de noviembre de 2026" },
-        { "label": "Formato", "value": "Código de descarga en caja" },
-        { "label": "Para", "value": "Adultos" }
+        { "label": "Formato", "value": "Código de descarga en caja" }
       ]
     },
     {
@@ -47,7 +46,6 @@
       "cons": ["Para mayores de 16 años", "Solo para un jugador"],
       "specs": [
         { "label": "Género", "value": "Acción y aventura" },
-        { "label": "Edad recomendada", "value": "+16" },
         { "label": "Salida", "value": "Octubre 2025" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -76,7 +74,6 @@
       "cons": ["Lo mejor es online, con PlayStation Plus", "Se renueva cada temporada"],
       "specs": [
         { "label": "Género", "value": "Deportes (fútbol)" },
-        { "label": "Edad recomendada", "value": "+16 según la ficha" },
         { "label": "Salida", "value": "25 de septiembre de 2026" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -91,7 +88,6 @@
       "cons": ["Turnos: no es acción directa", "Para mayores de 16 años"],
       "specs": [
         { "label": "Género", "value": "Rol por turnos" },
-        { "label": "Edad recomendada", "value": "+16" },
         { "label": "Salida", "value": "Abril 2025" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -106,7 +102,6 @@
       "cons": ["Salió en 2024", "Para un jugador"],
       "specs": [
         { "label": "Género", "value": "Plataformas" },
-        { "label": "Edad recomendada", "value": "+7" },
         { "label": "Salida", "value": "Septiembre 2024" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -121,7 +116,6 @@
       "cons": ["Solo para dos jugadores", "Requiere internet"],
       "specs": [
         { "label": "Género", "value": "Aventura cooperativa" },
-        { "label": "Jugadores", "value": "2 (local u online)" },
         { "label": "Salida", "value": "Marzo 2025" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -136,7 +130,6 @@
       "cons": ["Historia conocida para quien jugó el original", "Para mayores de 18 años"],
       "specs": [
         { "label": "Género", "value": "Acción y aventura" },
-        { "label": "Edad recomendada", "value": "+18" },
         { "label": "Salida", "value": "9 de julio de 2026" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -151,7 +144,6 @@
       "cons": ["Internet y cuenta EA obligatorias", "Para mayores de 16 años"],
       "specs": [
         { "label": "Género", "value": "Disparos en primera persona" },
-        { "label": "Edad recomendada", "value": "+16" },
         { "label": "Salida", "value": "Octubre 2025" },
         { "label": "Formato", "value": "Disco" }
       ]
@@ -166,7 +158,6 @@
       "cons": ["El extra de la edición es solo un traje", "Para mayores de 16 años"],
       "specs": [
         { "label": "Género", "value": "Acción y sigilo" },
-        { "label": "Edad recomendada", "value": "+16" },
         { "label": "Salida", "value": "Marzo 2026" },
         { "label": "Formato", "value": "Disco" }
       ]

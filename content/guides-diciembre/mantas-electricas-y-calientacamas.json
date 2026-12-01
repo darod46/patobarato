@@ -37,26 +37,10 @@
         "Pesa casi 2 kg"
       ],
       "specs": [
-        {
-          "label": "Tamaño",
-          "value": "160 x 130 cm"
-        },
-        {
-          "label": "Niveles de calor",
-          "value": "10"
-        },
-        {
-          "label": "Apagado automático",
-          "value": "De 1 a 9 h"
-        },
-        {
-          "label": "Tejido",
-          "value": "Franela y sherpa"
-        },
-        {
-          "label": "Lavado",
-          "value": "A máquina, sin el mando"
-        }
+        {"label": "Tipo", "value": "Manta"},
+        {"label": "Tamaño", "value": "160 x 130 cm"},
+        {"label": "Niveles de calor", "value": "10"},
+        {"label": "Apagado automático", "value": "De 1 a 9 h"}
       ]
     },
     {
@@ -75,26 +59,10 @@
         "6 niveles de calor"
       ],
       "specs": [
-        {
-          "label": "Tamaño",
-          "value": "180 x 130 cm"
-        },
-        {
-          "label": "Niveles de calor",
-          "value": "6"
-        },
-        {
-          "label": "Apagado automático",
-          "value": "A las 3 h"
-        },
-        {
-          "label": "Potencia",
-          "value": "100 W"
-        },
-        {
-          "label": "Tejido",
-          "value": "Forro polar"
-        }
+        {"label": "Tipo", "value": "Manta"},
+        {"label": "Tamaño", "value": "180 x 130 cm"},
+        {"label": "Niveles de calor", "value": "6"},
+        {"label": "Apagado automático", "value": "A las 3 h"}
       ]
     },
     {
@@ -113,26 +81,10 @@
         "Mismo tamaño que la Mia&Coco"
       ],
       "specs": [
-        {
-          "label": "Tamaño",
-          "value": "160 x 130 cm"
-        },
-        {
-          "label": "Niveles de calor",
-          "value": "10"
-        },
-        {
-          "label": "Apagado automático",
-          "value": "Con temporizador"
-        },
-        {
-          "label": "Tejido",
-          "value": "Forro polar y faux fur"
-        },
-        {
-          "label": "Lavado",
-          "value": "A máquina, sin el mando"
-        }
+        {"label": "Tipo", "value": "Manta"},
+        {"label": "Tamaño", "value": "160 x 130 cm"},
+        {"label": "Niveles de calor", "value": "10"},
+        {"label": "Apagado automático", "value": "Con temporizador"}
       ]
     },
     {
@@ -151,26 +103,10 @@
         "No sirve para taparse en el sofá"
       ],
       "specs": [
-        {
-          "label": "Tamaño",
-          "value": "150 x 80 cm"
-        },
-        {
-          "label": "Niveles de calor",
-          "value": "6"
-        },
-        {
-          "label": "Apagado automático",
-          "value": "Hasta 6 h"
-        },
-        {
-          "label": "Potencia",
-          "value": "100 W"
-        },
-        {
-          "label": "Tipo",
-          "value": "Bajera"
-        }
+        {"label": "Tipo", "value": "Calientacamas (bajera)"},
+        {"label": "Tamaño", "value": "150 x 80 cm"},
+        {"label": "Niveles de calor", "value": "6"},
+        {"label": "Apagado automático", "value": "Hasta 6 h"}
       ]
     },
     {
@@ -189,26 +125,10 @@
         "Marca menos conocida"
       ],
       "specs": [
-        {
-          "label": "Tamaño",
-          "value": "170 x 150 cm"
-        },
-        {
-          "label": "Zonas",
-          "value": "2 independientes"
-        },
-        {
-          "label": "Niveles de calor",
-          "value": "7 por zona"
-        },
-        {
-          "label": "Apagado automático",
-          "value": "De 1 a 9 h"
-        },
-        {
-          "label": "Potencia",
-          "value": "132 W"
-        }
+        {"label": "Tipo", "value": "Calientacamas doble, 2 zonas"},
+        {"label": "Tamaño", "value": "170 x 150 cm"},
+        {"label": "Niveles de calor", "value": "7 por zona"},
+        {"label": "Apagado automático", "value": "De 1 a 9 h"}
       ]
     }
   ]

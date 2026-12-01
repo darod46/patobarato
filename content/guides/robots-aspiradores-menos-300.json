@@ -37,11 +37,10 @@
         "Base voluminosa"
       ],
       "specs": [
-        {"label": "Succión", "value": "25 000 Pa"},
+        {"label": "Succión", "value": "25.000 Pa"},
         {"label": "Navegación", "value": "SLAM con evitación de obstáculos"},
-        {"label": "Lavado de mopa", "value": "Automático a 75 ºC"},
-        {"label": "Filtro", "value": "HEPA"},
-        {"label": "Suelos", "value": "Duros y alfombras"}
+        {"label": "Autovaciado", "value": "Sí, base que también lava y seca"},
+        {"label": "Friega", "value": "Sí, mopa lavada a 75 ºC"}
       ]
     },
     {
@@ -60,11 +59,10 @@
         "Las bolsas de la base son un gasto recurrente"
       ],
       "specs": [
-        {"label": "Succión", "value": "20 000 Pa"},
-        {"label": "Autovaciado", "value": "Bolsa de 4 L"},
-        {"label": "Autonomía", "value": "300 min"},
-        {"label": "Ancho de limpieza", "value": "39 cm"},
-        {"label": "Filtro", "value": "HEPA"}
+        {"label": "Succión", "value": "20.000 Pa"},
+        {"label": "Navegación", "value": "Láser"},
+        {"label": "Autovaciado", "value": "Sí, bolsa de 4 L"},
+        {"label": "Friega", "value": "Sí, caudal regulable"}
       ]
     },
     {
@@ -84,10 +82,9 @@
       ],
       "specs": [
         {"label": "Succión", "value": "6000 Pa"},
-        {"label": "Autovaciado", "value": "Bolsa de 4 L"},
-        {"label": "Autonomía", "value": "285 min"},
-        {"label": "Depósito de agua", "value": "150 ml"},
-        {"label": "Control", "value": "App y voz"}
+        {"label": "Navegación", "value": "LiDAR"},
+        {"label": "Autovaciado", "value": "Sí, bolsa de 4 L"},
+        {"label": "Friega", "value": "Sí, depósito de 150 ml"}
       ]
     },
     {
@@ -108,9 +105,8 @@
       "specs": [
         {"label": "Succión", "value": "5000 Pa"},
         {"label": "Navegación", "value": "Láser LDS"},
-        {"label": "Depósito de polvo", "value": "520 ml"},
-        {"label": "Depósito de agua", "value": "260 ml"},
-        {"label": "Autonomía", "value": "100 min"}
+        {"label": "Autovaciado", "value": "No"},
+        {"label": "Friega", "value": "Sí, depósito de 260 ml"}
       ]
     },
     {
@@ -131,9 +127,8 @@
       "specs": [
         {"label": "Succión", "value": "5500 Pa"},
         {"label": "Navegación", "value": "Láser dToF"},
-        {"label": "Autonomía", "value": "200 min"},
-        {"label": "Control", "value": "App y voz (Alexa)"},
-        {"label": "Superficies", "value": "Madera y alfombra"}
+        {"label": "Autovaciado", "value": "No"},
+        {"label": "Friega", "value": "Sí, con depósito de agua"}
       ]
     }
   ]

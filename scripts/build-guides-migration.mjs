@@ -46,7 +46,30 @@ function storeSql(item, bySlug) {
   ])
 }
 
+/**
+ * The comparison table has one row per spec label: every item must give the same labels, in the same
+ * order, with a value, or the table fills up with «—».
+ */
+export function checkSpecs(guide) {
+  const [first, ...rest] = guide.items
+  if (!first) return
+  const labels = (it) => (Array.isArray(it.specs) ? it.specs.map((s) => s.label) : [])
+  const expected = labels(first)
+  if (expected.length < 3) throw new Error(`${guide.slug}: item ${first.position} has fewer than 3 specs`)
+  if (new Set(expected).size !== expected.length) throw new Error(`${guide.slug}: repeated spec label`)
+  for (const it of [first, ...rest]) {
+    const got = labels(it)
+    if (got.join('|') !== expected.join('|')) {
+      throw new Error(`${guide.slug}: item ${it.position} specs [${got.join(', ')}] differ from [${expected.join(', ')}]`)
+    }
+    for (const s of it.specs) {
+      if (typeof s.value !== 'string' || !s.value.trim()) throw new Error(`${guide.slug}: item ${it.position} has an empty «${s.label}»`)
+    }
+  }
+}
+
 export function guideSql(entry, guide) {
+  checkSpecs(guide)
   if (guide.title.length > 60) throw new Error(`${guide.slug}: title longer than 60 chars`)
   if (guide.widget && guide.widget !== 'neumaticos') throw new Error(`${guide.slug}: unknown widget ${guide.widget}`)
   for (const it of guide.items) {

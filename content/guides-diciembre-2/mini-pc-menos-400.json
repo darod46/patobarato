@@ -64,6 +64,7 @@
         { "label": "Procesador", "value": "AMD Ryzen 5 6600H (6 núcleos)" },
         { "label": "RAM", "value": "16 GB DDR5" },
         { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Gráfica", "value": "Radeon 660M" },
         { "label": "Conexión", "value": "Wi-Fi 6, BT 5.2" }
       ],
       "stores": [
@@ -113,6 +114,7 @@
         { "label": "Procesador", "value": "AMD Ryzen 5 7430U (6 núcleos)" },
         { "label": "RAM", "value": "16 GB LPDDR4" },
         { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Gráfica", "value": "Radeon integrada" },
         { "label": "Conexión", "value": "Wi-Fi 6, BT 5.2" }
       ],
       "stores": [
@@ -137,7 +139,7 @@
         { "label": "Procesador", "value": "AMD Ryzen 3 4300U (4 núcleos)" },
         { "label": "RAM", "value": "16 GB LPDDR4" },
         { "label": "Almacenamiento", "value": "SSD 512 GB" },
-        { "label": "Pantallas", "value": "Hasta 3" },
+        { "label": "Gráfica", "value": "Radeon integrada, hasta 3 pantallas" },
         { "label": "Conexión", "value": "Wi-Fi 5" }
       ],
       "stores": [

@@ -39,9 +39,7 @@
       "specs": [
         {"label": "Amortiguación", "value": "GEL en la parte trasera"},
         {"label": "Parte superior", "value": "Malla jacquard"},
-        {"label": "Plantilla", "value": "OrthoLite"},
-        {"label": "Suela", "value": "Caucho"},
-        {"label": "Talla", "value": "Pide media talla o una más"}
+        {"label": "Suela", "value": "Caucho"}
       ]
     },
     {
@@ -62,9 +60,7 @@
       "specs": [
         {"label": "Amortiguación", "value": "Fresh Foam"},
         {"label": "Parte superior", "value": "Mesh técnico transpirable"},
-        {"label": "Pisada", "value": "Neutra"},
-        {"label": "Cierre", "value": "Cordones"},
-        {"label": "Cuidado", "value": "Lavable"}
+        {"label": "Suela", "value": "Caucho"}
       ]
     },
     {
@@ -84,10 +80,8 @@
       ],
       "specs": [
         {"label": "Amortiguación", "value": "Cloudfoam"},
-        {"label": "Plantilla", "value": "OrthoLite"},
         {"label": "Parte superior", "value": "Malla con forro textil"},
-        {"label": "Suela", "value": "Caucho"},
-        {"label": "Horma", "value": "Clásica"}
+        {"label": "Suela", "value": "Caucho"}
       ]
     },
     {
@@ -107,10 +101,8 @@
       ],
       "specs": [
         {"label": "Amortiguación", "value": "LIGHTMOTION"},
-        {"label": "Forro", "value": "Textil"},
-        {"label": "Suela", "value": "Caucho"},
-        {"label": "Cuidado", "value": "Lavable a máquina"},
-        {"label": "Talla", "value": "Pide una talla más"}
+        {"label": "Parte superior", "value": "Malla con forro textil"},
+        {"label": "Suela", "value": "Caucho"}
       ]
     },
     {
@@ -131,9 +123,7 @@
       "specs": [
         {"label": "Amortiguación", "value": "Entresuela de espuma"},
         {"label": "Parte superior", "value": "Malla transpirable"},
-        {"label": "Suela", "value": "Goma"},
-        {"label": "Cierre", "value": "Cordones"},
-        {"label": "Cuidado", "value": "Lavable"}
+        {"label": "Suela", "value": "Caucho"}
       ]
     }
   ]
