@@ -124,7 +124,7 @@ export function pageEntries({
     ...storeIds.map((id) => ({ url: `${siteUrl}/tiendas/${storeInfo(id).slug}`, ...updated('store', id) })),
     // A store's coupon page is indexable only while it has coupons (same rule as its robots).
     ...stores.filter((s) => s.coupons > 0 && storeFromSlug(s.store) !== null).map((s) => ({ url: siteUrl + storeCouponsPath(s.store) })),
-    ...guides.filter((g) => isGuideIndexable(g.items, g.pricesCheckedAt, now)).map((g) => ({ url: siteUrl + guidePath(g.slug), lastModified: new Date(g.updatedAt) })),
+    ...guides.filter((g) => isGuideIndexable(g.items, g.pricesCheckedAt, now, g.publishedAt)).map((g) => ({ url: siteUrl + guidePath(g.slug), lastModified: new Date(g.updatedAt) })),
     ...STATIC_PATHS.map(staticEntry),
   ]
 }

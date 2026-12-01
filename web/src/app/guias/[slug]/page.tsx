@@ -28,7 +28,7 @@ const loadGuide = cache(async (slug: string) => (await optional('guia', () => fe
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = await loadGuide((await params).slug)
   if (!guide) notFound()
-  return guideMetadata(guide, isGuideIndexable(guide.items.length, guide.pricesCheckedAt, new Date()))
+  return guideMetadata(guide, isGuideIndexable(guide.items.length, guide.pricesCheckedAt, new Date(), guide.publishedAt))
 }
 
 export default async function GuidePage({ params }: Props) {

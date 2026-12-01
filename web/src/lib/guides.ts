@@ -72,9 +72,13 @@ export function guidePath(slug: string): string {
   return `/guias/${slug}`
 }
 
-/** Indexable guide: one without products (nothing to price) or one whose prices are fresh. */
-export function isGuideIndexable(items: number, checkedAt: string | null, now: Date): boolean {
-  return items === 0 || hasFreshPrices(checkedAt, now)
+/**
+ * Indexable guide: one without products (nothing to price), one whose prices are fresh, or one published in the
+ * last 48 h, whose prices the bot has not checked yet (its first daily run comes after publication; until then
+ * the page shows no price, so nothing on it is stale).
+ */
+export function isGuideIndexable(items: number, checkedAt: string | null, now: Date, publishedAt?: string | null): boolean {
+  return items === 0 || hasFreshPrices(checkedAt, now) || (checkedAt === null && hasFreshPrices(publishedAt ?? null, now))
 }
 
 /** Guide prices were checked within 48 h (guides without that are served but kept out of the index). */

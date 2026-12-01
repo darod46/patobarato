@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GuideCoupon, GuideStoreOffer } from './types'
-import { bestOffer, discountPct, finalPrice, freshnessLabel, guidePath, hasFreshPrices, isLowest, isRecent, splitSections } from './guides'
+import { bestOffer, discountPct, finalPrice, freshnessLabel, guidePath, hasFreshPrices, isGuideIndexable, isLowest, isRecent, splitSections } from './guides'
 
 const now = new Date('2026-11-07T12:00:00Z')
 const hoursAgo = (h: number) => new Date(now.getTime() - h * 3_600_000).toISOString()
@@ -199,5 +199,19 @@ describe('splitSections', () => {
 
   it('leaves a text without headings as lead and never splits on ### or inline ##', () => {
     expect(splitSections('Solo texto con ## en medio\n\n### Sub')).toEqual({ lead: 'Solo texto con ## en medio\n\n### Sub', sections: [] })
+  })
+})
+
+describe('isGuideIndexable', () => {
+  const now = new Date('2026-12-01T12:00:00Z')
+  it('indexes guides without products, with fresh prices, or just published and not yet checked', () => {
+    expect(isGuideIndexable(0, null, now)).toBe(true)
+    expect(isGuideIndexable(4, '2026-12-01T05:00:00Z', now)).toBe(true)
+    expect(isGuideIndexable(4, null, now, '2026-12-01T10:00:00Z')).toBe(true)
+  })
+  it('keeps out guides with stale prices or published long ago without a check', () => {
+    expect(isGuideIndexable(4, '2026-11-20T05:00:00Z', now, '2026-12-01T10:00:00Z')).toBe(false)
+    expect(isGuideIndexable(4, null, now, '2026-11-20T10:00:00Z')).toBe(false)
+    expect(isGuideIndexable(4, null, now)).toBe(false)
   })
 })
