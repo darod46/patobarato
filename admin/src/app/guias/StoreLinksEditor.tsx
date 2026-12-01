@@ -8,16 +8,16 @@ import { useRowKeys } from '../../lib/useRowKeys'
 
 type Props = { value: StoreLinkInput[]; onChange: (next: StoreLinkInput[]) => void }
 
-const SMALL = 'min-h-11 rounded-md border border-neutral-300 px-3 text-sm disabled:opacity-40'
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const SMALL = 'btn btn-secondary btn-sm'
+const INPUT = 'field mt-1'
 const EXTERNAL_ID_HELP = 'ASIN en Amazon, id numérico en AliExpress, slug en tiendas Awin'
 
 function PriceLine({ link }: { link: StoreLinkInput }) {
   const p = link.price
-  if (!p || p.price === null) return <p className="text-sm text-neutral-600">sin precio todavía</p>
+  if (!p || p.price === null) return <p className="text-sm text-muted">sin precio todavía</p>
   const checked = p.checkedAt.slice(0, 16).replace('T', ' ')
   return (
-    <p className="text-sm text-neutral-700">
+    <p className="text-sm text-muted">
       Último precio: {formatPrice(p.price)} {p.currency === 'EUR' ? '€' : p.currency}
       {p.previousPrice !== null ? ` (antes ${formatPrice(p.previousPrice)})` : ''} · {checked} UTC
       {p.error ? ' · el último intento falló' : ''}
@@ -40,7 +40,7 @@ export function StoreLinksEditor({ value, onChange }: Props) {
         ))}
       </datalist>
       {value.map((s, i) => (
-        <div key={rows.keys[i] ?? i} className="space-y-2 rounded-md border border-neutral-200 p-3">
+        <div key={rows.keys[i] ?? i} className="card space-y-2 p-3">
           <label className="block text-sm font-medium">
             Tienda
             <input value={s.store} list={listId} onChange={(e) => set(i, { store: e.target.value.trim() })} className={INPUT} />
@@ -54,7 +54,7 @@ export function StoreLinksEditor({ value, onChange }: Props) {
               className={INPUT}
             />
           </label>
-          <p id={`${listId}-help-${i}`} className="text-xs text-neutral-600">
+          <p id={`${listId}-help-${i}`} className="text-xs text-muted">
             {EXTERNAL_ID_HELP}
           </p>
           <label className="block text-sm font-medium">

@@ -13,9 +13,9 @@ import { STORE_IDS } from '../../lib/stores'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
 import { whatsappEvent } from '../../lib/whatsapp'
 
-const PRIMARY = 'min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white disabled:opacity-50'
-const SECONDARY = 'min-h-11 rounded-md border border-neutral-300 px-4 text-sm font-medium disabled:opacity-50'
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const PRIMARY = 'btn btn-primary'
+const SECONDARY = 'btn btn-secondary'
+const INPUT = 'field mt-1'
 const SLUG_RE = /^[a-z0-9-]+$/
 const REVALIDATE_FAILED = 'Guardado, pero no se pudo actualizar la web. Reinténtalo.'
 
@@ -90,7 +90,7 @@ export function EventPanel({ id, onChanged, onSaved }: Props) {
         }}
       />
       {notice?.forId === id && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {REVALIDATE_FAILED}
         </p>
       )}
@@ -179,7 +179,7 @@ function EventForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">{detail ? 'Editar evento' : 'Nuevo evento'}</h2>
+      <h2 className="font-display text-xl font-bold">{detail ? 'Editar evento' : 'Nuevo evento'}</h2>
 
       <div className="space-y-3">
         <label className="block text-sm font-medium">
@@ -228,14 +228,14 @@ function EventForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
       </div>
 
       {detail && (
-        <p className="text-sm text-neutral-600">
+        <p className="text-sm text-muted">
           {detail.promoCount} ofertas sincronizadas
           {detail.lastSyncedAt ? ` · última sincronización ${detail.lastSyncedAt.slice(0, 16).replace('T', ' ')} UTC` : ''}
         </p>
       )}
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -252,7 +252,7 @@ function EventForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
             href={`${webUrl}/eventos/${detail.slug}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center rounded-md border border-neutral-300 px-4 text-sm font-medium"
+            className="btn btn-secondary"
           >
             Ver en la web
           </a>

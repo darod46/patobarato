@@ -23,6 +23,7 @@ from patobarato.models import (
     ProductToCheck,
     ProductToEnrich,
     PublicationChannel,
+    PublicationProduct,
     PublicationStatus,
     Source,
     TrackedProduct,
@@ -152,8 +153,17 @@ class Repository(Protocol):
         category: str,
         at: datetime,
         short_title: str | None = None,
+        *,
+        force: bool = False,
     ) -> None:
-        """Stores the generated text unless an admin edited it meanwhile (``description_manual``)."""
+        """Stores the generated text unless an admin edited it meanwhile (``description_manual``).
+
+        ``force`` (asked for from the admin) overwrites a hand-edited text and clears ``description_manual``.
+        """
+        ...
+
+    async def publication_product(self, publication_id: int) -> PublicationProduct | None:
+        """Product id, title and ``description_manual`` of the publication's product; None if it does not exist."""
         ...
 
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
@@ -748,9 +758,12 @@ class InMemoryRepository(Repository):
         category: str,
         at: datetime,
         short_title: str | None = None,
+        *,
+        force: bool = False,
     ) -> None:
-        if product_id in self.manual_texts:
+        if product_id in self.manual_texts and not force:
             return
+        self.manual_texts.discard(product_id)
         self.product_texts[product_id] = {
             "description": description,
             "category": category,
@@ -760,6 +773,13 @@ class InMemoryRepository(Repository):
 
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
         self.enrich_attempts[product_id] = attempts
+
+    async def publication_product(self, publication_id: int) -> PublicationProduct | None:
+        for pub in self._publications:
+            if pub["id"] == publication_id:
+                pid = pub["product_id"]
+                return PublicationProduct(pid, self.product_titles.get(pid, ""), pid in self.manual_texts)
+        return None
 
     async def mark_post_published(
         self, publication_id: int, chat_id: int, message_id: int, published_at: datetime

@@ -16,16 +16,17 @@ from supabase import create_client
 from telethon import TelegramClient
 
 from patobarato.admin.jobs import JobRunner
-from patobarato.alerts.checker import PriceAlertChecker, Sender
-from patobarato.alerts.service import AlertService
-from patobarato.alerts.telegram_bot import make_sender, register_handlers
 from patobarato.admin.posts import PostService
 from patobarato.admin.revalidate import RevalidateError, WebRevalidator
 from patobarato.admin.users import UserAdmin
+from patobarato.alerts.checker import PriceAlertChecker, Sender
+from patobarato.alerts.service import AlertService
+from patobarato.alerts.telegram_bot import make_sender, register_handlers
 from patobarato.config import Settings, get_settings
 from patobarato.core.backfill import backfill_images
 from patobarato.core.pipeline import Pipeline, utcnow
 from patobarato.enrich.deepseek import DeepSeekClient
+from patobarato.enrich.draft_writer import DraftWriter
 from patobarato.models import ApiSource
 from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
@@ -38,8 +39,8 @@ from patobarato.sources.channel_stats import ChannelStatsSource
 from patobarato.sources.deal_check import DealChecker
 from patobarato.sources.ended_posts import EndedPostsSource
 from patobarato.sources.event_promos import EventPromosSource
-from patobarato.sources.guide_announce import GuideAnnouncer
 from patobarato.sources.guide_aliexpress import GuideAliExpressMatcher
+from patobarato.sources.guide_announce import GuideAnnouncer
 from patobarato.sources.guide_prices import GuidePriceRefresher
 from patobarato.sources.product_enrich import ProductEnricher
 from patobarato.sources.telegram_listener import TelegramListener, make_photo_provider
@@ -261,6 +262,16 @@ async def run(settings: Settings) -> int:
             WebRevalidator(http, settings.web_revalidate_url, settings.revalidate_secret),
             settings.admin_jobs_poll_seconds,
             idle_poll_seconds=settings.admin_jobs_idle_poll_seconds,
+            drafter=DraftWriter(
+                DeepSeekClient(
+                    httpx.AsyncClient(timeout=60.0),
+                    settings.deepseek_api_key,
+                    model=settings.deepseek_model,
+                ),
+                repo,
+            )
+            if settings.deepseek_api_key
+            else None,
         )
         listener = TelegramListener(
             reader,

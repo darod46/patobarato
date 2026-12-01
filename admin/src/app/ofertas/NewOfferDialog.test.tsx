@@ -48,4 +48,12 @@ describe('NewOfferDialog', () => {
     await submit()
     expect(await screen.findByRole('alert')).toHaveTextContent('No se pudo leer el producto')
   })
+
+  it('passes on the DeepSeek error of a draft that was created anyway', async () => {
+    const onCreated = vi.fn()
+    render(<NewOfferDialog onCreated={onCreated} onClose={() => {}} />)
+    m.jobState = { status: 'done', error: null, result: { publication_id: 42, text_error: 'DeepSeek no ha podido' }, stuck: false }
+    await submit()
+    await waitFor(() => expect(onCreated).toHaveBeenCalledWith('42', 'DeepSeek no ha podido'))
+  })
 })

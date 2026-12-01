@@ -24,6 +24,8 @@ MIN_CHARS = 80
 MAX_CHARS = 420
 SHORT_MIN_CHARS = 8
 SHORT_MAX_CHARS = 70
+TITLE_MIN_CHARS = 20
+TITLE_MAX_CHARS = 110
 
 SYSTEM = (
     "Eres redactor de PatoBarato, una web española de ofertas. Escribes en español de España, "
@@ -111,5 +113,58 @@ def _short_title(value: object) -> str | None:
         return None
     title = " ".join(value.split()).rstrip(".")
     if not SHORT_MIN_CHARS <= len(title) <= SHORT_MAX_CHARS or SHORT_FORBIDDEN.search(title):
+        return None
+    return title
+
+
+@dataclass(frozen=True)
+class DraftText:
+    """What DeepSeek writes for a draft made from a pasted link: the post title plus the web text."""
+
+    text: ProductText
+    # None when the model gave no usable title: the store's title stays.
+    title: str | None = None
+
+
+_DRAFT_EXAMPLE = {
+    "title": "Cosori freidora de aire de 5,5 L con 11 programas y cesta antiadherente",
+    **_EXAMPLE,
+}
+
+
+def build_draft_prompt(title: str) -> str:
+    """Like ``build_prompt`` plus a clean title for the Telegram post (store titles are long and noisy)."""
+    base = build_prompt(title)
+    head = base.partition("\nDevuelve solo")[0].rstrip("\n")
+    rules = "\n".join(
+        [
+            head,
+            "- title: título para la publicación en Telegram, en español, de 40 a 100 caracteres: marca, "
+            "modelo si lo hay, qué es y una o dos características clave que aparezcan en el título original. "
+            "Sin precios, ofertas, emojis, mayúsculas innecesarias ni punto final.",
+            "",
+            "Devuelve solo un objeto json con las claves title, short_title, description y category, "
+            "como en este ejemplo:",
+            json.dumps(_DRAFT_EXAMPLE, ensure_ascii=False),
+            "",
+            f"Título del producto: {title}",
+        ]
+    )
+    return rules
+
+
+def parse_draft_answer(answer: dict) -> DraftText | None:
+    """The validated texts, or None when the description breaks a rule (a bad title is only dropped)."""
+    text = parse_answer(answer)
+    if text is None:
+        return None
+    return DraftText(text, _title(answer.get("title")))
+
+
+def _title(value: object) -> str | None:
+    if not isinstance(value, str):
+        return None
+    title = " ".join(value.split()).rstrip(".")
+    if not TITLE_MIN_CHARS <= len(title) <= TITLE_MAX_CHARS or SHORT_FORBIDDEN.search(title):
         return None
     return title

@@ -30,6 +30,13 @@ npm run lint && npm run typecheck && npm test && npm run build
 5. Create the Vercel project with Root Directory `admin` and the three variables
    `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` and `NEXT_PUBLIC_WEB_URL`. `NEXT_PUBLIC_WEB_URL` must be the canonical `https://www.patobarato.com` (the image proxy does not follow redirects).
 
+## Borradores desde un enlace
+
+Al pegar un enlace, el bot crea el borrador y, si tiene `DEEPSEEK_API_KEY` en `bot/.env`, DeepSeek escribe en ese
+mismo trabajo el título de la publicación, el título corto, la descripción y la categoría de la web. Si DeepSeek
+falla, el borrador se crea igual y se puede pedir de nuevo con «Reescribir con DeepSeek». Los borradores se pueden
+descartar uno a uno o en bloque; se eliminan para siempre (la publicación y su oferta, nunca el producto).
+
 ## Prueba de extremo a extremo
 
 Manual, contra el proyecto real, con el bot en marcha y un canal de pruebas como `TARGET_CHANNEL`:

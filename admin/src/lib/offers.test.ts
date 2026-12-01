@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { parseMoney } from './money'
-import { getOffer, listOffers, recentTelegramPublication, saveOffer, setOfferStatus } from './offers'
+import { deleteDrafts, getOffer, listOffers, recentTelegramPublication, saveOffer, setOfferStatus } from './offers'
 
 type Call = { table: string; ops: [string, unknown[]][] }
 
@@ -195,5 +195,33 @@ describe('parseMoney', () => {
     expect(parseMoney('12.5')).toBe(12.5)
     expect(parseMoney('')).toBeNull()
     expect(parseMoney('abc')).toBeNull()
+  })
+})
+
+describe('deleteDrafts', () => {
+  it('deletes only drafts and the offers no other publication uses', async () => {
+    const { client, calls } = mockClient((c) => {
+      if (c.table === 'publications' && op(c, 'select')?.[0] === 'id, offer_id')
+        return { data: [{ id: 1, offer_id: 10 }, { id: 2, offer_id: 11 }] }
+      if (c.table === 'publications' && op(c, 'select')?.[0] === 'offer_id') return { data: [{ offer_id: 11 }] }
+      return { data: null }
+    })
+    expect(await deleteDrafts(client, [1, 2, 3])).toBe(2)
+    const del = calls.find((c) => c.table === 'publications' && op(c, 'delete'))!
+    expect(op(del, 'in')).toEqual(['id', [1, 2]])
+    expect(op(del, 'eq')).toEqual(['status', 'draft'])
+    const offers = calls.find((c) => c.table === 'offers')!
+    expect(op(offers, 'in')).toEqual(['id', [10]])
+  })
+
+  it('does nothing when none of the ids is a draft', async () => {
+    const { client, calls } = mockClient(() => ({ data: [] }))
+    expect(await deleteDrafts(client, [4])).toBe(0)
+    expect(calls.some((c) => op(c, 'delete'))).toBe(false)
+  })
+
+  it('throws the database error', async () => {
+    const { client } = mockClient(() => ({ data: null, error: { message: 'denied' } }))
+    await expect(deleteDrafts(client, [1])).rejects.toThrow('denied')
   })
 })

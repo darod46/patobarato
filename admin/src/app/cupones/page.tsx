@@ -51,12 +51,12 @@ function Cupones() {
   const list = (
     <section className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-xl font-semibold">Cupones</h1>
-        <button type="button" onClick={() => setOpenId('new')} className="min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white">
+        <h1 className="page-title">Cupones</h1>
+        <button type="button" onClick={() => setOpenId('new')} className="btn btn-primary">
           + Nuevo cupón
         </button>
       </div>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filtro">
+      <div className="seg" role="group" aria-label="Filtro">
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -66,7 +66,6 @@ function Cupones() {
               setFilter(f.id)
               setRows(null)
             }}
-            className={`min-h-11 rounded-md border px-4 text-sm ${filter === f.id ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300'}`}
           >
             {f.label}
           </button>
@@ -78,27 +77,27 @@ function Cupones() {
         onChange={(e) => setQ(e.target.value)}
         placeholder="Buscar por título o código"
         aria-label="Buscar"
-        className="min-h-11 w-full rounded-md border border-neutral-300 px-3"
+        className="field"
       />
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {rows === null && !error && <p role="status">Cargando…</p>}
       {rows?.length === 0 && <p>No hay cupones.</p>}
-      <ul className="divide-y divide-neutral-200">
+      <ul className="list-card">
         {rows?.map((r) => (
           <li key={r.id}>
             <button
               type="button"
               onClick={() => setOpenId(String(r.id))}
               aria-current={openId === String(r.id)}
-              className="flex min-h-11 w-full items-center justify-between gap-3 py-2 text-left hover:bg-neutral-50"
+              className="list-row"
             >
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium">{r.title}</span>
-                <span className="block text-xs text-neutral-600">
+                <span className="block text-xs text-muted">
                   {storeName(r.store)} · {r.code}
                 </span>
               </span>
-              <span className="shrink-0 text-xs text-neutral-600">
+              <span className="shrink-0 text-xs text-muted">
                 {!r.active ? 'Inactivo' : r.expiresAt ? `Caduca ${isoToMadridLocal(r.expiresAt).slice(0, 10)}` : 'Sin caducidad'}
               </span>
             </button>

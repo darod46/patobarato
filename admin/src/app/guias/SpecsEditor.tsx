@@ -5,8 +5,8 @@ import { useRowKeys } from '../../lib/useRowKeys'
 
 type Props = { value: Spec[]; onChange: (next: Spec[]) => void }
 
-const SMALL = 'min-h-11 rounded-md border border-neutral-300 px-3 text-sm disabled:opacity-40'
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const SMALL = 'btn btn-secondary btn-sm'
+const INPUT = 'field mt-1'
 
 /** Label / value rows (e.g. «Capacidad» / «7,6 L») that can be added, removed and moved. */
 export function SpecsEditor({ value, onChange }: Props) {

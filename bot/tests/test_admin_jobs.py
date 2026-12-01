@@ -228,3 +228,65 @@ def test_polls_fast_only_for_five_minutes_after_a_job():
 def test_without_idle_setting_always_polls_at_the_base_rate():
     runner = JobRunner(None, None, None, None, None, 3.0)
     assert runner.next_delay() == 3.0
+
+
+class FakeDrafter:
+    def __init__(self):
+        self.calls = []
+        self.error = None
+
+    async def write(self, pid, *, force=False):
+        self.calls.append((pid, force))
+        if self.error:
+            raise self.error
+        return {"text": "deepseek"}
+
+
+def make_with_drafter():
+    runner, repo, posts, pipeline, users, reval = make()
+    drafter = FakeDrafter()
+    runner._drafter = drafter
+    return runner, repo, pipeline, drafter
+
+
+async def test_new_draft_gets_deepseek_texts():
+    runner, repo, pipeline, drafter = make_with_drafter()
+    repo.add_job("create_offer_from_url", {"url": "https://u"})
+    await runner.run_once()
+    assert drafter.calls == [(42, False)]
+    assert repo.jobs()[0]["result"] == {"publication_id": 42, "text": "deepseek"}
+
+
+async def test_deepseek_failure_keeps_the_draft():
+    from patobarato.enrich.draft_writer import DraftTextError
+
+    runner, repo, pipeline, drafter = make_with_drafter()
+    drafter.error = DraftTextError("HTTP 503")
+    repo.add_job("create_offer_from_url", {"url": "https://u"})
+    await runner.run_once()
+    job = repo.jobs()[0]
+    assert job["status"] == "done"
+    assert job["result"]["publication_id"] == 42
+    assert "DeepSeek" in job["result"]["text_error"]
+
+
+async def test_write_offer_text_forces_and_reports_errors():
+    from patobarato.enrich.draft_writer import DraftTextError
+
+    runner, repo, pipeline, drafter = make_with_drafter()
+    repo.add_job("write_offer_text", {"publication_id": 7})
+    await runner.run_once()
+    assert drafter.calls == [(7, True)]
+    assert repo.jobs()[0]["result"] == {"text": "deepseek"}
+    drafter.error = DraftTextError("x")
+    repo.add_job("write_offer_text", {"publication_id": 7})
+    await runner.run_once()
+    assert repo.jobs()[1]["status"] == "error"
+    assert "DeepSeek" in repo.jobs()[1]["error"]
+
+
+async def test_write_offer_text_without_deepseek_is_a_message():
+    runner, repo, *_ = make()
+    repo.add_job("write_offer_text", {"publication_id": 7})
+    await runner.run_once()
+    assert repo.jobs()[0]["error"] == "DeepSeek no está configurado en el bot"

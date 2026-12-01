@@ -187,3 +187,34 @@ export async function recentTelegramPublication(client: SupabaseClient, productI
   const since = new Date(Date.now() - days * 86_400_000).toISOString()
   return telegramPublicationAfter(client, productId, since)
 }
+
+/**
+ * Deletes draft publications for good (never active or ended ones) and their offers when no other
+ * publication uses them. The product stays: it may have other offers, prices or alerts.
+ */
+export async function deleteDrafts(client: SupabaseClient, ids: number[]): Promise<number> {
+  if (ids.length === 0) return 0
+  const found = await client.from('publications').select('id, offer_id').in('id', ids).eq('status', 'draft')
+  fail(found.error)
+  const drafts = (found.data ?? []) as { id: number; offer_id: number }[]
+  if (drafts.length === 0) return 0
+  const removed = await client
+    .from('publications')
+    .delete()
+    .in(
+      'id',
+      drafts.map((d) => d.id),
+    )
+    .eq('status', 'draft')
+  fail(removed.error)
+  const offerIds = [...new Set(drafts.map((d) => d.offer_id))]
+  const used = await client.from('publications').select('offer_id').in('offer_id', offerIds)
+  fail(used.error)
+  const stillUsed = new Set(((used.data ?? []) as { offer_id: number }[]).map((r) => r.offer_id))
+  const orphans = offerIds.filter((id) => !stillUsed.has(id))
+  if (orphans.length > 0) {
+    const offers = await client.from('offers').delete().in('id', orphans)
+    fail(offers.error)
+  }
+  return drafts.length
+}

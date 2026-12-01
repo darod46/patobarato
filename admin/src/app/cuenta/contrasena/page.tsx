@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation'
 import { useState, type FormEvent } from 'react'
 import { createBrowserSupabase } from '../../../lib/supabase/browser'
 
-const input = 'min-h-11 w-full rounded-md border border-line bg-white px-3'
+const input = 'field'
 
 export default function ContrasenaPage() {
   const router = useRouter()
@@ -25,7 +25,7 @@ export default function ContrasenaPage() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto flex max-w-sm flex-col gap-4">
-      <h1 className="font-display text-2xl font-bold">Crea tu contraseña</h1>
+      <h1 className="page-title">Crea tu contraseña</h1>
       <label className="flex flex-col gap-1 text-sm font-medium">
         Contraseña nueva
         <input name="password" type="password" required minLength={8} autoComplete="new-password" className={input} />

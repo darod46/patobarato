@@ -31,16 +31,16 @@ export default function ClicsPage() {
 
   return (
     <section className="space-y-3">
-      <h1 className="text-xl font-semibold">Clics a Telegram</h1>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      <h1 className="page-title">Clics a Telegram</h1>
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       {rows === null && !error && <p role="status">Cargando…</p>}
       {table && table.grandTotal === 0 && <p>Sin clics todavía</p>}
       {table && table.grandTotal > 0 && (
-        <div className="overflow-x-auto">
+        <div className="card overflow-x-auto p-4">
           <table className="w-full text-sm">
-            <caption className="pb-2 text-left text-xs text-neutral-600">Clics por día y ubicación, últimos {DAYS} días</caption>
+            <caption className="pb-2 text-left text-xs text-muted">Clics por día y ubicación, últimos {DAYS} días</caption>
             <thead>
-              <tr className="border-b border-neutral-300 text-left">
+              <tr className="border-b border-line text-left">
                 <th scope="col" className="py-2 pr-3">Día</th>
                 {PLACEMENTS.map((p) => (
                   <th key={p.id} scope="col" className="px-2 py-2 text-right">{p.label}</th>
@@ -50,7 +50,7 @@ export default function ClicsPage() {
             </thead>
             <tbody>
               {table.rows.map((r) => (
-                <tr key={r.day} className="border-b border-neutral-200">
+                <tr key={r.day} className="border-b border-line">
                   <th scope="row" className="py-2 pr-3 text-left font-normal">{r.day}</th>
                   {r.cells.map((c, i) => (
                     <td key={PLACEMENTS[i].id} className="px-2 py-2 text-right tabular-nums">{c}</td>

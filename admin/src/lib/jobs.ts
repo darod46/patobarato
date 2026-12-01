@@ -11,6 +11,7 @@ export type JobType =
   | 'invite_user'
   | 'revoke_user'
   | 'revalidate'
+  | 'write_offer_text'
 
 export type JobStatusValue = 'pending' | 'running' | 'done' | 'error'
 

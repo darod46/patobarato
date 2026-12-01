@@ -66,3 +66,25 @@ def test_answers_breaking_a_rule_are_rejected(bad):
 def test_missing_or_non_text_description_is_rejected():
     assert parse_answer({"category": "hogar"}) is None
     assert parse_answer({"description": 12, "category": "hogar"}) is None
+
+
+def test_draft_prompt_asks_for_a_post_title():
+    from patobarato.enrich.product_text import build_draft_prompt
+
+    prompt = build_draft_prompt("COSORI Freidora 5,5L")
+    assert "title, short_title, description y category" in prompt
+    assert prompt.endswith("Título del producto: COSORI Freidora 5,5L")
+
+
+def test_parse_draft_answer_validates_the_title():
+    from patobarato.enrich.product_text import parse_draft_answer
+
+    description = (
+        "Una freidora de aire de gran capacidad para cocinar con muy poco aceite, pensada para familias. "
+        "Sus programas automáticos ponen las cosas fáciles en el día a día."
+    )
+    ok = parse_draft_answer({"title": "Cosori freidora de aire de 5,5 L.", "description": description, "category": "hogar"})
+    assert ok is not None and ok.title == "Cosori freidora de aire de 5,5 L"
+    assert parse_draft_answer({"title": "Corto", "description": description}).title is None
+    assert parse_draft_answer({"title": "La mejor freidora de aire del mercado", "description": description}).title is None
+    assert parse_draft_answer({"title": "Cosori freidora de aire de 5,5 L", "description": "corta"}) is None

@@ -97,7 +97,7 @@ export function UsersPanel({ currentEmail }: { currentEmail: string }) {
 
   return (
     <section className="space-y-4">
-      <h1 className="text-xl font-semibold">Usuarios</h1>
+      <h1 className="page-title">Usuarios</h1>
 
       <form onSubmit={invite} noValidate className="space-y-2">
         <label className="block text-sm font-medium" htmlFor="invite-email">
@@ -109,27 +109,27 @@ export function UsersPanel({ currentEmail }: { currentEmail: string }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="min-h-11 min-w-0 flex-1 rounded-md border border-neutral-300 px-3"
+            className="field min-w-0 flex-1"
           />
-          <button type="submit" disabled={busy} className="min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white disabled:opacity-50">
+          <button type="submit" disabled={busy} className="btn btn-primary">
             Invitar
           </button>
         </div>
-        {emailError && <p role="alert" className="text-sm text-red-700">{emailError}</p>}
+        {emailError && <p role="alert" className="text-sm text-danger">{emailError}</p>}
       </form>
 
-      {enqueueError && <p role="alert" className="text-sm text-red-700">{enqueueError}</p>}
+      {enqueueError && <p role="alert" className="text-sm text-danger">{enqueueError}</p>}
       <JobStatus jobId={jobId} onRetry={retry} />
       {job.status === 'done' && action?.kind === 'invite' && <p role="status">Invitación enviada a {action.email}</p>}
 
-      {loadError && <p role="alert" className="text-sm text-red-700">{loadError}</p>}
+      {loadError && <p role="alert" className="text-sm text-danger">{loadError}</p>}
       {users === null && !loadError && <p role="status">Cargando…</p>}
-      <ul className="divide-y divide-neutral-200">
+      <ul className="list-card">
         {users?.map((u) => (
           <li key={u.userId} className="flex min-h-11 flex-wrap items-center justify-between gap-2 py-2">
             <span className="min-w-0">
               <span className="block truncate text-sm font-medium">{u.email}</span>
-              <span className="block text-xs text-neutral-600">
+              <span className="block text-xs text-muted">
                 {u.isOwner && <span className="mr-2 font-medium">Propietario</span>}
                 <span>{formatDate(u.createdAt)}</span>
               </span>
@@ -139,7 +139,7 @@ export function UsersPanel({ currentEmail }: { currentEmail: string }) {
                 type="button"
                 disabled={busy}
                 onClick={() => revoke(u)}
-                className="min-h-11 rounded-md border border-red-700 px-3 text-sm text-red-700 disabled:opacity-50"
+                className="btn btn-danger btn-sm"
               >
                 Quitar acceso
               </button>

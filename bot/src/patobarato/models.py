@@ -154,6 +154,15 @@ class PriceQuote:
 
 
 @dataclass(frozen=True)
+class PublicationProduct:
+    """The product behind a publication, for the texts DeepSeek writes on a draft."""
+
+    product_id: int
+    title: str
+    description_manual: bool
+
+
+@dataclass(frozen=True)
 class ProductToEnrich:
     """A product shown on the web that still has no description (``product_enrich`` runner)."""
 

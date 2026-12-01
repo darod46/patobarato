@@ -10,6 +10,7 @@ from patobarato.admin.posts import PostError
 from patobarato.admin.revalidate import RevalidateError
 from patobarato.admin.users import UserError
 from patobarato.core.pipeline import DraftError
+from patobarato.enrich.draft_writer import DraftTextError
 from patobarato.models import AdminJob
 from patobarato.storage.repository import Repository
 
@@ -21,6 +22,9 @@ BUSY_WINDOW_SECONDS = 300.0
 INTERNAL_ERROR = "Error interno del bot"
 INTERRUPTED_ERROR = "Trabajo interrumpido; reinténtalo"
 UNKNOWN_TYPE = "Tipo de trabajo desconocido"
+TEXT_FAILED = "DeepSeek no ha podido escribir el texto; pídelo de nuevo desde el borrador"
+NO_DEEPSEEK = "DeepSeek no está configurado en el bot"
+NO_PUBLICATION = "Esa oferta ya no existe"
 _USER_ERRORS = (PostError, DraftError, UserError, RevalidateError)
 
 
@@ -36,12 +40,15 @@ class JobRunner:
         sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
         idle_poll_seconds: float | None = None,
         clock: Callable[[], float] = time.monotonic,
+        drafter: Any = None,
     ) -> None:
         self._repo = repo
         self._posts = posts
         self._pipeline = pipeline
         self._users = users
         self._revalidator = revalidator
+        # DraftWriter, or None without a DeepSeek key: drafts then keep the store's texts.
+        self._drafter = drafter
         self._poll_seconds = poll_seconds
         # Each poll is one API request (and one Supabase log line): idle, the bot polls slowly; after a
         # job it polls fast for BUSY_WINDOW_SECONDS. Without idle_poll_seconds it always polls fast.
@@ -98,7 +105,16 @@ class JobRunner:
         match job.type:
             case "create_offer_from_url":
                 publication_id = await self._pipeline.create_draft(payload["url"], job.id)
-                return {"publication_id": publication_id}
+                return {"publication_id": publication_id, **await self._draft_text(publication_id)}
+            case "write_offer_text":
+                if self._drafter is None:
+                    raise UserError(NO_DEEPSEEK)
+                try:
+                    return await self._drafter.write(payload["publication_id"], force=True)
+                except LookupError as e:
+                    raise UserError(NO_PUBLICATION) from e
+                except DraftTextError as e:
+                    raise UserError(TEXT_FAILED) from e
             case "publish_draft":
                 return await self._then_revalidate(
                     await self._posts.publish_draft(payload["publication_id"])
@@ -116,6 +132,18 @@ class JobRunner:
                 return {}
             case _:
                 raise UserError(UNKNOWN_TYPE)
+
+    async def _draft_text(self, publication_id: int) -> dict:
+        """DeepSeek's texts for a new draft; a failure is only a note, the draft is already saved."""
+        if self._drafter is None:
+            return {}
+        try:
+            return await self._drafter.write(publication_id)
+        except DraftTextError:
+            return {"text_error": TEXT_FAILED}
+        except Exception:
+            logger.exception("Could not write the texts of draft %s", publication_id)
+            return {"text_error": TEXT_FAILED}
 
     async def _then_revalidate(self, result: dict) -> dict:
         """The Telegram side already succeeded, so a web failure is only a note on the result."""

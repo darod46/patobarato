@@ -25,6 +25,7 @@ from patobarato.models import (
     ProductToCheck,
     ProductToEnrich,
     PublicationChannel,
+    PublicationProduct,
     PublicationStatus,
     Source,
     TrackedProduct,
@@ -630,7 +631,9 @@ class SupabaseRepository:
                 .execute()
             )
 
-        from patobarato.core import pipeline  # lazy: pipeline imports the repository module
+        from patobarato.core import (
+            pipeline,  # lazy: pipeline imports the repository module
+        )
 
         response = await asyncio.to_thread(run)
         horizon = pipeline.utcnow() + timedelta(days=7)
@@ -862,17 +865,41 @@ class SupabaseRepository:
         category: str,
         at: datetime,
         short_title: str | None = None,
+        *,
+        force: bool = False,
     ) -> None:
         row = {"description": description, "category": category, "enriched_at": at.isoformat()}
         if short_title:
             row["short_title"] = short_title
+        if force:
+            row["description_manual"] = False
 
         def run():
-            self._client.table("products").update(row).eq("id", product_id).eq(
-                "description_manual", False
-            ).execute()
+            query = self._client.table("products").update(row).eq("id", product_id)
+            if not force:
+                query = query.eq("description_manual", False)
+            query.execute()
 
         await asyncio.to_thread(run)
+
+    async def publication_product(self, publication_id: int) -> PublicationProduct | None:
+        def run():
+            return (
+                self._client.table("publications")
+                .select("product_id, products(title, description_manual)")
+                .eq("id", publication_id)
+                .limit(1)
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        if not response.data:
+            return None
+        row = response.data[0]
+        product = row.get("products") or {}
+        return PublicationProduct(
+            row["product_id"], product.get("title") or "", bool(product.get("description_manual"))
+        )
 
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
         def run():

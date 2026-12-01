@@ -9,8 +9,8 @@ import { StoreLinksEditor } from './StoreLinksEditor'
 
 type Props = { value: GuideItemInput[]; onChange: (next: GuideItemInput[]) => void }
 
-const SMALL = 'min-h-11 rounded-md border border-neutral-300 px-3 text-sm disabled:opacity-40'
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const SMALL = 'btn btn-secondary btn-sm'
+const INPUT = 'field mt-1'
 
 const EMPTY: GuideItemInput = { name: '', award: '', summaryMd: '', pros: [], cons: [], specs: [], imageUrl: '', stores: [] }
 
@@ -28,7 +28,7 @@ export function GuideItemsEditor({ value, onChange }: Props) {
   return (
     <div className="space-y-4">
       {value.map((it, i) => (
-        <fieldset key={rows.keys[i] ?? i} className="space-y-3 rounded-md border border-neutral-300 p-3">
+        <fieldset key={rows.keys[i] ?? i} className="card space-y-3 p-4">
           <legend className="px-1 text-sm font-semibold">{`Producto ${i + 1}`}</legend>
           <label className="block text-sm font-medium">
             Nombre

@@ -13,7 +13,7 @@ import { whatsappGuide } from '../../lib/whatsapp'
 import { GuideDataFields, type DataFields } from './GuideDataFields'
 import { GuideItemsEditor } from './GuideItemsEditor'
 
-const PRIMARY = 'min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white disabled:opacity-50'
+const PRIMARY = 'btn btn-primary'
 const SLUG_RE = /^[a-z0-9-]+$/
 const REVALIDATE_FAILED = 'Guardado, pero no se pudo actualizar la web. Reinténtalo.'
 
@@ -90,7 +90,7 @@ export function GuidePanel({ id, onChanged, onSaved }: Props) {
         }}
       />
       {notice?.forId === id && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {REVALIDATE_FAILED}
         </p>
       )}
@@ -205,9 +205,9 @@ function GuideForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">{detail ? 'Editar guía' : 'Nueva guía'}</h2>
+      <h2 className="font-display text-xl font-bold">{detail ? 'Editar guía' : 'Nueva guía'}</h2>
 
-      <div role="tablist" aria-label="Secciones" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Secciones" className="seg">
         {TABS.map((t) => (
           <button
             key={t}
@@ -215,7 +215,7 @@ function GuideForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
             role="tab"
             aria-selected={tab === t}
             onClick={() => setTab(t)}
-            className={`min-h-11 rounded-md border px-4 text-sm ${tab === t ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300'}`}
+            className={`min-h-9 rounded-md px-3 text-sm font-medium transition-colors ${tab === t ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`}
           >
             {t}
           </button>
@@ -246,13 +246,13 @@ function GuideForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
         {tab === 'Productos' && (
           <>
             <GuideItemsEditor value={items} onChange={setItems} />
-            <p className="text-sm text-neutral-600">Los precios los actualiza el bot en su próxima revisión de precios de guías.</p>
+            <p className="text-sm text-muted">Los precios los actualiza el bot en su próxima revisión de precios de guías.</p>
           </>
         )}
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -266,7 +266,7 @@ function GuideForm({ detail, disabled, setBusy, db, onSaved }: FormProps) {
             href={`${webUrl}/guias/${detail.slug}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex min-h-11 items-center rounded-md border border-neutral-300 px-4 text-sm font-medium"
+            className="btn btn-secondary"
           >
             Ver en la web
           </a>

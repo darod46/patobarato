@@ -21,14 +21,14 @@ export default function RecuperarPage() {
 
   return (
     <div className="mx-auto flex max-w-sm flex-col gap-4">
-      <h1 className="font-display text-2xl font-bold">Recuperar contraseña</h1>
+      <h1 className="page-title">Recuperar contraseña</h1>
       {sent ? (
         <p>Si el email existe, te hemos enviado un enlace para crear una contraseña nueva.</p>
       ) : (
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           <label className="flex flex-col gap-1 text-sm font-medium">
             Email
-            <input name="email" type="email" required autoComplete="email" className="min-h-11 w-full rounded-md border border-line bg-white px-3" />
+            <input name="email" type="email" required autoComplete="email" className="field" />
           </label>
           {error && (
             <p role="alert" className="text-danger">

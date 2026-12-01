@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState, type FormEvent } from 'react'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
 
-const input = 'min-h-11 w-full rounded-md border border-line bg-white px-3'
+const input = 'field'
 
 function LoginForm() {
   const router = useRouter()
@@ -33,7 +33,7 @@ function LoginForm() {
 
   return (
     <form onSubmit={onSubmit} className="mx-auto flex max-w-sm flex-col gap-4">
-      <h1 className="font-display text-2xl font-bold">Entrar</h1>
+      <h1 className="page-title">Entrar</h1>
       {linkError && (
         <p role="alert" className="text-danger">
           El enlace no es válido o ha caducado. Pide uno nuevo.
@@ -55,7 +55,7 @@ function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="min-h-11 rounded-md bg-primary px-4 font-semibold text-white hover:bg-primary-hover disabled:opacity-60"
+        className="btn btn-primary"
       >
         Entrar
       </button>

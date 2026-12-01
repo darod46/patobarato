@@ -6,7 +6,7 @@ import { copyImage, copyText, loadPng } from '../lib/clipboard'
 type Props = { text: string; imageUrl: string | null }
 
 const BTN =
-  'min-h-11 rounded-md border border-neutral-300 px-4 text-sm font-medium hover:bg-neutral-100 disabled:opacity-50'
+  'btn btn-secondary'
 
 const subscribeNever = () => () => {}
 
@@ -95,7 +95,7 @@ export function WhatsAppActions({ text, imageUrl }: Props) {
         onChange={(e) => setDraft(e.target.value)}
         rows={8}
         aria-label="Texto para WhatsApp"
-        className="w-full rounded-md border border-neutral-300 p-2 text-sm"
+        className="field py-2"
       />
       <div className="flex flex-wrap items-center gap-2">
         {imageUrl && (
@@ -114,7 +114,7 @@ export function WhatsAppActions({ text, imageUrl }: Props) {
         {done && <span role="status" className="text-sm text-green-700">{done}</span>}
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

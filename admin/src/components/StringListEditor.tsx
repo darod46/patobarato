@@ -37,7 +37,7 @@ export function StringListEditor({ label, value, onChange, suggestions, stripHas
               add()
             }
           }}
-          className="mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3"
+          className="field mt-1"
         />
       </label>
       {suggestions && (
@@ -49,19 +49,19 @@ export function StringListEditor({ label, value, onChange, suggestions, stripHas
       )}
       <div className="flex flex-wrap items-center gap-2">
         {value.map((item) => (
-          <span key={item} className="inline-flex items-center gap-1 rounded-full bg-neutral-100 py-1 pl-3 text-sm">
+          <span key={item} className="inline-flex items-center gap-1 rounded-full bg-surface py-1 pl-3 text-sm">
             {item}
             <button
               type="button"
               aria-label={`Quitar ${item}`}
               onClick={() => onChange(value.filter((v) => v !== item))}
-              className="min-h-11 min-w-11 rounded-full text-neutral-600 hover:bg-neutral-200"
+              className="min-h-11 min-w-11 rounded-full text-muted hover:bg-surface"
             >
               ×
             </button>
           </span>
         ))}
-        <button type="button" onClick={add} className="min-h-11 rounded-md border border-neutral-300 px-3 text-sm">
+        <button type="button" onClick={add} className="btn btn-secondary btn-sm">
           Añadir
         </button>
       </div>

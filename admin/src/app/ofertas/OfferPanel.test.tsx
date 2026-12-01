@@ -8,6 +8,7 @@ const m = vi.hoisted(() => ({
   saveOffer: vi.fn(),
   setOfferStatus: vi.fn(),
   recentTelegramPublication: vi.fn(),
+  deleteDrafts: vi.fn(),
   enqueueJob: vi.fn(),
   jobState: { status: null as string | null, error: null as string | null, result: null as unknown, stuck: false },
 }))
@@ -18,6 +19,7 @@ vi.mock('../../lib/offers', () => ({
   saveOffer: m.saveOffer,
   setOfferStatus: m.setOfferStatus,
   recentTelegramPublication: m.recentTelegramPublication,
+  deleteDrafts: m.deleteDrafts,
 }))
 vi.mock('../../lib/jobs', () => ({ enqueueJob: m.enqueueJob, useJob: () => m.jobState }))
 vi.mock('../../components/JobStatus', () => ({ JobStatus: ({ jobId }: { jobId: number | null }) => <p>job {jobId}</p> }))
@@ -53,8 +55,9 @@ const base: OfferDetail = {
 function setup(detail: Partial<OfferDetail> = {}) {
   m.getOffer.mockResolvedValue({ ...base, ...detail })
   const onChanged = vi.fn()
-  render(<OfferPanel id="5" onChanged={onChanged} />)
-  return { onChanged }
+  const onDiscarded = vi.fn()
+  render(<OfferPanel id="5" onChanged={onChanged} onDiscarded={onDiscarded} />)
+  return { onChanged, onDiscarded }
 }
 
 beforeEach(() => {
@@ -256,5 +259,34 @@ describe('OfferPanel', () => {
     setup()
     const box = (await screen.findByLabelText('Texto para WhatsApp')) as HTMLTextAreaElement
     expect(box.value).toContain('Ratón Logitech')
+  })
+
+  it('a draft can be discarded after confirming', async () => {
+    m.deleteDrafts.mockResolvedValue(1)
+    const { onChanged, onDiscarded } = setup({ status: 'draft', channel: 'web', messageId: null })
+    await userEvent.click(await screen.findByRole('button', { name: 'Descartar borrador' }))
+    await waitFor(() => expect(m.deleteDrafts).toHaveBeenCalledWith(expect.anything(), [5]))
+    expect(onChanged).toHaveBeenCalled()
+    expect(onDiscarded).toHaveBeenCalled()
+  })
+
+  it('discarding does nothing when not confirmed', async () => {
+    vi.stubGlobal('confirm', vi.fn(() => false))
+    setup({ status: 'draft', channel: 'web', messageId: null })
+    await userEvent.click(await screen.findByRole('button', { name: 'Descartar borrador' }))
+    expect(m.deleteDrafts).not.toHaveBeenCalled()
+  })
+
+  it('only drafts can be discarded or rewritten with DeepSeek', async () => {
+    setup()
+    await screen.findByText('Telegram ✔')
+    expect(screen.queryByRole('button', { name: 'Descartar borrador' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Reescribir con DeepSeek' })).not.toBeInTheDocument()
+  })
+
+  it('asks DeepSeek to rewrite the texts of a draft', async () => {
+    setup({ status: 'draft', channel: 'web', messageId: null })
+    await userEvent.click(await screen.findByRole('button', { name: 'Reescribir con DeepSeek' }))
+    await waitFor(() => expect(m.enqueueJob).toHaveBeenCalledWith(expect.anything(), 'write_offer_text', { publication_id: 5 }))
   })
 })

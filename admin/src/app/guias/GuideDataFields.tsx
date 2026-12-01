@@ -21,7 +21,7 @@ type Props = {
   onTitle: (title: string) => void; onSlug: (slug: string) => void; onChange: (patch: Partial<DataFields>) => void
 }
 
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const INPUT = 'field mt-1'
 
 /** «Datos» tab: slug follows the title until the slug is edited by hand. */
 export function GuideDataFields({ value, publishedAt, onPublishedAt, onTitle, onSlug, onChange }: Props) {
@@ -77,7 +77,7 @@ export function GuideDataFields({ value, publishedAt, onPublishedAt, onTitle, on
               className={INPUT}
             />
           </label>
-          <p id="published-at-hint" className="mt-1 text-xs text-neutral-600">
+          <p id="published-at-hint" className="mt-1 text-xs text-muted">
             Vacío = ahora al guardar. Una fecha futura programa la guía.
           </p>
         </div>

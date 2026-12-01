@@ -11,8 +11,8 @@ import { STORE_IDS, storeName } from '../../lib/stores'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
 import { whatsappCoupon } from '../../lib/whatsapp'
 
-const PRIMARY = 'min-h-11 rounded-md bg-neutral-900 px-4 text-sm font-medium text-white disabled:opacity-50'
-const INPUT = 'mt-1 min-h-11 w-full rounded-md border border-neutral-300 px-3'
+const PRIMARY = 'btn btn-primary'
+const INPUT = 'field mt-1'
 
 const moneyText = (n: number | null) => (n === null ? '' : String(n).replace('.', ','))
 
@@ -152,9 +152,9 @@ function CouponForm({ detail, events, onChanged, onSaved }: FormProps) {
 
   return (
     <div className="space-y-4">
-      <h2 className="text-lg font-semibold">{detail ? 'Editar cupón' : 'Nuevo cupón'}</h2>
+      <h2 className="font-display text-xl font-bold">{detail ? 'Editar cupón' : 'Nuevo cupón'}</h2>
       {detail?.sourceId !== null && detail?.sourceId !== undefined && (
-        <p role="note" className="rounded-md bg-amber-100 p-3 text-sm">
+        <p role="note" className="rounded-lg border border-warm-line bg-warm p-3 text-sm text-accent-ink">
           Este cupón lo sincroniza el bot: la próxima sincronización puede sobrescribir tus cambios.
         </p>
       )}
@@ -225,7 +225,7 @@ function CouponForm({ detail, events, onChanged, onSaved }: FormProps) {
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-700">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

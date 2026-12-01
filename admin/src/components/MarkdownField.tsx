@@ -10,13 +10,13 @@ type Props = { label: string; value: string; onChange: (next: string) => void; r
 export function MarkdownField({ label, value, onChange, rows = 8 }: Props) {
   const [preview, setPreview] = useState(false)
   const tab = (active: boolean) =>
-    `min-h-11 rounded-md border px-4 text-sm ${active ? 'border-neutral-900 bg-neutral-900 text-white' : 'border-neutral-300'}`
+    `min-h-9 rounded-md px-3 text-sm font-medium transition-colors ${active ? 'bg-ink text-white' : 'text-muted hover:text-ink'}`
 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-medium">{label}</span>
-        <div className="flex gap-2" role="group" aria-label={`Modo de ${label}`}>
+        <div className="seg" role="group" aria-label={`Modo de ${label}`}>
           <button type="button" aria-pressed={!preview} onClick={() => setPreview(false)} className={tab(!preview)}>
             Editar
           </button>
@@ -26,7 +26,7 @@ export function MarkdownField({ label, value, onChange, rows = 8 }: Props) {
         </div>
       </div>
       {preview ? (
-        <div data-testid="markdown-preview" className="prose min-h-24 max-w-none rounded-md border border-neutral-300 p-3 text-sm">
+        <div data-testid="markdown-preview" className="prose min-h-24 max-w-none rounded-lg border border-line bg-white p-3 text-sm">
           <Markdown remarkPlugins={[remarkGfm]}>{value}</Markdown>
         </div>
       ) : (
@@ -35,7 +35,7 @@ export function MarkdownField({ label, value, onChange, rows = 8 }: Props) {
           value={value}
           onChange={(e) => onChange(e.target.value)}
           rows={rows}
-          className="min-h-11 w-full rounded-md border border-neutral-300 px-3 py-2 font-mono text-sm"
+          className="field py-2 font-mono"
         />
       )}
     </div>

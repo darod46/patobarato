@@ -22,6 +22,8 @@
   --color-accent: #ffd24d;
   --color-accent-ink: #3d2e00;
   --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-line: #fecdca;
   --color-success: #14633a;
   --color-success-soft: #e3f6ea;
   --color-warm: #fffbe8;
@@ -30,4 +32,74 @@
 
 @utility price {
   font-variant-numeric: tabular-nums;
+}
+
+/* Shared building blocks of the admin (buttons, fields, cards, lists, segmented filters). */
+@layer components {
+  .page-title {
+    @apply font-display text-2xl font-bold tracking-tight text-ink;
+  }
+  .page-subtitle {
+    @apply mt-1 text-sm text-muted;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-white shadow-[0_1px_2px_rgba(20,22,26,0.04)];
+  }
+  .btn {
+    @apply inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10;
+  }
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-hover;
+  }
+  .btn-secondary {
+    @apply border border-line bg-white text-ink hover:bg-surface;
+  }
+  .btn-danger {
+    @apply border border-danger-line bg-white text-danger hover:bg-danger-soft;
+  }
+  .btn-ghost {
+    @apply text-muted hover:bg-surface hover:text-ink;
+  }
+  .btn-sm {
+    @apply px-3 sm:min-h-9;
+  }
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-white px-3 text-sm text-ink shadow-[0_1px_2px_rgba(20,22,26,0.04)] outline-none placeholder:text-muted/70 focus:border-primary focus:ring-3 focus:ring-primary/15 sm:min-h-10;
+  }
+  textarea.field {
+    @apply py-2 leading-relaxed;
+  }
+  .field-hint {
+    @apply mt-1 block text-xs font-normal text-muted;
+  }
+  .list-card {
+    @apply divide-y divide-line overflow-hidden rounded-xl border border-line bg-white;
+  }
+  .list-card:empty {
+    @apply hidden;
+  }
+  .list-row {
+    @apply flex min-h-14 w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-surface aria-[current=true]:bg-primary-soft;
+  }
+  .seg {
+    @apply inline-flex flex-wrap gap-1 rounded-lg border border-line bg-white p-1;
+  }
+  .seg > button {
+    @apply min-h-9 rounded-md px-3 text-sm font-medium text-muted transition-colors hover:text-ink aria-pressed:bg-ink aria-pressed:text-white;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 text-xs font-medium text-muted;
+  }
+  .badge-primary {
+    @apply border-primary/20 bg-primary-soft text-primary;
+  }
+  .badge-success {
+    @apply border-success/20 bg-success-soft text-success;
+  }
+  .badge-warn {
+    @apply border-warm-line bg-warm text-accent-ink;
+  }
+  .section-title {
+    @apply text-xs font-semibold tracking-wide text-muted uppercase;
+  }
 }
