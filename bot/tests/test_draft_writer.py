@@ -101,3 +101,28 @@ async def test_hand_edited_text_is_kept_unless_forced():
 async def test_missing_publication():
     with pytest.raises(LookupError):
         await DraftWriter(_FakeClient([]), InMemoryRepository(), lambda: NOW).write(999)
+
+
+@pytest.mark.parametrize("title", ["", "Producto de Amazon"])
+async def test_no_product_name_does_not_call_deepseek(title):
+    from patobarato.enrich.draft_writer import MissingTitleError
+
+    repo = InMemoryRepository()
+    _, pub = await _draft(repo, title=title)
+    client = _FakeClient([GOOD])
+    with pytest.raises(MissingTitleError):
+        await DraftWriter(client, repo, lambda: NOW).write(pub)
+    assert client.prompts == []
+
+
+async def test_an_answer_about_the_missing_title_is_rejected():
+    repo = InMemoryRepository()
+    _, pub = await _draft(repo)
+    meta = {
+        **GOOD,
+        "short_title": "Producto sin título",
+        "description": "No se ha proporcionado el título del producto, así que no es posible describir qué es, "
+        "para qué sirve ni para quién está pensado sin inventar datos. Envíame el título para poder redactarla.",
+    }
+    with pytest.raises(DraftTextError):
+        await DraftWriter(_FakeClient([meta, meta]), repo, lambda: NOW).write(pub)

@@ -290,3 +290,15 @@ async def test_write_offer_text_without_deepseek_is_a_message():
     repo.add_job("write_offer_text", {"publication_id": 7})
     await runner.run_once()
     assert repo.jobs()[0]["error"] == "DeepSeek no está configurado en el bot"
+
+
+async def test_missing_product_name_has_its_own_message():
+    from patobarato.enrich.draft_writer import MissingTitleError
+
+    runner, repo, pipeline, drafter = make_with_drafter()
+    drafter.error = MissingTitleError(42)
+    repo.add_job("create_offer_from_url", {"url": "https://u"})
+    repo.add_job("write_offer_text", {"publication_id": 42})
+    await runner.run_once()
+    assert "nombre del producto" in repo.jobs()[0]["result"]["text_error"]
+    assert "nombre del producto" in repo.jobs()[1]["error"]

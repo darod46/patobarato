@@ -1139,3 +1139,28 @@ async def test_no_post_when_the_deal_page_cannot_be_created_first(make_pipeline,
     assert await pipeline.process(_msg()) == [OfferStatus.PUBLISH_FAILED]
     assert publisher.calls == []
     assert flaky.publications() == []
+
+
+class ListingStore(PricedStore):
+    """Like Amazon: the title only comes with fetch_listing."""
+
+    def __init__(self, quote, **kwargs):
+        super().__init__(quote, **kwargs)
+        self.listing_calls = 0
+
+    async def fetch_listing(self, product_id: str, canonical_url: str) -> PriceQuote | None:
+        self.listing_calls += 1
+        return self.quote
+
+
+async def test_create_draft_takes_the_product_name_from_the_store(make_pipeline, repo):
+    store = ListingStore(PriceQuote(Decimal("8.50"), None, title="Cosori Freidora de Aire 5,5 L"))
+    await make_pipeline(registry=StoreRegistry([store])).create_draft(FAKE_URL, 1)
+    assert store.listing_calls == 1
+    assert list(repo.product_titles.values()) == ["Cosori Freidora de Aire 5,5 L"]
+
+
+async def test_create_draft_without_a_store_title_keeps_a_placeholder(make_pipeline, repo):
+    store = PricedStore(PriceQuote(Decimal("8.50"), None))
+    await make_pipeline(registry=StoreRegistry([store])).create_draft(FAKE_URL, 1)
+    assert list(repo.product_titles.values()) == ["Producto"]

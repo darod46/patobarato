@@ -225,11 +225,12 @@ function OfferForm({
 
   const onRewrite = () =>
     run(async () => {
-      if (
-        (detail.descriptionManual || title !== detail.title) &&
-        !window.confirm('DeepSeek reescribirá el título, la descripción y la categoría. ¿Seguir?')
-      )
+      if (detail.descriptionManual && !window.confirm('DeepSeek reescribirá el título, la descripción y la categoría. ¿Seguir?'))
         return
+      // DeepSeek writes from the saved title: keep what was typed (e.g. a title the store did not give).
+      const patch = validate()
+      if (!patch) return
+      await saveOffer(db(), detail.id, patch)
       await enqueue('write_offer_text', payload)
     })
 

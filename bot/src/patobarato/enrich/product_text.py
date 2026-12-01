@@ -47,14 +47,17 @@ FORBIDDEN = re.compile(
     r"€|%|\$|\beuros?\b|\bprecio|\bdescuento|\brebaj|\bahorr|\bofert|\bchollo|\bgratis\b"
     r"|\bel mejor\b|\bla mejor\b|\blos mejores\b|\blas mejores\b|\bmejor del mercado\b"
     r"|\bn[º°o]\.?\s?1\b|\bnúmero uno\b|\bimprescindible|\binsuperable|\bincreíble|\binmejorable"
-    r"|\bhemos probado\b|\blo hemos\b|\bgarantiz|\bamazon\b|\baliexpress\b",
+    r"|\bhemos probado\b|\blo hemos\b|\bgarantiz|\bamazon\b|\baliexpress\b"
+    # Answers about the request itself («no se ha proporcionado el título…, envíame…»).
+    r"|\bt[íi]tulo\b|\benv[íi]a(me|nos)\b|\bproporciona|\bno es posible\b|\bsin inventar\b",
     re.IGNORECASE,
 )
 
 
 # The short name may mention a store brand (Amazon Echo) but no sales talk.
 SHORT_FORBIDDEN = re.compile(
-    r"€|%|\$|\bprecio|\bdescuento|\brebaj|\bofert|\bchollo|\bgratis\b|\bmejor\b|\bn[º°o]\.?\s?1\b",
+    r"€|%|\$|\bprecio|\bdescuento|\brebaj|\bofert|\bchollo|\bgratis\b|\bmejor\b|\bn[º°o]\.?\s?1\b"
+    r"|\bsin t[íi]tulo\b|\bproducto desconocido\b",
     re.IGNORECASE,
 )
 

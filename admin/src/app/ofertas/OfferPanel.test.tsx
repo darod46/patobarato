@@ -288,5 +288,6 @@ describe('OfferPanel', () => {
     setup({ status: 'draft', channel: 'web', messageId: null })
     await userEvent.click(await screen.findByRole('button', { name: 'Reescribir con DeepSeek' }))
     await waitFor(() => expect(m.enqueueJob).toHaveBeenCalledWith(expect.anything(), 'write_offer_text', { publication_id: 5 }))
+    expect(m.saveOffer).toHaveBeenCalled()
   })
 })

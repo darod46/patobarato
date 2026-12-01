@@ -16,7 +16,7 @@ from patobarato.enrich.product_text import (
     build_draft_prompt,
     parse_draft_answer,
 )
-from patobarato.storage.repository import Repository
+from patobarato.storage.repository import Repository, is_placeholder_title
 
 logger = logging.getLogger("patobarato.draft_writer")
 
@@ -26,6 +26,10 @@ ATTEMPTS = 2
 
 class DraftTextError(Exception):
     """DeepSeek gave no usable answer (after its own retries and ours)."""
+
+
+class MissingTitleError(DraftTextError):
+    """The product has no real name yet (the store page could not be read): nothing to write from."""
 
 
 class DraftWriter:
@@ -50,6 +54,9 @@ class DraftWriter:
             raise LookupError(publication_id)
         if product.description_manual and not force:
             return {"text": "manual"}
+        if not product.title.strip() or is_placeholder_title(product.title):
+            # Without a name DeepSeek can only make something up (or answer that it cannot).
+            raise MissingTitleError(publication_id)
         prompt = build_draft_prompt(product.title)
         for _ in range(ATTEMPTS):
             try:

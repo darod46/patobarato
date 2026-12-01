@@ -17,7 +17,7 @@ from patobarato.parsing.title_match import titles_mismatch
 from patobarato.publishing.format import format_caption
 from patobarato.publishing.telegram_publisher import can_retry_without_photo
 from patobarato.publishing.web_links import deal_url
-from patobarato.storage.repository import Repository
+from patobarato.storage.repository import PLACEHOLDER_TITLES, Repository
 from patobarato.stores.base import Store
 from patobarato.stores.registry import StoreRegistry
 
@@ -184,8 +184,12 @@ class Pipeline:
         if not offers:
             raise DraftError("No reconozco la tienda de ese enlace")
         offer = offers[0]
+        store_title = None
         if offer.price is None:
-            offer, _ = await self._with_store_price(offer)
+            # A pasted link has no text: the store page gives the price and the product's name.
+            offer, store_title = await self._with_store_price(offer, listing=True)
+        if not offer.title.strip():
+            offer = replace(offer, title=(store_title or "").strip()[:300] or PLACEHOLDER_TITLES.get(offer.store, "Producto"))
         price = offer.price
         if price is None:
             raise DraftError("No he encontrado el precio en la tienda")
@@ -366,18 +370,20 @@ class Pipeline:
         stale_after = timedelta(minutes=self._settings.stale_after_minutes)
         return self._clock() - msg.received_at > stale_after
 
-    async def _with_store_price(self, offer: ParsedOffer) -> tuple[ParsedOffer, str | None]:
+    async def _with_store_price(
+        self, offer: ParsedOffer, *, listing: bool = False
+    ) -> tuple[ParsedOffer, str | None]:
         """Fills a price the text lacks (channels that put it in the photo) from the store.
 
-        Also returns the store's own product title, when it reports one.
+        Also returns the store's own product title, when it reports one. ``listing`` asks stores that
+        only read the title on request (Amazon) for it too.
         """
         store = self._registry.get(offer.store)
         if store is None:
             return offer, None
+        fetch = getattr(store, "fetch_listing", store.fetch_price) if listing else store.fetch_price
         try:
-            quote = await asyncio.wait_for(
-                store.fetch_price(offer.asin, offer.canonical_url), self._price_fetch_timeout
-            )
+            quote = await asyncio.wait_for(fetch(offer.asin, offer.canonical_url), self._price_fetch_timeout)
         except TimeoutError:
             logger.warning(
                 "Store price for %s %s timed out after %ss",

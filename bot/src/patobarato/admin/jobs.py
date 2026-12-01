@@ -10,7 +10,7 @@ from patobarato.admin.posts import PostError
 from patobarato.admin.revalidate import RevalidateError
 from patobarato.admin.users import UserError
 from patobarato.core.pipeline import DraftError
-from patobarato.enrich.draft_writer import DraftTextError
+from patobarato.enrich.draft_writer import DraftTextError, MissingTitleError
 from patobarato.models import AdminJob
 from patobarato.storage.repository import Repository
 
@@ -23,6 +23,10 @@ INTERNAL_ERROR = "Error interno del bot"
 INTERRUPTED_ERROR = "Trabajo interrumpido; reinténtalo"
 UNKNOWN_TYPE = "Tipo de trabajo desconocido"
 TEXT_FAILED = "DeepSeek no ha podido escribir el texto; pídelo de nuevo desde el borrador"
+NO_TITLE = (
+    "No se pudo leer el nombre del producto en la tienda: escribe el título, guarda y pulsa "
+    "«Reescribir con DeepSeek»"
+)
 NO_DEEPSEEK = "DeepSeek no está configurado en el bot"
 NO_PUBLICATION = "Esa oferta ya no existe"
 _USER_ERRORS = (PostError, DraftError, UserError, RevalidateError)
@@ -113,6 +117,8 @@ class JobRunner:
                     return await self._drafter.write(payload["publication_id"], force=True)
                 except LookupError as e:
                     raise UserError(NO_PUBLICATION) from e
+                except MissingTitleError as e:
+                    raise UserError(NO_TITLE) from e
                 except DraftTextError as e:
                     raise UserError(TEXT_FAILED) from e
             case "publish_draft":
@@ -139,6 +145,8 @@ class JobRunner:
             return {}
         try:
             return await self._drafter.write(publication_id)
+        except MissingTitleError:
+            return {"text_error": NO_TITLE}
         except DraftTextError:
             return {"text_error": TEXT_FAILED}
         except Exception:
