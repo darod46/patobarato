@@ -1,0 +1,148 @@
+{
+  "slug": "mini-pc-menos-400",
+  "title": "Mini PC calidad-precio por menos de 400 €",
+  "subtitle": "Cinco mini PC de AliExpress con 16 GB de RAM, de Ryzen 3 a Ryzen 7, y qué ha cambiado con la subida de la memoria en 2026.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Un mini PC ocupa lo que un libro, consume poco y sirve para ofimática, clases, navegar, ver series en la tele o como pequeño servidor en casa. AliExpress es donde más variedad hay a buen precio, sobre todo de marcas como Chuwi, Firebat o SOYO. Muchas tiendas envían ya desde almacenes en Europa.\n\nEn 2026 la memoria RAM se ha encarecido mucho por la demanda de los centros de datos de inteligencia artificial. Por eso hay más mini PC que se venden «barebone» (sin RAM ni disco) y los de 16 GB cuestan más que hace un año. En esta guía elegimos cinco equipos que se venden completos, con 16 GB de RAM, SSD y Windows.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de AliExpress en cuanto aparecen.",
+  "how_to_choose_md": "## 16 GB de RAM, mejor que 8\n\nCon 8 GB, Windows 11 y un navegador con varias pestañas ya van justos. 16 GB es lo razonable hoy. Fíjate en si la memoria es SO-DIMM (se puede ampliar) o LPDDR (va soldada y no se puede cambiar): con LPDDR, los 16 GB son para siempre.\n\n## Ryzen o Intel\n\nLos Intel N100 y N150 son muy eficientes y suficientes para ofimática y vídeo, pero se quedan cortos para tareas pesadas. Los Ryzen 5 y 7 de esta guía tienen más núcleos y una gráfica integrada mucho más potente, capaz de mover juegos ligeros en 1080p.\n\n## Comprar en AliExpress sin sustos\n\nElige la variante exacta: muchos anuncios tienen varias configuraciones (barebone, 16 GB, 32 GB) con precios muy distintos, y el precio que aparece primero suele ser el de la más barata. Si el envío sale desde fuera de la UE, el IVA debería estar incluido en el precio final; compruébalo antes de pagar. Revisa también la garantía que ofrece la tienda.\n\n## Cuánto pagar tras la subida de 2026\n\nComo referencia a finales de 2026, con 16 GB y 512 GB de SSD: un Intel N150 por debajo de 180 €, un Ryzen 3 por debajo de 220 €, un Ryzen 5 de la serie 6000 o 7000 por debajo de 330 € y un Ryzen 7 de última generación por debajo de 400 €.",
+  "faq": [
+    {
+      "q": "¿Sirve un mini PC para jugar?",
+      "a_md": "Para juegos ligeros o antiguos, sí, sobre todo con los Ryzen de gráfica Radeon 680M o 780M. Para juegos actuales en calidad alta necesitas una tarjeta gráfica dedicada."
+    },
+    {
+      "q": "¿Viene con Windows activado?",
+      "a_md": "Los de esta guía se anuncian con Windows 11 Pro. Comprueba al encenderlo que aparece activado en Configuración; si no, reclama a la tienda."
+    },
+    {
+      "q": "¿Puedo conectar dos o tres monitores?",
+      "a_md": "La mayoría tiene salida HDMI y DisplayPort o USB-C con vídeo. El número de pantallas a la vez lo indica la ficha de cada modelo."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "name": "Chuwi Ubox (Ryzen 5 6600H)",
+      "award": "Mejor en general",
+      "summary_md": "Un mini PC con Ryzen 5 6600H de seis núcleos y doce hilos, 16 GB de RAM DDR5, SSD de 512 GB y Windows 11 Pro. La gráfica integrada Radeon 660M es bastante más capaz que la de un Intel N150, y tiene Wi-Fi 6, Bluetooth 5.2 y hueco para ampliar el almacenamiento. Tiene miles de pedidos en AliExpress. Lo que pega: no es el procesador más moderno; un Ryzen 7 H 255 rinde más.",
+      "pros": [
+        "Ryzen 5 de 6 núcleos y 16 GB DDR5",
+        "Wi-Fi 6 y ampliación de SSD",
+        "Miles de pedidos en AliExpress"
+      ],
+      "cons": [
+        "Procesador de 2022",
+        "Revisa la variante antes de comprar"
+      ],
+      "specs": [
+        { "label": "Procesador", "value": "AMD Ryzen 5 6600H (6 núcleos)" },
+        { "label": "RAM", "value": "16 GB DDR5" },
+        { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Gráfica", "value": "Radeon 660M" },
+        { "label": "Conexión", "value": "Wi-Fi 6, BT 5.2" }
+      ],
+      "stores": [
+        { "store": "aliexpress", "external_id": "1005009051236007", "url": "https://es.aliexpress.com/item/1005009051236007.html" }
+      ]
+    },
+    {
+      "position": 2,
+      "name": "Firebat AM02 (Ryzen 5 6600H)",
+      "award": "Alternativa más barata",
+      "summary_md": "Mismo procesador que el Chuwi Ubox, Ryzen 5 6600H, con 16 GB de DDR5, SSD de 512 GB, Wi-Fi 6 y Windows 11. Suele costar algo menos, así que es la opción si buscas ese rendimiento al menor precio. Lo que pega: tiene menos pedidos que el Chuwi y conviene revisar bien las configuraciones del anuncio.",
+      "pros": [
+        "Ryzen 5 6600H con 16 GB DDR5",
+        "Suele ser más barato que el Chuwi",
+        "Wi-Fi 6"
+      ],
+      "cons": [
+        "Menos pedidos que el Chuwi",
+        "Varias configuraciones en el mismo anuncio"
+      ],
+      "specs": [
+        { "label": "Procesador", "value": "AMD Ryzen 5 6600H (6 núcleos)" },
+        { "label": "RAM", "value": "16 GB DDR5" },
+        { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Conexión", "value": "Wi-Fi 6, BT 5.2" }
+      ],
+      "stores": [
+        { "store": "aliexpress", "external_id": "1005009187778219", "url": "https://es.aliexpress.com/item/1005009187778219.html" }
+      ]
+    },
+    {
+      "position": 3,
+      "name": "Firebat F1 P (Ryzen 7 H 255)",
+      "award": "El más potente",
+      "summary_md": "El único de la guía con un Ryzen 7 de última generación: el H 255, de ocho núcleos y dieciséis hilos, con la gráfica Radeon 780M, capaz de mover juegos ligeros en 1080p. Lleva memoria LPDDR5, USB4 y Wi-Fi 6. Con 16 GB y 512 GB de SSD se queda cerca del límite de 400 €. Lo que pega: la memoria LPDDR5 va soldada, así que no se puede ampliar.",
+      "pros": [
+        "Ryzen 7 de 8 núcleos",
+        "Radeon 780M para juegos ligeros",
+        "USB4"
+      ],
+      "cons": [
+        "RAM soldada, no ampliable",
+        "Roza el presupuesto de 400 €"
+      ],
+      "specs": [
+        { "label": "Procesador", "value": "AMD Ryzen 7 H 255 (8 núcleos)" },
+        { "label": "RAM", "value": "16 GB LPDDR5 (soldada)" },
+        { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Gráfica", "value": "Radeon 780M" },
+        { "label": "Conexión", "value": "Wi-Fi 6, USB4" }
+      ],
+      "stores": [
+        { "store": "aliexpress", "external_id": "1005011523946156", "url": "https://es.aliexpress.com/item/1005011523946156.html" }
+      ]
+    },
+    {
+      "position": 4,
+      "name": "Firebat R3 (Ryzen 5 7430U)",
+      "award": "Equilibrado y silencioso",
+      "summary_md": "Un Ryzen 5 7430U de seis núcleos, de bajo consumo, con 16 GB de RAM y 512 GB de SSD. Es menos potente que los 6600H, pero gasta y calienta menos, una buena opción para dejarlo encendido muchas horas o como equipo de oficina. Tiene miles de pedidos. Lo que pega: la memoria es LPDDR4, más lenta que la DDR5 y soldada.",
+      "pros": [
+        "Bajo consumo y poco ruido",
+        "Ryzen 5 de 6 núcleos",
+        "Miles de pedidos"
+      ],
+      "cons": [
+        "RAM LPDDR4 soldada",
+        "Gráfica integrada modesta"
+      ],
+      "specs": [
+        { "label": "Procesador", "value": "AMD Ryzen 5 7430U (6 núcleos)" },
+        { "label": "RAM", "value": "16 GB LPDDR4" },
+        { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Conexión", "value": "Wi-Fi 6, BT 5.2" }
+      ],
+      "stores": [
+        { "store": "aliexpress", "external_id": "1005012594472128", "url": "https://es.aliexpress.com/item/1005012594472128.html" }
+      ]
+    },
+    {
+      "position": 5,
+      "name": "SOYO M5 (Ryzen 3 4300U)",
+      "award": "Para ofimática al menor precio",
+      "summary_md": "El más barato de la guía: Ryzen 3 4300U de cuatro núcleos, 16 GB de RAM, SSD de 512 GB, Windows 11 Pro y salida a tres pantallas por HDMI, USB-C y DisplayPort. Para navegar, ofimática, clases online o ver series sobra. Lo que pega: es un procesador antiguo y con Wi-Fi 5; para tareas pesadas, mejor un Ryzen 5.",
+      "pros": [
+        "El más barato con 16 GB",
+        "Hasta tres pantallas",
+        "Windows 11 Pro"
+      ],
+      "cons": [
+        "Procesador de 2020",
+        "Wi-Fi 5"
+      ],
+      "specs": [
+        { "label": "Procesador", "value": "AMD Ryzen 3 4300U (4 núcleos)" },
+        { "label": "RAM", "value": "16 GB LPDDR4" },
+        { "label": "Almacenamiento", "value": "SSD 512 GB" },
+        { "label": "Pantallas", "value": "Hasta 3" },
+        { "label": "Conexión", "value": "Wi-Fi 5" }
+      ],
+      "stores": [
+        { "store": "aliexpress", "external_id": "1005013100807989", "url": "https://es.aliexpress.com/item/1005013100807989.html" }
+      ]
+    }
+  ]
+}

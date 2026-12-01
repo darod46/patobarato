@@ -1,0 +1,113 @@
+{
+  "slug": "televisores-menos-400",
+  "title": "Televisor calidad-precio por menos de 400 €",
+  "subtitle": "50 o 55 pulgadas, QLED o Mini LED: cuatro teles de Xiaomi, TCL y LG por menos de 400 € y qué pagar por cada tipo.",
+  "category": "Tecnología",
+  "reading_minutes": 5,
+  "intro_md": "Por menos de 400 € hoy se puede comprar una tele 4K de 50 o 55 pulgadas con QLED o incluso Mini LED. Lo difícil es saber qué compensa más: más pulgadas o mejor panel.\n\nEn esta guía comparamos cuatro modelos de 2025 y 2026 por debajo de ese presupuesto, de la 4K básica de 50\" a la Mini LED de LG.\n\nSi esperas una rebaja, en [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de televisores en cuanto aparecen.",
+  "how_to_choose_md": "## 50 o 55 pulgadas\n\nLa diferencia son unos 12 cm de ancho. Si te sientas a unos 2 metros, 55\" se disfruta más; en un dormitorio o un salón pequeño, 50\" es suficiente. Con el mismo presupuesto, a veces compensa más una 50\" con mejor panel que una 55\" básica.\n\n## LED, QLED o Mini LED\n\nLas LED básicas sirven para ver la tele con poca luz. Las QLED dan colores más vivos. Las Mini LED tienen muchas más zonas de retroiluminación: mejor contraste y más brillo, que se nota de día y en contenido HDR.\n\n## Sistema operativo\n\nFire TV (Xiaomi), Google TV (TCL) y webOS (LG) tienen las aplicaciones principales. LG anuncia actualizaciones de su sistema durante más años, algo a tener en cuenta si piensas usar la tele mucho tiempo.\n\n## Qué pagar\n\nComo referencia a finales de 2026: una 4K básica de 50\" es buen precio por debajo de 280 €, una QLED de 55\" por debajo de 330 € y una Mini LED de 50\" por debajo de 360 €.",
+  "faq": [
+    {
+      "q": "¿Sirven para la PS5 o la Xbox?",
+      "a_md": "Sí, todas tienen HDMI y modo juego. Para aprovechar 120 Hz necesitas una tele que los admita en 4K; en este presupuesto la mayoría se queda en 60 Hz y algunas, como la Xiaomi TV F, ofrecen 120 Hz con resolución reducida (Game Boost)."
+    },
+    {
+      "q": "¿Qué es Dolby Vision?",
+      "a_md": "Un formato HDR que ajusta el brillo escena a escena. Netflix, Disney+ y Apple TV+ tienen mucho contenido en Dolby Vision. HDR10+ hace algo parecido y lo usa Prime Video."
+    },
+    {
+      "q": "¿Puedo colgarla en la pared?",
+      "a_md": "Sí, todas admiten soporte VESA, que se compra aparte. Comprueba la medida VESA en la ficha antes de comprar el soporte."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0F45BXJ1C",
+      "name": "Xiaomi TV F 50",
+      "award": "La más barata",
+      "summary_md": "Una 4K de 50\" con Fire TV, Alexa en el mando, AirPlay y modo Game Boost a 120 Hz (con resolución reducida). Tiene miles de valoraciones y es la opción más barata para una tele de dormitorio o de salón pequeño. Lo que pega: panel LED básico con poco brillo, flojo en HDR y en habitaciones muy luminosas.",
+      "pros": [
+        "El precio más bajo de la guía",
+        "Fire TV, Alexa y AirPlay",
+        "Miles de valoraciones"
+      ],
+      "cons": [
+        "Panel LED básico",
+        "Poco brillo para HDR"
+      ],
+      "specs": [
+        { "label": "Tamaño", "value": "50\"" },
+        { "label": "Panel", "value": "LED 4K" },
+        { "label": "Sistema", "value": "Fire TV" },
+        { "label": "HDR", "value": "HDR10" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0F8QFPB14",
+      "name": "TCL 55T69C",
+      "award": "Mejor relación calidad-precio",
+      "summary_md": "Una QLED de 55\" con panel HVA de buen contraste, compatible con HDR10+ y Dolby Vision, Google TV y sonido Dolby Atmos. Por poco más que una básica, ganas pulgadas y colores más vivos. Lo que pega: no tiene atenuación local, así que los negros no son tan profundos como en una Mini LED.",
+      "pros": [
+        "QLED de 55\" con Dolby Vision",
+        "Google TV",
+        "Buen contraste para su precio"
+      ],
+      "cons": [
+        "Sin atenuación local",
+        "Brillo moderado"
+      ],
+      "specs": [
+        { "label": "Tamaño", "value": "55\"" },
+        { "label": "Panel", "value": "QLED, HVA" },
+        { "label": "Sistema", "value": "Google TV" },
+        { "label": "HDR", "value": "HDR10+, Dolby Vision" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0H448WZ71",
+      "name": "Xiaomi TV Pro 55 (2026)",
+      "award": "QLED con Fire TV",
+      "summary_md": "La versión QLED de 55\" de Xiaomi para 2026, con HDR10+, Fire TV, Alexa y AirPlay. Es la alternativa a la TCL si prefieres Fire TV o usas mucho Alexa, y tiene miles de valoraciones. Lo que pega: tampoco tiene atenuación local, así que los negros no son muy profundos.",
+      "pros": [
+        "QLED de 55\" con HDR10+",
+        "Fire TV con Alexa y AirPlay",
+        "Miles de valoraciones"
+      ],
+      "cons": [
+        "Sin atenuación local",
+        "Brillo moderado"
+      ],
+      "specs": [
+        { "label": "Tamaño", "value": "55\"" },
+        { "label": "Panel", "value": "QLED" },
+        { "label": "Sistema", "value": "Fire TV" },
+        { "label": "HDR", "value": "HDR10+" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0GTRQQYVC",
+      "name": "LG 50QNED70B6C",
+      "award": "Mejor imagen",
+      "summary_md": "Una QNED Mini LED de LG en 50\", la única de la guía con retroiluminación Mini LED. Da mejor contraste y más brillo que las QLED, tiene panel antirreflejos y el procesador α7 Gen9, y LG promete actualizaciones de webOS hasta 2031. Lo que pega: se queda en 50\", y en la ficha solo figura HDR10 como formato HDR.",
+      "pros": [
+        "Mini LED con mejor contraste",
+        "Panel antirreflejos",
+        "Actualizaciones de webOS hasta 2031"
+      ],
+      "cons": [
+        "Solo 50\"",
+        "Solo HDR10 según la ficha"
+      ],
+      "specs": [
+        { "label": "Tamaño", "value": "50\"" },
+        { "label": "Panel", "value": "QNED Mini LED" },
+        { "label": "Sistema", "value": "webOS" },
+        { "label": "Procesador", "value": "α7 Gen9" }
+      ]
+    }
+  ]
+}

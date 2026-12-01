@@ -1,0 +1,113 @@
+{
+  "slug": "moldeadores-de-pelo",
+  "title": "Moldeador de pelo: Dyson Airwrap, Shark o uno barato",
+  "subtitle": "Dyson Airwrap, Shark FlexStyle, Cecotec AirGlisse o un cepillo de aire Revlon: qué hace cada uno y si compensa pagar más.",
+  "category": "Belleza",
+  "reading_minutes": 5,
+  "intro_md": "El Dyson Airwrap popularizó los moldeadores de aire que secan y peinan a la vez, sin planchas a temperaturas muy altas. Hoy hay alternativas que hacen algo parecido por mucho menos dinero, y la pregunta es si la diferencia de precio se nota en el pelo.\n\nEn esta guía comparamos cuatro opciones, del cepillo de aire sencillo al Airwrap, con lo que hace cada uno y para qué tipo de pelo encaja.\n\nSi buscas más ofertas de cuidado personal, en [los chollos de belleza](/chollos/belleza) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Moldeador multifunción o cepillo de aire\n\nUn moldeador multifunción (Dyson, Shark, Cecotec) trae varios cabezales: rizadores automáticos que enrollan el pelo con el aire, cepillos para alisar o dar volumen y concentrador de secador. Un cepillo de aire como el Revlon hace una sola cosa, secar y dar volumen con un cepillo ovalado, y es más rápido de usar.\n\n## Rizadores con efecto Coanda\n\nEn el Dyson y el Shark, los rizadores atraen el pelo y lo enrollan solos gracias al flujo de aire. Ahorra tiempo y se aprende rápido. En los modelos baratos, los rizadores suelen ser de calor y hay que enrollar el mechón a mano.\n\n## Temperatura y cuidado del pelo\n\nTodos los de esta guía trabajan con aire caliente, por debajo de la temperatura de una plancha. Los de gama alta miden la temperatura muchas veces por segundo para no pasarse. Si tienes el pelo fino o dañado, usa la temperatura media y un protector térmico.\n\n## Cuánto pagar\n\nUn cepillo de aire sencillo cuesta unos 25 a 50 €; un multifunción como el Cecotec, menos de 100 €; el Shark FlexStyle, alrededor de 200 €, y el Dyson Airwrap, más de 400 €. Los de gama alta bajan en Black Friday y en los días previos a Navidad.",
+  "faq": [
+    {
+      "q": "¿El Dyson Airwrap daña menos el pelo?",
+      "a_md": "Trabaja con aire a temperatura controlada, por debajo de una plancha o un rizador de placa, igual que el Shark. La diferencia con los baratos está más en la comodidad y el acabado que en el daño."
+    },
+    {
+      "q": "¿Sirven para pelo rizado?",
+      "a_md": "Sí, pero conviene elegir bien los cabezales. Dyson y Shark tienen versiones o accesorios para pelo rizado; un cepillo de aire tiende a alisar y dar volumen."
+    },
+    {
+      "q": "¿Se puede usar con el pelo mojado?",
+      "a_md": "Los multifunción se usan con el pelo húmedo, después de quitar el exceso de agua con la toalla. El Revlon seca desde mojado, pero va mejor si el pelo no gotea."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0G4RYJ9SQ",
+      "name": "Dyson Airwrap Co-anda 2x",
+      "award": "El más completo",
+      "summary_md": "La versión más reciente del Airwrap, para pelo liso u ondulado. Riza con efecto Coanda, alisa con aire a alta presión y seca más rápido que el modelo anterior, según Dyson, con control de temperatura para no dañar el pelo. Incluye la función i.d. Curl, que ajusta los rizos. Lo que pega: es con diferencia el más caro, y por el precio del Airwrap se compra un Shark FlexStyle y sobra.",
+      "pros": [
+        "Riza y alisa con aire, sin placas",
+        "Control de temperatura",
+        "Acabado y materiales de gama alta"
+      ],
+      "cons": [
+        "El más caro con diferencia",
+        "Valoraciones más dispares que los otros"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Moldeador multifunción" },
+        { "label": "Rizado", "value": "Automático (efecto Coanda)" },
+        { "label": "Para", "value": "Pelo liso u ondulado" },
+        { "label": "Marca", "value": "Dyson" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0C4FJRPL5",
+      "name": "Shark FlexStyle",
+      "award": "Mejor relación calidad-precio",
+      "summary_md": "La alternativa más directa al Airwrap: secador y moldeador en uno, con dos rizadores automáticos de efecto Coanda, cepillo redondo y concentrador. El cabezal gira para usarlo como secador normal. Mide la temperatura muchas veces por segundo para evitar el calor excesivo. Pesa 700 g. Lo que pega: el acabado y la potencia del aire quedan algo por debajo del Dyson.",
+      "pros": [
+        "Rizadores automáticos como el Dyson",
+        "Se convierte en secador",
+        "Mucho más barato que el Airwrap"
+      ],
+      "cons": [
+        "Algo menos potente que el Dyson",
+        "700 g, se nota en sesiones largas"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Secador y moldeador" },
+        { "label": "Rizado", "value": "Automático (efecto Coanda)" },
+        { "label": "Accesorios", "value": "2 rizadores, cepillo, concentrador" },
+        { "label": "Peso", "value": "700 g" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0D79G6RDY",
+      "name": "Cecotec AirGlisse 14in1",
+      "award": "Multifunción barato",
+      "summary_md": "Un moldeador de aire con 14 cabezales, motor sin escobillas de 1.400 W y tres temperaturas, con cabezales cerámicos con queratina. Por menos de 100 € da muchas opciones de peinado y tiene más de mil valoraciones. Lo que pega: no riza de forma automática como el Dyson o el Shark, y con tantos cabezales hay que dedicar tiempo a saber cuál usar.",
+      "pros": [
+        "14 cabezales",
+        "Motor sin escobillas de 1.400 W",
+        "Menos de 100 €"
+      ],
+      "cons": [
+        "Rizado no automático",
+        "Muchos cabezales que guardar"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Moldeador multifunción" },
+        { "label": "Potencia", "value": "1.400 W" },
+        { "label": "Cabezales", "value": "14" },
+        { "label": "Temperaturas", "value": "3" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B01HZ5K8UE",
+      "name": "Revlon Salon One-Step",
+      "award": "El cepillo de aire clásico",
+      "summary_md": "Un cepillo de aire con decenas de miles de valoraciones en Amazon. Seca, desenreda y da volumen en una sola pasada con su cepillo ovalado, con tecnología iónica, dos temperaturas y aire frío. Va mejor en media melena y pelo largo. Lo que pega: solo hace un tipo de peinado, liso con volumen y las puntas hacia dentro, y no sirve para rizos definidos.",
+      "pros": [
+        "Seca y da volumen a la vez",
+        "Decenas de miles de valoraciones",
+        "El más barato de la guía"
+      ],
+      "cons": [
+        "Un solo tipo de peinado",
+        "Menos indicado para pelo corto"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Cepillo de aire" },
+        { "label": "Temperaturas", "value": "2 + aire frío" },
+        { "label": "Tecnología", "value": "Iónica, cerámica" },
+        { "label": "Para", "value": "Media melena y pelo largo" }
+      ]
+    }
+  ]
+}

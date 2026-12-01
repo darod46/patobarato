@@ -1,0 +1,135 @@
+{
+  "slug": "chaquetas-invierno-hombre",
+  "title": "Chaqueta de invierno para hombre: cuál elegir",
+  "subtitle": "Plumífero, acolchada o impermeable: cinco chaquetas de The North Face, Columbia y Helly Hansen según el frío y la lluvia de tu zona.",
+  "category": "Moda",
+  "reading_minutes": 5,
+  "intro_md": "La chaqueta de invierno adecuada depende sobre todo de dónde vives. En el interior, con frío seco, un plumífero abriga mucho y pesa poco. En el norte, donde llueve a menudo, un plumífero se empapa y lo que hace falta es una chaqueta impermeable, con o sin relleno.\n\nEn esta guía repasamos cinco chaquetas de marcas de montaña con miles de valoraciones, ordenadas de más abrigo a más protección contra la lluvia.\n\nSi buscas más ropa en oferta, en [los chollos de moda](/chollos/moda) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Plumífero: el que más abriga por peso\n\nEl plumón natural es el aislante que más abriga con menos peso, y se comprime para guardarlo. La pega es que mojado pierde casi todo su poder de abrigo: es ideal para frío seco, no para lluvia continua.\n\n## Acolchada con relleno sintético\n\nEl relleno sintético abriga algo menos que el plumón por peso, pero sigue abrigando aunque se humedezca y se seca antes. Es la opción todoterreno para ciudad con frío y alguna llovizna.\n\n## Impermeable: según cuánto llueve\n\nSi vives en Galicia, Asturias, Cantabria o el País Vasco, una chaqueta con membrana impermeable y transpirable es más útil que el abrigo más gordo. Las que llevan relleno sirven solas para el invierno; las que no lo llevan (chubasqueros técnicos) se combinan con un forro polar o un plumífero ligero debajo.\n\n## Cuándo comprar\n\nLa ropa de invierno tiene sus mayores descuentos en las rebajas de enero y a final de temporada, en febrero y marzo. Las tallas y colores más comunes se agotan antes; si tienes clara la tuya, Black Friday también suele traer buenos precios.",
+  "faq": [
+    {
+      "q": "¿Qué significa «repelente al agua»?",
+      "a_md": "Que el tejido tiene un tratamiento que hace que el agua resbale. Aguanta una llovizna, pero no una lluvia continua: para eso hace falta una membrana impermeable y costuras selladas."
+    },
+    {
+      "q": "¿Cómo se lava un plumífero?",
+      "a_md": "En lavadora, en programa delicado y con un detergente específico para plumón. Sécalo en secadora a baja temperatura con un par de pelotas de tenis para que el plumón no se apelmace."
+    },
+    {
+      "q": "¿Qué talla elijo?",
+      "a_md": "Si vas a llevar jersey o forro polar debajo, mira la guía de tallas de la marca y valora coger la tuya justa, no una más pequeña. Las de corte ajustado, como la Powder Lite, conviene probarlas."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0CNBJQV67",
+      "name": "The North Face Aconcagua 3 Hoodie",
+      "award": "Mejor plumífero",
+      "summary_md": "Un plumífero con capucha de The North Face, de la línea Aconcagua, con relleno de plumas y cientos de valoraciones. Abriga mucho para su peso y es ideal para el frío seco del interior y la montaña en días despejados. Lo que pega: como todo plumífero, no es impermeable, y con lluvia continua pierde abrigo.",
+      "pros": [
+        "Mucho abrigo con poco peso",
+        "Capucha integrada",
+        "Marca de montaña con buenas opiniones"
+      ],
+      "cons": [
+        "No es impermeable",
+        "Más caro que las acolchadas"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Plumífero" },
+        { "label": "Relleno", "value": "Plumas" },
+        { "label": "Capucha", "value": "Sí" },
+        { "label": "Para", "value": "Frío seco" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0CN3W7C8Q",
+      "name": "Columbia Delta Ridge II Down Hooded",
+      "award": "Plumífero más económico",
+      "summary_md": "La alternativa de Columbia: chaqueta de plumas acolchada con capucha, con cientos de valoraciones y un precio habitual por debajo del The North Face. Es una buena opción si quieres el abrigo del plumón sin gastar tanto. Lo que pega: igual que el Aconcagua, no está pensada para lluvia continua.",
+      "pros": [
+        "Plumón a menor precio",
+        "Capucha integrada",
+        "Cientos de valoraciones"
+      ],
+      "cons": [
+        "No es impermeable",
+        "El precio varía mucho según talla y color"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Plumífero" },
+        { "label": "Relleno", "value": "Plumas" },
+        { "label": "Capucha", "value": "Sí" },
+        { "label": "Para", "value": "Frío seco" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0CN3W9NZZ",
+      "name": "Columbia Powder Lite II",
+      "award": "Mejor para la ciudad",
+      "summary_md": "Una acolchada de relleno sintético, ligera y de corte ajustado, con más de mil valoraciones. Abriga en el día a día de ciudad y sigue abrigando con humedad, a diferencia del plumón. Es fácil de combinar y de lavar. Lo que pega: no tiene capucha y su corte ajustado deja poco sitio para jerséis gruesos.",
+      "pros": [
+        "Relleno sintético, abriga con humedad",
+        "Ligera y fácil de lavar",
+        "Más de mil valoraciones"
+      ],
+      "cons": [
+        "Sin capucha",
+        "Corte ajustado"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Acolchada" },
+        { "label": "Relleno", "value": "Sintético" },
+        { "label": "Capucha", "value": "No" },
+        { "label": "Para", "value": "Ciudad, frío moderado" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B06XGW29XJ",
+      "name": "Helly Hansen Dubliner Insulated",
+      "award": "Mejor para lluvia y frío",
+      "summary_md": "Una chaqueta impermeable con relleno de la marca noruega Helly Hansen, con capucha y casi dos mil valoraciones. Es la opción para el norte: protege de la lluvia y abriga a la vez, sin necesidad de capas. Lo que pega: abriga menos que un plumífero en frío seco intenso, y pesa más que una acolchada ligera.",
+      "pros": [
+        "Impermeable y con relleno",
+        "Capucha",
+        "Casi dos mil valoraciones"
+      ],
+      "cons": [
+        "Menos abrigo que un plumífero",
+        "Más pesada que una acolchada"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Impermeable con relleno" },
+        { "label": "Relleno", "value": "Sintético" },
+        { "label": "Capucha", "value": "Sí" },
+        { "label": "Para", "value": "Lluvia y frío" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CN3WZ83V",
+      "name": "Columbia Watertight II",
+      "award": "El chubasquero",
+      "summary_md": "Un chubasquero impermeable sin relleno con decenas de miles de valoraciones, ligero y plegable. No abriga por sí solo: se usa sobre un forro polar o un plumífero ligero cuando llueve, y sirve también en primavera y otoño. Lo que pega: en invierno necesita capas debajo, así que no es una chaqueta de abrigo.",
+      "pros": [
+        "Impermeable y muy ligero",
+        "Se pliega en poco espacio",
+        "Decenas de miles de valoraciones"
+      ],
+      "cons": [
+        "Sin relleno, no abriga solo",
+        "Necesita capas en invierno"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Chubasquero impermeable" },
+        { "label": "Relleno", "value": "No" },
+        { "label": "Capucha", "value": "Sí" },
+        { "label": "Para", "value": "Lluvia, todo el año" }
+      ]
+    }
+  ]
+}

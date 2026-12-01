@@ -1,0 +1,135 @@
+{
+  "slug": "televisores-65-pulgadas",
+  "title": "Televisor de 65 pulgadas: cuál comprar y a qué precio",
+  "subtitle": "Cinco teles de 65\" de Xiaomi, TCL, Hisense y LG, de la 4K básica a la OLED, y a partir de qué precio cada tipo es un chollo.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Los televisores de 65 pulgadas se han abaratado tanto que hoy cuestan lo que hace unos años una de 50. El problema es que en la misma franja de precio conviven teles muy distintas: una 4K básica y una Mini LED pueden diferenciarse en menos de 200 € y verse muy diferente en una habitación luminosa.\n\nEn esta guía repasamos cinco modelos de 65\" de 2025 y 2026, ordenados de más barato a más caro, con lo que aporta cada salto de precio.\n\nSi estás pendiente de una rebaja, en [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de televisores en cuanto aparecen.",
+  "how_to_choose_md": "## ¿Caben 65 pulgadas en tu salón?\n\nUna tele de 65\" mide unos 145 cm de ancho. Para 4K, la distancia cómoda está entre 2 y 3 metros del sofá. Si te sientas a más de 3 metros, compensa; a menos de 2, puede resultar grande.\n\n## LED, QLED, Mini LED u OLED\n\nLas LED básicas son suficientes para ver la tele en una habitación con poca luz. Las QLED dan colores más vivos. Las Mini LED tienen muchas más zonas de retroiluminación y más brillo, y se ven mucho mejor de día y en contenido HDR. Las OLED tienen negros perfectos y el mejor contraste, ideales para cine con poca luz.\n\n## Para jugar\n\nSi tienes PS5 o Xbox Series X, busca HDMI 2.1 con 120 Hz o más y VRR. La Hisense E8S y la LG OLED de esta guía los tienen; las básicas se quedan en 60 Hz.\n\n## A partir de qué precio es un chollo\n\nComo referencia a finales de 2026, en 65 pulgadas: una 4K básica es buen precio por debajo de unos 380 €, una QLED por debajo de 420 €, una Mini LED de gama media por debajo de 600 € y una OLED de gama de entrada por debajo de 1.000 €. Los precios más bajos del año suelen llegar en Black Friday y antes de grandes eventos deportivos.",
+  "faq": [
+    {
+      "q": "¿Merece la pena una OLED frente a una Mini LED?",
+      "a_md": "Si ves mucho cine con la luz apagada, la OLED se ve mejor. Si la tele está en un salón muy luminoso, una Mini LED con mucho brillo suele ser mejor opción y más barata."
+    },
+    {
+      "q": "¿Qué sistema es mejor: Google TV, Fire TV o webOS?",
+      "a_md": "Los tres tienen las aplicaciones principales (Netflix, Prime Video, Disney+, Movistar Plus+, YouTube). La diferencia es de manejo y de cuántos años recibe actualizaciones. LG anuncia actualizaciones de webOS durante varios años."
+    },
+    {
+      "q": "¿Necesito una barra de sonido?",
+      "a_md": "Las teles finas tienen altavoces pequeños. Para ver películas, una barra de sonido sencilla mejora mucho los diálogos y los graves."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0F457MQCQ",
+      "name": "Xiaomi TV F 65 (2025)",
+      "award": "La más barata",
+      "summary_md": "Una 4K de 65\" con Fire TV, Alexa en el mando y AirPlay para enviar contenido desde el iPhone. Tiene HDR10 y miles de valoraciones de compradores. Es la opción si quieres pantalla grande para ver la tele y series sin gastar de más. Lo que pega: es un panel LED básico, con poco brillo y contraste para HDR o para una habitación muy luminosa.",
+      "pros": [
+        "65\" 4K al precio más bajo de la guía",
+        "Fire TV con Alexa y AirPlay",
+        "Miles de valoraciones"
+      ],
+      "cons": [
+        "Poco brillo para HDR",
+        "60 Hz, justo para consolas"
+      ],
+      "specs": [
+        { "label": "Panel", "value": "LED 4K" },
+        { "label": "HDR", "value": "HDR10" },
+        { "label": "Sistema", "value": "Fire TV" },
+        { "label": "Año", "value": "2025" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0F8QDCBCM",
+      "name": "TCL 65T69C",
+      "award": "Mejor relación calidad-precio",
+      "summary_md": "Por poco más que una básica, la T69C de TCL añade panel QLED con colores más vivos, panel HVA con buen contraste y compatibilidad con HDR10+ y Dolby Vision. Usa Google TV y tiene sonido Dolby Atmos. Lo que pega: sigue siendo retroiluminación Direct LED sin zonas de atenuación como las Mini LED, así que los negros no son muy profundos.",
+      "pros": [
+        "QLED con Dolby Vision y HDR10+",
+        "Google TV",
+        "Poco más cara que una 4K básica"
+      ],
+      "cons": [
+        "Sin atenuación local",
+        "Brillo moderado"
+      ],
+      "specs": [
+        { "label": "Panel", "value": "QLED, HVA" },
+        { "label": "HDR", "value": "HDR10+, Dolby Vision" },
+        { "label": "Sistema", "value": "Google TV" },
+        { "label": "Sonido", "value": "Dolby Atmos" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0GQF24H9M",
+      "name": "Hisense 65E8S",
+      "award": "Mejor para jugar",
+      "summary_md": "Una Mini LED con puntos cuánticos y 144 Hz nativos, la única de las tres más baratas pensada de verdad para consola y PC. La retroiluminación Mini LED da mucho más brillo y mejor contraste que una QLED normal, y lleva subwoofer integrado. Lo que pega: tiene menos valoraciones que las anteriores, al ser un modelo de 2026.",
+      "pros": [
+        "Mini LED con más brillo y contraste",
+        "144 Hz nativos para juegos",
+        "Subwoofer integrado"
+      ],
+      "cons": [
+        "Modelo reciente, menos opiniones",
+        "Más cara que las QLED"
+      ],
+      "specs": [
+        { "label": "Panel", "value": "Mini LED, Quantum Dot" },
+        { "label": "Frecuencia", "value": "144 Hz" },
+        { "label": "Sonido", "value": "Con subwoofer" },
+        { "label": "Año", "value": "2026" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0DXQ27X44",
+      "name": "TCL 65Q6C",
+      "award": "Mini LED más valorada",
+      "summary_md": "La Q6C es una QD-Mini LED de TCL con más de mil valoraciones de compradores. Combina retroiluminación Mini LED con control de halos, panel HVA y Google TV, y es compatible con los principales formatos HDR. Es una buena opción para un salón luminoso. Lo que pega: su precio habitual se acerca al de modelos superiores, así que interesa sobre todo cuando está rebajada.",
+      "pros": [
+        "Mini LED con control de halos",
+        "Muchas valoraciones de compradores",
+        "Buena para salones luminosos"
+      ],
+      "cons": [
+        "Interesa sobre todo rebajada",
+        "Modelo de 2025, ya con sucesora"
+      ],
+      "specs": [
+        { "label": "Panel", "value": "QD-Mini LED, HVA" },
+        { "label": "HDR", "value": "HDR10+, Dolby Vision" },
+        { "label": "Sistema", "value": "Google TV" },
+        { "label": "Año", "value": "2025" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0GYPYSKH1",
+      "name": "LG OLED65B65LA",
+      "award": "La mejor imagen",
+      "summary_md": "La OLED de entrada de LG para 2026: negros perfectos, contraste infinito y tratamiento antirreflejos, con Dolby Vision y Dolby Atmos. Para jugar tiene 120 Hz, VRR, G-Sync y FreeSync Premium, y usa webOS con el procesador α8. Lo que pega: es la más cara de la guía, y en un salón con mucha luz directa una Mini LED da más brillo.",
+      "pros": [
+        "OLED: negros perfectos",
+        "120 Hz con G-Sync y FreeSync",
+        "Dolby Vision y Dolby Atmos"
+      ],
+      "cons": [
+        "La más cara de la guía",
+        "Menos brillo que una Mini LED"
+      ],
+      "specs": [
+        { "label": "Panel", "value": "OLED 4K" },
+        { "label": "Frecuencia", "value": "120 Hz, VRR" },
+        { "label": "Procesador", "value": "α8 Gen3" },
+        { "label": "Año", "value": "2026" }
+      ]
+    }
+  ]
+}

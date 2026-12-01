@@ -1,0 +1,113 @@
+{
+  "slug": "que-iphone-comprar-2027",
+  "title": "Qué iPhone comprar en 2027",
+  "subtitle": "El iPhone 17 si puedes, el 16e si no: qué cambia entre 17, 17e, 16e y Air, y cuánto pagar por cada uno tras la subida de precios de 2026.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "En septiembre de 2026 Apple presentó los iPhone 18 Pro y, a la vez, subió el precio de los modelos que sigue vendiendo: el iPhone 17 de 256 GB pasó de 959 a 1.109 € en la tienda de Apple en España, y el 17e de 256 GB, de 709 a 859 €, según publicó la prensa especializada. El iPhone 18 normal no llegará hasta la primavera de 2027.\n\nCon esos precios, comprar bien un iPhone depende más que nunca de la tienda y del momento. En esta guía comparamos los cuatro modelos que tienen sentido fuera de la gama Pro y te damos una referencia de cuánto pagar por cada uno.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de iPhone en cuanto aparecen.",
+  "how_to_choose_md": "## iPhone 17: el equilibrio\n\nTiene pantalla de 120 Hz (ProMotion), dos cámaras de 48 Mpx (principal y ultra gran angular) y parte de 256 GB. Si puedes pagarlo, es el que mejor va a envejecer de los cuatro.\n\n## iPhone 17e y 16e: lo esencial\n\nAmbos tienen pantalla de 6,1 pulgadas a 60 Hz y una sola cámara de 48 Mpx. El 17e añade el chip A19, MagSafe con carga inalámbrica de 15 W y parte de 256 GB. El 16e, con chip A18 y 128 GB, es el modelo de 2025 y suele ser el iPhone nuevo más barato en tiendas.\n\n## iPhone Air: el más fino\n\nMide 5,6 mm de grosor, con pantalla de 6,5 pulgadas a 120 Hz y chip A19 Pro, pero tiene una sola cámara trasera y menos batería que el 17. Es para quien prioriza el diseño y la ligereza.\n\n## Cuánto pagar tras la subida\n\nFuera de la tienda de Apple los precios suelen ser más bajos. Como referencia a finales de 2026: el iPhone 17 de 256 GB es buen precio por debajo de unos 950 €, el 17e de 256 GB por debajo de 750 €, el 16e de 128 GB por debajo de 600 € y el Air de 256 GB por debajo de 1.050 €. Compra siempre el modelo nuevo a un vendedor oficial o a la propia tienda de la marca, y desconfía de precios muy bajos de vendedores sin historial.",
+  "faq": [
+    {
+      "q": "¿Compensa esperar al iPhone 18?",
+      "a_md": "El iPhone 18 normal llegará previsiblemente en la primavera de 2027 y, con la subida de 2026, probablemente no será más barato que el 17. Si necesitas móvil ahora, el 17 a buen precio es una compra segura."
+    },
+    {
+      "q": "¿Y un iPhone reacondicionado?",
+      "a_md": "Puede salir bastante más barato. Compra en tiendas que den al menos un año de garantía y digan el estado de la batería. El ahorro frente a uno nuevo rebajado a veces es pequeño."
+    },
+    {
+      "q": "¿128 GB son suficientes?",
+      "a_md": "Para un uso normal con fotos en iCloud, sí. Si haces muchos vídeos o no quieres pagar almacenamiento en la nube, mejor 256 GB."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0FQG1TXBG",
+      "name": "iPhone 17 256 GB",
+      "award": "El que recomendamos",
+      "summary_md": "El iPhone de 2025 que sigue siendo el modelo base de Apple hasta la llegada del 18. Pantalla de 6,3 pulgadas con ProMotion a 120 Hz y hasta 3.000 nits, chip A19, dos cámaras traseras de 48 Mpx con zoom 2x de calidad óptica y cámara frontal Center Stage de 18 Mpx. Parte de 256 GB. Lo que pega: es el más caro de los cuatro tras la subida, y en la tienda de Apple ya supera los 1.100 €.",
+      "pros": [
+        "Pantalla de 120 Hz",
+        "Dos cámaras de 48 Mpx",
+        "256 GB de base"
+      ],
+      "cons": [
+        "Subió de precio en 2026",
+        "Sin teleobjetivo de los Pro"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6,3\", 120 Hz" },
+        { "label": "Chip", "value": "A19" },
+        { "label": "Cámaras traseras", "value": "2 × 48 Mpx" },
+        { "label": "Almacenamiento", "value": "256 GB" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0GQVBFD3Z",
+      "name": "iPhone 17e 256 GB",
+      "award": "El término medio",
+      "summary_md": "El modelo de entrada de 2026: mismo chip A19 que el iPhone 17, pantalla de 6,1 pulgadas, una cámara de 48 Mpx y, frente al 16e, MagSafe con carga inalámbrica de hasta 15 W y 256 GB de base. Lo que pega: la pantalla se queda en 60 Hz y solo tiene una cámara trasera, sin ultra gran angular.",
+      "pros": [
+        "Chip A19, como el 17",
+        "MagSafe y carga de 15 W",
+        "256 GB de base"
+      ],
+      "cons": [
+        "Pantalla de 60 Hz",
+        "Una sola cámara trasera"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6,1\", 60 Hz" },
+        { "label": "Chip", "value": "A19" },
+        { "label": "Cámara trasera", "value": "48 Mpx" },
+        { "label": "Almacenamiento", "value": "256 GB" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0DXR1RW8Z",
+      "name": "iPhone 16e 128 GB",
+      "award": "El más barato",
+      "summary_md": "El modelo de entrada de 2025, que suele ser el iPhone nuevo más barato en tiendas. Tiene chip A18 compatible con Apple Intelligence, pantalla OLED de 6,1 pulgadas, cámara de 48 Mpx con zoom 2x y una autonomía de hasta 26 horas de vídeo según Apple. Lo que pega: 128 GB de base, pantalla de 60 Hz y sin MagSafe.",
+      "pros": [
+        "Suele ser el iPhone nuevo más barato",
+        "Buena autonomía",
+        "Compatible con Apple Intelligence"
+      ],
+      "cons": [
+        "128 GB y 60 Hz",
+        "Sin MagSafe"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6,1\" OLED, 60 Hz" },
+        { "label": "Chip", "value": "A18" },
+        { "label": "Cámara trasera", "value": "48 Mpx" },
+        { "label": "Almacenamiento", "value": "128 GB" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0FQG944KG",
+      "name": "iPhone Air 256 GB",
+      "award": "El más fino",
+      "summary_md": "Con 5,6 mm de grosor y marco de titanio, es el iPhone más delgado y ligero. Tiene pantalla de 6,5 pulgadas a 120 Hz, chip A19 Pro, Ceramic Shield delante y detrás y cámara frontal Center Stage de 18 Mpx. Lo que pega: una sola cámara trasera y menos batería que el iPhone 17, que es más barato.",
+      "pros": [
+        "5,6 mm y muy ligero",
+        "Pantalla de 6,5\" a 120 Hz",
+        "Chip A19 Pro"
+      ],
+      "cons": [
+        "Una sola cámara trasera",
+        "Más caro que el 17 con menos batería"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6,5\", 120 Hz" },
+        { "label": "Chip", "value": "A19 Pro" },
+        { "label": "Grosor", "value": "5,6 mm" },
+        { "label": "Almacenamiento", "value": "256 GB" }
+      ]
+    }
+  ]
+}

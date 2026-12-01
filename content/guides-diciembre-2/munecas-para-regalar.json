@@ -1,0 +1,135 @@
+{
+  "slug": "munecas-para-regalar",
+  "title": "Muñecas para regalar según la edad",
+  "subtitle": "Nenuco, Baby Born, Nancy o Barbie: cuál encaja con cada edad, qué hace cada una y cuándo están de oferta.",
+  "category": "Juguetes",
+  "reading_minutes": 5,
+  "intro_md": "Las muñecas siguen entre los regalos más pedidos en Navidad y Reyes, pero no todas sirven para cualquier edad. Un bebé blandito es perfecto con un año y aburre a los seis; una Barbie con accesorios pequeños no conviene antes de los tres años.\n\nEn esta guía repasamos cinco opciones de las marcas más conocidas en España, ordenadas de menor a mayor edad recomendada, con lo que hace cada una y la edad que indica el fabricante.\n\nSi buscas más ideas, en [los chollos de juguetes](/chollos/juguetes) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## De 1 a 3 años: bebés blanditos y fáciles de manejar\n\nA esta edad funcionan los muñecos de cuerpo blando, sin piezas pequeñas y con funciones sencillas: reír, llorar, dormir. Nenuco y la gama de 36 cm de Baby Born están pensados para estas manos.\n\n## De 3 a 6 años: cuidar, bañar, dar de comer\n\nEs la edad del juego de imitación: bañar al bebé, cambiar el pañal, llevarlo de paseo. Los Baby Born con funciones (beber, hacer pipí) dan mucho juego. También empiezan las primeras Barbie y Nancy, siempre que los accesorios no sean un problema.\n\n## A partir de 5 o 6 años: muñecas con historias y accesorios\n\nBarbie, Nancy y sus casas o sets dan para inventar historias. La casa es un regalo grande que se usa años; una muñeca con un par de conjuntos es un detalle más pequeño.\n\n## Cuándo son un chollo\n\nLos juguetes suelen tener sus precios más bajos en noviembre (Black Friday) y en enero, después de Reyes. En diciembre muchas muñecas suben de precio por la demanda. Si el regalo es para Reyes, compensa comprar en cuanto veas una rebaja clara frente a su precio habitual de los últimos meses.",
+  "faq": [
+    {
+      "q": "¿Respeto la edad que pone la caja?",
+      "a_md": "La edad mínima tiene que ver sobre todo con la seguridad: piezas pequeñas que se pueden tragar. Por debajo de esa edad no conviene regalarla. La edad máxima es orientativa."
+    },
+    {
+      "q": "¿Los Baby Born se pueden meter en la bañera?",
+      "a_md": "Muchos modelos sí, y lo indica la caja. Los de funciones mecánicas, sin pilas, suelen admitir el baño; los que llevan sonidos o electrónica, no. Revisa la ficha antes de comprarlo para ese uso."
+    },
+    {
+      "q": "¿Necesitan pilas?",
+      "a_md": "Depende del modelo. El Nenuco Blandito de esta guía usa pilas para los sonidos; el Baby Born Lena funciona sin pilas. Si regalas uno con pilas, comprueba si vienen incluidas."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B01AIFT6MO",
+      "name": "Nenuco Blandito 5 funciones",
+      "award": "Para el primer muñeco",
+      "summary_md": "Un clásico de Famosa con miles de valoraciones de compradores. Tiene el cuerpo blando y cinco funciones: dice «papá» o «mamá» al apretarle las manos, se ríe al tocarle la barriga, hace sonidos con el chupete, llora si se lo quitas y se mete el dedo en la boca. El fabricante lo recomienda de 12 meses a 5 años. Lo que pega: funciona con pilas y no se puede bañar.",
+      "pros": [
+        "Cuerpo blando para los más pequeños",
+        "Cinco reacciones con sonidos",
+        "Desde 12 meses"
+      ],
+      "cons": [
+        "Necesita pilas",
+        "No apto para el baño"
+      ],
+      "specs": [
+        { "label": "Edad (fabricante)", "value": "12 meses a 5 años" },
+        { "label": "Tamaño", "value": "30 cm" },
+        { "label": "Funciones", "value": "5, con sonidos" },
+        { "label": "Marca", "value": "Famosa" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0FY782KWW",
+      "name": "Baby Born Lena 36 cm",
+      "award": "Mejor para cuidar al bebé",
+      "summary_md": "La versión pequeña de Baby Born, de 36 cm, pensada para niños desde un año. Tiene siete funciones mecánicas: bebe, hace pipí en el pañal, usa el orinal, se baña y duerme, e incluye un chupete. Funciona sin pilas, así que puede meterse en la bañera. Lo que pega: es más sencilla que los Baby Born grandes de 43 cm, que tienen más funciones y accesorios.",
+      "pros": [
+        "Sin pilas, apta para la bañera",
+        "Siete funciones de cuidado",
+        "Tamaño manejable desde un año"
+      ],
+      "cons": [
+        "Menos funciones que los Baby Born de 43 cm",
+        "Pocos accesorios incluidos"
+      ],
+      "specs": [
+        { "label": "Edad (fabricante)", "value": "Desde 12 meses" },
+        { "label": "Tamaño", "value": "36 cm" },
+        { "label": "Funciones", "value": "7, mecánicas" },
+        { "label": "Pilas", "value": "No necesita" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0D819MF6F",
+      "name": "Nancy Yoga Class",
+      "award": "La más articulada",
+      "summary_md": "Nancy, la muñeca de Famosa, en una versión con 16 puntos de articulación que permite ponerla en posturas de yoga. Incluye una pelota de fitness. El fabricante la recomienda desde los 3 años; por las posturas y los detalles, la suelen disfrutar más a partir de los 5. Lo que pega: viene con pocos accesorios, y la ropa y los complementos de Nancy se compran aparte.",
+      "pros": [
+        "16 puntos de articulación",
+        "Incluye pelota de fitness",
+        "Nancy, una muñeca clásica española"
+      ],
+      "cons": [
+        "Pocos accesorios",
+        "Más disfrutable a partir de 5 años"
+      ],
+      "specs": [
+        { "label": "Edad (fabricante)", "value": "Desde 3 años" },
+        { "label": "Articulaciones", "value": "16" },
+        { "label": "Incluye", "value": "Pelota de fitness" },
+        { "label": "Marca", "value": "Famosa" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0D7PVXY89",
+      "name": "Barbie Deluxe Style n.º 3",
+      "award": "Detalle pequeño",
+      "summary_md": "Una Barbie de la colección Deluxe Style, con un conjunto y accesorios de moda. Es el regalo pequeño de esta guía: sirve para empezar la colección o sumar una muñeca más a la casa. Mattel la recomienda a partir de 3 años. Lo que pega: los accesorios son pequeños, mejor para niños que ya no se llevan cosas a la boca.",
+      "pros": [
+        "Regalo pequeño y fácil de acertar",
+        "Compatible con casas y sets de Barbie",
+        "Desde 3 años"
+      ],
+      "cons": [
+        "Accesorios pequeños",
+        "Poco juego por sí sola"
+      ],
+      "specs": [
+        { "label": "Edad (fabricante)", "value": "Desde 3 años" },
+        { "label": "Colección", "value": "Deluxe Style" },
+        { "label": "Incluye", "value": "Conjunto y accesorios" },
+        { "label": "Marca", "value": "Mattel" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B07NH1W4TB",
+      "name": "Barbie Casa Malibú",
+      "award": "El regalo grande",
+      "summary_md": "Una casa de muñecas de dos plantas que se abre hasta más de 60 cm de ancho, con seis espacios: cocina, comedor, salón, dormitorio, baño y patio. Trae más de 25 accesorios y muebles, y algunas habitaciones se transforman. Se pliega para guardarla. Mattel la recomienda desde los 3 años. Lo que pega: no incluye muñeca, así que hay que regalarla con una Barbie si no hay ninguna en casa.",
+      "pros": [
+        "Dos plantas y seis espacios",
+        "Más de 25 accesorios",
+        "Se pliega para guardarla"
+      ],
+      "cons": [
+        "No incluye muñeca",
+        "Ocupa bastante montada"
+      ],
+      "specs": [
+        { "label": "Edad (fabricante)", "value": "Desde 3 años" },
+        { "label": "Medidas", "value": "72 x 41 x 15 cm" },
+        { "label": "Accesorios", "value": "Más de 25" },
+        { "label": "Muñeca", "value": "No incluida" }
+      ]
+    }
+  ]
+}

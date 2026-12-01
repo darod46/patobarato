@@ -1,0 +1,113 @@
+{
+  "slug": "proyectores-para-casa",
+  "title": "Proyector para casa: lúmenes, resolución y cuál comprar",
+  "subtitle": "Cuántos lúmenes hacen falta, qué significa Full HD nativo frente a «compatible 4K» y cuatro proyectores de HAPPRUN, XGIMI y Epson.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Un proyector da una imagen de 100 pulgadas o más por mucho menos que una tele de ese tamaño. Pero es el producto donde más confunden las fichas: «4K» que no es 4K y lúmenes que no se miden igual en todas las marcas.\n\nEn esta guía explicamos qué datos importan de verdad y comparamos cuatro proyectores, del portátil barato para el dormitorio al de salón con luz ambiente.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de proyectores en cuanto aparecen.",
+  "how_to_choose_md": "## Lúmenes: cuántos hacen falta\n\nLos lúmenes miden el brillo. Fíjate en que sean lúmenes ANSI o ISO, que se miden con una norma; otras cifras («lúmenes LED», «lux») son mucho más altas y no se pueden comparar. Como orientación: unos 300 a 500 lúmenes ANSI o ISO bastan para una habitación a oscuras, a partir de 1.000 para ver con algo de luz y 2.000 o más para un salón con luz ambiente.\n\n## Full HD nativo frente a «compatible 4K»\n\nLa resolución nativa es la que tiene el chip del proyector. «Compatible 4K» o «admite 4K» solo significa que acepta una señal 4K y la reduce a su resolución real, que suele ser 1080p o menos. Para una imagen nítida, busca 1080p (1920 × 1080) nativo como mínimo.\n\n## Tecnología: LCD, DLP y 3LCD\n\nLos proyectores baratos suelen ser LCD de un solo panel. Los DLP, como el XGIMI, dan buena nitidez. Los 3LCD de Epson mantienen el mismo brillo en blanco y en color y no producen el efecto arcoíris que algunas personas ven en los DLP.\n\n## Cuánto pagar\n\nUn proyector 1080p nativo para el dormitorio está entre 70 y 120 €; uno portátil de marca con Google TV, entre 350 y 450 €, y uno de salón con 3.000 lúmenes, entre 450 y 550 €. Desconfía de los «Full HD» por debajo de 60 €: muchos son 720p o menos y solo aceptan una señal 1080p.",
+  "faq": [
+    {
+      "q": "¿Necesito una pantalla de proyección?",
+      "a_md": "Una pared blanca lisa sirve para empezar. Una pantalla mejora el contraste y el color, sobre todo con algo de luz en la habitación."
+    },
+    {
+      "q": "¿A qué distancia se pone el proyector?",
+      "a_md": "Depende de la relación de proyección de cada modelo. Muchos necesitan unos 2,5 a 3 metros para una imagen de 100 pulgadas. La ficha del fabricante indica el tamaño de imagen según la distancia."
+    },
+    {
+      "q": "¿Puedo ver Netflix en cualquier proyector?",
+      "a_md": "Solo en los que traen Netflix oficial, como los de esta guía con Google TV. En el resto, conecta un Fire TV Stick o un Chromecast por HDMI."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0F5B8M3FS",
+      "name": "HAPPRUN H1",
+      "award": "El más barato con 1080p nativo",
+      "summary_md": "Un proyector portátil con resolución nativa 1920 × 1080, Bluetooth 5.1 para conectar altavoces y altavoces estéreo integrados, con decenas de miles de valoraciones. Es la opción para una pantalla grande en el dormitorio a oscuras. Ojo con su título, que dice «4K»: es 1080p nativo que acepta señal 4K. Lo que pega: no tiene sistema operativo ni Netflix, hay que conectarle un TV Stick, y su brillo no da para ver con luz.",
+      "pros": [
+        "1080p nativo a muy buen precio",
+        "Bluetooth para altavoces o auriculares",
+        "Decenas de miles de valoraciones"
+      ],
+      "cons": [
+        "Sin Netflix ni sistema propio",
+        "Poco brillo, solo para ver a oscuras"
+      ],
+      "specs": [
+        { "label": "Resolución nativa", "value": "1920 × 1080" },
+        { "label": "Sistema", "value": "No (usa TV Stick)" },
+        { "label": "Conexión", "value": "HDMI, USB, Bluetooth 5.1" },
+        { "label": "Uso", "value": "Habitación a oscuras" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0FBWRZPY5",
+      "name": "XGIMI MoGo 2 Pro",
+      "award": "Mejor portátil",
+      "summary_md": "Un mini proyector de 1080p nativo con 430 lúmenes ISO, Google TV con Netflix oficial y enfoque y corrección trapezoidal automáticos. Cubre el 90 % del espacio de color DCI-P3 y tiene dos altavoces de 8 W con Dolby Audio. Se alimenta por USB-C, también desde una batería externa. Lo que pega: 430 lúmenes obligan a ver con la luz apagada, y no tiene batería interna.",
+      "pros": [
+        "Google TV con Netflix oficial",
+        "Enfoque y ajuste automáticos",
+        "Funciona con batería externa USB-C"
+      ],
+      "cons": [
+        "Necesita la habitación a oscuras",
+        "Sin batería interna"
+      ],
+      "specs": [
+        { "label": "Resolución nativa", "value": "1920 × 1080" },
+        { "label": "Brillo", "value": "430 lúmenes ISO" },
+        { "label": "Sistema", "value": "Google TV" },
+        { "label": "Sonido", "value": "2 × 8 W, Dolby Audio" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0FM3PGT5T",
+      "name": "Epson EF-61W",
+      "award": "Mejor sonido",
+      "summary_md": "Un proyector compacto 1080p de Epson con tecnología 3LCD y fuente de luz LED de 700 lúmenes, Google TV y sonido estéreo de 20 W firmado por Bose. Se configura solo al encenderlo y sirve para pantallas de hasta 150 pulgadas. Lo que pega: con 700 lúmenes rinde mejor con poca luz; para un salón luminoso se queda corto.",
+      "pros": [
+        "Sonido Bose de 20 W",
+        "3LCD sin efecto arcoíris",
+        "Google TV"
+      ],
+      "cons": [
+        "700 lúmenes, mejor con poca luz",
+        "Pocas valoraciones"
+      ],
+      "specs": [
+        { "label": "Resolución nativa", "value": "1920 × 1080" },
+        { "label": "Brillo", "value": "700 lúmenes" },
+        { "label": "Tecnología", "value": "3LCD, LED" },
+        { "label": "Sonido", "value": "20 W, Sound by Bose" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0B985SFVD",
+      "name": "Epson CO-FH02",
+      "award": "Para el salón con luz",
+      "summary_md": "El más luminoso de la guía: 3.000 lúmenes con tecnología 3LCD, suficientes para ver con algo de luz ambiente, y resolución 1080p nativa. Trae Android TV y admite imágenes de hasta 391 pulgadas. Lo que pega: el altavoz de 5 W es justo y conviene una barra de sonido, y es más grande que los portátiles, pensado para dejarlo fijo.",
+      "pros": [
+        "3.000 lúmenes, se ve con luz",
+        "1080p nativo y 3LCD",
+        "Android TV integrado"
+      ],
+      "cons": [
+        "Altavoz de 5 W",
+        "Más grande, para dejarlo fijo"
+      ],
+      "specs": [
+        { "label": "Resolución nativa", "value": "1920 × 1080" },
+        { "label": "Brillo", "value": "3.000 lúmenes" },
+        { "label": "Sistema", "value": "Android TV" },
+        { "label": "Sonido", "value": "5 W mono" }
+      ]
+    }
+  ]
+}

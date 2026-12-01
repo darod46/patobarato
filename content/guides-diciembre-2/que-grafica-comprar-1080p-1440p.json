@@ -1,0 +1,117 @@
+{
+  "slug": "que-grafica-comprar-1080p-1440p",
+  "title": "Qué tarjeta gráfica comprar para jugar en 1080p y 1440p",
+  "subtitle": "Arc B580 o RTX 5060 para 1080p, RX 9060 XT de 16 GB para 1440p, y cuánto tiene sentido pagar por cada una tras la subida de 2026.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "En 2026 las tarjetas gráficas se han encarecido. La memoria se la llevan los centros de datos de inteligencia artificial y las tarjetas de gama media cuestan bastante más que cuando salieron. Por eso hoy importa tanto elegir bien el modelo como saber a partir de qué precio merece la pena.\n\nEsta guía compara cuatro tarjetas que tienen sentido para jugar en un monitor 1080p o 1440p. Para cada una indicamos para qué resolución está pensada, cuánta memoria trae y qué precio consideramos razonable.\n\nSi estás montando o renovando el PC, en [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de componentes en cuanto aparecen.",
+  "how_to_choose_md": "## Resolución: 1080p o 1440p\n\nPara jugar en 1080p (Full HD) basta una tarjeta de gama de entrada actual como la Arc B580 o la RTX 5060. En 1440p, la memoria y la potencia empiezan a quedarse cortas en los juegos recientes, y conviene subir a una RX 9060 XT o una RTX 5060 Ti de 16 GB.\n\n## Memoria de vídeo: 8 GB ya se queda justo\n\nVarios juegos de 2025 y 2026 piden más de 8 GB con las texturas en alto. Con 8 GB toca bajar texturas; con 12 o 16 GB hay margen para varios años. Si dudas entre la versión de 8 GB y la de 16 GB de la misma tarjeta, la de 16 GB envejece mejor.\n\n## Fuente de alimentación y placa base\n\nTodas las de esta guía funcionan con una fuente de 550 a 650 W de calidad. La RTX 5060 y la 5060 Ti usan un conector PCIe x8: en placas antiguas con PCIe 3.0 pierden algo de rendimiento. La Arc B580 necesita que el PC tenga activado Resizable BAR en la BIOS; sin él, rinde bastante menos.\n\n## Cuánto pagar tras la subida de 2026\n\nComo referencia, a finales de 2026 son buenos precios: Arc B580 por debajo de 300 €, RTX 5060 por debajo de 380 €, RX 9060 XT de 16 GB por debajo de 450 € y RTX 5060 Ti de 16 GB por debajo de 600 €. Por encima de esas cifras, la tarjeta sigue siendo buena, pero estás pagando la subida. Compara también el mismo chip de distintas marcas (ASUS, Gigabyte, MSI, XFX): el rendimiento es casi igual y el precio puede variar bastante.",
+  "faq": [
+    {
+      "q": "¿Bajarán los precios de las gráficas en 2027?",
+      "a_md": "Nadie lo sabe con certeza. La subida de 2026 se debe a la demanda de memoria para inteligencia artificial, y los fabricantes no han anunciado un cambio. Si necesitas la tarjeta ahora, compra cuando la encuentres cerca del precio de referencia de esta guía."
+    },
+    {
+      "q": "¿Qué es mejor, DLSS o FSR?",
+      "a_md": "Son técnicas para generar más imágenes por segundo a partir de una resolución menor. DLSS (NVIDIA) está en más juegos; FSR 4 (AMD) ha mejorado mucho y funciona en las RX 9000. Intel tiene XeSS 2. En la práctica, las tres ayudan a jugar en 1440p con tarjetas de gama media."
+    },
+    {
+      "q": "¿Me sirve mi fuente de alimentación?",
+      "a_md": "Si es de una marca conocida, de 550 W o más y tiene los conectores PCIe necesarios, casi seguro que sí. Revisa en la ficha de la tarjeta qué conector usa (8 pines o 16 pines) y la potencia recomendada por el fabricante."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0DNV4NWF7",
+      "name": "ASRock Intel Arc B580 Challenger 12 GB",
+      "award": "Mejor para 1080p",
+      "summary_md": "La Arc B580 trae 12 GB de memoria GDDR6 con bus de 192 bits, más que las rivales de su precio, y eso se nota en juegos recientes con texturas altas. En 1080p rinde al nivel de la RTX 5060 en muchos juegos y es compatible con XeSS 2 de Intel. Esta versión de ASRock lleva dos ventiladores. Lo que pega: necesita Resizable BAR activado en la BIOS y en algunos juegos antiguos los drivers de Intel aún rinden menos que los de NVIDIA o AMD.",
+      "pros": [
+        "12 GB de memoria, más que la RTX 5060",
+        "Buen rendimiento en 1080p",
+        "XeSS 2 para ganar imágenes por segundo"
+      ],
+      "cons": [
+        "Necesita Resizable BAR activado",
+        "Drivers menos pulidos en juegos antiguos"
+      ],
+      "specs": [
+        { "label": "Memoria", "value": "12 GB GDDR6, 192 bits" },
+        { "label": "Resolución ideal", "value": "1080p" },
+        { "label": "Reescalado", "value": "XeSS 2" },
+        { "label": "Interfaz", "value": "PCIe 4.0 x8" },
+        { "label": "Fuente recomendada", "value": "650 W (según ASRock)" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0972C4MS9",
+      "name": "MSI GeForce RTX 5060 8G Gaming OC",
+      "award": "Alternativa NVIDIA para 1080p",
+      "summary_md": "La RTX 5060 es la opción de NVIDIA para 1080p: memoria GDDR7 rápida, consumo contenido y acceso a DLSS 4 con generación de imágenes múltiple, que en los juegos compatibles multiplica las imágenes por segundo. Esta versión de MSI tiene dos ventiladores TORX y miles de valoraciones de compradores. Lo que pega: solo 8 GB de memoria, que ya obligan a bajar texturas en algunos juegos nuevos, y conector PCIe x8.",
+      "pros": [
+        "DLSS 4 con generación de imágenes",
+        "Consumo bajo para su rendimiento",
+        "Muy extendida, con mucha información disponible"
+      ],
+      "cons": [
+        "8 GB de memoria, justo en juegos nuevos",
+        "PCIe x8: pierde algo en placas PCIe 3.0"
+      ],
+      "specs": [
+        { "label": "Memoria", "value": "8 GB GDDR7, 128 bits" },
+        { "label": "Resolución ideal", "value": "1080p" },
+        { "label": "Reescalado", "value": "DLSS 4" },
+        { "label": "Interfaz", "value": "PCIe 5.0 x8" },
+        { "label": "Refrigeración", "value": "2 ventiladores TORX 5.0" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0F7HTR8DQ",
+      "name": "Gigabyte Radeon RX 9060 XT Gaming OC 16 GB",
+      "award": "Mejor para 1440p",
+      "summary_md": "Con 16 GB de memoria y la arquitectura RDNA 4 de AMD, la RX 9060 XT es la tarjeta de esta guía que mejor equilibra precio y rendimiento en 1440p. Es compatible con FSR 4, que mejora mucho la calidad del reescalado respecto a versiones anteriores, y la versión de 16 GB tiene margen para los juegos de los próximos años. Esta Gigabyte lleva refrigeración WINDFORCE de tres ventiladores. Lo que pega: el trazado de rayos sigue siendo algo inferior al de NVIDIA, y ojo con la versión de 8 GB, que se vende con el mismo nombre.",
+      "pros": [
+        "16 GB de memoria",
+        "Buen rendimiento en 1440p",
+        "FSR 4 con reescalado de mejor calidad"
+      ],
+      "cons": [
+        "Trazado de rayos por debajo de NVIDIA",
+        "Existe una versión de 8 GB con el mismo nombre"
+      ],
+      "specs": [
+        { "label": "Memoria", "value": "16 GB GDDR6, 128 bits" },
+        { "label": "Resolución ideal", "value": "1440p" },
+        { "label": "Reescalado", "value": "FSR 4" },
+        { "label": "Interfaz", "value": "PCIe 5.0 x16" },
+        { "label": "Refrigeración", "value": "WINDFORCE, 3 ventiladores" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0F4DVKSZ4",
+      "name": "ASUS Dual GeForce RTX 5060 Ti 16 GB",
+      "award": "Alternativa NVIDIA para 1440p",
+      "summary_md": "Si prefieres NVIDIA para 1440p, la RTX 5060 Ti de 16 GB es la opción: más potencia que la RTX 5060, el doble de memoria y DLSS 4. En trazado de rayos rinde mejor que la RX 9060 XT. Esta ASUS Dual ocupa 2,5 ranuras y cabe en cajas pequeñas. Lo que pega: es la tarjeta que más se ha encarecido en 2026, y a los precios actuales cuesta bastante más que la RX 9060 XT por un rendimiento parecido sin trazado de rayos.",
+      "pros": [
+        "16 GB de memoria GDDR7",
+        "DLSS 4 y mejor trazado de rayos",
+        "Formato compacto de 2,5 ranuras"
+      ],
+      "cons": [
+        "La que más ha subido de precio en 2026",
+        "PCIe x8, como la RTX 5060"
+      ],
+      "specs": [
+        { "label": "Memoria", "value": "16 GB GDDR7, 128 bits" },
+        { "label": "Resolución ideal", "value": "1440p" },
+        { "label": "Reescalado", "value": "DLSS 4" },
+        { "label": "Interfaz", "value": "PCIe 5.0 x8" },
+        { "label": "Formato", "value": "2,5 ranuras" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "slug": "airpods-baratos",
+  "title": "AirPods baratos: cuáles comprar y cuándo son chollo",
+  "subtitle": "AirPods 4, AirPods 5, AirPods Pro 3 y AirPods Max 2: qué cambia entre ellos y a partir de qué precio merece la pena cada uno.",
+  "category": "Tecnología",
+  "reading_minutes": 5,
+  "intro_md": "Apple vende ahora cuatro tipos de AirPods: los AirPods 5, que llegaron en septiembre de 2026 con cancelación de ruido en todas sus versiones; los AirPods 4, que siguen a la venta en muchas tiendas; los AirPods Pro 3, de botón con almohadillas, y los AirPods Max 2, de diadema.\n\nLos AirPods bajan de precio con frecuencia fuera de la tienda de Apple, sobre todo los modelos que acaban de ser sustituidos. En esta guía comparamos los cuatro y te damos una referencia de cuándo cada uno es un chollo.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de auriculares en cuanto aparecen.",
+  "how_to_choose_md": "## Diseño abierto o con almohadillas\n\nLos AirPods 4 y 5 tienen diseño abierto: no se meten en el canal auditivo, son cómodos durante horas pero aíslan menos. Los AirPods Pro 3 llevan almohadillas de silicona que sellan el oído: más aislamiento, mejor cancelación de ruido y más graves.\n\n## Cancelación de ruido\n\nEn los AirPods 4 solo la tiene la versión «con cancelación activa de ruido»; en los AirPods 5, todas las versiones. Aun así, en un diseño abierto la cancelación es menos eficaz que en los Pro 3, que sellan el oído y aíslan mucho más del metro o el avión.\n\n## Estuche y resistencia\n\nFíjate en si el estuche admite carga inalámbrica: en los AirPods 5 solo la versión más cara la tiene. Para hacer deporte, los AirPods 5 y los Pro 3 tienen certificación IP57 de resistencia al polvo, el sudor y el agua.\n\n## Cuándo son un chollo\n\nComo referencia a finales de 2026: los AirPods 5 son buen precio por debajo de 120 €, los AirPods 4 con cancelación de ruido por debajo de 120 €, los AirPods Pro 3 por debajo de 200 € y los AirPods Max 2 por debajo de 450 €. Los precios más bajos suelen llegar en Black Friday, en Navidad y cuando Apple presenta un modelo nuevo.",
+  "faq": [
+    {
+      "q": "¿Funcionan con Android?",
+      "a_md": "Sí, como cualquier auricular Bluetooth, pero se pierden funciones como el emparejamiento automático, el audio espacial personalizado o la detección automática del oído."
+    },
+    {
+      "q": "¿AirPods 4 o AirPods 5?",
+      "a_md": "Si encuentras los AirPods 4 con cancelación de ruido bastante más baratos, siguen siendo una buena compra. Los AirPods 5 mejoran la cancelación y la resistencia al agua, con el mismo diseño."
+    },
+    {
+      "q": "¿Cómo sé que no son falsos?",
+      "a_md": "Compra en la tienda de Apple o en vendedores oficiales. Desconfía de precios muy por debajo de lo habitual y de vendedores sin historial: los AirPods son de los productos más falsificados."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0HJB6SQS3",
+      "name": "AirPods 5",
+      "award": "Mejor en general",
+      "summary_md": "Los AirPods de diseño abierto de 2026, con cancelación activa de ruido en todas las versiones, audio adaptativo, ecualización adaptativa de nueva generación y traducción en tiempo real con Apple Intelligence. Esta es la versión con estuche de carga por USB-C; la versión con estuche de carga inalámbrica cuesta algo más. Lo que pega: al ser abiertos, la cancelación de ruido no llega a la de los Pro 3.",
+      "pros": [
+        "Cancelación de ruido en todas las versiones",
+        "Diseño abierto, cómodos muchas horas",
+        "Traducción en tiempo real"
+      ],
+      "cons": [
+        "Aíslan menos que los Pro 3",
+        "Carga inalámbrica solo en la versión más cara"
+      ],
+      "specs": [
+        { "label": "Diseño", "value": "Abierto" },
+        { "label": "Cancelación de ruido", "value": "Sí" },
+        { "label": "Estuche", "value": "USB-C" },
+        { "label": "Año", "value": "2026" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0DGHYDYJL",
+      "name": "AirPods 4 con cancelación activa de ruido",
+      "award": "Los más baratos con cancelación",
+      "summary_md": "La generación anterior, de 2024, con el mismo diseño abierto, chip H2, cancelación activa de ruido, modo de sonido ambiente y audio adaptativo. Tienen miles de valoraciones y, con la llegada de los AirPods 5, es más fácil encontrarlos rebajados. Lo que pega: su cancelación de ruido y su resistencia al agua (IP54) quedan por debajo de los AirPods 5.",
+      "pros": [
+        "Cancelación de ruido",
+        "Miles de valoraciones",
+        "Más fáciles de encontrar rebajados"
+      ],
+      "cons": [
+        "Cancelación por debajo de los AirPods 5",
+        "IP54, menos resistentes al agua"
+      ],
+      "specs": [
+        { "label": "Diseño", "value": "Abierto" },
+        { "label": "Chip", "value": "H2" },
+        { "label": "Resistencia", "value": "IP54" },
+        { "label": "Año", "value": "2024" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0FQF32239",
+      "name": "AirPods Pro 3",
+      "award": "Para aislarte del ruido",
+      "summary_md": "Los AirPods con almohadillas, en cinco tamaños, que sellan el oído y aíslan mucho más que los AirPods 4 y 5: según Apple, cancelan el doble de ruido que los AirPods Pro 2. Miden la frecuencia cardiaca durante el ejercicio, dan hasta 8 horas de música con cancelación y el estuche MagSafe tiene altavoz para encontrarlo. Lo que pega: las almohadillas no son cómodas para todo el mundo durante muchas horas.",
+      "pros": [
+        "Mucha más cancelación que los AirPods 4 y 5",
+        "Sensor de frecuencia cardiaca",
+        "Hasta 8 horas con cancelación"
+      ],
+      "cons": [
+        "Almohadillas: no a todos les resultan cómodas",
+        "Más caros que los AirPods 5"
+      ],
+      "specs": [
+        { "label": "Diseño", "value": "Intraurales con almohadillas" },
+        { "label": "Autonomía", "value": "Hasta 8 h con cancelación" },
+        { "label": "Estuche", "value": "MagSafe (USB-C)" },
+        { "label": "Extra", "value": "Frecuencia cardiaca" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0GSS4M55K",
+      "name": "AirPods Max 2",
+      "award": "Para quien quiere diadema",
+      "summary_md": "Los auriculares de diadema de Apple, renovados con el chip H2. Según Apple, cancelan hasta 1,5 veces más ruido que la generación anterior, y añaden audio adaptativo, detección de conversación y traducción en tiempo real. Se cargan por USB-C. Lo que pega: son los más caros con diferencia, pesados para llevarlos muchas horas y su funda sigue siendo muy básica.",
+      "pros": [
+        "Cancelación 1,5 veces mayor que los anteriores",
+        "Sonido de alta fidelidad",
+        "Funciones nuevas con el chip H2"
+      ],
+      "cons": [
+        "Los más caros con diferencia",
+        "Pesados y con funda básica"
+      ],
+      "specs": [
+        { "label": "Diseño", "value": "Diadema, circumaurales" },
+        { "label": "Chip", "value": "H2" },
+        { "label": "Carga", "value": "USB-C" },
+        { "label": "Incluye", "value": "Funda protectora" }
+      ]
+    }
+  ]
+}

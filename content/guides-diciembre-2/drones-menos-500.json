@@ -1,0 +1,113 @@
+{
+  "slug": "drones-menos-500",
+  "title": "Dron calidad-precio por menos de 500 €",
+  "subtitle": "DJI Lito 1, Flip, Neo o Mini 4K: qué ofrece cada uno, para quién es y qué exige AESA para volar un dron de menos de 250 g.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Los drones de menos de 250 g son los más fáciles de volar legalmente en España: no necesitan examen y pueden usarse en más sitios que los grandes. DJI domina esta categoría y tiene varios modelos por menos de 500 € que se parecen en el papel pero están pensados para cosas distintas.\n\nEn esta guía comparamos cuatro drones de DJI de menos de 250 g y repasamos lo que pide AESA, la Agencia Estatal de Seguridad Aérea, antes de despegar.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las bajadas de precio de drones en cuanto aparecen.",
+  "how_to_choose_md": "## Para qué lo quieres\n\nSi quieres grabarte a ti mismo haciendo deporte o de viaje, sin mando, un dron pequeño con seguimiento como el Neo es lo más cómodo. Para paisajes y vídeos de viaje con buena calidad, mejor un dron plegable con estabilizador de tres ejes y GPS, como el Mini 4K, el Lito 1 o el Flip.\n\n## Estabilizador, sensor y detección de obstáculos\n\nUn estabilizador mecánico de tres ejes da vídeos más suaves que la estabilización electrónica. Un sensor más grande (como el de 1/1,3 pulgadas del Flip) se nota al atardecer y con poca luz. La detección de obstáculos evita choques mientras aprendes.\n\n## Qué exige AESA para un dron de menos de 250 g\n\nSi el dron tiene cámara, tienes que registrarte como operador en la sede electrónica de AESA, un trámite gratuito, y poner tu número de operador visible en el dron. Con un dron de clase C0 no hace falta examen, pero sí conocer el manual del fabricante. Hay que volar a la vista, a un máximo de 120 m de altura y sin sobrevolar concentraciones de personas. AESA indica en su web que hay que tener contratado un seguro de responsabilidad civil. Antes de cada vuelo, consulta en la app ENAIRE Drones si la zona tiene restricciones: cerca de aeropuertos, en muchas zonas urbanas y en espacios protegidos hacen falta permisos o no se puede volar.\n\n## Cuánto pagar\n\nComo referencia a finales de 2026: el DJI Neo es buen precio por debajo de 200 €, el Lito 1 por debajo de 320 €, el Flip por debajo de 380 € con mando básico y el Mini 4K con tres baterías por debajo de 380 €. Los packs con baterías extra suelen compensar: cada batería da unos 20 a 30 minutos de vuelo.",
+  "faq": [
+    {
+      "q": "¿Puedo volar un dron en la ciudad?",
+      "a_md": "Depende de la zona. Muchas ciudades están dentro de espacio aéreo controlado o cerca de aeropuertos, y ahí hace falta coordinación o permiso. La app ENAIRE Drones muestra las restricciones de cada lugar."
+    },
+    {
+      "q": "¿Qué edad mínima hay que tener?",
+      "a_md": "Para un dron de clase C0 que no es un juguete, la normativa española fija 12 años como edad mínima, salvo que vuele bajo la supervisión directa de un piloto cualificado mayor de 16 años."
+    },
+    {
+      "q": "¿Necesito el mando con pantalla?",
+      "a_md": "No es imprescindible: con el mando básico se usa el móvil como pantalla. El mando con pantalla es más cómodo y evita depender del móvil, pero encarece el pack."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0G6Z64P3W",
+      "name": "DJI Lito 1",
+      "award": "Mejor para empezar",
+      "summary_md": "El dron de iniciación más reciente de DJI. Pesa menos de 249 g, tiene certificación C0 y, a diferencia de otros de su precio, detección de obstáculos omnidireccional, que ayuda mucho a quien empieza. Graba en 4K, sigue al objetivo con ActiveTrack y transmite vídeo a larga distancia. Lo que pega: al ser nuevo, tiene menos valoraciones y análisis que el Mini 4K o el Flip.",
+      "pros": [
+        "Detección de obstáculos omnidireccional",
+        "Seguimiento ActiveTrack",
+        "Menos de 249 g, clase C0"
+      ],
+      "cons": [
+        "Modelo nuevo, menos opiniones",
+        "Packs con más baterías encarecen"
+      ],
+      "specs": [
+        { "label": "Peso", "value": "Menos de 249 g (C0)" },
+        { "label": "Vídeo", "value": "4K" },
+        { "label": "Obstáculos", "value": "Detección omnidireccional" },
+        { "label": "Seguimiento", "value": "ActiveTrack" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0DJ1H6KCP",
+      "name": "DJI Flip",
+      "award": "Mejor cámara",
+      "summary_md": "El Flip lleva el sensor más grande de la guía, de 1/1,3 pulgadas, que se nota con poca luz, y graba en 4K a 60 fps con HDR. Tiene protectores de hélice integrales de fibra de carbono, así que es seguro para volar cerca de personas, y hasta 31 minutos de vuelo. Esta versión incluye el mando RC-N3, que usa el móvil como pantalla. Lo que pega: plegado es más voluminoso que el Mini 4K por los protectores.",
+      "pros": [
+        "Sensor de 1/1,3\", el mejor de la guía",
+        "4K/60 fps con HDR",
+        "Protectores de hélice integrales"
+      ],
+      "cons": [
+        "Más voluminoso plegado",
+        "El mando básico usa el móvil"
+      ],
+      "specs": [
+        { "label": "Peso", "value": "Menos de 249 g (C0)" },
+        { "label": "Sensor", "value": "CMOS 1/1,3\"" },
+        { "label": "Vídeo", "value": "4K/60 fps HDR" },
+        { "label": "Autonomía", "value": "Hasta 31 min" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B07FTPX71F",
+      "name": "DJI Neo",
+      "award": "Para grabarte a ti mismo",
+      "summary_md": "Pesa 135 g, despega y aterriza en la palma de la mano y puede volar sin mando, desde la app o con la voz. Su punto fuerte es seguirte y grabarte en vídeo 4K estabilizado con modos automáticos, ideal para deporte, excursiones o vlogs. Tiene protectores de hélice integrales y miles de valoraciones. Lo que pega: la autonomía es corta, así que compensa el pack con más baterías, y aguanta menos el viento que los drones plegables.",
+      "pros": [
+        "135 g, despega desde la mano",
+        "Vuela sin mando",
+        "El más barato de la guía"
+      ],
+      "cons": [
+        "Autonomía corta por batería",
+        "Peor con viento"
+      ],
+      "specs": [
+        { "label": "Peso", "value": "135 g (C0)" },
+        { "label": "Vídeo", "value": "4K estabilizado" },
+        { "label": "Control", "value": "Sin mando, app, voz o mando" },
+        { "label": "Hélices", "value": "Protectores integrales" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0FQJM8LPT",
+      "name": "DJI Mini 4K (pack Vuela Más)",
+      "award": "Mejor relación calidad-precio",
+      "summary_md": "Un dron plegable con estabilizador mecánico de tres ejes, vídeo 4K, GPS con regreso automático al punto de despegue y transmisión de hasta 10 km. Aguanta vientos de nivel 5 (38 km/h). Este pack incluye tres baterías, que suman hasta 93 minutos de vuelo. Lo que pega: no tiene detección de obstáculos, a diferencia del Lito 1, así que hay que tener más cuidado cerca de árboles y edificios.",
+      "pros": [
+        "Estabilizador de 3 ejes",
+        "Pack con tres baterías",
+        "GPS y regreso automático"
+      ],
+      "cons": [
+        "Sin detección de obstáculos",
+        "Sensor más pequeño que el Flip"
+      ],
+      "specs": [
+        { "label": "Peso", "value": "Menos de 249 g (C0)" },
+        { "label": "Estabilizador", "value": "3 ejes" },
+        { "label": "Autonomía", "value": "31 min por batería (3 incluidas)" },
+        { "label": "Transmisión", "value": "Hasta 10 km" }
+      ]
+    }
+  ]
+}
