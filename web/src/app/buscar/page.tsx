@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SearchClient } from '../../components/SearchClient'
-import { fetchHashtags } from '../../lib/deals'
+import { fetchCategories } from '../../lib/categories-data'
 import { optional } from '../../lib/optional'
 import { breadcrumbJsonLd, jsonLdScript, searchMetadata } from '../../lib/seo'
 import { fetchStores } from '../../lib/stores-data'
@@ -24,7 +24,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const params = await searchParams
   const initialQ = first(params.q) ?? ''
   const [tags, stores] = await Promise.all([
-    optional('buscar', () => fetchHashtags(getSupabase(), 12)),
+    optional('buscar', () => fetchCategories(getSupabase())),
     optional('buscar', () => fetchStores(getSupabase())),
   ])
   const crumbs = breadcrumbJsonLd([

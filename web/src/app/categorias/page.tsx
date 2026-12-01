@@ -4,12 +4,12 @@ import { cache } from 'react'
 import { Footer } from '../../components/Footer'
 import { Header } from '../../components/Header'
 import { PageFaq, PageIntro } from '../../components/PageIntro'
-import { categoryCover, categoryLabel, listedCategories } from '../../lib/categories'
-import { fetchHashtagCounts } from '../../lib/deals'
+import { categoryCover, categoryLabel } from '../../lib/categories'
+import { fetchCategories } from '../../lib/categories-data'
 import { guidePath, guidesForCategory } from '../../lib/guides'
 import { fetchGuides } from '../../lib/guides-data'
 import { optional } from '../../lib/optional'
-import { defaultH1, fetchPageCopies, fetchPageCopy } from '../../lib/page-copy'
+import { defaultH1, fetchPageCopy } from '../../lib/page-copy'
 import { primary } from '../../lib/primary'
 import { breadcrumbJsonLd, jsonLdScript, listingMetadata } from '../../lib/seo'
 import { getSupabase } from '../../lib/supabase'
@@ -23,9 +23,7 @@ export const revalidate = 600
 // The categories are the primary read (a runtime failure keeps the last ISR version); copy and guides are optional.
 const loadCategories = cache(async () => {
   const found = await primary('categorias', async () => {
-    const client = getSupabase()
-    const [tags, copies] = await Promise.all([fetchHashtagCounts(client), fetchPageCopies(client, 'category')])
-    return listedCategories(tags, copies)
+    return fetchCategories(getSupabase())
   })
   return found ?? []
 })

@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, jsonLdScript, listingMetadata } from '../../lib/seo'
 import { storeInfo } from '../../lib/stores'
 import { fetchStores, type StoreStats } from '../../lib/stores-data'
 import { getSupabase } from '../../lib/supabase'
-import { countLabel } from '../../lib/text'
+import { storeCounts } from '../../lib/text'
 import { optional } from '../../lib/optional'
 import { primary } from '../../lib/primary'
 
@@ -65,7 +65,7 @@ function StoresIndex({ stores }: { stores: StoreStats[] }) {
               <span className="flex flex-col">
                 <span className="font-display text-lg font-bold text-ink">{info.name}</span>
                 <span className="text-sm text-muted">
-                  {countLabel(s.deals, 'chollo', 'chollos')} · {countLabel(s.coupons, 'cupón', 'cupones')}
+                  {storeCounts(s)}
                 </span>
               </span>
             </a>

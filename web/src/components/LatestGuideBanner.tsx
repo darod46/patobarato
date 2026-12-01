@@ -15,7 +15,7 @@ export function LatestGuideBanner({ guide, now }: Props) {
   const href = guidePath(guide.slug)
   const isNew = now.getTime() - new Date(guide.publishedAt).getTime() < NEW_GUIDE_DAYS * 86_400_000
   return (
-    <section aria-labelledby="ultima-guia" className="mx-auto max-w-[1200px] px-4 pb-12 md:px-8">
+    <section aria-labelledby="ultima-guia" className="mx-auto max-w-[1200px] px-4 pb-12 md:px-8 md:pb-16">
       <div
         className="theme-light relative grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]"
         style={{ backgroundColor: GUIDE_COVER_BG }}

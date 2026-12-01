@@ -16,7 +16,7 @@ export function CouponsBlock({ coupons, href = '/cupones' }: { coupons: Coupon[]
   // preview; the coupon pages list every code.
   const groups = groupCoupons(sortStoreCoupons(coupons))
   return (
-    <section id="cupones" className="scroll-mt-32 bg-surface py-14 md:py-16">
+    <section id="cupones" className="scroll-mt-32 bg-surface py-12 md:py-16">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>

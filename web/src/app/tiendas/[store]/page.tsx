@@ -5,7 +5,8 @@ import { PageFaq, PageIntro } from '../../../components/PageIntro'
 import { RelatedGuides } from '../../../components/RelatedGuides'
 import { StoreClient } from '../../../components/StoreClient'
 import { MAX_STORE_COUPONS, fetchCoupons } from '../../../lib/coupons'
-import { fetchDeals, fetchHashtags } from '../../../lib/deals'
+import { fetchCategories } from '../../../lib/categories-data'
+import { fetchDeals } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
 import { fetchGuideSlugsByStore, fetchGuides } from '../../../lib/guides-data'
 import { ANNOUNCE_WINDOW_DAYS, nextEvent } from '../../../lib/events'
@@ -37,7 +38,7 @@ const loadStore = cache(async (slug: string) => {
     fetchDeals(client, { page: 0, store }),
     optional('tienda', () => fetchStores(client)),
     optional('tienda', () => fetchCoupons(client, MAX_STORE_COUPONS, store)),
-    optional('tienda', () => fetchHashtags(client, 12)),
+    optional('tienda', () => fetchCategories(client)),
     optional('tienda', () => fetchPageCopy(client, 'store', store)),
     optional('tienda', () => fetchEvents(client)),
     optional('tienda', () => fetchGuides(client)),

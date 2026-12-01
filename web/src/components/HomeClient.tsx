@@ -86,8 +86,7 @@ export function HomeClient({
           activeEvent={activeEvent}
           members={formatMembers(live?.stats.members ?? null)}
         />
-        <StoresBlock stores={stores} />
-        <section id="chollos" className="mx-auto max-w-[1200px] scroll-mt-32 px-4 pt-8 pb-12 md:px-8 md:pt-12">
+        <section id="chollos" className="mx-auto max-w-[1200px] scroll-mt-32 px-4 py-12 md:px-8 md:py-16">
           {/* Same header as the coupons block: title on the left, «Todos los …» link on the right. */}
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -106,6 +105,7 @@ export function HomeClient({
         </section>
         {latestGuide && <LatestGuideBanner guide={latestGuide} now={renderTime} />}
         <CouponsBlock coupons={coupons} />
+        <StoresBlock stores={stores} />
         <HowItWorks />
         {upcoming.length > 0 && <EventsBlock next={upcoming[0]} upcoming={upcoming} now={renderTime} />}
         <AboutBlock />

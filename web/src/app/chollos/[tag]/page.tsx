@@ -4,7 +4,8 @@ import { cache } from 'react'
 import { HashtagClient } from '../../../components/HashtagClient'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
 import { GuideLinks, RelatedGuides } from '../../../components/RelatedGuides'
-import { fetchDeals, fetchHashtagCount, fetchHashtags } from '../../../lib/deals'
+import { fetchCategories } from '../../../lib/categories-data'
+import { fetchDeals, fetchHashtagCount } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
 import { guidesForCategory } from '../../../lib/guides'
 import { fetchGuides } from '../../../lib/guides-data'
@@ -71,7 +72,7 @@ export default async function HashtagPage({ params }: Props) {
   if (!data) notFound()
   // Chips and the next event are optional: the listing still renders if they fail.
   const [tags, events, guides] = await Promise.all([
-    fetchHashtags(getSupabase(), 12).catch(() => []),
+    fetchCategories(getSupabase()).catch(() => []),
     optional('chollos-tag', () => fetchEvents(getSupabase())),
     optional('chollos-tag', () => fetchGuides(getSupabase())),
   ])

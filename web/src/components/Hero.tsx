@@ -25,7 +25,7 @@ function Badge({ className, children }: { className: string; children: React.Rea
   return (
     <div
       data-testid="hero-badge"
-      className={`absolute flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-[13px] font-medium shadow-[0_8px_24px_rgba(20,22,26,.08)] ${className}`}
+      className={`absolute z-10 max-w-[240px] items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-[13px] leading-snug font-medium shadow-[0_8px_24px_rgba(20,22,26,.08)] flex ${className}`}
     >
       {children}
     </div>
@@ -44,9 +44,10 @@ type Props = {
 export function Hero({ highlights, storeNames, activeEvent = null, members = null }: Props) {
   const { topDiscountPct, topDiscountTitle, latestCouponTitle, hasLowest } = highlights
   return (
-    <section className="bg-gradient-to-b from-warm to-card">
+    <section className="bg-gradient-to-b from-warm to-card dark:from-card">
       <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-8 md:grid-cols-[6fr_5fr] md:gap-12 md:px-8 md:py-16">
-        <div className="order-2 flex flex-col items-center gap-5 text-center md:order-1 md:items-start md:gap-6 md:text-left">
+        {/* Mobile: only the text and the button, so the deals start right below; the duck and its badges are md+. */}
+        <div className="flex flex-col items-center gap-5 text-center md:items-start md:gap-6 md:text-left">
           <span className="inline-flex items-center gap-2 rounded-full border border-warm-line bg-card px-3 py-1.5 text-[13px] font-semibold text-accent-ink">
             <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
             Vigilante de precios · Ofertas que vuelan
@@ -87,31 +88,31 @@ export function Hero({ highlights, storeNames, activeEvent = null, members = nul
           </ul>
         </div>
 
-        <div className="relative order-1 flex min-h-[240px] items-center justify-center md:order-2 md:min-h-[460px]">
-          <div className="absolute h-[220px] w-[220px] rounded-full bg-accent opacity-35 md:h-[400px] md:w-[400px]" aria-hidden="true" />
-          <div className="absolute h-[160px] w-[160px] rounded-full bg-accent opacity-55 md:h-[300px] md:w-[300px]" aria-hidden="true" />
+        <div className="relative hidden min-h-[460px] items-center justify-center md:flex">
+          <div className="absolute h-[400px] w-[400px] rounded-full bg-accent opacity-35 dark:opacity-15" aria-hidden="true" />
+          <div className="absolute h-[300px] w-[300px] rounded-full bg-accent opacity-55 dark:opacity-25" aria-hidden="true" />
           <img
             src="/pato-heroe.svg"
             alt="Mascota de PatoBarato, un pato superhéroe"
             width={360}
             height={360}
             fetchPriority="high"
-            className="relative h-[200px] w-[200px] object-contain md:h-[360px] md:w-[360px]"
+            className="relative h-[360px] w-[360px] object-contain"
           />
           {topDiscountPct !== null && topDiscountTitle && (
-            <Badge className="left-0 top-2 md:top-9">
-              <span className="rounded-lg bg-danger px-2 py-0.5 text-[13px] font-bold text-on-danger">-{topDiscountPct}%</span>
-              <span className="max-w-[160px] truncate">{topDiscountTitle}</span>
+            <Badge className="top-0 -left-2">
+              <span className="shrink-0 rounded-lg bg-danger px-2 py-0.5 text-[13px] font-bold text-on-danger">-{topDiscountPct}%</span>
+              <span className="line-clamp-2">{topDiscountTitle}</span>
             </Badge>
           )}
           {latestCouponTitle && (
-            <Badge className="bottom-6 right-0 md:bottom-12">
-              <span className="rounded-lg bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">Cupón</span>
-              <span className="max-w-[160px] truncate">{latestCouponTitle}</span>
+            <Badge className="right-0 bottom-10">
+              <span className="shrink-0 rounded-lg bg-accent px-2 py-0.5 text-xs font-bold text-on-accent">Cupón</span>
+              <span className="line-clamp-2">{latestCouponTitle}</span>
             </Badge>
           )}
           {hasLowest && (
-            <Badge className="bottom-0 left-4 md:bottom-2 md:left-6">
+            <Badge className="bottom-2 left-2">
               <TrendingDown size={16} className="text-success" aria-hidden="true" />
               Mínimo histórico
             </Badge>

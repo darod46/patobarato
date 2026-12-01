@@ -1,3 +1,4 @@
+import { categoryLabel } from '../lib/categories'
 import { tagPath } from '../lib/urls'
 
 type Props = {
@@ -51,7 +52,7 @@ export function HashtagChips({ tags, active, onSelect }: Props) {
       {shown.map((tag) => (
         <Chip
           key={tag}
-          label={`#${tag}`}
+          label={tags.includes(tag) ? categoryLabel(tag) : `#${tag}`}
           pressed={active === tag}
           href={tagPath(tag)}
           onSelect={onSelect && (() => onSelect(tag))}

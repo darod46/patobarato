@@ -19,6 +19,7 @@ describe('StoresBlock', () => {
     expect(amazon).toHaveTextContent('5 chollos · 1 cupón')
     const ali = screen.getByRole('link', { name: /AliExpress/ })
     expect(ali).toHaveAttribute('href', '/tiendas/aliexpress')
-    expect(ali).toHaveTextContent('1 chollo · 0 cupones')
+    expect(ali).toHaveTextContent('1 chollo')
+    expect(ali).not.toHaveTextContent('cupones')
   })
 })

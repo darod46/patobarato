@@ -19,7 +19,7 @@ function countdown(event: SiteEvent, now: Date): string {
 /** Dark band: the next shopping event and the following ones. */
 export function EventsBlock({ next, upcoming, now }: Props) {
   return (
-    <section id="eventos" className="scroll-mt-32 bg-night py-14 text-white md:py-16">
+    <section id="eventos" className="scroll-mt-32 bg-night py-12 text-white md:py-16">
       <div className={`mx-auto grid max-w-[1200px] gap-10 px-4 md:px-8 ${next ? 'md:grid-cols-2' : ''}`}>
         {next && (
           <div className="flex flex-col justify-center gap-4">

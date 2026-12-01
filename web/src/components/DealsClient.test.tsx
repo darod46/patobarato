@@ -41,7 +41,7 @@ it('renders the H1, the subtitle, the header search link, feed with sort and foo
   expect(screen.getAllByRole('searchbox').every((box) => screen.getByRole('banner').contains(box))).toBe(true)
   expect(await screen.findByText('Auriculares Sony')).toBeInTheDocument()
   expect(screen.getByRole('button', { name: 'Cargar más chollos' })).toBeInTheDocument()
-  expect(await screen.findByRole('link', { name: '#sony' })).toHaveAttribute('href', '/chollos/sony')
+  expect(await screen.findByRole('link', { name: 'Sony' })).toHaveAttribute('href', '/chollos/sony')
   expect(screen.getByRole('link', { name: 'Todos' })).toHaveAttribute('href', '/chollos')
   expect(screen.getByText('© 2026 PatoBarato')).toBeInTheDocument()
 })
@@ -133,7 +133,7 @@ it('server-renders the initial page and hydrates without refetching it', async (
   const container = document.createElement('div')
   container.innerHTML = renderToString(<DealsClient {...props} />)
   expect(container.textContent).toContain('Auriculares Sony')
-  expect(container.textContent).toContain('#sony')
+  expect(container.textContent).toContain('Sony')
   document.body.appendChild(container)
   const onRecoverableError = vi.fn()
   let root: Root | undefined

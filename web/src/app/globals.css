@@ -7,6 +7,18 @@
 @import "@fontsource/space-grotesk/700.css";
 @import "tailwindcss";
 
+/* `dark:` follows the theme: an explicit choice (data-theme on <html>) or, without one, the system. */
+@custom-variant dark {
+  &:where([data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']), :root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
 @theme {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;

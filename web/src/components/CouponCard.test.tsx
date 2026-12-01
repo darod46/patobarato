@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { Coupon } from '../lib/types'
-import { CouponCard } from './CouponCard'
+import { CouponCard, splitCouponTitle } from './CouponCard'
 
 const coupon: Coupon = {
   id: 1,
@@ -21,7 +21,8 @@ afterEach(() => vi.unstubAllGlobals())
 describe('CouponCard', () => {
   it('shows title, code, store, expiry and conditions, with one store button and no separate copy button', () => {
     render(<CouponCard coupon={coupon} />)
-    expect(screen.getByText('−6 € en 40 €')).toBeInTheDocument()
+    expect(screen.getByText('−6 €')).toBeInTheDocument()
+    expect(screen.getByText('en 40 €')).toBeInTheDocument()
     expect(screen.getByText('PATO6')).toBeInTheDocument()
     expect(screen.getByText('AliExpress')).toBeInTheDocument()
     expect(screen.getByText(/Caduca 11 nov/)).toBeInTheDocument()
@@ -74,5 +75,15 @@ describe('CouponCard with a group of codes', () => {
     link.addEventListener('click', (e) => e.preventDefault())
     await userEvent.click(link)
     expect(writeText).toHaveBeenCalledWith('PATO6B')
+  })
+
+  it('splits the amount from its condition and keeps each figure with its unit', () => {
+    expect(splitCouponTitle('−2 € en pedidos desde 13 €')).toEqual({ amount: '−2\u00a0€', condition: 'en pedidos desde 13\u00a0€' })
+    expect(splitCouponTitle('Envío gratis')).toEqual({ amount: 'Envío gratis', condition: '' })
+  })
+
+  it('shows the code in the corner only for a single code (a group lists them all)', () => {
+    render(<CouponCard coupon={coupon} others={[{ ...coupon, id: 2, code: 'PATO7' }]} />)
+    expect(screen.getAllByText('PATO6')).toHaveLength(1)
   })
 })

@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { cache } from 'react'
 import { DealsClient } from '../../components/DealsClient'
 import { PageFaq, PageIntro } from '../../components/PageIntro'
-import { fetchDeals, fetchHashtags } from '../../lib/deals'
+import { fetchCategories } from '../../lib/categories-data'
+import { fetchDeals } from '../../lib/deals'
 import { fetchEvents } from '../../lib/events-data'
 import { ANNOUNCE_WINDOW_DAYS, nextEvent } from '../../lib/events'
 import { parseListingFilters } from '../../lib/filters'
@@ -69,7 +70,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
         sort: filters.sort,
       }),
     ),
-    optional('chollos', () => fetchHashtags(getSupabase(), 12)),
+    optional('chollos', () => fetchCategories(getSupabase())),
     loadStores(),
     loadCopy(),
     optional('chollos', () => fetchEvents(getSupabase())),
@@ -84,7 +85,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
       <DealsClient
         now={new Date().toISOString()}
         initialDeals={page && { q: '', ...filters, ...page }}
-        initialTags={tags?.map((h) => h.tag)}
+        initialTags={(tags ?? []).map((h) => h.tag)}
         stores={stores ?? []}
         intro={
           <PageIntro

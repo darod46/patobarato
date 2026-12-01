@@ -3,7 +3,7 @@ import { FLAGS } from '../lib/flags'
 /** "Hola, soy el Pato": who is behind the site and how it is funded. */
 export function AboutBlock() {
   return (
-    <section id="sobre" className="scroll-mt-32 py-14 md:py-16">
+    <section id="sobre" className="scroll-mt-32 py-12 md:py-16">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <div className="flex flex-col gap-5 rounded-3xl border border-warm-line bg-warm p-6 md:flex-row md:items-start md:gap-8 md:p-8">
           <img src="/pato-heroe.svg" alt="" width={96} height={96} className="h-24 w-24 shrink-0 object-contain" />

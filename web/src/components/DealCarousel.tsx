@@ -11,6 +11,14 @@ const MAX_DEALS = 10
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 const ARROW = `hidden size-11 items-center disabled:cursor-default disabled:opacity-40 justify-center rounded-full border border-line bg-card text-ink shadow-sm enabled:hover:bg-surface md:inline-flex ${FOCUS}`
 
+/** Mask that fades the row's edges that still have cards beyond them; none when everything fits. */
+export function fadeMask(atStart: boolean, atEnd: boolean): string | undefined {
+  if (atStart && atEnd) return undefined
+  const left = atStart ? 'black 0' : 'transparent 0, black 48px'
+  const right = atEnd ? 'black 100%' : 'black calc(100% - 64px), transparent 100%'
+  return `linear-gradient(to right, ${left}, ${right})`
+}
+
 /** Home carousel: the newest deals in a snap-scrolling row (the link to `/chollos` is in the section header). */
 export function DealCarousel({ deals, now }: Props) {
   const row = useRef<HTMLDivElement>(null)
@@ -51,6 +59,8 @@ export function DealCarousel({ deals, now }: Props) {
             aria-label="Últimos chollos"
             tabIndex={0}
             onScroll={onScroll}
+            // The edge with more cards fades out, so the cut card reads as «there is more», not as a glitch.
+            style={{ maskImage: fadeMask(atStart, atEnd), WebkitMaskImage: fadeMask(atStart, atEnd) }}
             className={`-mx-4 flex min-w-0 flex-1 scroll-pl-4 snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden ${FOCUS}`}
           >
             {shown.map((deal) => (

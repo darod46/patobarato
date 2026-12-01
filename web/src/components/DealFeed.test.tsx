@@ -47,7 +47,7 @@ describe('DealFeed', () => {
     expect(screen.getByTestId('feed-skeletons')).toBeInTheDocument()
     expect(await screen.findByText('Chollo 1')).toBeInTheDocument()
     expect(screen.queryByTestId('feed-skeletons')).not.toBeInTheDocument()
-    expect(await screen.findByRole('button', { name: '#sony' })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Sony' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Cargar más chollos' })).not.toBeInTheDocument()
   })
 
@@ -100,7 +100,7 @@ describe('DealFeed', () => {
     })
     expect(screen.getByText('Chollo 7')).toBeInTheDocument()
     expect(screen.queryByTestId('feed-skeletons')).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: '#hogar' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Hogar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Cargar más chollos' })).toBeInTheDocument()
     await waitFor(() => expect(props.fetchDeals).not.toHaveBeenCalled())
     expect(props.fetchHashtags).not.toHaveBeenCalled()
@@ -108,8 +108,8 @@ describe('DealFeed', () => {
 
   it('renders link chips without onTag', async () => {
     setup({ onTag: undefined, tag: 'hogar', initialTags: ['hogar', 'sony'] })
-    expect(screen.getByRole('link', { name: '#sony' })).toHaveAttribute('href', '/chollos/sony')
-    expect(screen.getByRole('link', { name: '#hogar' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Sony' })).toHaveAttribute('href', '/chollos/sony')
+    expect(screen.getByRole('link', { name: 'Hogar' })).toHaveAttribute('aria-current', 'page')
     expect(screen.getByRole('link', { name: 'Todos' })).toHaveAttribute('href', '/chollos')
     await screen.findByText('Chollo 1')
   })

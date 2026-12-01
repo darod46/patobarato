@@ -32,7 +32,7 @@ const STEPS = [
 
 export function HowItWorks() {
   return (
-    <section id="como-funciona" className="scroll-mt-32 bg-surface py-14 md:py-16">
+    <section id="como-funciona" className="scroll-mt-32 bg-surface py-12 md:py-16">
       <div className="mx-auto max-w-[1200px] px-4 md:px-8">
         <div className="mb-8 max-w-2xl">
           <h2 className="font-display text-2xl font-bold tracking-[-0.02em] text-ink md:text-[32px]">Cómo cazamos cada chollo</h2>

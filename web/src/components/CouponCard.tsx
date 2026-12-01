@@ -5,6 +5,13 @@ import { useEffect, useRef, useState } from 'react'
 import { storeInfo } from '../lib/stores'
 import type { Coupon } from '../lib/types'
 
+/** «−2 € en pedidos desde 13 €» gives the amount «−2 €» and condition «en pedidos desde 13 €»; other titles stay whole. */
+export function splitCouponTitle(title: string): { amount: string; condition: string } {
+  const nb = (text: string) => text.replace(/(\d) (€|%)/g, '$1\u00a0$2')
+  const m = title.match(/^(\S+(?:\s?[€%])?)\s+(en .+|al .+|para .+)$/)
+  return m ? { amount: nb(m[1]), condition: nb(m[2]) } : { amount: nb(title), condition: '' }
+}
+
 const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
 /** "11 nov" in Europe/Madrid. */
@@ -46,19 +53,25 @@ export function CouponCard({ coupon: first, others = [] }: { coupon: Coupon; oth
     'flex min-h-11 items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-extrabold text-on-accent shadow-sm transition-colors hover:bg-accent/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
   const label = copied ? 'Código copiado' : coupon.url ? `Copiar código e ir a ${store.short}` : 'Copiar código'
   const icon = copied ? <Check size={16} aria-hidden="true" /> : coupon.url ? <ExternalLink size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />
+  const { amount, condition } = splitCouponTitle(coupon.title)
   return (
-    <article className="flex flex-col gap-2.5 rounded-2xl border border-line bg-card p-4 md:p-5">
+    <article className="flex h-full flex-col gap-2.5 rounded-2xl border border-line bg-card p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
-        <span className="font-display text-lg leading-tight font-bold tracking-[-0.02em] text-primary md:text-2xl">{coupon.title}</span>
+        <span className={`font-display leading-tight font-bold tracking-[-0.02em] text-primary ${condition ? 'text-2xl md:text-[28px]' : 'text-lg md:text-xl'}`}>
+          {amount}
+        </span>
         {/* Not selectable: the code is meant to go through the button (it copies it and opens the store with
             our affiliate link). It can still be read and typed. */}
+        {codes.length === 1 && (
         <code
           translate="no"
           className="shrink-0 rounded-lg border border-dashed border-chip-line bg-surface px-2 py-1 font-display text-sm font-semibold tracking-[0.04em] text-ink select-none [-webkit-touch-callout:none]"
         >
           {coupon.code}
         </code>
+        )}
       </div>
+      {condition && <p className="-mt-1.5 text-sm font-semibold text-ink">{condition}</p>}
       <p className="text-xs text-muted">
         <span className="font-semibold text-ink">{store.short}</span>
         {coupon.expiresAt && ` · Caduca ${expiryLabel(coupon.expiresAt)}`}

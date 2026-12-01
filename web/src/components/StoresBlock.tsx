@@ -1,13 +1,13 @@
 import { Store } from 'lucide-react'
 import type { StoreStats } from '../lib/stores-data'
 import { storeInfo } from '../lib/stores'
-import { countLabel } from '../lib/text'
+import { storeCounts } from '../lib/text'
 
 /** Home block listing the stores with data; renders nothing below two stores (nothing to choose). */
 export function StoresBlock({ stores }: { stores: StoreStats[] }) {
   if (stores.length < 2) return null
   return (
-    <section id="tiendas" className="scroll-mt-32 bg-surface py-14 md:py-16">
+    <section id="tiendas" className="scroll-mt-32 py-12 md:py-16">
       <div className="mx-auto flex max-w-[1200px] flex-col gap-6 px-4 md:px-8">
         <div>
           <span className="text-[13px] font-semibold uppercase tracking-[0.06em] text-primary">Tiendas</span>
@@ -28,7 +28,7 @@ export function StoresBlock({ stores }: { stores: StoreStats[] }) {
                   <span className="flex flex-col">
                     <span className="font-display text-lg font-bold text-ink">{info.name}</span>
                     <span className="text-sm text-muted">
-                      {countLabel(s.deals, 'chollo', 'chollos')} · {countLabel(s.coupons, 'cupón', 'cupones')}
+                      {storeCounts(s)}
                     </span>
                   </span>
                 </a>

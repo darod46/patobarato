@@ -75,14 +75,17 @@ describe('DealCard', () => {
     expect(img).toHaveAttribute('loading', 'lazy')
   })
 
-  it('labels a price before coupon with "sin cupón"', () => {
-    render(<DealCard deal={{ ...full, priceBeforeCoupon: true }} now={now} />)
-    expect(screen.getByTestId('price-before-coupon')).toHaveTextContent('sin cupón')
+  it('labels a price before its coupon with "antes del cupón"', () => {
+    render(<DealCard deal={{ ...full, coupon: 'AEES03', priceBeforeCoupon: true }} now={now} />)
+    expect(screen.getByTestId('price-before-coupon')).toHaveTextContent('antes del cupón')
   })
 
-  it('has no "sin cupón" label for a plain price', () => {
-    render(<DealCard deal={full} now={now} />)
-    expect(screen.queryByText('sin cupón')).toBeNull()
+  it('has no label for a plain price, nor without a coupon to apply', () => {
+    const { unmount } = render(<DealCard deal={full} now={now} />)
+    expect(screen.queryByTestId('price-before-coupon')).toBeNull()
+    unmount()
+    render(<DealCard deal={{ ...full, coupon: null, priceBeforeCoupon: true }} now={now} />)
+    expect(screen.queryByTestId('price-before-coupon')).toBeNull()
   })
 
   it('shows the discount from the view, not recomputed from prices', () => {

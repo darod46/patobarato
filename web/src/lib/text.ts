@@ -19,3 +19,9 @@ export function stripMarkdown(md: string): string {
     .replace(/\s+/g, ' ')
     .trim()
 }
+
+/** «4.135 chollos · 52 cupones», leaving out a zero count («468 chollos»). */
+export function storeCounts(s: { deals: number; coupons: number }): string {
+  const parts = [s.deals > 0 && countLabel(s.deals, 'chollo', 'chollos'), s.coupons > 0 && countLabel(s.coupons, 'cupón', 'cupones')]
+  return parts.filter(Boolean).join(' · ')
+}
