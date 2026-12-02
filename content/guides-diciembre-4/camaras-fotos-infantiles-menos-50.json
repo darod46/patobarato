@@ -1,0 +1,150 @@
+{
+  "slug": "camaras-fotos-infantiles-menos-50",
+  "title": "Cámaras de fotos infantiles por menos de 50 €",
+  "subtitle": "Cinco cámaras para niños con muchas valoraciones en Amazon: cuáles imprimen, qué pantalla tienen, cómo se cargan y qué memoria traen.",
+  "category": "Juguetes",
+  "reading_minutes": 5,
+  "intro_md": "Una cámara infantil es una forma de que los niños hagan fotos sin darles un móvil. Son robustas, fáciles de usar y muchas traen juegos y marcos. Las instantáneas, además, imprimen la foto en papel térmico en blanco y negro, sin tinta.\n\nEsta guía compara cinco con muchas valoraciones y por menos de 50 € al preparar la guía: tres digitales y dos instantáneas.\n\nEn [los chollos de juguetes](/chollos/juguetes) publicamos las rebajas en cuanto aparecen. Para más ideas, mira [los juguetes más deseados de Navidad](/guias/juguetes-mas-deseados-navidad-2026).",
+  "how_to_choose_md": "## No te fíes de los megapíxeles\n\nLas cifras de 20, 32 o 40 MP de estas cámaras son interpoladas: la imagen se amplía por software, pero el sensor es pequeño y las fotos se parecen a las de un móvil antiguo. Para un niño es suficiente; no la compres pensando en fotos para imprimir en grande.\n\n## Instantánea o digital\n\nLas instantáneas (HiMont y GREENKINDER) imprimen al momento en papel térmico, en blanco y negro, y el niño puede colorear la foto. El papel se acaba: comprueba que haya recambios. Las digitales solo guardan las fotos en la tarjeta para verlas en la pantalla o pasarlas al ordenador.\n\n## Batería o pilas\n\nCasi todas llevan batería recargable por USB. La VTech funciona con 4 pilas AA, que vienen incluidas; si la usa mucho, conviene comprar pilas recargables.\n\n## Edad\n\nDe 3 a 12 años en casi todas. Para los más pequeños, la ARNSSIEN tiene la lente giratoria, más fácil para hacerse selfis que cambiar de cámara.",
+  "faq": [
+    {
+      "q": "¿Las fotos impresas se borran con el tiempo?",
+      "a_md": "El papel térmico es como el de los tiques: con el sol y el calor se va aclarando. Si quieres conservar una foto, guárdala lejos de la luz o imprímela desde la tarjeta."
+    },
+    {
+      "q": "¿Se pueden pasar las fotos al ordenador?",
+      "a_md": "Sí, todas guardan las fotos en memoria y se conectan por USB o sacando la tarjeta. La TIATUA trae un lector de tarjetas."
+    },
+    {
+      "q": "¿Hay que comprar una tarjeta de memoria?",
+      "a_md": "No en estas cinco: todas traen tarjeta o memoria interna. La VTech tiene 256 MB internos, que se llenan antes; si graba mucho vídeo, conviene pasar las fotos al ordenador a menudo."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0BG55YRZW",
+      "name": "ARNSSIEN cámara infantil con lente giratoria",
+      "award": "La más valorada",
+      "summary_md": "Cámara digital con pantalla IPS de 2,4 pulgadas y una lente que gira 180° para hacer selfis sin cambiar de cámara. Graba vídeo en 1080p, trae batería de 1.000 mAh (de 2 a 4 horas, según la marca), tarjeta de 8 GB puesta, 31 marcos y 10 juegos. Lo que pega: no imprime y la tarjeta de 8 GB es pequeña si graba mucho vídeo.",
+      "pros": [
+        "Lente giratoria para selfis",
+        "Tarjeta incluida y puesta",
+        "Más de 7.000 valoraciones"
+      ],
+      "cons": [
+        "No imprime",
+        "Tarjeta de solo 8 GB"
+      ],
+      "specs": [
+        { "label": "Fotos (según la ficha)", "value": "Hasta 40 MP (interpolados)" },
+        { "label": "Vídeo", "value": "1080p" },
+        { "label": "Pantalla", "value": "2,4\" IPS" },
+        { "label": "Imprime fotos", "value": "No" },
+        { "label": "Alimentación", "value": "Batería 1.000 mAh, USB" },
+        { "label": "Memoria incluida", "value": "Tarjeta de 8 GB" },
+        { "label": "Edad (fabricante)", "value": "3 a 12 años" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0C84W4SSM",
+      "name": "TIATUA cámara infantil Unicornio",
+      "award": "La más barata",
+      "summary_md": "Cámara digital con doble lente (delante y selfi), vídeo en 1080p, zoom digital y batería de 1.000 mAh con hasta 4 horas según la marca. Trae tarjeta de 32 GB, lector de tarjetas, correas y pegatinas. Lo que pega: la ficha se contradice con la pantalla (el título dice 2 pulgadas y la descripción 2,4), y no imprime.",
+      "pros": [
+        "La más barata de la guía",
+        "Tarjeta de 32 GB y lector",
+        "Muy completa en accesorios"
+      ],
+      "cons": [
+        "No imprime",
+        "Datos de pantalla contradictorios"
+      ],
+      "specs": [
+        { "label": "Fotos (según la ficha)", "value": "20 MP (interpolados)" },
+        { "label": "Vídeo", "value": "1080p" },
+        { "label": "Pantalla", "value": "2 o 2,4\" (la ficha se contradice)" },
+        { "label": "Imprime fotos", "value": "No" },
+        { "label": "Alimentación", "value": "Batería 1.000 mAh, USB" },
+        { "label": "Memoria incluida", "value": "Tarjeta de 32 GB" },
+        { "label": "Edad (fabricante)", "value": "3 a 12 años" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0B2SFNV57",
+      "name": "HiMont cámara instantánea para niños",
+      "award": "Instantánea más valorada",
+      "summary_md": "Cámara instantánea con dos lentes y pantalla de 3 pulgadas. Hace fotos y vídeo en color, que guarda en la tarjeta, y las imprime en blanco y negro sin tinta en papel de 5,5 × 8 cm. Trae 3 rollos (hasta 150 fotos, según la marca), tarjeta y 5 rotuladores para colorearlas. Lo que pega: la impresión es en blanco y negro, en papel térmico que con el tiempo se aclara.",
+      "pros": [
+        "Imprime sin tinta",
+        "Pantalla de 3\"",
+        "Rollos y rotuladores incluidos"
+      ],
+      "cons": [
+        "Impresión en blanco y negro",
+        "El papel se acaba y hay que reponerlo"
+      ],
+      "specs": [
+        { "label": "Fotos (según la ficha)", "value": "20 MP (interpolados)" },
+        { "label": "Vídeo", "value": "1080p" },
+        { "label": "Pantalla", "value": "3\"" },
+        { "label": "Imprime fotos", "value": "Sí, en blanco y negro" },
+        { "label": "Alimentación", "value": "Batería de litio, USB" },
+        { "label": "Memoria incluida", "value": "Tarjeta (tamaño no indicado)" },
+        { "label": "Edad (fabricante)", "value": "3 a 14 años" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0CYSZW34N",
+      "name": "GREENKINDER cámara instantánea para niños",
+      "award": "Instantánea con más funciones",
+      "summary_md": "Otra instantánea con pantalla de 3 pulgadas, vídeo en 1080p, flash, temporizador, ráfaga, *time-lapse* y reproductor MP3. Imprime en blanco y negro sin tinta y trae 3 rollos de papel y batería de 1.000 mAh. Lo que pega: la ficha da 32 MP y la descripción 14 MP; en ambos casos son cifras orientativas.",
+      "pros": [
+        "Pantalla de 3\"",
+        "Flash y time-lapse",
+        "Batería de 1.000 mAh"
+      ],
+      "cons": [
+        "Impresión en blanco y negro",
+        "Datos de resolución contradictorios"
+      ],
+      "specs": [
+        { "label": "Fotos (según la ficha)", "value": "14 o 32 MP (la ficha se contradice)" },
+        { "label": "Vídeo", "value": "1080p" },
+        { "label": "Pantalla", "value": "3\"" },
+        { "label": "Imprime fotos", "value": "Sí, en blanco y negro" },
+        { "label": "Alimentación", "value": "Batería 1.000 mAh, USB" },
+        { "label": "Memoria incluida", "value": "Tarjeta (tamaño no indicado)" },
+        { "label": "Edad (fabricante)", "value": "3 a 12 años" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CKLMWHZN",
+      "name": "VTech Kidizoom Duo FX",
+      "award": "La de marca",
+      "summary_md": "La cámara infantil de VTech, en versión española: carcasa con goma antigolpes, cámara frontal y de selfi, editor de fotos, efectos de dibujos animados, grabadora con distorsionador de voz, reproductor MP3 y juegos. Pantalla de 2,4 pulgadas. La vende Amazon. Lo que pega: funciona con 4 pilas AA (incluidas) y es la más cara de la guía.",
+      "pros": [
+        "Marca conocida y vendida por Amazon",
+        "Carcasa antigolpes",
+        "Menús en español"
+      ],
+      "cons": [
+        "Funciona con pilas AA",
+        "La más cara de la guía"
+      ],
+      "specs": [
+        { "label": "Fotos (según la ficha)", "value": "8 MP frontal y 2 MP selfi (interpolados)" },
+        { "label": "Vídeo", "value": "La ficha no lo concreta" },
+        { "label": "Pantalla", "value": "2,4\"" },
+        { "label": "Imprime fotos", "value": "No" },
+        { "label": "Alimentación", "value": "4 pilas AA, incluidas" },
+        { "label": "Memoria incluida", "value": "256 MB internos" },
+        { "label": "Edad (fabricante)", "value": "4 a 12 años" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "slug": "cosmetica-coreana-menos-20",
+  "title": "Cosmética coreana por menos de 20 €: una rutina básica",
+  "subtitle": "Limpiador, tónico, esencia, sérum y protector solar de marcas coreanas con miles de valoraciones en Amazon, cada uno por menos de 20 €.",
+  "category": "Belleza",
+  "reading_minutes": 6,
+  "intro_md": "La cosmética coreana se ha hecho famosa por sus rutinas de muchos pasos, pero no hace falta comprar diez productos. Con un limpiador suave, un tónico o una esencia hidratante y un protector solar se cubre lo básico.\n\nEsta guía junta cinco productos de marcas coreanas muy conocidas (COSRX, Anua, SKIN1004 y Beauty of Joseon), uno por paso, todos con miles de valoraciones y por menos de 20 € al preparar la guía. No hace falta usarlos todos: elige los pasos que te falten.\n\nEn [los chollos de belleza](/chollos/belleza) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## El orden\n\nDe lo más líquido a lo más denso: limpiador, tónico, esencia, sérum o ampolla, crema y, por la mañana, protector solar. Si solo vas a comprar uno, que sea el protector solar.\n\n## Empieza poco a poco\n\nIntroduce un producto nuevo cada semana o dos. Si algo te irrita, sabrás cuál es. Antes de usarlo en la cara, prueba un poco detrás de la oreja o en el cuello.\n\n## Piel sensible\n\nLa centella asiática y el heartleaf (Houttuynia cordata) son ingredientes calmantes muy habituales en la cosmética coreana. Todos los de esta guía se anuncian sin perfume, lo que suele sentar mejor a las pieles sensibles. Si tienes alergia a algún ingrediente, revisa la lista completa en el envase.\n\n## Cuidado con las imitaciones\n\nLos productos coreanos muy conocidos tienen falsificaciones. Compra los que vende la marca, Amazon o un distribuidor con muchas valoraciones, y desconfía de precios muy por debajo de lo habitual.",
+  "faq": [
+    {
+      "q": "¿La baba de caracol sirve para algo?",
+      "a_md": "La esencia de COSRX es sobre todo un hidratante ligero: la baba de caracol filtrada y el hialuronato de sodio retienen agua en la piel. No es un tratamiento médico; si tienes un problema de piel concreto, consulta a un dermatólogo."
+    },
+    {
+      "q": "¿Necesito protector solar en invierno?",
+      "a_md": "La radiación UVA llega todo el año, también con nubes. Por eso las rutinas coreanas terminan siempre con protector solar por la mañana."
+    },
+    {
+      "q": "¿Puedo usarlo todo junto?",
+      "a_md": "Sí, son productos suaves que se usan en la misma rutina. Si combinas con ácidos o retinol de otras marcas, introduce los cambios de uno en uno."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B016NRXO06",
+      "name": "COSRX Low pH Good Morning Gel Cleanser (150 ml)",
+      "award": "El limpiador",
+      "summary_md": "Gel limpiador de pH ligeramente ácido, cercano al de la piel, con BHA. Se usa por la mañana y por la noche, y el fabricante lo recomienda para todo tipo de piel. Es el más barato de la guía. Lo que pega: no es un desmaquillante; para maquillaje resistente al agua o protector solar conviene un limpiador de aceite antes.",
+      "pros": [
+        "El más barato de la guía",
+        "pH suave para la piel",
+        "Vendido por COSRX"
+      ],
+      "cons": [
+        "No quita el maquillaje resistente al agua",
+        "Lleva BHA: con piel muy sensible, ve poco a poco"
+      ],
+      "specs": [
+        { "label": "Paso de la rutina", "value": "1. Limpiar" },
+        { "label": "Formato", "value": "Gel, 150 ml" },
+        { "label": "Ingrediente principal", "value": "BHA, pH ligeramente ácido" },
+        { "label": "Tipo de piel", "value": "Todo tipo" },
+        { "label": "Perfume", "value": "Sin fragancia" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0CRKW57B8",
+      "name": "Anua Heartleaf 77 Soothing Toner (250 ml)",
+      "award": "El tónico calmante",
+      "summary_md": "Tónico con extracto de heartleaf, ácido hialurónico y pantenol, pensado para pieles sensibles o enrojecidas. Se aplica después de limpiar, con las manos o con un algodón. El bote de 250 ml dura meses. Lo que pega: este anuncio, de la tienda de Anua, tiene menos valoraciones que otro del mismo tónico que estaba más caro.",
+      "pros": [
+        "Bote grande, 250 ml",
+        "Calmante e hidratante",
+        "Vendido por Anua"
+      ],
+      "cons": [
+        "Para piel grasa puede quedarse corto",
+        "Hay anuncios del mismo tónico a precios distintos"
+      ],
+      "specs": [
+        { "label": "Paso de la rutina", "value": "2. Tonificar" },
+        { "label": "Formato", "value": "Tónico líquido, 250 ml" },
+        { "label": "Ingrediente principal", "value": "Heartleaf, ácido hialurónico y pantenol" },
+        { "label": "Tipo de piel", "value": "Sensible" },
+        { "label": "Perfume", "value": "Sin perfume" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B00PBX3L7K",
+      "name": "COSRX Advanced Snail 96 Mucin Power Essence (100 ml)",
+      "award": "El más valorado",
+      "summary_md": "Una esencia con secreción de caracol filtrada e hialuronato de sodio, de textura algo viscosa pero ligera, que se absorbe rápido. Tiene más de 100.000 valoraciones en Amazon. Lo que pega: la textura «de baba» no gusta a todo el mundo, y no es apta para veganos.",
+      "pros": [
+        "Más de 100.000 valoraciones",
+        "Hidrata sin dejar la piel pegajosa",
+        "Vendido por COSRX"
+      ],
+      "cons": [
+        "Textura que no gusta a todos",
+        "No es vegana"
+      ],
+      "specs": [
+        { "label": "Paso de la rutina", "value": "3. Hidratar (esencia)" },
+        { "label": "Formato", "value": "Esencia, 100 ml" },
+        { "label": "Ingrediente principal", "value": "Secreción de caracol filtrada" },
+        { "label": "Tipo de piel", "value": "Todo tipo" },
+        { "label": "Perfume", "value": "Sin perfume" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B07ZKHPV9Y",
+      "name": "SKIN1004 Madagascar Centella Ampoule (55 ml)",
+      "award": "Para piel sensible",
+      "summary_md": "Ampolla con extracto de centella asiática de Madagascar como ingrediente principal. Tiene textura ligera y se usa unas gotas después del tónico o de la esencia. Lo que pega: el formato de 55 ml se gasta antes que los demás productos de la guía, y lo vende un distribuidor, no la marca.",
+      "pros": [
+        "Textura ligera",
+        "Ingrediente calmante",
+        "Miles de valoraciones"
+      ],
+      "cons": [
+        "Bote pequeño, 55 ml",
+        "Vendido por un distribuidor"
+      ],
+      "specs": [
+        { "label": "Paso de la rutina", "value": "4. Tratar (ampolla)" },
+        { "label": "Formato", "value": "Ampolla en gotas, 55 ml" },
+        { "label": "Ingrediente principal", "value": "Centella asiática" },
+        { "label": "Tipo de piel", "value": "Todo tipo" },
+        { "label": "Perfume", "value": "Sin aroma" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0B5PJ41ZT",
+      "name": "Beauty of Joseon Relief Sun SPF 50+ (2 × 50 ml)",
+      "award": "El protector solar",
+      "summary_md": "Uno de los protectores solares coreanos más conocidos: textura de crema ligera con extracto de arroz y probióticos, que no deja velo blanco. Tiene FPS 50+ y PA++++, con pruebas de laboratorio en Corea y España que la marca publica en la ficha. Este pack trae dos tubos. Lo que pega: deja un acabado algo brillante, que en piel grasa puede no gustar.",
+      "pros": [
+        "FPS 50+ y PA++++",
+        "No deja velo blanco",
+        "Dos tubos en el pack"
+      ],
+      "cons": [
+        "Acabado algo brillante",
+        "Vendido por un distribuidor"
+      ],
+      "specs": [
+        { "label": "Paso de la rutina", "value": "5. Proteger (mañana)" },
+        { "label": "Formato", "value": "Crema, 2 × 50 ml" },
+        { "label": "Ingrediente principal", "value": "Extracto de arroz y probióticos" },
+        { "label": "Tipo de piel", "value": "Todo tipo" },
+        { "label": "Perfume", "value": "Sin fragancia" }
+      ]
+    }
+  ]
+}

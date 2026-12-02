@@ -1,0 +1,145 @@
+{
+  "slug": "calientamanos-recargables",
+  "title": "Calientamanos recargables: cuál comprar este invierno",
+  "subtitle": "Cinco calientamanos de batería con miles de valoraciones en Amazon: cuánto calientan, cuánto duran según el fabricante y en qué se diferencian.",
+  "category": "Hogar",
+  "reading_minutes": 5,
+  "intro_md": "Un calientamanos recargable es una pequeña batería con una resistencia que se calienta: lo cargas por USB, lo enciendes y lo llevas en el bolsillo o en la mano. Sustituye a los sobres de un solo uso y sirve para esperar el autobús, ir al fútbol, montar en bici o pasar la mañana en un banco del parque.\n\nCasi todos los de esta guía vienen en pareja (uno para cada mano) y se mueven entre los 40 y los 56 °C. Lo que cambia es la batería, el número de niveles y lo que dura cada carga.\n\nEn [los chollos de hogar](/chollos/hogar) publicamos las rebajas en cuanto aparecen. Si lo que buscas es calor en casa, mira también [mantas eléctricas y calientacamas](/guias/mantas-electricas-y-calientacamas).",
+  "how_to_choose_md": "## Autonomía: mira el nivel bajo\n\nLos fabricantes anuncian la autonomía en el nivel más bajo. En el más alto, la batería dura bastante menos: en el KQPZ pasa de 9 horas a 40 °C a 4 horas a 55 °C, y en el Fitabok de 8 a algo más de 4. Para una tarde de estadio o una jornada de esquí, cuenta con el nivel medio.\n\n## Uno o dos\n\nLos packs de dos permiten llevar uno en cada bolsillo. Los magnéticos (KQPZ y Fitabok) se pegan entre sí y se cargan juntos, lo que evita perder uno. Si prefieres uno solo y grande, el Feebee calienta por las dos caras y también sirve de batería para el móvil.\n\n## Temperatura y piel\n\nA partir de 50 °C, un calientamanos pegado a la piel durante mucho rato puede molestar o irritar. No lo metas en el guante pegado a la mano ni lo uses para dormir, y con niños o personas mayores usa el nivel bajo.\n\n## Carga\n\nTodos se cargan por USB. Comprueba si traen cargador o solo el cable: la mayoría trae solo el cable.",
+  "faq": [
+    {
+      "q": "¿Se pueden llevar en el avión?",
+      "a_md": "Son baterías de litio, así que en general deben ir en el equipaje de mano, no en la maleta facturada. Las normas cambian según la aerolínea; consúltalas antes de volar."
+    },
+    {
+      "q": "¿Cuántas horas dura de verdad?",
+      "a_md": "Las horas de la ficha son en el nivel más bajo y con la batería nueva. En el nivel alto dura aproximadamente la mitad, y con el frío y los años de uso, algo menos."
+    },
+    {
+      "q": "¿Sirven para el esquí?",
+      "a_md": "Sí, en el bolsillo de la chaqueta. No los metas dentro del guante en contacto directo con la piel, y llévalos cargados: en pistas suele hacer frío y la batería rinde menos."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0HS3ZVRR1",
+      "name": "OCOOPA UT5 Nano (pack de 2)",
+      "award": "El más fino",
+      "summary_md": "La pareja de calientamanos más plana de la guía: el par pesa 130 g y cabe en cualquier bolsillo. Llega hasta 52 °C y, según la marca, ajusta el calor cuando nota el contacto con la piel. OCOOPA anuncia hasta 7 horas por carga. Lo que pega: calienta menos que los que llegan a 55 °C y es el más caro de la guía.",
+      "pros": [
+        "Muy finos y ligeros",
+        "Ajuste de calor al contacto",
+        "Miles de valoraciones"
+      ],
+      "cons": [
+        "Máximo de 52 °C",
+        "El más caro de la guía"
+      ],
+      "specs": [
+        { "label": "Unidades", "value": "2" },
+        { "label": "Batería", "value": "4.000 mAh en total" },
+        { "label": "Temperatura", "value": "Hasta 52 °C" },
+        { "label": "Autonomía (fabricante)", "value": "Hasta 7 h" },
+        { "label": "Tiempo de carga", "value": "La ficha no lo indica" },
+        { "label": "Extra", "value": "Ajuste automático al contacto" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0FM7SQGN7",
+      "name": "KQPZ calientamanos 2 en 1 magnético",
+      "award": "El más completo",
+      "summary_md": "Dos calientamanos de 3.000 mAh que se unen con imanes para cargarlos a la vez. Tiene cuatro niveles (40, 45, 50 y 55 °C) y la marca da 9 horas a 40 °C y 4 horas a 55 °C. Se cargan en unas 2 horas. Lo que pega: en el nivel alto la autonomía se queda en media jornada.",
+      "pros": [
+        "Cuatro niveles de temperatura",
+        "Se cargan juntos",
+        "Carga rápida, unas 2 horas"
+      ],
+      "cons": [
+        "4 horas en el nivel máximo",
+        "Marca poco conocida"
+      ],
+      "specs": [
+        { "label": "Unidades", "value": "2" },
+        { "label": "Batería", "value": "3.000 mAh cada uno" },
+        { "label": "Temperatura", "value": "40, 45, 50 y 55 °C" },
+        { "label": "Autonomía (fabricante)", "value": "9 h a 40 °C, 4 h a 55 °C" },
+        { "label": "Tiempo de carga", "value": "Unas 2 h" },
+        { "label": "Extra", "value": "Magnéticos" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0CFVJ6MKX",
+      "name": "COTOP calientamanos (pack de 2)",
+      "award": "El que más dura",
+      "summary_md": "Dos unidades de 3.000 mAh y 55 g cada una con tres niveles, hasta 56 °C. Es el que más autonomía anuncia: hasta 20 horas en el nivel bajo. A cambio, tarda más en cargarse, de 4 a 5 horas por USB-C. Lo que pega: las 20 horas son en el nivel bajo; en el alto dura bastante menos.",
+      "pros": [
+        "Hasta 20 horas en nivel bajo",
+        "Ligero, 55 g cada uno",
+        "USB-C"
+      ],
+      "cons": [
+        "Tarda 4-5 horas en cargarse",
+        "Solo tres niveles"
+      ],
+      "specs": [
+        { "label": "Unidades", "value": "2" },
+        { "label": "Batería", "value": "3.000 mAh cada uno" },
+        { "label": "Temperatura", "value": "3 niveles, hasta 56 °C" },
+        { "label": "Autonomía (fabricante)", "value": "Hasta 20 h en nivel bajo" },
+        { "label": "Tiempo de carga", "value": "4-5 h" },
+        { "label": "Extra", "value": "USB-C" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0CGDBJDDJ",
+      "name": "Feebee calientamanos doble cara",
+      "award": "También carga el móvil",
+      "summary_md": "Un solo calientamanos más grande, con batería de 5.200 mAh, que calienta por las dos caras entre 35 y 55 °C. Tiene salida USB-C para cargar el móvil en un apuro. Se carga en unas 2 horas. Lo que pega: es una sola unidad y la ficha no dice cuántas horas dura.",
+      "pros": [
+        "Calienta por las dos caras",
+        "Sirve de batería para el móvil",
+        "La batería más grande de la guía"
+      ],
+      "cons": [
+        "Una sola unidad",
+        "Autonomía no indicada"
+      ],
+      "specs": [
+        { "label": "Unidades", "value": "1" },
+        { "label": "Batería", "value": "5.200 mAh" },
+        { "label": "Temperatura", "value": "De 35 a 55 °C" },
+        { "label": "Autonomía (fabricante)", "value": "La ficha no lo indica" },
+        { "label": "Tiempo de carga", "value": "Unas 2 h" },
+        { "label": "Extra", "value": "Batería externa (salida USB-C)" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0FK3N618Y",
+      "name": "Fitabok calientamanos magnético (pack de 2)",
+      "award": "El más barato",
+      "summary_md": "Otra pareja magnética de 3.000 mAh y 77 g cada uno, con tres niveles: 45, 50 y 55 °C. La marca da 8 horas en el nivel bajo, 4,8 en el medio y 4,2 en el alto. Se carga en 2,5 a 3 horas. Lo que pega: el nivel más bajo ya es de 45 °C, un poco alto para quien solo quiere templarse las manos.",
+      "pros": [
+        "El más barato de la guía",
+        "Autonomía por nivel bien detallada",
+        "Magnéticos"
+      ],
+      "cons": [
+        "Nivel mínimo de 45 °C",
+        "Algo más pesados, 77 g"
+      ],
+      "specs": [
+        { "label": "Unidades", "value": "2" },
+        { "label": "Batería", "value": "3.000 mAh cada uno" },
+        { "label": "Temperatura", "value": "45, 50 y 55 °C" },
+        { "label": "Autonomía (fabricante)", "value": "8 h a 45 °C, 4,2 h a 55 °C" },
+        { "label": "Tiempo de carga", "value": "2,5-3 h" },
+        { "label": "Extra", "value": "Magnéticos" }
+      ]
+    }
+  ]
+}

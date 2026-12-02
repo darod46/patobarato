@@ -1,0 +1,121 @@
+{
+  "slug": "chaquetas-esqui-baratas",
+  "title": "Chaquetas de esquí baratas: cuál comprar para empezar",
+  "subtitle": "Cuatro chaquetas de esquí económicas con miles de valoraciones en Amazon: cuánta agua aguantan según el fabricante, cómo abrigan y qué les falta.",
+  "category": "Deporte",
+  "reading_minutes": 5,
+  "intro_md": "Para unos días de nieve al año no hace falta una chaqueta de marca técnica. Las chaquetas económicas que se venden en Amazon cumplen si sabes qué mirar: cuánta agua aguantan, si tienen faldón para la nieve y cómo abrigan.\n\nEsta guía compara cuatro modelos con muchas valoraciones, dos de hombre y dos de mujer. Las Wantdo publican la columna de agua y llevan faldón; las KEFITEVD son *softshell* con forro polar, más ligeras y pensadas para nieve seca o lluvia ligera.\n\nEn [los chollos de deporte](/chollos/deporte) publicamos las rebajas en cuanto aparecen. Para los pies, mira [las zapatillas impermeables](/guias/zapatillas-impermeables-menos-60).",
+  "how_to_choose_md": "## La columna de agua\n\nSe mide en milímetros: es la presión de agua que aguanta el tejido antes de calarse. Para esquiar unos días al año, 10.000 mm es una cifra razonable. Si la ficha solo dice «resistente al agua» sin cifra, cuenta con que aguanta nieve seca y lluvia ligera, no un día entero de nieve húmeda.\n\n## Faldón para la nieve\n\nEs una banda elástica por dentro, a la altura de la cintura, que impide que entre nieve al caerte. En una chaqueta de esquí es lo que más la diferencia de un abrigo normal.\n\n## Abrigo\n\nUna chaqueta con relleno abriga por sí sola. Las *softshell* con forro polar abrigan menos, pero transpiran mejor y sirven también para el día a día. En ambos casos, lo que más abriga es vestirse por capas: camiseta térmica, forro polar y chaqueta.\n\n## Talla\n\nAlgunas de estas marcas tallan pequeño. Mira la tabla de medidas de la ficha y deja sitio para las capas de debajo. Cada talla y color tiene su propio precio.",
+  "faq": [
+    {
+      "q": "¿Sirven para la ciudad?",
+      "a_md": "Sí, sobre todo las KEFITEVD, más ligeras. Las Wantdo, con relleno, abrigan bastante para el invierno en ciudad, aunque abultan más."
+    },
+    {
+      "q": "¿Necesito también pantalón de esquí?",
+      "a_md": "Sí. Unos vaqueros o un pantalón de deporte se empapan con la nieve. Un pantalón impermeable básico es tan importante como la chaqueta."
+    },
+    {
+      "q": "¿Por qué cambia el precio al elegir la talla?",
+      "a_md": "En Amazon cada combinación de talla y color es un producto distinto y puede tener un precio y un vendedor diferente. Revisa el precio después de elegir tu talla."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B06Y5L85KY",
+      "name": "Wantdo chaqueta de esquí cálida (mujer)",
+      "award": "La más completa",
+      "summary_md": "Chaqueta con membrana de PU y una impermeabilidad de 10.000 mm según la marca, relleno de 240 g, faldón interior ajustable, capucha desmontable y puños cortavientos. Tiene cinco bolsillos. Lo que pega: el relleno abriga mucho para un día soleado de primavera en pistas; ahí conviene abrirla.",
+      "pros": [
+        "10.000 mm según el fabricante",
+        "Faldón para la nieve",
+        "Cinco bolsillos"
+      ],
+      "cons": [
+        "Abriga demasiado en días templados",
+        "Abulta más que una softshell"
+      ],
+      "specs": [
+        { "label": "Para", "value": "Mujer" },
+        { "label": "Impermeabilidad", "value": "10.000 mm (fabricante)" },
+        { "label": "Abrigo", "value": "Relleno de 240 g" },
+        { "label": "Faldón para la nieve", "value": "Sí" },
+        { "label": "Capucha", "value": "Desmontable" },
+        { "label": "Bolsillos", "value": "5" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B09PY9SHGG",
+      "name": "Wantdo chaqueta de esquí de montaña (hombre)",
+      "award": "La de hombre",
+      "summary_md": "La versión de hombre: capa exterior de 10.000 mm con membrana de PU, relleno aislante, faldón para la nieve, dobladillo ajustable y puños elásticos. Tiene dos bolsillos con cremallera para las manos y varios más. Lo que pega: la ficha no dice cuánto relleno lleva ni si la capucha se quita.",
+      "pros": [
+        "10.000 mm según el fabricante",
+        "Faldón para la nieve",
+        "Muchas valoraciones"
+      ],
+      "cons": [
+        "La ficha no detalla el relleno",
+        "Tallaje algo pequeño"
+      ],
+      "specs": [
+        { "label": "Para", "value": "Hombre" },
+        { "label": "Impermeabilidad", "value": "10.000 mm (fabricante)" },
+        { "label": "Abrigo", "value": "Relleno (gramaje no indicado)" },
+        { "label": "Faldón para la nieve", "value": "Sí" },
+        { "label": "Capucha", "value": "La ficha no lo aclara" },
+        { "label": "Bolsillos", "value": "Varios, 2 con cremallera para las manos" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B07Z4X5FFK",
+      "name": "KEFITEVD chaqueta softshell de esquí (hombre)",
+      "award": "La más vendida",
+      "summary_md": "Chaqueta *softshell* resistente al agua y al viento, con forro polar, capucha desmontable y puños ajustables. Es la más vendida de su categoría en Amazon y tiene cinco bolsillos: uno en el pecho, dos para las manos y dos interiores. Lo que pega: no publica columna de agua ni lleva faldón; para un día de nieve húmeda se queda corta.",
+      "pros": [
+        "Más de 7.000 valoraciones",
+        "Ligera, sirve para el día a día",
+        "Cinco bolsillos"
+      ],
+      "cons": [
+        "Sin cifra de impermeabilidad",
+        "Sin faldón para la nieve"
+      ],
+      "specs": [
+        { "label": "Para", "value": "Hombre" },
+        { "label": "Impermeabilidad", "value": "Resistente al agua, sin cifra" },
+        { "label": "Abrigo", "value": "Forro polar" },
+        { "label": "Faldón para la nieve", "value": "No lo menciona" },
+        { "label": "Capucha", "value": "Desmontable" },
+        { "label": "Bolsillos", "value": "5" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B09JKN7N2F",
+      "name": "KEFITEVD chaqueta cálida de invierno (mujer)",
+      "award": "Para nieve seca",
+      "summary_md": "Versión de mujer de la KEFITEVD: tejido de poliéster con forro polar grueso, cremallera completa, cuello alto, capucha desmontable y puños ajustables. La propia marca dice que aguanta lluvia y nieve ligera o media. Lo que pega: sin faldón ni cifra de impermeabilidad, es mejor para nieve seca y paseos que para un día entero en pistas.",
+      "pros": [
+        "Forro polar grueso",
+        "Ligera y versátil",
+        "Capucha desmontable"
+      ],
+      "cons": [
+        "Solo lluvia ligera o media, según la marca",
+        "Sin faldón para la nieve"
+      ],
+      "specs": [
+        { "label": "Para", "value": "Mujer" },
+        { "label": "Impermeabilidad", "value": "Lluvia ligera o media (fabricante)" },
+        { "label": "Abrigo", "value": "Forro polar grueso" },
+        { "label": "Faldón para la nieve", "value": "No lo menciona" },
+        { "label": "Capucha", "value": "Desmontable" },
+        { "label": "Bolsillos", "value": "La ficha no lo detalla" }
+      ]
+    }
+  ]
+}
