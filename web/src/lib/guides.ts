@@ -1,6 +1,7 @@
 import { slugify } from './urls'
 import { discountPercent, timeAgo } from './format'
-import type { GuideCoupon, GuideStoreOffer } from './types'
+import { madridDay } from './events'
+import type { GuideCoupon, GuideItem, GuideStoreOffer } from './types'
 
 const HOUR_MS = 3_600_000
 const FRESH_MS = 48 * HOUR_MS
@@ -154,4 +155,17 @@ export function guidesForCategory<T extends { category: string }>(guides: T[], t
  */
 export function guideItemAnchor(item: { name: string; position: number }): string {
   return slugify(item.name) || `producto-${item.position}`
+}
+
+/** True while a release date (YYYY-MM-DD) is after today in Europe/Madrid; false for null. */
+export function isUpcoming(releaseDate: string | null, now: Date): boolean {
+  return releaseDate !== null && releaseDate > madridDay(now)
+}
+
+/** Launch line of a launch guide: the first new model's release date and the lowest official price. */
+export function launchInfo(items: GuideItem[]): { releaseDate: string; fromPrice: number | null } | null {
+  const fresh = [...items].sort((a, b) => a.position - b.position).filter((i) => i.releaseDate !== null)
+  if (fresh.length === 0) return null
+  const prices = fresh.flatMap((i) => (i.launchPrice !== null ? [i.launchPrice] : []))
+  return { releaseDate: fresh[0].releaseDate as string, fromPrice: prices.length ? Math.min(...prices) : null }
 }

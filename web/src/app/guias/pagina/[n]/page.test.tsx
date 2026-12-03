@@ -31,6 +31,7 @@ const guide = (i: number): GuideSummary => ({
   updatedAt: '2026-12-01T10:00:00Z',
   items: 5,
   pricesCheckedAt: null,
+  kind: 'compra',
 })
 const props = (n: string) => ({ params: Promise.resolve({ n }) })
 

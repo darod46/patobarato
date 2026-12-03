@@ -14,6 +14,7 @@ const summary: GuideSummary = {
   updatedAt: '2026-11-23T06:00:00Z',
   items: 5,
   pricesCheckedAt: null,
+  kind: 'compra',
 }
 
 describe('GuideCard', () => {

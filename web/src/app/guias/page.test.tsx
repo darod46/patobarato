@@ -25,6 +25,7 @@ const guide = (over: Partial<GuideSummary> = {}): GuideSummary => ({
   updatedAt: '2026-11-07T12:00:00Z',
   items: 5,
   pricesCheckedAt: '2026-11-07T06:00:00Z',
+  kind: 'compra',
   ...over,
 })
 

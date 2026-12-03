@@ -173,6 +173,7 @@ const guide: Guide = {
   publishedAt: '2026-11-01T10:00:00Z',
   updatedAt: '2026-11-06T10:00:00Z',
   pricesCheckedAt: null,
+  kind: 'compra',
   introMd: 'Elegir **bien** importa. Segunda frase.',
   howToChooseMd: '',
   faq: [
@@ -180,8 +181,8 @@ const guide: Guide = {
     { q: '¿Dos?', aMd: 'No' },
   ],
   items: [
-    { id: 1, position: 1, name: 'Ninja', award: null, summaryMd: '', pros: [], cons: [], specs: [], imageUrl: null, stores: [] },
-    { id: 2, position: 2, name: 'Cosori', award: null, summaryMd: '', pros: [], cons: [], specs: [], imageUrl: null, stores: [] },
+    { id: 1, position: 1, name: 'Ninja', award: null, summaryMd: '', pros: [], cons: [], specs: [], imageUrl: null, stores: [], releaseDate: null, launchPrice: null },
+    { id: 2, position: 2, name: 'Cosori', award: null, summaryMd: '', pros: [], cons: [], specs: [], imageUrl: null, stores: [], releaseDate: null, launchPrice: null },
   ],
   widget: null,
 }

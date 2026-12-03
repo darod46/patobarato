@@ -233,3 +233,22 @@ describe('guides pagination', () => {
     expect(pageWindow(3, 12)).toEqual([1, 2, 3, 4, null, 12])
   })
 })
+
+describe('launch helpers', () => {
+  it('a release date is upcoming until the day starts in Madrid', async () => {
+    const { isUpcoming } = await import('./guides')
+    expect(isUpcoming('2026-12-17', new Date('2026-12-16T22:59:00Z'))).toBe(true)
+    expect(isUpcoming('2026-12-17', new Date('2026-12-16T23:00:00Z'))).toBe(false)
+    expect(isUpcoming('2026-12-17', new Date('2026-12-20T10:00:00Z'))).toBe(false)
+    expect(isUpcoming(null, new Date('2026-12-01T10:00:00Z'))).toBe(false)
+  })
+
+  it('launchInfo takes the first new model date and the lowest official price', async () => {
+    const { launchInfo } = await import('./guides')
+    const it = (position: number, releaseDate: string | null, launchPrice: number | null) =>
+      ({ id: position, position, name: `n${position}`, award: null, summaryMd: '', pros: [], cons: [], specs: [], imageUrl: null, stores: [], releaseDate, launchPrice })
+    expect(launchInfo([it(1, '2026-12-17', 2399), it(2, '2026-12-17', 2099), it(3, null, null)])).toEqual({ releaseDate: '2026-12-17', fromPrice: 2099 })
+    expect(launchInfo([it(1, '2026-12-17', null), it(2, null, null)])).toEqual({ releaseDate: '2026-12-17', fromPrice: null })
+    expect(launchInfo([it(1, null, null)])).toBeNull()
+  })
+})

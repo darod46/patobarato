@@ -168,6 +168,7 @@ const guide = (slug: string, title: string) => ({
   updatedAt: '2026-11-23T06:00:00Z',
   items: 5,
   pricesCheckedAt: null,
+  kind: 'compra' as const,
 })
 
 it('puts the guides first: the newest as the banner, then the deals', () => {

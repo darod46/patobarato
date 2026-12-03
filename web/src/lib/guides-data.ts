@@ -21,6 +21,7 @@ type GuideRow = {
   items: Num
   prices_checked_at: string | null
   widget?: string | null
+  kind?: string | null
 }
 
 type GuideItemRow = {
@@ -33,7 +34,8 @@ type GuideItemRow = {
   cons: string[] | null
   specs: unknown
   image_url: string | null
-  store: string
+  /** Null for a launch guide's new model that is in no store yet (left join). */
+  store: string | null
   external_id: string
   url: string
   affiliate_url?: string | null
@@ -51,6 +53,8 @@ type GuideItemRow = {
   discount_amount: Num
   discount_pct: Num
   min_purchase: Num
+  release_date?: string | null
+  launch_price?: Num
 }
 
 /** jsonb normally arrives parsed, but accept a JSON string too; anything unusable becomes an empty list. */
@@ -78,10 +82,11 @@ function toSummary(row: GuideRow): GuideSummary {
     updatedAt: row.updated_at,
     items: Number(row.items),
     pricesCheckedAt: row.prices_checked_at,
+    kind: row.kind === 'lanzamiento' ? 'lanzamiento' : 'compra',
   }
 }
 
-function toOffer(row: GuideItemRow): GuideStoreOffer {
+function toOffer(row: GuideItemRow & { store: string }): GuideStoreOffer {
   // Hidden prices never leave the server (lib/flags.ts): the row shows «Ver precio en …» instead.
   const hide = !pricesVisible(row.store)
   return {
@@ -130,12 +135,16 @@ function groupItems(rows: GuideItemRow[]): GuideItem[] {
         // Never an Amazon-hosted image (see category-art.ts): without a licensed photo the card shows its rank tile.
         imageUrl: row.image_url && !isAmazonImage(row.image_url) ? row.image_url : null,
         stores: [],
+        releaseDate: row.release_date ?? null,
+        launchPrice: numOrNull(row.launch_price),
       }
       items.set(id, item)
     }
+    // A new model with no store yet comes as one row without store data.
+    if (row.store === null) continue
     // Amazon's photo is never shown (licence): the first other store with one (AliExpress) gives the image.
     if (item.imageUrl === null && row.image_url && !isAmazonImage(row.image_url)) item.imageUrl = row.image_url
-    item.stores.push(toOffer(row))
+    item.stores.push(toOffer(row as GuideItemRow & { store: string }))
   }
   return [...items.values()]
 }

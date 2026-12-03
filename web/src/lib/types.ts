@@ -67,6 +67,8 @@ export type GuideSummary = {
   updatedAt: string
   items: number
   pricesCheckedAt: string | null
+  /** `lanzamiento`: a launch guide (new models with a release date against previous ones). */
+  kind: 'compra' | 'lanzamiento'
 }
 
 export type GuideCoupon = {
@@ -105,6 +107,10 @@ export type GuideItem = {
   specs: { label: string; value: string }[]
   imageUrl: string | null
   stores: GuideStoreOffer[]
+  /** Launch guides: the new model's release date (YYYY-MM-DD); null for any other product. */
+  releaseDate: string | null
+  /** Official launch price in euros, when known. */
+  launchPrice: number | null
 }
 
 export type Guide = Omit<GuideSummary, 'items'> & {

@@ -38,6 +38,7 @@ const guide = (slug: string, updatedAt: string, pricesCheckedAt: string | null =
   updatedAt,
   items: 3,
   pricesCheckedAt,
+  kind: 'compra',
 })
 
 describe('buildSitemapIndex', () => {

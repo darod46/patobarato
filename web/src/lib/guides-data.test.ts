@@ -125,6 +125,7 @@ describe('fetchGuides', () => {
         updatedAt: '2026-11-05T00:00:00Z',
         items: 2,
         pricesCheckedAt: '2026-11-06T10:00:00Z',
+        kind: 'compra',
       },
     ])
   })
@@ -259,5 +260,25 @@ describe('fetchGuidesByProduct', () => {
     expect(await fetchGuidesByProduct(client, 5)).toEqual([{ slug: 'g', title: 'G' }])
     expect(calls).toContainEqual(['from', ['web_guides_by_product']])
     expect(calls).toContainEqual(['eq', ['product_id', 5]])
+  })
+})
+
+describe('launch guides', () => {
+  it('reads the kind (compra by default) and each item release date and official price', async () => {
+    const launchRows = [
+      { ...base, item_id: 7, position: 1, name: 'X-T6', award: null, store: null, external_id: null, url: null, store_position: null, product_id: null, price: null, previous_price: null, previous_min_price: null, release_date: '2026-12-17', launch_price: '2099.00' },
+      { ...base, item_id: 8, position: 2, name: 'X-T5', award: null, store: 'amazon', url: 'u', store_position: 0, release_date: null, launch_price: null },
+    ]
+    const guide = await fetchGuide(
+      multiClient({ web_guides: { data: [{ ...summaryRow, kind: 'lanzamiento' }], error: null }, web_guide_items: { data: launchRows, error: null } }).client,
+      'x',
+    )
+    expect(guide!.kind).toBe('lanzamiento')
+    expect(guide!.items.map((i) => [i.name, i.releaseDate, i.launchPrice, i.stores.length])).toEqual([
+      ['X-T6', '2026-12-17', 2099, 0],
+      ['X-T5', null, null, 1],
+    ])
+    const plain = await fetchGuides(fakeClient({ data: [summaryRow, { ...summaryRow, kind: 'otro' }], error: null }).client)
+    expect(plain.map((g) => g.kind)).toEqual(['compra', 'compra'])
   })
 })

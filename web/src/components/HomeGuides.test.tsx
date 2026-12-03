@@ -15,6 +15,7 @@ const guide = (slug: string, title: string): GuideSummary => ({
   updatedAt: '2026-12-03T09:00:00Z',
   items: 5,
   pricesCheckedAt: null,
+  kind: 'compra',
 })
 const five = ['calientamanos-recargables', 'b', 'c', 'd', 'e'].map((s, i) => guide(s, `Guía ${i + 1}`))
 

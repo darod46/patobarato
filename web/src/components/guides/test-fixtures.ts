@@ -33,6 +33,8 @@ export function item(position: number, over: Partial<GuideItem> = {}): GuideItem
     specs: [{ label: 'Capacidad', value: '5 L' }],
     imageUrl: null,
     stores: [offer()],
+    releaseDate: null,
+    launchPrice: null,
     ...over,
   }
 }

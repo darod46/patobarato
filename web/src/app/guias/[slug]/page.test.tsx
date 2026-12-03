@@ -23,6 +23,7 @@ const guide = (over: Partial<Guide> = {}): Guide => ({
   publishedAt: '2026-11-01T10:00:00Z',
   updatedAt: '2026-11-07T12:00:00Z',
   pricesCheckedAt: recent(),
+  kind: 'compra',
   introMd: 'Introducción.',
   howToChooseMd: 'Elige.',
   faq: [{ q: '¿Cuánto?', aMd: 'Poco.' }],
