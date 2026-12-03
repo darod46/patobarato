@@ -34,6 +34,8 @@ const json = (value) => `${q(JSON.stringify(value))}::jsonb`
 
 function storeSql(item, bySlug) {
   const itemId = `(select i.id from guide_items i where i.guide_id = ${bySlug} and i.position = ${item.position})`
+  // A new model in a launch guide may not be in any store yet.
+  if (!item.asin && !item.stores) return []
   if (!item.stores) {
     return [
       `insert into guide_item_stores (guide_item_id, store, external_id, url, position)`,
@@ -68,16 +70,49 @@ export function checkSpecs(guide) {
   }
 }
 
+const KINDS = ['compra', 'lanzamiento']
+
+/** A real calendar day written as YYYY-MM-DD. */
+function isDay(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const d = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value
+}
+
+/**
+ * Launch guides: the new models (with `release_date`) come first, then 1 or more previous models; a new model
+ * may have no store yet. `launch_price` is the official price in euros.
+ */
+function checkLaunch(guide) {
+  const items = [...guide.items].sort((a, b) => a.position - b.position)
+  const isNew = (it) => it.release_date !== undefined && it.release_date !== null
+  if (!items.some(isNew)) throw new Error(`${guide.slug}: a launch guide needs a new model (release_date)`)
+  if (!items.some((it) => !isNew(it))) throw new Error(`${guide.slug}: a launch guide needs a previous model`)
+  const firstOld = items.findIndex((it) => !isNew(it))
+  if (items.slice(firstOld).some(isNew)) throw new Error(`${guide.slug}: new models must come first`)
+  for (const it of items.filter(isNew)) {
+    if (!isDay(it.release_date)) throw new Error(`${guide.slug}: item ${it.position} has an invalid release_date`)
+    if (it.launch_price !== undefined && it.launch_price !== null && !(typeof it.launch_price === 'number' && it.launch_price > 0)) {
+      throw new Error(`${guide.slug}: item ${it.position} has an invalid launch_price`)
+    }
+  }
+}
+
 export function guideSql(entry, guide) {
   checkSpecs(guide)
+  const kind = guide.kind ?? 'compra'
+  if (!KINDS.includes(kind)) throw new Error(`${guide.slug}: unknown kind ${kind}`)
+  const launch = kind === 'lanzamiento'
   if (guide.title.length > 60) throw new Error(`${guide.slug}: title longer than 60 chars`)
   if (guide.widget && guide.widget !== 'neumaticos') throw new Error(`${guide.slug}: unknown widget ${guide.widget}`)
+  // Rankings («los 10 mejores…») may list up to 10 products; launch guides 2 to 6; the other guides, 4 or 5.
+  const [minItems, maxItems] = guide.widget ? [0, 5] : launch ? [2, 6] : guide.ranking ? [4, 10] : [4, 5]
+  if (guide.items.length < minItems || guide.items.length > maxItems) throw new Error(`${guide.slug}: ${guide.items.length} items`)
+  if (launch) checkLaunch(guide)
   for (const it of guide.items) {
+    if (launch && it.release_date) continue
     if (!it.asin && !(Array.isArray(it.stores) && it.stores.length > 0)) throw new Error(`${guide.slug}: item ${it.position} has neither asin nor stores`)
   }
-  // Rankings («los 10 mejores…») may list up to 10 products; the other guides, 4 or 5.
-  const [minItems, maxItems] = guide.widget ? [0, 5] : guide.ranking ? [4, 10] : [4, 5]
-  if (guide.items.length < minItems || guide.items.length > maxItems) throw new Error(`${guide.slug}: ${guide.items.length} items`)
   const day = entry.day ?? entry.monday
   const widgetCol = guide.widget ? ', widget' : ''
   const widgetVal = guide.widget ? `, ${q(guide.widget)}` : ''
@@ -85,15 +120,15 @@ export function guideSql(entry, guide) {
   const bySlug = `(select id from guides where slug = ${q(guide.slug)})`
   const lines = [
     `-- ${entry.week}. ${guide.slug} → ${day}`,
-    `insert into guides (slug, title, subtitle, category, intro_md, how_to_choose_md, faq, reading_minutes, status, published_at${widgetCol})`,
-    `values (${q(guide.slug)}, ${q(guide.title)}, ${q(guide.subtitle)}, ${q(guide.category)}, ${q(guide.intro_md)}, ${q(guide.how_to_choose_md)}, ${json(guide.faq)}, ${guide.reading_minutes}, 'published', ${q(publishedAt(day, entry.hour))}::timestamptz${widgetVal})`,
-    `on conflict (slug) do update set title = excluded.title, subtitle = excluded.subtitle, category = excluded.category, intro_md = excluded.intro_md, how_to_choose_md = excluded.how_to_choose_md, faq = excluded.faq, reading_minutes = excluded.reading_minutes, status = 'published', published_at = excluded.published_at${widgetSet}, updated_at = now();`,
+    `insert into guides (slug, title, subtitle, category, intro_md, how_to_choose_md, faq, reading_minutes, status, published_at${widgetCol}, kind)`,
+    `values (${q(guide.slug)}, ${q(guide.title)}, ${q(guide.subtitle)}, ${q(guide.category)}, ${q(guide.intro_md)}, ${q(guide.how_to_choose_md)}, ${json(guide.faq)}, ${guide.reading_minutes}, 'published', ${q(publishedAt(day, entry.hour))}::timestamptz${widgetVal}, '${kind}')`,
+    `on conflict (slug) do update set title = excluded.title, subtitle = excluded.subtitle, category = excluded.category, intro_md = excluded.intro_md, how_to_choose_md = excluded.how_to_choose_md, faq = excluded.faq, reading_minutes = excluded.reading_minutes, status = 'published', published_at = excluded.published_at${widgetSet}, kind = excluded.kind, updated_at = now();`,
     `delete from guide_items where guide_id = ${bySlug};`,
   ]
   for (const item of [...guide.items].sort((a, b) => a.position - b.position)) {
     lines.push(
-      `insert into guide_items (guide_id, position, name, award, summary_md, pros, cons, specs)`,
-      `values (${bySlug}, ${item.position}, ${q(item.name)}, ${q(item.award)}, ${q(item.summary_md)}, ${arr(item.pros)}, ${arr(item.cons)}, ${json(item.specs)});`,
+      `insert into guide_items (guide_id, position, name, award, summary_md, pros, cons, specs, release_date, launch_price)`,
+      `values (${bySlug}, ${item.position}, ${q(item.name)}, ${q(item.award)}, ${q(item.summary_md)}, ${arr(item.pros)}, ${arr(item.cons)}, ${json(item.specs)}, ${item.release_date ? `${q(item.release_date)}::date` : 'null'}, ${item.launch_price ?? 'null'});`,
       ...storeSql(item, bySlug),
     )
   }

@@ -19,14 +19,16 @@ test('Amazon guides keep the original SQL shape (no widget, no note)', () => {
   const sql = guideSql({ week: 1, monday: '2026-11-23' }, {
     ...base, items: [1, 2, 3, 4].map((position) => item({ position, asin: `B00000000${position}` })),
   })
-  assert.ok(sql.includes('insert into guides (slug, title, subtitle, category, intro_md, how_to_choose_md, faq, reading_minutes, status, published_at)\n'))
+  assert.ok(sql.includes('insert into guides (slug, title, subtitle, category, intro_md, how_to_choose_md, faq, reading_minutes, status, published_at, kind)\n'))
+  assert.ok(sql.includes("::timestamptz, 'compra')"))
+  assert.ok(sql.includes(', kind = excluded.kind'))
   assert.ok(!sql.includes('widget'))
   assert.ok(sql.includes(
     "insert into guide_item_stores (guide_item_id, store, external_id, url, position)\n" +
     "values ((select i.id from guide_items i where i.guide_id = (select id from guides where slug = $pb$g$pb$) and i.position = 1), 'amazon', $pb$B000000001$pb$, $pb$https://www.amazon.es/dp/B000000001$pb$, 0);",
   ))
   assert.ok(sql.includes('-- 1. g → 2026-11-23'))
-  assert.ok(sql.includes('$pb$2026-11-23T06:00:00Z$pb$::timestamptz)'))
+  assert.ok(sql.includes("$pb$2026-11-23T06:00:00Z$pb$::timestamptz, 'compra')"))
 })
 
 test('items with stores write store, url and note', () => {
@@ -99,4 +101,41 @@ test('all guides in content/ have complete comparison tables', () => {
       checkSpecs(JSON.parse(readFileSync(join(root, dir, file), 'utf8')))
     }
   }
+})
+
+const launch = (items, extra = {}) => ({ ...base, kind: 'lanzamiento', items, ...extra })
+const newModel = (position, extra = {}) => item({ position, release_date: '2026-12-17', launch_price: 2099, ...extra })
+const oldModel = (position) => item({ position, asin: `B00000000${position}` })
+
+test('launch guides write kind, release date and launch price', () => {
+  const sql = guideSql({ week: 1, day: '2026-12-04', hour: 9 }, launch([newModel(1, { asin: 'B0NEW00001' }), oldModel(2)]))
+  assert.ok(sql.includes("::timestamptz, 'lanzamiento')"))
+  assert.ok(sql.includes('insert into guide_items (guide_id, position, name, award, summary_md, pros, cons, specs, release_date, launch_price)'))
+  assert.ok(sql.includes("$pb$2026-12-17$pb$::date, 2099);"))
+  assert.ok(sql.includes('::jsonb, null, null);'))
+})
+
+test('a new model may have no store yet', () => {
+  const sql = guideSql({ week: 1, day: '2026-12-04' }, launch([newModel(1), oldModel(2)]))
+  const storeInserts = sql.split('insert into guide_item_stores').length - 1
+  assert.equal(storeInserts, 1)
+})
+
+test('launch guides are validated', () => {
+  const e = { week: 1, day: '2026-12-04' }
+  assert.throws(() => guideSql(e, launch([newModel(1)])), /items/)
+  assert.throws(() => guideSql(e, launch([newModel(1), ...[2, 3, 4, 5, 6, 7].map(oldModel)])), /items/)
+  assert.throws(() => guideSql(e, launch([oldModel(1), oldModel(2)])), /new model/)
+  assert.throws(() => guideSql(e, launch([newModel(1), newModel(2)])), /previous model/)
+  assert.throws(() => guideSql(e, launch([oldModel(1), newModel(2)])), /first/)
+  assert.throws(() => guideSql(e, launch([newModel(1, { release_date: '2026-13-40' }), oldModel(2)])), /release_date/)
+  assert.throws(() => guideSql(e, launch([newModel(1, { launch_price: 0 }), oldModel(2)])), /launch_price/)
+  assert.throws(() => guideSql(e, { ...launch([newModel(1), oldModel(2)]), kind: 'otro' }), /kind/)
+})
+
+test('a shopping guide still needs a store on every item', () => {
+  assert.throws(
+    () => guideSql({ week: 1, day: '2026-12-04' }, { ...base, items: [newModel(1), oldModel(2), oldModel(3), oldModel(4)] }),
+    /neither asin nor stores/,
+  )
 })
