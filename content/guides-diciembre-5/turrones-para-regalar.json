@@ -1,0 +1,158 @@
+{
+  "slug": "turrones-para-regalar",
+  "title": "Turrones para regalar: clásicos y de autor",
+  "subtitle": "Seis turrones de Jijona, Alicante y de autor con buenas valoraciones en Amazon: tipo, peso, calidad que indica la etiqueta y si son sin gluten.",
+  "category": "Alimentación",
+  "reading_minutes": 5,
+  "ranking": true,
+  "intro_md": "El turrón es el dulce de Navidad por excelencia y un regalo fácil para llevar a una comida o meter en una cesta. Entre el de supermercado y el de autor hay mucha diferencia de precio, y la etiqueta ayuda a saber qué estás comprando.\n\nEsta guía junta seis turrones que se venden en Amazon: clásicos de Jijona y Alicante de 1880, El Almendro y Antiu Xixona, un surtido de Delaviuda y uno de autor de Torrons Vicens. Los turrones virales de algunos supermercados no se venden en Amazon, por eso no están.\n\nEn [los chollos de alimentación](/chollos/alimentacion) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Jijona o Alicante\n\nEl de Jijona es el turrón blando, con la almendra molida. El de Alicante es el duro, con la almendra entera. Si no sabes cuál gusta más, un surtido saca de dudas.\n\n## La calidad de la etiqueta\n\nEn el turrón de Jijona y de Alicante, «Suprema» es la categoría con más almendra. Mira la etiqueta: no todas las marcas la indican igual y algunas usan nombres propios, como «Superior».\n\n## Gluten y alérgenos\n\nEl turrón tradicional de almendra y miel no suele llevar gluten, pero los de chocolate, galleta o sabores sí pueden llevarlo. Todos llevan frutos secos y muchos huevo. Si es para alguien con alergias, revisa siempre los alérgenos del envase.\n\n## Para regalar\n\nLos de autor, como los de Vicens, vienen en estuche y son más vistosos. Un surtido es más seguro si no conoces los gustos de quien lo recibe.",
+  "faq": [
+    {
+      "q": "¿Y los turrones virales de redes?",
+      "a_md": "Los que se han hecho virales en algunos supermercados se venden solo en sus tiendas, no en Amazon, y suelen agotarse pronto. Esta guía se centra en turrones que puedes pedir a domicilio."
+    },
+    {
+      "q": "¿Cuánto dura el turrón?",
+      "a_md": "Depende del tipo; la fecha de consumo preferente viene en el envase. Guárdalo en un sitio fresco y seco y, una vez abierto, bien envuelto."
+    },
+    {
+      "q": "¿Llega a tiempo para Navidad?",
+      "a_md": "Mira la fecha de entrega que muestra Amazon para tu código postal antes de comprar. Los que vende y envía Amazon suelen llegar antes."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0C8Z79RSC",
+      "name": "1880 Turrón de Jijona Rilsan (300 g)",
+      "award": "El clásico de Jijona",
+      "summary_md": "Tableta de turrón blando de Jijona de 1880, con almendra tostada y miel, de textura cremosa. La etiqueta indica Calidad Suprema y la ficha dice que es sin gluten. Lo vende Amazon. Lo que pega: es de los más caros por kilo de los clásicos.",
+      "pros": [
+        "Calidad Suprema",
+        "Sin gluten",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Caro por kilo",
+        "Solo un sabor"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Jijona (blando)" },
+        { "label": "Peso", "value": "300 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "Suprema" },
+        { "label": "Sin gluten", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0C4BL6SN7",
+      "name": "1880 Surtido de Turrones Artesanos (300 g)",
+      "award": "Para acertar seguro",
+      "summary_md": "Surtido de turrones clásicos de 1880 en cuatro sabores, envueltos individualmente. Es la opción más segura si no sabes qué turrón prefiere quien lo recibe. La ficha indica sin gluten. Lo que pega: la ficha no detalla los cuatro sabores, y entre los alérgenos aparecen leche y soja.",
+      "pros": [
+        "Cuatro sabores",
+        "Envueltos individualmente",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "La ficha no detalla los sabores",
+        "Lleva leche y soja"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Surtido de 4 sabores" },
+        { "label": "Peso", "value": "300 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "La ficha no lo indica" },
+        { "label": "Sin gluten", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B01MDNFEKM",
+      "name": "Antiu Xixona Etiqueta Negra Jijona Superior (250 g)",
+      "award": "Jijona más barato",
+      "summary_md": "Turrón de Jijona de Antiu Xixona, una marca de la propia Jijona, en su gama Etiqueta Negra. La ficha indica sin gluten y sin leche. Tiene cientos de valoraciones. Lo que pega: no lo vende Amazon sino una tienda de turrones, y la ficha da poca información.",
+      "pros": [
+        "Barato para ser de Jijona",
+        "Sin gluten ni leche",
+        "Muchas valoraciones"
+      ],
+      "cons": [
+        "Ficha con poca información",
+        "Vendido por una tienda externa"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Jijona (blando)" },
+        { "label": "Peso", "value": "250 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "«Superior», nombre de la marca" },
+        { "label": "Sin gluten", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B01DUX0HF6",
+      "name": "El Almendro Turrón Duro de Almendra (250 g)",
+      "award": "El más barato",
+      "summary_md": "El turrón duro de toda la vida, de almendra tostada con miel y azúcar, de El Almendro. La marca indica almendra de calidad suprema y sin gluten. Es el más barato de la guía y lo vende Amazon. Lo que pega: es turrón duro; si a quien lo recibe le gusta el blando, mejor uno de Jijona.",
+      "pros": [
+        "El más barato de la guía",
+        "Sin gluten",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "La ficha no indica categoría de calidad del turrón",
+        "Duro, no gusta a todos"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Duro de almendra" },
+        { "label": "Peso", "value": "250 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "Almendra de calidad suprema, según la marca" },
+        { "label": "Sin gluten", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B09BNRS15Q",
+      "name": "Delaviuda Surtido de Turrones Tradicionales (380 g)",
+      "award": "El que más pesa",
+      "summary_md": "Cuatro turrones tradicionales en una caja: chocolate con almendras, duro, blando y yema tostada. Es el que más cantidad trae de la guía. Lo vende Amazon. Lo que pega: la ficha no indica la calidad ni si es sin gluten.",
+      "pros": [
+        "Cuatro turrones distintos",
+        "El que más pesa",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "La ficha no indica la calidad",
+        "Sin información de gluten"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "Surtido de 4 turrones" },
+        { "label": "Peso", "value": "380 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "La ficha no lo indica" },
+        { "label": "Sin gluten", "value": "La ficha no lo indica" }
+      ]
+    },
+    {
+      "position": 6,
+      "asin": "B0F6CZY9VP",
+      "name": "Torrons Vicens Lactic by Jordi Roca (300 g)",
+      "award": "El de autor",
+      "summary_md": "Turrón creado por el pastelero Jordi Roca para Torrons Vicens: praliné de nata crujiente, dulce de leche de oveja, galleta y caramelo de guayaba, con cobertura de chocolate blanco. Viene en estuche, ideal para regalar. Lo vende la propia Vicens. Lo que pega: lleva gluten y tiene pocas valoraciones en Amazon.",
+      "pros": [
+        "Turrón de autor",
+        "Estuche para regalar",
+        "Vendido por la marca"
+      ],
+      "cons": [
+        "Lleva gluten",
+        "Pocas valoraciones en Amazon"
+      ],
+      "specs": [
+        { "label": "Tipo", "value": "De autor" },
+        { "label": "Peso", "value": "300 g" },
+        { "label": "Calidad (según la etiqueta)", "value": "Suprema, según el anuncio" },
+        { "label": "Sin gluten", "value": "No, lleva gluten" }
+      ]
+    }
+  ]
+}

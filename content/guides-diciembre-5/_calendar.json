@@ -1,0 +1,80 @@
+[
+  {
+    "week": 1,
+    "day": "2026-12-04",
+    "hour": 10,
+    "slug": "perfumes-arabes-menos-30",
+    "title": "Perfumes árabes para regalar por menos de 30 €",
+    "category": "Belleza",
+    "asins": [
+      "B09C8VNWBP",
+      "B07RTQ4VM7",
+      "B09Y642849",
+      "B0CN9PWGGL",
+      "B08HVXDLXK"
+    ]
+  },
+  {
+    "week": 2,
+    "day": "2026-12-04",
+    "hour": 12,
+    "slug": "lego-botanicals-para-regalar",
+    "title": "LEGO Botanicals: qué set regalar según el presupuesto",
+    "category": "Juguetes",
+    "asins": [
+      "B0FPXDY3X2",
+      "B0FPXFLNR7",
+      "B01N6CJ1QW",
+      "B0FPXF7TZV",
+      "B09BNV2Q49",
+      "B08G4PCG8F",
+      "B00BLHX6J8"
+    ]
+  },
+  {
+    "week": 3,
+    "day": "2026-12-04",
+    "hour": 14,
+    "slug": "bandejas-calientaplatos-navidad",
+    "title": "Bandejas calientaplatos para las comidas de Navidad",
+    "category": "Hogar",
+    "asins": [
+      "B07TZMKNDB",
+      "B07TVD9511",
+      "B0016FO4UU",
+      "B0D1XT9LZH",
+      "B0D4TG6GSV"
+    ]
+  },
+  {
+    "week": 4,
+    "day": "2026-12-04",
+    "hour": 16,
+    "slug": "regalos-navidad-perros-gatos-menos-15",
+    "title": "Regalos de Navidad para perros y gatos por menos de 15 €",
+    "category": "Mascotas",
+    "asins": [
+      "B0DFCQ682Y",
+      "B0BBRB3MMW",
+      "B0002AR15U",
+      "B072KH6NQR",
+      "B0DL56V9C6"
+    ]
+  },
+  {
+    "week": 5,
+    "day": "2026-12-04",
+    "hour": 18,
+    "slug": "turrones-para-regalar",
+    "title": "Turrones para regalar: clásicos y de autor",
+    "category": "Alimentación",
+    "asins": [
+      "B0C8Z79RSC",
+      "B0C4BL6SN7",
+      "B01MDNFEKM",
+      "B01DUX0HF6",
+      "B09BNRS15Q",
+      "B0F6CZY9VP"
+    ]
+  }
+]
