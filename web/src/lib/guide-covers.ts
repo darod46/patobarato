@@ -29,6 +29,7 @@ export const GUIDE_COVER_SLUGS: ReadonlySet<string> = new Set([
   'freidoras-de-aire-de-cristal',
   'freidoras-de-aire-menos-100',
   'fuentes-de-agua-para-gatos',
+  'fujifilm-x-t6',
   'gimnasio-en-casa-para-empezar',
   'juegos-de-cartas-menos-20',
   'juegos-de-mesa-familiares',
