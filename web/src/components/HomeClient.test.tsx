@@ -35,7 +35,7 @@ const props = {
   fetchLatestDeal: vi.fn().mockResolvedValue(deal),
 }
 
-it('renders header, hero, carousel, telegram block and footer', () => {
+it('renders header, guides intro, carousel, telegram block and footer', () => {
   render(<HomeClient {...props} deals={[deal]} />)
   expect(within(screen.getByRole('banner')).getByRole('img', { name: 'PatoBarato' })).toBeInTheDocument()
   expect(within(screen.getByRole('banner')).getByRole('search', { name: 'Buscar chollos' })).toHaveAttribute('action', '/buscar')
@@ -128,7 +128,7 @@ it('shows the stores block only with two or more stores', () => {
   one.unmount()
   render(<HomeClient {...base} stores={[{ store: 'amazon', deals: 3, coupons: 0 }, { store: 'aliexpress', deals: 2, coupons: 1 }]} />)
   expect(document.querySelector('section#tiendas')).not.toBeNull()
-  expect(screen.getByText(/^Amazon y AliExpress\. Cada oferta/)).toBeInTheDocument()
+  expect(screen.getByText(/ofertas de Amazon y AliExpress\./)).toBeInTheDocument()
 })
 
 it('renders no bar and no calendar when no events are given', () => {
@@ -138,7 +138,7 @@ it('renders no bar and no calendar when no events are given', () => {
   expect(container.querySelector('section#eventos')).toBeNull()
 })
 
-it('passes the live channel data to the Telegram block and the hero', () => {
+it('passes the live channel data to the Telegram block and «Hola, soy el Pato»', () => {
   const live = {
     stats: { members: 12400, checkedAt: '2026-11-04T11:00:00Z', postedToday: 3, lastPostedAt: '2026-11-04T11:50:00Z' },
     posts: [{ productId: 1, title: 'Freidora Cosori', price: 79, messageId: 55, publishedAt: '2026-11-04T11:50:00Z' }],
@@ -157,30 +157,39 @@ it('renders no live channel data without it', () => {
   expect(screen.queryByText(/suscriptores|chollos hoy|Último chollo|Últimos en el canal/)).toBeNull()
 })
 
-it('passes the event in progress to the hero', () => {
-  const bf = siteEvent({ id: 2, slug: 'black-friday', name: 'Black Friday', startsOn: '2026-11-27', endsOn: '2026-11-29' })
-  render(<HomeClient {...props} now="2026-11-28T10:00:00Z" event={bf} upcoming={[bf]} activeEvent={bf} />)
-  expect(screen.getByRole('link', { name: 'Chollos del Black Friday' })).toHaveAttribute('href', '/eventos/black-friday')
+const guide = (slug: string, title: string) => ({
+  slug,
+  title,
+  subtitle: null,
+  category: 'Hogar',
+  author: 'el Pato',
+  readingMinutes: 5,
+  publishedAt: '2026-11-23T06:00:00Z',
+  updatedAt: '2026-11-23T06:00:00Z',
+  items: 5,
+  pricesCheckedAt: null,
 })
 
-it('shows the latest guide banner only when a guide is given', () => {
-  const guide = {
-    slug: 'freidoras-de-aire-menos-100',
-    title: 'Freidoras de aire por menos de 100 €',
-    subtitle: null,
-    category: 'Hogar',
-    author: 'el Pato',
-    readingMinutes: 5,
-    publishedAt: '2026-11-23T06:00:00Z',
-    updatedAt: '2026-11-23T06:00:00Z',
-    items: 5,
-    pricesCheckedAt: null,
-  }
-  render(<HomeClient {...props} latestGuide={guide} />)
+it('puts the guides first: the newest as the banner, then the deals', () => {
+  const guides = [guide('freidoras-de-aire-menos-100', 'Freidoras de aire por menos de 100 €'), guide('b', 'Guía B'), guide('c', 'Guía C')]
+  render(<HomeClient {...props} deals={[deal]} guides={guides} />)
   expect(screen.getByRole('link', { name: /Leer la guía/ })).toHaveAttribute('href', '/guias/freidoras-de-aire-menos-100')
+  expect(screen.getByRole('link', { name: 'Guía B' })).toHaveAttribute('href', '/guias/b')
+  const order = ['Guías de compra, chollos y cupones', 'Freidoras de aire por menos de 100 €', 'Más guías recientes', 'Chollos y ofertas de hoy', 'Hola, soy el Pato']
+  const headings = screen.getAllByRole('heading').map((h) => h.textContent)
+  const positions = order.map((t) => headings.indexOf(t))
+  expect(positions.every((p) => p >= 0)).toBe(true)
+  expect([...positions].sort((x, y) => x - y)).toEqual(positions)
 })
 
-it('renders no guide banner without a latest guide', () => {
+it('renders no guide banner without guides, but keeps the h1', () => {
   render(<HomeClient {...props} />)
   expect(screen.queryByRole('link', { name: /Leer la guía/ })).toBeNull()
+  expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Guías de compra, chollos y cupones')
+})
+
+it('has a single h1 and the mascot only once, in «Hola, soy el Pato»', () => {
+  render(<HomeClient {...props} guides={[guide('a', 'Guía A')]} />)
+  expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  expect(screen.getAllByRole('img', { name: 'Mascota de PatoBarato, un pato superhéroe' })).toHaveLength(1)
 })

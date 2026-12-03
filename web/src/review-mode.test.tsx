@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { DealCard } from './components/DealCard'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
+import { AboutBlock } from './components/AboutBlock'
 import { ProductView } from './components/ProductView'
 import { fetchDeals } from './lib/deals'
 import { FLAGS, pricesVisible } from './lib/flags'
@@ -105,9 +105,9 @@ describe('review mode: no Telegram channel', () => {
     expect(document.querySelector('a[href*="t.me"]')).toBeNull()
   })
 
-  it('the hero has no Telegram button and does not promise Amazon prices', () => {
+  it('«Hola, soy el Pato» has no Telegram button and does not promise Amazon prices', () => {
     const none = { topDiscountPct: null, topDiscountTitle: null, latestCouponTitle: null, hasLowest: false }
-    render(<Hero highlights={none} storeNames={['Amazon', 'AliExpress']} members="1.234" />)
+    render(<AboutBlock highlights={none} members="1.234" />)
     expect(document.querySelector('a[href*="t.me"]')).toBeNull()
     expect(document.body.textContent).not.toMatch(/Telegram|suscriptores|Precio comprobado|el precio anterior/)
     expect(document.body.textContent).toContain('Enlace directo a la tienda')

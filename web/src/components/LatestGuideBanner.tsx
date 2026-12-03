@@ -4,18 +4,25 @@ import { GUIDE_COVER_BG, guideCover } from '../lib/guide-covers'
 import { guidePath } from '../lib/guides'
 import type { GuideSummary } from '../lib/types'
 
-type Props = { guide: GuideSummary; now: Date }
+type Props = {
+  guide: GuideSummary
+  now: Date
+  /** At the top of the page the cover is the largest image: load it eagerly with high priority. */
+  priority?: boolean
+  /** Bottom padding of the section. */
+  className?: string
+}
 
 /** A guide counts as new for a week after publication. */
 export const NEW_GUIDE_DAYS = 7
 
 /** Home banner pointing to the newest published guide, with its illustrated cover when it has one. */
-export function LatestGuideBanner({ guide, now }: Props) {
+export function LatestGuideBanner({ guide, now, priority = false, className = 'pb-12 md:pb-16' }: Props) {
   const cover = guideCover(guide.slug, guide.title)
   const href = guidePath(guide.slug)
   const isNew = now.getTime() - new Date(guide.publishedAt).getTime() < NEW_GUIDE_DAYS * 86_400_000
   return (
-    <section aria-labelledby="ultima-guia" className="mx-auto max-w-[1200px] px-4 pb-12 md:px-8 md:pb-16">
+    <section aria-labelledby="ultima-guia" className={`mx-auto max-w-[1200px] px-4 md:px-8 ${className}`}>
       <div
         className="theme-light relative grid overflow-hidden rounded-3xl border border-warm-line md:grid-cols-[minmax(0,1fr)_minmax(380px,55%)]"
         style={{ backgroundColor: GUIDE_COVER_BG }}
@@ -60,7 +67,8 @@ export function LatestGuideBanner({ guide, now }: Props) {
             alt=""
             width={cover.width}
             height={cover.height}
-            loading="lazy"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             className="order-1 aspect-video w-full object-cover md:order-2 md:h-full"
           />
         )}

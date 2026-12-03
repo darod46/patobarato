@@ -16,11 +16,11 @@ import { EventsBlock } from './EventsBlock'
 import { Footer } from './Footer'
 import { Header } from './Header'
 import { StoresBlock } from './StoresBlock'
-import { Hero, type HeroHighlights } from './Hero'
 import { HowItWorks } from './HowItWorks'
-import { LatestGuideBanner } from './LatestGuideBanner'
+import { HomeGuides } from './HomeGuides'
 import { TelegramBlock } from './TelegramBlock'
 import { FLAGS } from '../lib/flags'
+import type { HeroHighlights } from '../lib/highlights'
 
 type Props = {
   /** Server render time (ISO); the first client render uses it so hydration matches. */
@@ -28,24 +28,22 @@ type Props = {
   /** Newest deals (page 0 rendered on the server); the carousel shows the first few. Empty when the fetch failed. */
   deals?: Deal[]
   fetchLatestDeal?: () => Promise<Deal | null>
-  /** Facts for the hero badges; computed on the server from the first page. */
+  /** Facts for the mascot badges in «Hola, soy el Pato»; computed on the server from the first page. */
   highlights?: HeroHighlights
   /** Valid coupons for the home block (at most the first few). */
   coupons?: Coupon[]
-  /** Stores with active deals or coupons (hero copy, stores block, chips, affiliate notice). */
+  /** Stores with active deals or coupons (intro line, stores block, chips, affiliate notice). */
   stores?: StoreStats[]
   /** Event for the announcement bar (within the window); no bar when omitted or null. */
   event?: SiteEvent | null
   /** Calendar list; the events block is omitted when it is empty or omitted. */
   upcoming?: SiteEvent[]
-  /** Event in progress, which the hero's primary button links to. */
-  activeEvent?: SiteEvent | null
   /** Newest publication date for the announcement bar; null when unknown. */
   latestPublishedAt?: string | null
   /** Live Telegram channel activity (figures and latest posts); nothing extra renders when null. */
   live?: ChannelLive | null
-  /** Newest published guide for the home banner; null hides it. */
-  latestGuide?: GuideSummary | null
+  /** Newest published guides, newest first: the first is the top banner, the next three the cards below. */
+  guides?: GuideSummary[]
 }
 
 // Bound lazily so the Supabase client (and its env vars) is only needed when actually fetching.
@@ -62,10 +60,9 @@ export function HomeClient({
   stores = [],
   event = null,
   upcoming = [],
-  activeEvent = null,
   latestPublishedAt = null,
   live = null,
-  latestGuide = null,
+  guides = [],
 }: Props) {
   const clock = useClock(now)
   const renderTime = new Date(now)
@@ -80,12 +77,7 @@ export function HomeClient({
           latestPublishedAt={latestPublishedAt}
           now={renderTime}
         />
-        <Hero
-          highlights={highlights}
-          storeNames={storeNames(stores.map((s) => s.store))}
-          activeEvent={activeEvent}
-          members={formatMembers(live?.stats.members ?? null)}
-        />
+        <HomeGuides guides={guides} storeNames={storeNames(stores.map((s) => s.store))} now={renderTime} />
         <section id="chollos" className="mx-auto max-w-[1200px] scroll-mt-32 px-4 py-12 md:px-8 md:py-16">
           {/* Same header as the coupons block: title on the left, «Todos los …» link on the right. */}
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
@@ -103,12 +95,11 @@ export function HomeClient({
           </div>
           <DealCarousel deals={deals} now={clock} />
         </section>
-        {latestGuide && <LatestGuideBanner guide={latestGuide} now={renderTime} />}
         <CouponsBlock coupons={coupons} />
         <StoresBlock stores={stores} />
         <HowItWorks />
         {upcoming.length > 0 && <EventsBlock next={upcoming[0]} upcoming={upcoming} now={renderTime} />}
-        <AboutBlock />
+        <AboutBlock highlights={highlights} members={formatMembers(live?.stats.members ?? null)} />
         {FLAGS.telegram && <TelegramBlock fetchLatestDeal={fetchLatestDeal} live={live} now={clock} />}
       </main>
       <Footer year={renderTime.getUTCFullYear()} stores={stores.map((s) => s.store)} />

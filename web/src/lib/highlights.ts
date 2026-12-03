@@ -1,7 +1,14 @@
-import type { HeroHighlights } from '../components/Hero'
 import type { Coupon, Deal } from './types'
 
-/** The hero badges only state what the first page and the coupons actually contain. */
+/** Facts taken from the current listing for the mascot's badges; a null/false value hides its badge. */
+export type HeroHighlights = {
+  topDiscountPct: number | null
+  topDiscountTitle: string | null
+  latestCouponTitle: string | null
+  hasLowest: boolean
+}
+
+/** The mascot badges (AboutBlock) only state what the first page and the coupons actually contain. */
 export function heroHighlights(deals: Deal[], coupons: Coupon[]): HeroHighlights {
   let top: Deal | null = null
   for (const d of deals) {

@@ -38,4 +38,12 @@ describe('LatestGuideBanner', () => {
     expect(document.querySelector('img')).toBeNull()
     expect(screen.getByRole('link', { name: /Leer la guía/ })).toHaveAttribute('href', '/guias/sin-portada')
   })
+  it('loads the cover lazily, or eagerly with high priority at the top of the page', () => {
+    const { unmount } = render(<LatestGuideBanner guide={guide} now={NOW} />)
+    expect(document.querySelector('img')).toHaveAttribute('loading', 'lazy')
+    unmount()
+    render(<LatestGuideBanner guide={guide} now={NOW} priority />)
+    expect(document.querySelector('img')).toHaveAttribute('loading', 'eager')
+    expect(document.querySelector('img')).toHaveAttribute('fetchpriority', 'high')
+  })
 })
