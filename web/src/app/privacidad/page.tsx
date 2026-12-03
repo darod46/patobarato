@@ -35,12 +35,10 @@ export default function PrivacidadPage() {
       )}
       <h2>Analítica</h2>
       <p>
-        Si aceptas las cookies de analítica, usamos Google Analytics (a través de Firebase, servicio de
+        Usamos Google Analytics (a través de Firebase, servicio de
         Google Ireland Limited) para obtener estadísticas agregadas de uso: páginas visitadas, origen de la
-        visita, tipo de dispositivo, ubicación aproximada y en qué enlaces a tiendas se pulsa. La base legal es tu consentimiento, que puedes
-        retirar en cualquier momento en la <a href="/cookies">política de cookies</a>. En las páginas resumidas
-        de oferta que se abren desde Telegram, Google Analytics se carga mientras no hayas respondido al aviso,
-        salvo que hayas rechazado la analítica. Google actúa como
+        visita, tipo de dispositivo, ubicación aproximada y en qué enlaces a tiendas se pulsa. Puedes rechazarlo o retirar tu
+        consentimiento en cualquier momento en la <a href="/cookies">política de cookies</a>. Google actúa como
         encargado del tratamiento y puede tratar datos fuera del Espacio Económico Europeo con las garantías
         adecuadas. No usamos estos datos para identificarte ni para publicidad.
       </p>
