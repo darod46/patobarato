@@ -127,3 +127,67 @@ describe('GuideView', () => {
     expect(document.querySelector('iframe')).toBeNull()
   })
 })
+
+describe('GuideView · launch guide', () => {
+  const amazon = (over = {}) => offer({ store: 'amazon', externalId: 'B0BKGQ4XF1', url: 'https://www.amazon.es/dp/B0BKGQ4XF1', affiliateUrl: null, price: null, ...over })
+  const launch = (newOver = {}, now = NOW) => {
+    const g = guide({
+      kind: 'lanzamiento',
+      title: 'Fujifilm X-T6',
+      introMd: 'Lo que trae la X-T6.',
+      howToChooseMd: '## Compra la X-T6 si…\nQuieres lo último.\n\n## Ahorra con la X-T5 si…\nTe basta.',
+      items: [
+        item(1, { name: 'Fujifilm X-T6', stores: [], releaseDate: '2026-12-17', launchPrice: 2099, ...newOver }),
+        item(2, { name: 'Fujifilm X-T5', stores: [amazon()] }),
+      ],
+    })
+    render(<GuideView guide={g} now={now} stores={['amazon']} />)
+  }
+  const section = (name: string) => screen.getByRole('heading', { level: 2, name }).closest('section') as HTMLElement
+
+  it('shows the launch line, the four sections in order and no quick picks', () => {
+    launch()
+    expect(screen.getByText('Lanzamiento · Cocina')).toBeInTheDocument()
+    expect(screen.getByText('Sale a la venta el 17 de diciembre · Precio oficial desde 2.099,00 €')).toBeInTheDocument()
+    const h2 = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
+    const order = ['Análisis', 'Frente a sus predecesoras', '¿Para quién?', 'Preguntas frecuentes']
+    const pos = order.map((t) => h2.indexOf(t))
+    expect(pos.every((p) => p >= 0)).toBe(true)
+    expect([...pos].sort((a, b) => a - b)).toEqual(pos)
+    expect(screen.queryByText('Nuestra elección rápida')).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Nuestras recomendaciones' })).toBeNull()
+    expect(within(section('Análisis')).getByText('Lo que trae la X-T6.')).toBeInTheDocument()
+    expect(within(section('Análisis')).getByRole('heading', { level: 3, name: /Fujifilm X-T6/ })).toBeInTheDocument()
+    const prev = section('Frente a sus predecesoras')
+    expect(within(prev).getByRole('heading', { level: 3, name: /Fujifilm X-T5/ })).toBeInTheDocument()
+    expect(within(prev).getByRole('table')).toBeInTheDocument()
+    expect(within(section('¿Para quién?')).getByRole('heading', { level: 3, name: 'Compra la X-T6 si…' })).toBeInTheDocument()
+    const toc = screen.getByRole('navigation', { name: 'En esta guía' })
+    const links = within(toc).getAllByRole('link').map((a) => a.textContent)
+    expect(links.slice(0, 4)).toEqual(['Análisis', 'Frente a sus predecesoras', '¿Para quién?', 'Preguntas frecuentes'])
+  })
+
+  it('a new model in no store gets a disabled Amazon button, never an empty link', () => {
+    launch()
+    const card = screen.getByRole('heading', { level: 3, name: /Fujifilm X-T6/ }).closest('section') as HTMLElement
+    expect(within(card).getByRole('button', { name: /Reservar en Amazon/ })).toBeDisabled()
+    expect(within(card).getByText('Aún no disponible en Amazon')).toBeInTheDocument()
+    expect(within(card).getByText('Sale el 17 de diciembre')).toBeInTheDocument()
+    expect(within(card).getByText('Precio oficial: 2.099,00 €')).toBeInTheDocument()
+    expect(document.querySelector('a[href=""]')).toBeNull()
+  })
+
+  it('a listed new model can be reserved until release day, then bought', () => {
+    launch({ stores: [amazon({ externalId: 'B0NEWXT6AA', url: 'https://www.amazon.es/dp/B0NEWXT6AA' })] })
+    const card = () => screen.getByRole('heading', { level: 3, name: /Fujifilm X-T6/ }).closest('section') as HTMLElement
+    expect(within(card()).getByRole('link', { name: /Reservar en Amazon/ })).toBeInTheDocument()
+  })
+
+  it('after release day the button and the header change', () => {
+    launch({ stores: [amazon({ externalId: 'B0NEWXT6AA', url: 'https://www.amazon.es/dp/B0NEWXT6AA' })] }, new Date('2026-12-17T10:00:00Z'))
+    const card = screen.getByRole('heading', { level: 3, name: /Fujifilm X-T6/ }).closest('section') as HTMLElement
+    expect(within(card).queryByRole('link', { name: /Reservar/ })).toBeNull()
+    expect(within(card).getByRole('link', { name: /Amazon/ })).toBeInTheDocument()
+    expect(screen.getByText('A la venta desde el 17 de diciembre · Precio oficial desde 2.099,00 €')).toBeInTheDocument()
+  })
+})

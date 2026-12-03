@@ -19,6 +19,8 @@ type Props = {
   copyCode?: string | null
   /** Product slug for Amazon's tracking subtag (`ascsubtag=pb-{slug}`); other stores ignore it. */
   subtag?: string | null
+  /** Shown but not usable (a new model not in the store yet): a disabled button, no link. */
+  disabled?: boolean
 }
 
 /** Starts the copy inside the click, while the page still has the user gesture; never blocks the link. */
@@ -40,9 +42,17 @@ const STYLES: Record<Variant, string> = {
 }
 
 /** Buy button: Amazon keeps the per-platform behaviour; every other store is a plain new-tab link. */
-export function BuyButton({ url, store, className = '', variant = 'primary', label, copyCode, subtag }: Props) {
+export function BuyButton({ url, store, className = '', variant = 'primary', label, copyCode, subtag, disabled = false }: Props) {
   const style = `${STYLES[variant]} ${className}`
   const text = label ?? storeInfo(store).cta
+  if (disabled) {
+    return (
+      <button type="button" disabled className={`${style} cursor-not-allowed opacity-50`}>
+        <ShoppingCart size={18} aria-hidden="true" />
+        {text}
+      </button>
+    )
+  }
   if (store !== 'amazon') {
     return (
       <a href={url} target="_blank" rel="sponsored noopener noreferrer" onClick={() => copyOnClick(copyCode)} className={style}>

@@ -169,3 +169,8 @@ export function launchInfo(items: GuideItem[]): { releaseDate: string; fromPrice
   const prices = fresh.flatMap((i) => (i.launchPrice !== null ? [i.launchPrice] : []))
   return { releaseDate: fresh[0].releaseDate as string, fromPrice: prices.length ? Math.min(...prices) : null }
 }
+
+/** «17 de diciembre» for a YYYY-MM-DD release date. */
+export function formatReleaseDay(day: string): string {
+  return new Date(`${day}T12:00:00Z`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' })
+}

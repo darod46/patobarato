@@ -1,9 +1,10 @@
 import { Check, ThumbsDown, ThumbsUp, Trophy, X } from 'lucide-react'
 import { formatPrice } from '../../lib/format'
-import { bestOffer, discountPct, guideItemAnchor, hasAffiliate, isLowest, isRecent } from '../../lib/guides'
+import { bestOffer, discountPct, formatReleaseDay, guideItemAnchor, hasAffiliate, isLowest, isRecent, isUpcoming } from '../../lib/guides'
 import { storeInfo } from '../../lib/stores'
 import type { GuideItem } from '../../lib/types'
 import { Markdown } from '../Markdown'
+import { BuyButton } from '../BuyButton'
 import { StoreRow } from './StoreRow'
 
 /** Spec chips on each card: the first ones (the main features); the full list is in the comparison table. */
@@ -11,6 +12,8 @@ const MAX_SPEC_CHIPS = 3
 
 export function GuideItemCard({ item, index, now }: { item: GuideItem; index: number; now: Date }) {
   const best = bestOffer(item.stores, now)
+  // Launch guides: a new model reserves until its release day; with no store yet, a disabled Amazon button.
+  const upcoming = isUpcoming(item.releaseDate, now)
   // Badge and lowest tag use the winning offer's listed price (never the coupon price) against its own history.
   const winner = best?.offer
   // «Precio más bajo» only means something when two or more stores show a current price.
@@ -68,6 +71,14 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
             {/* The rank tile already shows the number; screen readers still get it. */}
             <span className={item.imageUrl ? undefined : 'sr-only'}>{`${index}.`}</span> {item.name}
           </h3>
+          {item.releaseDate && (
+            <p className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+              <span className="font-semibold text-ink">
+                {upcoming ? `Sale el ${formatReleaseDay(item.releaseDate)}` : `A la venta desde el ${formatReleaseDay(item.releaseDate)}`}
+              </span>
+              {item.launchPrice !== null && <span className="price text-muted">{`Precio oficial: ${formatPrice(item.launchPrice)}`}</span>}
+            </p>
+          )}
           {best && (
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <span className="text-xs font-semibold text-muted">Mejor precio hoy</span>
@@ -91,8 +102,26 @@ export function GuideItemCard({ item, index, now }: { item: GuideItem; index: nu
       {item.stores.length > 0 && (
         <ul aria-label="Dónde comprarlo" className="mt-4 flex flex-col gap-2">
           {item.stores.map((o) => (
-            <StoreRow key={`${o.store}-${o.externalId}`} offer={o} now={now} cheapest={comparable && o === winner} subtag={guideItemAnchor(item)} />
+            <StoreRow
+              key={`${o.store}-${o.externalId}`}
+              offer={o}
+              now={now}
+              cheapest={comparable && o === winner}
+              subtag={guideItemAnchor(item)}
+              upcoming={upcoming}
+            />
           ))}
+        </ul>
+      )}
+      {item.releaseDate && item.stores.length === 0 && (
+        <ul aria-label="Dónde comprarlo" className="mt-4 flex flex-col gap-2">
+          <li className="flex flex-col gap-3 rounded-xl border border-line bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 flex-col">
+              <span className="font-semibold text-ink">Amazon</span>
+              <span className="text-xs text-muted">Aún no disponible en Amazon</span>
+            </div>
+            <BuyButton url="" store="amazon" label={upcoming ? 'Reservar en Amazon' : 'Comprar en Amazon'} disabled className="sm:min-h-11 sm:px-5 sm:py-2.5" />
+          </li>
         </ul>
       )}
 

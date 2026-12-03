@@ -41,15 +41,19 @@ export function StoreRow({
   now,
   cheapest = false,
   subtag,
+  upcoming = false,
 }: {
   offer: GuideStoreOffer
   now: Date
   cheapest?: boolean
   /** Product slug for Amazon's tracking subtag. */
   subtag?: string
+  /** A launch guide's new model before its release day: the button reserves. */
+  upcoming?: boolean
 }) {
   if (!hasAffiliate(offer)) return null
   const store = storeInfo(offer.store)
+  const reserve = upcoming ? `Reservar en ${store.short}` : undefined
   if (!isRecent(offer, now) || offer.price === null) {
     return (
       <li className="flex flex-col gap-3 rounded-xl border border-line bg-card p-3 sm:flex-row sm:items-center sm:justify-between">
@@ -59,7 +63,7 @@ export function StoreRow({
           url={buyUrl(offer)}
           store={offer.store}
           subtag={subtag}
-          label={offer.price === null ? `Ver precio en ${store.short}` : `Ver en ${store.short}`}
+          label={reserve ?? (offer.price === null ? `Ver precio en ${store.short}` : `Ver en ${store.short}`)}
           className="sm:min-h-11 sm:px-5 sm:py-2.5"
         />
       </li>
@@ -98,7 +102,7 @@ export function StoreRow({
         )}
       </div>
       <BuyButton url={buyUrl(offer)} store={offer.store}
-          subtag={subtag} className="sm:min-h-11 sm:px-5 sm:py-2.5" />
+          subtag={subtag} label={reserve} className="sm:min-h-11 sm:px-5 sm:py-2.5" />
     </li>
   )
 }

@@ -1,15 +1,21 @@
 import { guideItemAnchor } from '../../lib/guides'
 import { ChevronDown } from 'lucide-react'
-import type { GuideItem } from '../../lib/types'
+import type { GuideItem, GuideSummary } from '../../lib/types'
 
 const LINK =
   'flex min-h-11 items-center text-sm text-ink hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-type Props = { items: GuideItem[]; hasQuickPicks?: boolean; hasComparison?: boolean; hasHowToChoose?: boolean; hasFaq?: boolean }
+type Props = { items: GuideItem[]; kind?: GuideSummary['kind']; hasQuickPicks?: boolean; hasComparison?: boolean; hasHowToChoose?: boolean; hasFaq?: boolean }
 
 /** Table of contents: a plain list on desktop, a native collapsible `<details>` on mobile (no JS either way). */
-export function GuideToc({ items, hasQuickPicks = items.length > 0, hasComparison = true, hasHowToChoose = true, hasFaq = true }: Props) {
-  const links = [
+export function GuideToc({ items, kind = 'compra', hasQuickPicks = items.length > 0, hasComparison = true, hasHowToChoose = true, hasFaq = true }: Props) {
+  const launch = [
+    { href: '#analisis', label: 'Análisis' },
+    ...(items.some((it) => it.releaseDate === null) ? [{ href: '#predecesoras', label: 'Frente a sus predecesoras' }] : []),
+    ...(hasHowToChoose ? [{ href: '#para-quien', label: '¿Para quién?' }] : []),
+    ...(hasFaq ? [{ href: '#faq', label: 'Preguntas frecuentes' }] : []),
+  ]
+  const links = kind === 'lanzamiento' ? launch : [
     ...(hasQuickPicks ? [{ href: '#eleccion-rapida', label: 'Nuestra elección rápida' }] : []),
     ...items.map((it, i) => ({ href: `#${guideItemAnchor(it)}`, label: `${i + 1}. ${it.name}` })),
     ...(hasComparison ? [{ href: '#comparativa', label: 'Comparativa' }] : []),
