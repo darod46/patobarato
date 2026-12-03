@@ -78,7 +78,7 @@ export function HomeGuides({ guides, storeNames, now }: Props) {
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
-          <ul className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+          <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {more.map((g) => (
               <li key={g.slug} className="w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto">
                 <SmallGuideCard guide={g} />
