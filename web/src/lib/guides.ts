@@ -72,6 +72,35 @@ export function guidePath(slug: string): string {
   return `/guias/${slug}`
 }
 
+/** Guides per page of the /guias listing (a multiple of 2 and 3, the grid's columns). */
+export const GUIDES_PER_PAGE = 24
+
+/** `/guias` for page 1, `/guias/pagina/{n}` after it. */
+export function guidesPagePath(page: number): string {
+  return page <= 1 ? '/guias' : `/guias/pagina/${page}`
+}
+
+/** Number of listing pages for `total` guides; at least 1, so an empty listing still has its first page. */
+export function guidesPageCount(total: number): number {
+  return Math.max(1, Math.ceil(total / GUIDES_PER_PAGE))
+}
+
+/**
+ * Page numbers to show in the pagination: all of them up to 7 pages; beyond that the first, the last and the
+ * current one with its neighbours, with `null` for each gap.
+ */
+export function pageWindow(current: number, total: number): (number | null)[] {
+  if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1)
+  const pages = new Set([1, total, current - 1, current, current + 1].filter((p) => p >= 1 && p <= total))
+  const sorted = [...pages].sort((a, b) => a - b)
+  const out: (number | null)[] = []
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push(null)
+    out.push(p)
+  })
+  return out
+}
+
 /**
  * Indexable guide: one without products (nothing to price), one whose prices are fresh, or one published in the
  * last 48 h, whose prices the bot has not checked yet (its first daily run comes after publication; until then

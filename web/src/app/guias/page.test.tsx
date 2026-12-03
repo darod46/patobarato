@@ -37,14 +37,28 @@ beforeEach(() => {
 })
 
 describe('GuidesPage', () => {
-  it('renders one card per guide with product count and update date', async () => {
+  it('renders one tile per guide with only its cover, category and title', async () => {
     vi.mocked(fetchGuides).mockResolvedValue([guide(), guide({ slug: 'otra', title: 'Otra guía', items: 1 })])
     render(await GuidesPage())
     expect(screen.getByRole('link', { name: 'Mejores freidoras de aire' })).toHaveAttribute('href', '/guias/mejores-freidoras')
-    expect(screen.getByText('5 productos · actualizada el 7 de noviembre de 2026')).toBeInTheDocument()
-    expect(screen.getByText('1 producto · actualizada el 7 de noviembre de 2026')).toBeInTheDocument()
-    expect(screen.getAllByText('Las que merecen la pena')[0]).toBeInTheDocument()
-    expect(screen.getAllByText('Cocina')[0]).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Otra guía' })).toBeInTheDocument()
+    expect(screen.getAllByText('Cocina')).toHaveLength(2)
+    expect(screen.queryByText('Las que merecen la pena')).toBeNull()
+    expect(screen.queryByText(/productos? · actualizada/)).toBeNull()
+    expect(screen.queryByRole('navigation', { name: 'Paginación' })).toBeNull()
+  })
+
+  it('shows the first 24 guides and links to the next pages', async () => {
+    const many = Array.from({ length: 50 }, (_, i) => guide({ slug: `g${i + 1}`, title: `Guía ${i + 1}` }))
+    vi.mocked(fetchGuides).mockResolvedValue(many)
+    render(await GuidesPage())
+    expect(screen.getAllByRole('heading', { level: 2 }).filter((h) => h.textContent?.startsWith('Guía '))).toHaveLength(24)
+    expect(screen.queryByRole('link', { name: 'Guía 25' })).toBeNull()
+    const nav = screen.getByRole('navigation', { name: 'Paginación' })
+    expect(nav.querySelector('[aria-current="page"]')).toHaveTextContent('1')
+    expect(screen.getByRole('link', { name: 'Página 3' })).toHaveAttribute('href', '/guias/pagina/3')
+    expect(screen.getByRole('link', { name: /Siguiente/ })).toHaveAttribute('href', '/guias/pagina/2')
+    expect(screen.queryByRole('link', { name: /Anterior/ })).toBeNull()
   })
 
   it('is indexable with no guides and keeps the copy and the honest empty state', async () => {

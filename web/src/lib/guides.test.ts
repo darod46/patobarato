@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { GuideCoupon, GuideStoreOffer } from './types'
-import { bestOffer, discountPct, finalPrice, freshnessLabel, guidePath, hasFreshPrices, isGuideIndexable, isLowest, isRecent, splitSections } from './guides'
+import { bestOffer, discountPct, finalPrice, freshnessLabel, guidePath, guidesPageCount, guidesPagePath, hasFreshPrices, isGuideIndexable, isLowest, isRecent, pageWindow, splitSections } from './guides'
 
 const now = new Date('2026-11-07T12:00:00Z')
 const hoursAgo = (h: number) => new Date(now.getTime() - h * 3_600_000).toISOString()
@@ -213,5 +213,23 @@ describe('isGuideIndexable', () => {
     expect(isGuideIndexable(4, '2026-11-20T05:00:00Z', now, '2026-12-01T10:00:00Z')).toBe(false)
     expect(isGuideIndexable(4, null, now, '2026-11-20T10:00:00Z')).toBe(false)
     expect(isGuideIndexable(4, null, now)).toBe(false)
+  })
+})
+
+describe('guides pagination', () => {
+  it('builds page paths and counts pages', () => {
+    expect(guidesPagePath(1)).toBe('/guias')
+    expect(guidesPagePath(3)).toBe('/guias/pagina/3')
+    expect(guidesPageCount(0)).toBe(1)
+    expect(guidesPageCount(24)).toBe(1)
+    expect(guidesPageCount(25)).toBe(2)
+  })
+
+  it('shows every page up to 7 and a window with gaps beyond', () => {
+    expect(pageWindow(2, 5)).toEqual([1, 2, 3, 4, 5])
+    expect(pageWindow(1, 12)).toEqual([1, 2, null, 12])
+    expect(pageWindow(6, 12)).toEqual([1, null, 5, 6, 7, null, 12])
+    expect(pageWindow(12, 12)).toEqual([1, null, 11, 12])
+    expect(pageWindow(3, 12)).toEqual([1, 2, 3, 4, null, 12])
   })
 })

@@ -1,8 +1,7 @@
-import { ArrowRight, BookOpen } from 'lucide-react'
-import { GUIDE_COVER_BG, guideCover } from '../lib/guide-covers'
-import { guidePath } from '../lib/guides'
+import { ArrowRight } from 'lucide-react'
 import { joinNames } from '../lib/text'
 import type { GuideSummary } from '../lib/types'
+import { GuideTile } from './GuideTile'
 import { LatestGuideBanner } from './LatestGuideBanner'
 
 type Props = {
@@ -15,39 +14,6 @@ type Props = {
 
 const LINK =
   'inline-flex items-center gap-1.5 font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
-
-/** Compact card for the row under the banner: cover, category and title. */
-function SmallGuideCard({ guide }: { guide: GuideSummary }) {
-  const cover = guideCover(guide.slug, guide.title)
-  return (
-    <article
-      className="theme-light relative flex h-full flex-col overflow-hidden rounded-2xl border border-warm-line focus-within:border-primary hover:border-primary"
-      style={{ backgroundColor: GUIDE_COVER_BG }}
-    >
-      {cover ? (
-        <img src={cover.url} alt="" width={cover.width} height={cover.height} loading="lazy" className="aspect-video w-full object-cover" />
-      ) : (
-        <div aria-hidden="true" className="flex aspect-video w-full items-center justify-center text-primary/60">
-          <BookOpen size={40} />
-        </div>
-      )}
-      <div className="flex flex-col gap-1.5 p-4">
-        <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary uppercase">
-          <BookOpen size={14} aria-hidden="true" />
-          {guide.category}
-        </p>
-        <h3 className="font-display text-lg leading-snug font-bold tracking-[-0.01em]">
-          <a
-            href={guidePath(guide.slug)}
-            className="line-clamp-2 after:absolute after:inset-0 after:content-[''] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-          >
-            {guide.title}
-          </a>
-        </h3>
-      </div>
-    </article>
-  )
-}
 
 /**
  * Top of the home: the page's h1 and a one-line intro, the newest guide as a large banner and the next three
@@ -81,7 +47,7 @@ export function HomeGuides({ guides, storeNames, now }: Props) {
           <ul className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
             {more.map((g) => (
               <li key={g.slug} className="w-[78%] shrink-0 snap-start sm:w-[45%] md:w-auto">
-                <SmallGuideCard guide={g} />
+                <GuideTile guide={g} />
               </li>
             ))}
           </ul>
