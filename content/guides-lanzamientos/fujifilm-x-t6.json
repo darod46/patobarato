@@ -1,0 +1,115 @@
+{
+  "slug": "fujifilm-x-t6",
+  "title": "Fujifilm X-T6: qué cambia y para quién merece la pena",
+  "kind": "lanzamiento",
+  "subtitle": "Lo que trae la nueva X-T6 de Fujifilm, cómo queda frente a la X-T5 y la X-T50, y cuándo compensa esperarla o ahorrar con una anterior.",
+  "category": "Tecnología",
+  "reading_minutes": 7,
+  "intro_md": "Fujifilm ha presentado la **X-T6**, la nueva generación de su cámara sin espejo de diales clásicos, con sensor APS-C de 40,2 megapíxeles. Según la información publicada en España, sale a la venta el 17 de diciembre, en negro y en plata. Estos son los cambios principales, según la presentación de Fujifilm recogida por medios como Photolari y Tu Mochila Fotográfica.\n\n**Sensor y procesador nuevos.** Mantiene los 40,2 megapíxeles de la X-T5, pero con un sensor X-Trans CMOS 6 HR que añade píxeles blancos dedicados al enfoque, y el procesador X-Processor 6. Las primeras pruebas coinciden en que la calidad de imagen apenas cambia a igual resolución: la mejora está en el enfoque.\n\n**Enfoque.** Es el gran salto. Enfoca por detección de fase hasta −8 EV (con el XF 50 mm f/1.0), frente a −7 EV de la X-T5, y estrena un mapa de distancias y un modo automático de detección de sujetos.\n\n**Estabilizador.** El estabilizador del sensor llega a 8 pasos en el centro de la imagen, uno más que la X-T5.\n\n**Vídeo 8K.** Graba en 8K a 30p en 10 bits 4:2:2 y 4K a 30p sin recorte (4K a 60p, con un recorte de 1,14x). No tiene open gate ni 4K a 120p.\n\n**Visor, pantalla y batería.** El visor tiene la misma resolución que el de la X-T5 pero es mucho más luminoso, y la pantalla se inclina en tres direcciones. Usa la batería NP-W255, más grande, con unos 590 disparos según la norma CIPA. Pesa 578 g, 21 g más que la X-T5. Trae una nueva simulación de película, Forte Chrome.\n\n**Lo que se echa en falta.** No tiene toma de auriculares (hay que usar un adaptador USB-C), la salida HDMI es micro y el joystick es pequeño, según Photolari.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las rebajas de cámaras en cuanto aparecen.",
+  "how_to_choose_md": "## Compra la X-T6 si…\nVas a grabar vídeo en serio (8K, 4K sin recorte a 30p), fotografías sujetos en movimiento o con poca luz, o quieres la cámara más actual de la serie. Ten en cuenta que no se podrá comprar hasta el 17 de diciembre y que no llevará objetivo si eliges solo el cuerpo.\n\n## Ahorra con la X-T5 si…\nHaces sobre todo fotografía. Tiene los mismos 40,2 megapíxeles, los mismos diales, sellado, doble ranura SD y ráfaga mecánica de 15 fotos por segundo. Según las primeras pruebas, la calidad de imagen es casi la misma; lo que pierdes es enfoque en poca luz, 8K y un estabilizador algo menos eficaz.\n\n## Elige la X-T50 si…\nQuieres el mismo sensor de 40 megapíxeles en un cuerpo más pequeño y ligero, y gastar menos. A cambio, el visor es más pequeño, solo tiene una ranura SD, la batería dura bastante menos y no está sellada contra polvo y lluvia.",
+  "faq": [
+    {
+      "q": "¿Cuándo sale a la venta la Fujifilm X-T6?",
+      "a_md": "Según la información publicada en España, el 17 de diciembre de 2026, en negro y en plata. Cuando se pueda reservar o comprar en Amazon, lo añadiremos a esta guía."
+    },
+    {
+      "q": "¿Sirven mis objetivos?",
+      "a_md": "Sí. Usa la misma montura X de Fujifilm que la X-T5 y la X-T50, así que valen todos los objetivos XF y XC."
+    },
+    {
+      "q": "¿Hace mejores fotos que la X-T5?",
+      "a_md": "Las primeras pruebas publicadas dicen que la calidad de imagen es muy parecida, porque las dos tienen 40,2 megapíxeles. La X-T6 mejora sobre todo el enfoque, el estabilizador y el vídeo."
+    },
+    {
+      "q": "¿Usa la misma batería que la X-T5?",
+      "a_md": "Usa la nueva NP-W255, más grande. Según la presentación, también acepta la NP-W235 de la X-T5."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "name": "Fujifilm X-T6 (solo cuerpo)",
+      "award": "El modelo nuevo",
+      "release_date": "2026-12-17",
+      "launch_price": 2099,
+      "summary_md": "La nueva X-T6 mantiene los 40,2 megapíxeles y los diales de la X-T5, pero estrena sensor X-Trans CMOS 6 HR, procesador X-Processor 6, enfoque que funciona con menos luz, estabilizador de 8 pasos y vídeo 8K. El precio oficial es el de referencia publicado en España. Lo que pega: no tiene toma de auriculares ni HDMI de tamaño completo, y aún no está en Amazon.",
+      "pros": [
+        "Enfoque en poca luz y seguimiento de sujetos mejorados",
+        "Vídeo 8K a 30p en 10 bits",
+        "Estabilizador de 8 pasos y batería más grande"
+      ],
+      "cons": [
+        "Sin toma de auriculares ni HDMI completo",
+        "Calidad de imagen casi igual a la X-T5"
+      ],
+      "specs": [
+        { "label": "Sensor", "value": "40,2 MP X-Trans CMOS 6 HR" },
+        { "label": "Procesador", "value": "X-Processor 6" },
+        { "label": "Estabilizador", "value": "8 pasos (centro)" },
+        { "label": "Vídeo máximo", "value": "8K 30p, 10 bits 4:2:2" },
+        { "label": "Visor", "value": "OLED 3,69 Mp, 0,80x" },
+        { "label": "Pantalla", "value": "3\", abatible en 3 direcciones" },
+        { "label": "Tarjetas", "value": "2 × SD" },
+        { "label": "Batería", "value": "NP-W255, unos 590 disparos" },
+        { "label": "Peso", "value": "578 g" },
+        { "label": "Sellado", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0BKGQ4XF1",
+      "name": "Fujifilm X-T5 (solo cuerpo)",
+      "award": "La predecesora",
+      "summary_md": "La X-T5 tiene el mismo sensor de 40,2 megapíxeles en la generación anterior, los mismos diales, doble ranura SD y cuerpo sellado. Graba en 6,2K y su ráfaga mecánica llega a 15 fotos por segundo. Para fotografía, es casi la misma cámara. Lo que pega: en Amazon la venden tiendas externas con pocas unidades, y el precio cambia según el color.",
+      "pros": [
+        "Mismos 40,2 MP y diales",
+        "Ráfaga mecánica de 15 fps",
+        "Ya disponible"
+      ],
+      "cons": [
+        "Enfoque peor en poca luz que la X-T6",
+        "Vendida por tiendas externas con pocas unidades"
+      ],
+      "specs": [
+        { "label": "Sensor", "value": "40,2 MP X-Trans CMOS 5 HR" },
+        { "label": "Procesador", "value": "X-Processor 5" },
+        { "label": "Estabilizador", "value": "7 pasos" },
+        { "label": "Vídeo máximo", "value": "6,2K 30p, 10 bits 4:2:2" },
+        { "label": "Visor", "value": "OLED 3,69 Mp, 0,80x" },
+        { "label": "Pantalla", "value": "3\", abatible en 3 direcciones" },
+        { "label": "Tarjetas", "value": "2 × SD UHS-II" },
+        { "label": "Batería", "value": "NP-W235, unos 580 disparos" },
+        { "label": "Peso", "value": "557 g" },
+        { "label": "Sellado", "value": "Sí" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0D45PPM6T",
+      "name": "Fujifilm X-T50 (solo cuerpo)",
+      "award": "La más ligera",
+      "summary_md": "La X-T50 lleva el sensor de 40,2 megapíxeles de la X-T5 en un cuerpo más pequeño y ligero, con estabilizador de 7 pasos y un dial dedicado a las simulaciones de película. La vende Amazon. Lo que pega: visor más pequeño, una sola ranura SD, batería pequeña y sin sellado contra polvo y lluvia.",
+      "pros": [
+        "La más ligera, 438 g",
+        "Dial de simulaciones de película",
+        "Vendida por Amazon"
+      ],
+      "cons": [
+        "Batería pequeña, unos 305 disparos",
+        "Sin sellado y una sola ranura SD"
+      ],
+      "specs": [
+        { "label": "Sensor", "value": "40,2 MP X-Trans CMOS 5 HR" },
+        { "label": "Procesador", "value": "X-Processor 5" },
+        { "label": "Estabilizador", "value": "7 pasos" },
+        { "label": "Vídeo máximo", "value": "6,2K 30p, 10 bits 4:2:2" },
+        { "label": "Visor", "value": "OLED 2,36 Mp, 0,62x" },
+        { "label": "Pantalla", "value": "3\", abatible" },
+        { "label": "Tarjetas", "value": "1 × SD UHS-I" },
+        { "label": "Batería", "value": "NP-W126S, unos 305 disparos" },
+        { "label": "Peso", "value": "438 g" },
+        { "label": "Sellado", "value": "No" }
+      ]
+    }
+  ]
+}
