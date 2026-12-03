@@ -51,3 +51,19 @@ describe('HomeGuides', () => {
     expect(screen.queryByRole('region', { name: 'Más guías recientes' })).toBeNull()
   })
 })
+
+describe('launch badge', () => {
+  it('marks launch guides in the cards and the banner', () => {
+    const g = (slug: string, kind: 'compra' | 'lanzamiento') => ({ ...guide(slug, slug), kind })
+    render(<HomeGuides guides={[g('nueva', 'lanzamiento'), g('b', 'lanzamiento'), g('c', 'compra')]} storeNames={['Amazon']} now={NOW} />)
+    expect(screen.getByText('Último lanzamiento · Hogar')).toBeInTheDocument()
+    const more = screen.getByRole('region', { name: 'Más guías recientes' })
+    expect(within(more).getAllByText('Lanzamiento')).toHaveLength(1)
+  })
+
+  it('a shopping guide keeps «Última guía» and no badge', () => {
+    render(<HomeGuides guides={[guide('a', 'A')]} storeNames={['Amazon']} now={NOW} />)
+    expect(screen.getByText('Última guía · Hogar')).toBeInTheDocument()
+    expect(screen.queryByText('Lanzamiento')).toBeNull()
+  })
+})

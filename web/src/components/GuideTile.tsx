@@ -1,4 +1,4 @@
-import { BookOpen } from 'lucide-react'
+import { BookOpen, Rocket } from 'lucide-react'
 import { GUIDE_COVER_BG, guideCover } from '../lib/guide-covers'
 import { guidePath } from '../lib/guides'
 import type { GuideSummary } from '../lib/types'
@@ -20,9 +20,17 @@ export function GuideTile({ guide, headingLevel = 3 }: { guide: GuideSummary; he
         </div>
       )}
       <div className="flex flex-col gap-1.5 p-4">
-        <p className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-primary uppercase">
-          <BookOpen size={14} aria-hidden="true" />
-          {guide.category}
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold tracking-wide text-primary uppercase">
+          <span className="inline-flex items-center gap-1.5">
+            <BookOpen size={14} aria-hidden="true" />
+            {guide.category}
+          </span>
+          {guide.kind === 'lanzamiento' && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] normal-case text-on-primary">
+              <Rocket size={12} aria-hidden="true" />
+              Lanzamiento
+            </span>
+          )}
         </p>
         <Heading className="font-display text-lg leading-snug font-bold tracking-[-0.01em]">
           <a

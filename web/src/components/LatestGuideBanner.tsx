@@ -31,7 +31,7 @@ export function LatestGuideBanner({ guide, now, priority = false, className = 'p
           <p className="flex flex-wrap items-center gap-2 text-xs font-bold tracking-wide text-primary uppercase">
             <span className="inline-flex items-center gap-1.5">
               <BookOpen size={14} aria-hidden="true" />
-              {`Última guía · ${guide.category}`}
+              {`${guide.kind === 'lanzamiento' ? 'Último lanzamiento' : 'Última guía'} · ${guide.category}`}
             </span>
             {isNew && (
               <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[11px] text-on-primary">
