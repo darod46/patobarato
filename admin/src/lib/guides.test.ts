@@ -172,3 +172,21 @@ describe('listGuides', () => {
     expect(rows.map((r) => r.publishedAt)).toEqual(['2026-11-30T06:00:00.000Z', null])
   })
 })
+
+describe('launch fields', () => {
+  it('saving a guide and its items never touches kind, release_date or launch_price', async () => {
+    const g = mockClient(() => ({ data: { id: 3 } }))
+    await saveGuide(g.client, {
+      id: 3, slug: 'x-t6', title: 'X-T6', subtitle: '', category: 'Tecnología', introMd: '', howToChooseMd: '', faq: [],
+      author: 'el Pato', readingMinutes: 5, publishedAt: null, status: 'draft',
+    })
+    expect(Object.keys(arg(g.calls[0], 'update') as object)).not.toContain('kind')
+    const it = mockClient((c) => (c.table === 'guide_items' && has(c, 'select') ? { data: [{ id: 1 }] } : { data: [] }))
+    await saveGuideItems(it.client, 3, [item({ id: 1, name: 'X-T6' })])
+    for (const c of it.calls.filter((c) => c.table === 'guide_items' && has(c, 'update'))) {
+      const keys = Object.keys(arg(c, 'update') as object)
+      expect(keys).not.toContain('release_date')
+      expect(keys).not.toContain('launch_price')
+    }
+  })
+})
