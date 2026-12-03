@@ -282,3 +282,15 @@ describe('launch guides', () => {
     expect(plain.map((g) => g.kind)).toEqual(['compra', 'compra'])
   })
 })
+
+describe('items without stores', () => {
+  it('only a launch guide new model is shown without a store; any other store-less item stays hidden', async () => {
+    const rows = [
+      { ...base, item_id: 7, position: 1, name: 'Nueva', award: null, store: null, external_id: null, url: null, store_position: null, release_date: '2026-12-17', launch_price: null },
+      { ...base, item_id: 8, position: 2, name: 'A medio crear', award: null, store: null, external_id: null, url: null, store_position: null, release_date: null, launch_price: null },
+      { ...base, item_id: 9, position: 3, name: 'Normal', award: null, store: 'amazon', url: 'u', store_position: 0, release_date: null, launch_price: null },
+    ]
+    const guide = await fetchGuide(multiClient({ web_guides: { data: [summaryRow], error: null }, web_guide_items: { data: rows, error: null } }).client, 'x')
+    expect(guide!.items.map((i) => i.name)).toEqual(['Nueva', 'Normal'])
+  })
+})

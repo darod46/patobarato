@@ -146,7 +146,8 @@ function groupItems(rows: GuideItemRow[]): GuideItem[] {
     if (item.imageUrl === null && row.image_url && !isAmazonImage(row.image_url)) item.imageUrl = row.image_url
     item.stores.push(toOffer(row as GuideItemRow & { store: string }))
   }
-  return [...items.values()]
+  // Before the left join, an item with no store never reached the web: only a launch guide's new model may.
+  return [...items.values()].filter((it) => it.stores.length > 0 || it.releaseDate !== null)
 }
 
 /** All published guides, newest first. */
