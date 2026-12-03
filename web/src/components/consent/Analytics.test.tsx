@@ -12,6 +12,8 @@ const sdk = vi.hoisted(() => ({
   setAnalyticsCollectionEnabled: vi.fn(),
   logEvent: vi.fn(),
 }))
+const nav = vi.hoisted(() => ({ pathname: '/' }))
+vi.mock('next/navigation', () => ({ usePathname: () => nav.pathname }))
 vi.mock('firebase/app', () => ({ initializeApp: sdk.initializeApp, getApps: sdk.getApps }))
 vi.mock('firebase/analytics', () => ({
   getAnalytics: sdk.getAnalytics,
@@ -20,8 +22,9 @@ vi.mock('firebase/analytics', () => ({
   logEvent: sdk.logEvent,
 }))
 
-function onHost(hostname: string) {
-  vi.stubGlobal('location', { ...window.location, hostname })
+function onHost(hostname: string, pathname = '/', search = '') {
+  nav.pathname = pathname
+  vi.stubGlobal('location', { ...window.location, hostname, pathname, search })
 }
 
 beforeEach(() => {
@@ -65,7 +68,7 @@ describe('Analytics', () => {
 
   it('records clicks on affiliate links while accepted, and stops when withdrawn', async () => {
     onHost('www.patobarato.com')
-    vi.stubGlobal('location', { ...window.location, hostname: 'www.patobarato.com', pathname: '/guias/turrones-para-regalar' })
+    onHost('www.patobarato.com', '/guias/turrones-para-regalar')
     window.localStorage.setItem(CONSENT_KEYS.analytics, 'yes')
     render(
       <>
@@ -92,6 +95,19 @@ describe('Analytics', () => {
     act(() => writeConsent('no', 'analytics'))
     screen.getByRole('link', { name: 'Ir a Amazon' }).click()
     expect(sdk.logEvent).toHaveBeenCalledTimes(1)
+  })
+
+  it('runs on a Telegram preview page without an answer, but not after a rejection', async () => {
+    onHost('www.patobarato.com', '/oferta/amazon/freidora-b0abcdef12', '?preview')
+    const { unmount } = render(<Analytics />)
+    await act(async () => {})
+    expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ app: 'analytics' }, true)
+    unmount()
+    sdk.setAnalyticsCollectionEnabled.mockClear()
+    window.localStorage.setItem(CONSENT_KEYS.analytics, 'no')
+    render(<Analytics />)
+    await act(async () => {})
+    expect(sdk.setAnalyticsCollectionEnabled).not.toHaveBeenCalledWith({ app: 'analytics' }, true)
   })
 
   it('never loads outside the live site, even with consent', async () => {

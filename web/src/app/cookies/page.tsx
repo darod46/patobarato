@@ -24,8 +24,11 @@ export default function CookiesPage() {
         pulsan, de forma agregada. Google
         Analytics instala las cookies <code>_ga</code> y <code>_ga_1Q64TCCR6F</code>, que distinguen visitas
         de un mismo navegador y duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico
-        Europeo con las garantías que indica en su política de privacidad. Si no las aceptas, no se carga nada
-        de Google Analytics; si retiras el consentimiento, dejamos de enviar datos y borramos esas cookies.
+        Europeo con las garantías que indica en su política de privacidad. En general, si no las aceptas no se carga
+        nada de Google Analytics. La excepción son las páginas resumidas de oferta que se abren desde
+        Telegram (las direcciones que terminan en <code>?preview</code>): no muestran el aviso de cookies y
+        cargan Google Analytics mientras no hayas respondido. Si has rechazado la analítica, tampoco se carga
+        en ellas. Si retiras el consentimiento, dejamos de enviar datos y borramos esas cookies.
       </p>
       <h2>Cookies de terceros</h2>
       <p>

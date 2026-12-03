@@ -1,8 +1,9 @@
 'use client'
 
+import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { useConsent } from '../../lib/consent'
-import { clearAnalyticsCookies, describeStoreClick, isLiveSite } from '../../lib/analytics'
+import { analyticsAllowed, clearAnalyticsCookies, describeStoreClick, isLiveSite } from '../../lib/analytics'
 import { FIREBASE_CONFIG } from '../../lib/firebase-config'
 
 type Loaded = {
@@ -13,7 +14,7 @@ type Loaded = {
 
 let loading: Promise<Loaded | null> | null = null
 
-/** Loads the Firebase SDK on demand (never before consent) and starts Analytics once per page load. */
+/** Loads the Firebase SDK on demand (only where `analyticsAllowed`) and starts Analytics once per page load. */
 function loadAnalytics(): Promise<Loaded | null> {
   loading ??= (async () => {
     const [{ initializeApp, getApps }, analyticsSdk] = await Promise.all([import('firebase/app'), import('firebase/analytics')])
@@ -29,16 +30,18 @@ function loadAnalytics(): Promise<Loaded | null> {
 }
 
 /**
- * Google Analytics (through Firebase) only after the reader accepts analytics cookies. Withdrawing consent stops
- * collection and deletes the cookies; nothing is loaded while the choice is pending or rejected. Page views,
+ * Google Analytics (through Firebase) after the reader accepts analytics cookies, and on the Telegram preview
+ * pages (`/oferta/…?preview`, which show no cookie banner) while the reader has not answered. Rejecting stops
+ * collection and deletes the cookies; leaving a preview page without having accepted stops collection too. Page views,
  * including client-side navigations, are recorded by GA4's enhanced measurement (browser history events).
  * Clicks on affiliate links send a `clic_tienda` event: store, page type, path, page block and product title.
  */
 export function Analytics() {
   const consent = useConsent('analytics')
+  const pathname = usePathname() ?? ''
   useEffect(() => {
-    if (!isLiveSite(window.location.hostname)) return
-    if (consent === 'yes') {
+    if (!isLiveSite(window.location.hostname) || consent === undefined) return
+    if (analyticsAllowed(consent, pathname, window.location.search)) {
       let loaded: Loaded | null = null
       void loadAnalytics().then((l) => {
         loaded = l
@@ -53,10 +56,8 @@ export function Analytics() {
       document.addEventListener('click', onClick, true)
       return () => document.removeEventListener('click', onClick, true)
     }
-    if (consent === 'no' && loading) {
-      void loading.then((l) => l?.setEnabled(l.analytics, false))
-      clearAnalyticsCookies()
-    }
-  }, [consent])
+    if (loading) void loading.then((l) => l?.setEnabled(l.analytics, false))
+    if (consent === 'no') clearAnalyticsCookies()
+  }, [consent, pathname])
   return null
 }

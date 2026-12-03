@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { describeStoreClick, pageType, storeFromUrl } from './analytics'
+import { analyticsAllowed, describeStoreClick, isTelegramPreview, pageType, storeFromUrl } from './analytics'
 
 describe('storeFromUrl', () => {
   it('names Amazon and AliExpress from their hosts and keeps other hosts', () => {
@@ -71,5 +71,16 @@ describe('describeStoreClick', () => {
     expect(describeStoreClick(setup('<a data-target href="/guias">Guías</a>'), '/')).toBeNull()
     expect(describeStoreClick(setup('<a data-target href="https://t.me/patobarato" rel="noopener">Canal</a>'), '/')).toBeNull()
     expect(describeStoreClick(null, '/')).toBeNull()
+  })
+})
+
+describe('analyticsAllowed', () => {
+  it('needs acceptance, except on Telegram preview pages while unanswered; a rejection always wins', () => {
+    expect(analyticsAllowed('yes', '/', '')).toBe(true)
+    expect(analyticsAllowed(null, '/', '')).toBe(false)
+    expect(analyticsAllowed(null, '/oferta/amazon/x', '')).toBe(false)
+    expect(analyticsAllowed(null, '/oferta/amazon/x', '?preview')).toBe(true)
+    expect(analyticsAllowed('no', '/oferta/amazon/x', '?preview')).toBe(false)
+    expect(isTelegramPreview('/guias/x', '?preview')).toBe(false)
   })
 })

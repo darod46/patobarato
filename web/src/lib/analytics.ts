@@ -90,3 +90,18 @@ export function describeStoreClick(target: EventTarget | null, path: string): St
   const producto = (heading?.textContent ?? '').replace(/\s+/g, ' ').trim().slice(0, 100)
   return { tienda, tipo_pagina: pageType(path), ruta: path, zona, producto }
 }
+
+/** The short deal page opened from Telegram (`/oferta/…?preview`). */
+export function isTelegramPreview(pathname: string, search: string): boolean {
+  return pathname.startsWith('/oferta/') && new URLSearchParams(search).has('preview')
+}
+
+/**
+ * Whether Analytics may run here: with the reader's acceptance anywhere; on the Telegram preview pages also
+ * while the reader has not answered (the owner's decision: no banner there). An explicit rejection always wins.
+ */
+export function analyticsAllowed(consent: 'yes' | 'no' | null, pathname: string, search: string): boolean {
+  if (consent === 'yes') return true
+  if (consent === 'no') return false
+  return isTelegramPreview(pathname, search)
+}
