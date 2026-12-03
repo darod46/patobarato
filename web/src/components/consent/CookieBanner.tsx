@@ -27,11 +27,12 @@ export function CookieBanner() {
         <p className="flex gap-2 text-sm leading-relaxed text-muted">
           <Cookie size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-ink" />
           <span>
-            Con tu permiso, usamos cookies de Google Analytics para contar las visitas de forma agregada y, en el
-            buscador de neumáticos de las guías, cookies de Awin para atribuir las compras como afiliados.{' '}
+            Usamos cookies propias y de terceros para analizar el uso de la web y para los enlaces de afiliado.
+            Puedes aceptarlas, rechazarlas o{' '}
             <a href="/cookies#preferencias" className="font-semibold text-primary underline underline-offset-2 hover:text-primary-hover">
-              Configurar
+              configurarlas
             </a>
+            .
           </span>
         </p>
         <div className="flex shrink-0 gap-2">

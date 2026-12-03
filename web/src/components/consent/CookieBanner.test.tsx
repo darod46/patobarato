@@ -22,8 +22,8 @@ describe('CookieBanner', () => {
     expect(banner()).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Rechazar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Aceptar' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Configurar' })).toHaveAttribute('href', '/cookies#preferencias')
-    expect(banner()).toHaveTextContent(/Google Analytics/)
+    expect(screen.getByRole('link', { name: 'configurarlas' })).toHaveAttribute('href', '/cookies#preferencias')
+    expect(banner()).toHaveTextContent('Usamos cookies propias y de terceros para analizar el uso de la web y para los enlaces de afiliado. Puedes aceptarlas, rechazarlas o configurarlas.')
   })
 
   it('is not part of the server render', () => {

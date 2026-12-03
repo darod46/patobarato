@@ -37,7 +37,7 @@ export default function PrivacidadPage() {
       <p>
         Solo si aceptas las cookies de analítica, usamos Google Analytics (a través de Firebase, servicio de
         Google Ireland Limited) para obtener estadísticas agregadas de uso: páginas visitadas, origen de la
-        visita, tipo de dispositivo y ubicación aproximada. La base legal es tu consentimiento, que puedes
+        visita, tipo de dispositivo, ubicación aproximada y en qué enlaces a tiendas se pulsa. La base legal es tu consentimiento, que puedes
         retirar en cualquier momento en la <a href="/cookies">política de cookies</a>. Google actúa como
         encargado del tratamiento y puede tratar datos fuera del Espacio Económico Europeo con las garantías
         adecuadas. No usamos estos datos para identificarte ni para publicidad.

@@ -20,7 +20,8 @@ export default function CookiesPage() {
       <h2>Cookies de analítica</h2>
       <p>
         Si las aceptas, usamos Google Analytics, a través de Firebase (Google Ireland Limited), para saber
-        cuántas personas visitan el sitio, qué páginas leen y desde dónde llegan, de forma agregada. Google
+        cuántas personas visitan el sitio, qué páginas leen, desde dónde llegan y qué enlaces a tiendas
+        pulsan, de forma agregada. Google
         Analytics instala las cookies <code>_ga</code> y <code>_ga_1Q64TCCR6F</code>, que distinguen visitas
         de un mismo navegador y duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico
         Europeo con las garantías que indica en su política de privacidad. Si no las aceptas, no se carga nada

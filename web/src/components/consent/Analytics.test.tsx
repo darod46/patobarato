@@ -1,4 +1,4 @@
-import { act, render } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CONSENT_KEYS, writeConsent } from '../../lib/consent'
 import { clearAnalyticsCookies, isLiveSite } from '../../lib/analytics'
@@ -10,12 +10,14 @@ const sdk = vi.hoisted(() => ({
   getAnalytics: vi.fn(() => ({ app: 'analytics' })),
   isSupported: vi.fn(async () => true),
   setAnalyticsCollectionEnabled: vi.fn(),
+  logEvent: vi.fn(),
 }))
 vi.mock('firebase/app', () => ({ initializeApp: sdk.initializeApp, getApps: sdk.getApps }))
 vi.mock('firebase/analytics', () => ({
   getAnalytics: sdk.getAnalytics,
   isSupported: sdk.isSupported,
   setAnalyticsCollectionEnabled: sdk.setAnalyticsCollectionEnabled,
+  logEvent: sdk.logEvent,
 }))
 
 function onHost(hostname: string) {
@@ -59,6 +61,37 @@ describe('Analytics', () => {
     act(() => writeConsent('no', 'analytics'))
     await act(async () => {})
     expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ app: 'analytics' }, false)
+  })
+
+  it('records clicks on affiliate links while accepted, and stops when withdrawn', async () => {
+    onHost('www.patobarato.com')
+    vi.stubGlobal('location', { ...window.location, hostname: 'www.patobarato.com', pathname: '/guias/turrones-para-regalar' })
+    window.localStorage.setItem(CONSENT_KEYS.analytics, 'yes')
+    render(
+      <>
+        <Analytics />
+        <article>
+          <h3>Turrón de Jijona</h3>
+          <a href="https://www.amazon.es/dp/B0C8Z79RSC" rel="sponsored" onClick={(e) => e.preventDefault()}>
+            Ir a Amazon
+          </a>
+        </article>
+        <a href="/guias">Guías</a>
+      </>,
+    )
+    await act(async () => {})
+    screen.getByRole('link', { name: 'Ir a Amazon' }).click()
+    screen.getByRole('link', { name: 'Guías' }).addEventListener('click', (e) => e.preventDefault())
+    screen.getByRole('link', { name: 'Guías' }).click()
+    expect(sdk.logEvent).toHaveBeenCalledTimes(1)
+    expect(sdk.logEvent).toHaveBeenCalledWith(
+      { app: 'analytics' },
+      'clic_tienda',
+      expect.objectContaining({ tienda: 'amazon', tipo_pagina: 'guia', producto: 'Turrón de Jijona' }),
+    )
+    act(() => writeConsent('no', 'analytics'))
+    screen.getByRole('link', { name: 'Ir a Amazon' }).click()
+    expect(sdk.logEvent).toHaveBeenCalledTimes(1)
   })
 
   it('never loads outside the live site, even with consent', async () => {
