@@ -11,7 +11,7 @@ export const metadata = legalMetadata('Política de privacidad', '/privacidad', 
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout title="Política de privacidad" updated="25 de noviembre de 2026" year={YEAR}>
+    <LegalLayout title="Política de privacidad" updated="3 de diciembre de 2026" year={YEAR}>
       <h2>Responsable</h2>
       <p>El responsable del tratamiento es David Rodríguez, NIF 46456500L, Carrer Canigó, 15, 08901 L'Hospitalet de Llobregat (Barcelona), correo <a href="mailto:hola@patobarato.com">hola@patobarato.com</a>.</p>
       <h2>Qué datos tratamos</h2>
@@ -33,6 +33,15 @@ export default function PrivacidadPage() {
           </p>
         </>
       )}
+      <h2>Analítica</h2>
+      <p>
+        Solo si aceptas las cookies de analítica, usamos Google Analytics (a través de Firebase, servicio de
+        Google Ireland Limited) para obtener estadísticas agregadas de uso: páginas visitadas, origen de la
+        visita, tipo de dispositivo y ubicación aproximada. La base legal es tu consentimiento, que puedes
+        retirar en cualquier momento en la <a href="/cookies">política de cookies</a>. Google actúa como
+        encargado del tratamiento y puede tratar datos fuera del Espacio Económico Europeo con las garantías
+        adecuadas. No usamos estos datos para identificarte ni para publicidad.
+      </p>
       <h2>Tiendas y enlaces de afiliado</h2>
       <p>
         Al pulsar un enlace a una tienda, la tienda y su programa de afiliados pueden registrar que la visita

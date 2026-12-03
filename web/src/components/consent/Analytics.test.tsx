@@ -1,0 +1,90 @@
+import { act, render } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { CONSENT_KEYS, writeConsent } from '../../lib/consent'
+import { clearAnalyticsCookies, isLiveSite } from '../../lib/analytics'
+import { Analytics } from './Analytics'
+
+const sdk = vi.hoisted(() => ({
+  initializeApp: vi.fn(() => ({ name: 'app' })),
+  getApps: vi.fn(() => []),
+  getAnalytics: vi.fn(() => ({ app: 'analytics' })),
+  isSupported: vi.fn(async () => true),
+  setAnalyticsCollectionEnabled: vi.fn(),
+}))
+vi.mock('firebase/app', () => ({ initializeApp: sdk.initializeApp, getApps: sdk.getApps }))
+vi.mock('firebase/analytics', () => ({
+  getAnalytics: sdk.getAnalytics,
+  isSupported: sdk.isSupported,
+  setAnalyticsCollectionEnabled: sdk.setAnalyticsCollectionEnabled,
+}))
+
+function onHost(hostname: string) {
+  vi.stubGlobal('location', { ...window.location, hostname })
+}
+
+beforeEach(() => {
+  window.localStorage.clear()
+  vi.clearAllMocks()
+  vi.unstubAllGlobals()
+})
+
+describe('isLiveSite', () => {
+  it('only counts the production domain', () => {
+    expect(isLiveSite('www.patobarato.com')).toBe(true)
+    expect(isLiveSite('patobarato.com')).toBe(true)
+    expect(isLiveSite('patobarato-git-main.vercel.app')).toBe(false)
+    expect(isLiveSite('localhost')).toBe(false)
+  })
+})
+
+describe('Analytics', () => {
+  it('loads nothing while the choice is pending or rejected', async () => {
+    onHost('www.patobarato.com')
+    render(<Analytics />)
+    await act(async () => {})
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+    act(() => writeConsent('no', 'analytics'))
+    await act(async () => {})
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+  })
+
+  it('starts Analytics on the live site once accepted, and stops it when consent is withdrawn', async () => {
+    onHost('www.patobarato.com')
+    render(<Analytics />)
+    act(() => writeConsent('yes', 'analytics'))
+    await act(async () => {})
+    expect(sdk.initializeApp).toHaveBeenCalledWith(expect.objectContaining({ measurementId: 'G-1Q64TCCR6F' }))
+    expect(sdk.getAnalytics).toHaveBeenCalledTimes(1)
+    expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ app: 'analytics' }, true)
+    act(() => writeConsent('no', 'analytics'))
+    await act(async () => {})
+    expect(sdk.setAnalyticsCollectionEnabled).toHaveBeenLastCalledWith({ app: 'analytics' }, false)
+  })
+
+  it('never loads outside the live site, even with consent', async () => {
+    onHost('localhost')
+    window.localStorage.setItem(CONSENT_KEYS.analytics, 'yes')
+    render(<Analytics />)
+    await act(async () => {})
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+  })
+
+  it('the Awin choice alone does not load Analytics', async () => {
+    onHost('www.patobarato.com')
+    window.localStorage.setItem(CONSENT_KEYS.awin, 'yes')
+    render(<Analytics />)
+    await act(async () => {})
+    expect(sdk.initializeApp).not.toHaveBeenCalled()
+  })
+})
+
+describe('clearAnalyticsCookies', () => {
+  it('expires the _ga cookies and leaves the others', () => {
+    document.cookie = '_ga=GA1.1.123; path=/'
+    document.cookie = '_ga_1Q64TCCR6F=GS1.1.456; path=/'
+    document.cookie = 'other=1; path=/'
+    clearAnalyticsCookies()
+    expect(document.cookie).not.toMatch(/_ga/)
+    expect(document.cookie).toMatch(/other=1/)
+  })
+})

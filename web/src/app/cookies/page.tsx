@@ -10,12 +10,21 @@ export const metadata = legalMetadata('Política de cookies', '/cookies', 'Las c
 
 export default function CookiesPage() {
   return (
-    <LegalLayout title="Política de cookies" updated="27 de noviembre de 2026" year={YEAR}>
+    <LegalLayout title="Política de cookies" updated="3 de diciembre de 2026" year={YEAR}>
       <h2>Qué cookies usamos</h2>
       <p>
-        patobarato.com solo utiliza cookies y almacenamiento técnicos, imprescindibles para que el sitio
-        funcione (por ejemplo, para servir las páginas desde la caché del alojamiento) y para recordar tu
-        elección sobre las cookies de terceros. No utilizamos cookies de analítica ni de publicidad propias.
+        patobarato.com utiliza cookies y almacenamiento técnicos, imprescindibles para que el sitio funcione
+        (por ejemplo, para servir las páginas desde la caché del alojamiento) y para recordar tus elecciones
+        sobre cookies. Solo si las aceptas, usa además cookies de analítica. No utilizamos cookies de publicidad.
+      </p>
+      <h2>Cookies de analítica</h2>
+      <p>
+        Si las aceptas, usamos Google Analytics, a través de Firebase (Google Ireland Limited), para saber
+        cuántas personas visitan el sitio, qué páginas leen y desde dónde llegan, de forma agregada. Google
+        Analytics instala las cookies <code>_ga</code> y <code>_ga_1Q64TCCR6F</code>, que distinguen visitas
+        de un mismo navegador y duran hasta 2 años. Google puede tratar estos datos fuera del Espacio Económico
+        Europeo con las garantías que indica en su política de privacidad. Si no las aceptas, no se carga nada
+        de Google Analytics; si retiras el consentimiento, dejamos de enviar datos y borramos esas cookies.
       </p>
       <h2>Cookies de terceros</h2>
       <p>
@@ -30,6 +39,7 @@ export default function CookiesPage() {
         consentimiento», debajo del buscador.
       </p>
       <h2>Cómo gestionarlas</h2>
+      <p>Puedes aceptar o rechazar cada tipo de cookie por separado, y cambiar tu elección cuando quieras:</p>
       <CookiePreferences />
       <p>
         Puedes bloquear o eliminar las cookies desde la configuración de tu navegador. Hacerlo no afecta a la

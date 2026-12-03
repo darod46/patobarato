@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { CONSENT_KEY } from '../../lib/consent'
+import { CONSENT_KEY, CONSENT_KEYS } from '../../lib/consent'
 import { TyreFinder } from '../guides/TyreFinder'
 import { CookieBanner } from './CookieBanner'
 import { CookiePreferences } from './CookiePreferences'
@@ -22,7 +22,8 @@ describe('CookieBanner', () => {
     expect(banner()).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Rechazar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Aceptar' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Más información' })).toHaveAttribute('href', '/cookies')
+    expect(screen.getByRole('link', { name: 'Configurar' })).toHaveAttribute('href', '/cookies#preferencias')
+    expect(banner()).toHaveTextContent(/Google Analytics/)
   })
 
   it('is not part of the server render', () => {
@@ -32,11 +33,18 @@ describe('CookieBanner', () => {
   it.each([
     ['Aceptar', 'yes'],
     ['Rechazar', 'no'],
-  ])('«%s» stores the choice and closes the banner', (label, stored) => {
+  ])('«%s» stores the same choice for analytics and Awin and closes the banner', (label, stored) => {
     render(<CookieBanner />)
     fireEvent.click(screen.getByRole('button', { name: label }))
-    expect(window.localStorage.getItem(CONSENT_KEY)).toBe(stored)
+    expect(window.localStorage.getItem(CONSENT_KEYS.awin)).toBe(stored)
+    expect(window.localStorage.getItem(CONSENT_KEYS.analytics)).toBe(stored)
     expect(banner()).toBeNull()
+  })
+
+  it('asks again a reader who had only answered about Awin', () => {
+    window.localStorage.setItem(CONSENT_KEY, 'yes')
+    render(<CookieBanner />)
+    expect(banner()).toBeInTheDocument()
   })
 
   it('never shows on deal pages', () => {
@@ -45,8 +53,9 @@ describe('CookieBanner', () => {
     expect(banner()).toBeNull()
   })
 
-  it('stays closed once decided', () => {
-    window.localStorage.setItem(CONSENT_KEY, 'no')
+  it('stays closed once every purpose is decided', () => {
+    window.localStorage.setItem(CONSENT_KEYS.awin, 'no')
+    window.localStorage.setItem(CONSENT_KEYS.analytics, 'yes')
     render(<CookieBanner />)
     expect(banner()).toBeNull()
   })
@@ -63,8 +72,9 @@ describe('CookieBanner', () => {
     expect(container.querySelector('iframe')).not.toBeNull()
   })
 
-  it('the cookie policy shows the choice and can forget it, which brings the banner back', async () => {
-    window.localStorage.setItem(CONSENT_KEY, 'yes')
+  it('the cookie policy shows each choice and changes it on its own', async () => {
+    window.localStorage.setItem(CONSENT_KEYS.awin, 'yes')
+    window.localStorage.setItem(CONSENT_KEYS.analytics, 'yes')
     render(
       <>
         <CookiePreferences />
@@ -72,10 +82,13 @@ describe('CookieBanner', () => {
       </>,
     )
     await act(async () => {})
-    expect(screen.getByText(/Has aceptado las cookies de Awin/)).toBeInTheDocument()
+    const prefs = screen.getByRole('list', { name: 'Tus preferencias de cookies' })
+    expect(prefs).toHaveTextContent('Analítica (Google Analytics): Aceptadas')
+    expect(prefs).toHaveTextContent('Afiliación del buscador de neumáticos (Awin): Aceptadas')
+    fireEvent.click(screen.getByRole('button', { name: 'Rechazar Analítica (Google Analytics)' }))
+    expect(window.localStorage.getItem(CONSENT_KEYS.analytics)).toBe('no')
+    expect(window.localStorage.getItem(CONSENT_KEYS.awin)).toBe('yes')
+    expect(prefs).toHaveTextContent('Analítica (Google Analytics): Rechazadas')
     expect(banner()).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: 'Cambiar mi elección' }))
-    expect(window.localStorage.getItem(CONSENT_KEY)).toBeNull()
-    expect(banner()).toBeInTheDocument()
   })
 })

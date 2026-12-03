@@ -1,6 +1,7 @@
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import { Analytics } from '../components/consent/Analytics'
 import { CookieBanner } from '../components/consent/CookieBanner'
 import { THEME_INIT_SCRIPT, THEME_INIT_STYLE } from '../lib/theme'
 import './globals.css'
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <CookieBanner />
+        <Analytics />
         {/* Core Web Vitals of real visits (Vercel Speed Insights): no cookies and no personal data, so it needs
             no consent. Search Console only shows them once Chrome has enough traffic (CrUX). */}
         <SpeedInsights />
