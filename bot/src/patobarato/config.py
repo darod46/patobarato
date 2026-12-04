@@ -38,6 +38,9 @@ class Settings(BaseSettings):
     # While Amazon Associates reviews the web (the only registered site), Amazon posts link to the deal
     # page on the web instead of Amazon. Set AMAZON_LINKS_TO_WEB=false once the account is approved.
     amazon_links_to_web: bool = True
+    # IndexNow (Bing, Yandex, Seznam, Naver, Yep): new deal pages and guides are sent as they go out. The key
+    # is public by design and the web serves it at /<key>.txt (web/public). INDEXNOW_KEY= (empty) turns it off.
+    indexnow_key: str | None = "1514af70cd289a3aed897b9429c9c7e4"
     # DeepSeek writes the product descriptions and categories of the web (runner product_enrich).
     # Without a key the runner is not registered.
     deepseek_api_key: str | None = None

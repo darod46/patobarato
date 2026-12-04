@@ -676,3 +676,25 @@ async def test_backfill_finder_skips_neumaticos():
 
     finder = main_module._RegistryBackfillFinder(FakeRegistry())
     assert await finder.find("p1", "ES", "neumaticos", "https://shop/real/p1") is None
+
+
+def test_build_runners_passes_indexnow_to_the_guide_announcer():
+    import httpx
+
+    from patobarato.storage.repository import InMemoryRepository
+    from patobarato.stores.registry import build_registry
+
+    settings = _ali_settings()
+    http = httpx.AsyncClient()
+    sentinel = object()
+    runners = main_module.build_runners(
+        build_registry(settings, http, http),
+        InMemoryRepository(),
+        settings,
+        lambda: None,
+        http,
+        bot=object(),
+        indexnow=sentinel,
+    )
+    [announcer] = [r for r in runners if r.type == "guide_announce"]
+    assert announcer._indexnow is sentinel

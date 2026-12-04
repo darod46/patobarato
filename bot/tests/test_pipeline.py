@@ -1164,3 +1164,32 @@ async def test_create_draft_without_a_store_title_keeps_a_placeholder(make_pipel
     store = PricedStore(PriceQuote(Decimal("8.50"), None))
     await make_pipeline(registry=StoreRegistry([store])).create_draft(FAKE_URL, 1)
     assert list(repo.product_titles.values()) == ["Producto"]
+
+
+# --- IndexNow: each new deal page is sent to Bing and the other IndexNow engines ---
+
+
+class FakeIndexNow:
+    def __init__(self) -> None:
+        self.calls: list[list[str]] = []
+
+    async def notify(self, urls: list[str]) -> None:
+        self.calls.append(list(urls))
+
+
+@pytest.mark.parametrize("links_to_web", [True, False])
+async def test_published_deal_page_is_sent_to_indexnow_without_preview(make_pipeline, repo, links_to_web):
+    indexnow = FakeIndexNow()
+    pipeline = make_pipeline(settings=_settings(amazon_links_to_web=links_to_web), indexnow=indexnow)
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
+    [pub] = repo.publications()
+    slug = await repo.get_product_slug(pub["product_id"])
+    asin = next(k[2] for k, v in repo._products.items() if v == pub["product_id"])
+    assert indexnow.calls == [[f"https://www.patobarato.com/oferta/amazon/{slug}-{asin.lower()}"]]
+
+
+async def test_failed_publish_is_not_sent_to_indexnow(make_pipeline):
+    indexnow = FakeIndexNow()
+    pipeline = make_pipeline(pub=FakePublisher(fail=True), indexnow=indexnow)
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISH_FAILED]
+    assert indexnow.calls == []

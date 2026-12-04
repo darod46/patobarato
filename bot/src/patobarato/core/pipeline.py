@@ -15,6 +15,7 @@ from patobarato.parsing.extract import extract_offers
 from patobarato.parsing.links import UrlResolver
 from patobarato.parsing.title_match import titles_mismatch
 from patobarato.publishing.format import format_caption
+from patobarato.publishing.indexnow import IndexNowSender
 from patobarato.publishing.telegram_publisher import can_retry_without_photo
 from patobarato.publishing.web_links import deal_url
 from patobarato.storage.repository import PLACEHOLDER_TITLES, Repository
@@ -74,7 +75,9 @@ class Pipeline:
         registry: StoreRegistry,
         image_downloader: ImageDownloader | None = None,
         price_fetch_timeout_seconds: float = PRICE_FETCH_TIMEOUT_SECONDS,
+        indexnow: IndexNowSender | None = None,
     ) -> None:
+        self._indexnow = indexnow
         self._repo = repo
         self._resolver = resolver
         self._publisher = publisher
@@ -337,7 +340,21 @@ class Pipeline:
                 await self._repo.set_product_image(product_id, image_url)
             except Exception:
                 logger.error("Image store failed for %s", offer.asin, exc_info=True)
+        await self._notify_indexnow(offer, product_id)
         return OfferStatus.PUBLISHED
+
+    async def _notify_indexnow(self, offer: ParsedOffer, product_id: int) -> None:
+        """Sends the new deal page (its indexable URL, without ?preview) to IndexNow; never raises."""
+        if self._indexnow is None:
+            return
+        try:
+            slug = await self._repo.get_product_slug(product_id)
+        except Exception:
+            logger.warning("IndexNow: slug lookup failed for %s", offer.asin)
+            return
+        url = deal_url(self._settings.site_url, offer.store, offer.asin, slug) if slug else None
+        if url is not None:
+            await self._indexnow.notify([url])
 
     async def _web_link(self, offer: ParsedOffer, product_id: int) -> str | None:
         """The deal page on the web for Amazon posts while AMAZON_LINKS_TO_WEB is on; otherwise None."""

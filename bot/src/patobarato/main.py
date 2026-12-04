@@ -40,6 +40,7 @@ from patobarato.sources.deal_check import DealChecker
 from patobarato.sources.ended_posts import EndedPostsSource
 from patobarato.sources.event_promos import EventPromosSource
 from patobarato.sources.guide_aliexpress import GuideAliExpressMatcher
+from patobarato.publishing.indexnow import IndexNowNotifier, IndexNowSender
 from patobarato.sources.guide_announce import GuideAnnouncer
 from patobarato.sources.guide_prices import GuidePriceRefresher
 from patobarato.sources.product_enrich import ProductEnricher
@@ -138,6 +139,7 @@ def build_runners(
     http: httpx.AsyncClient | None = None,
     bot: TelegramClient | None = None,
     alerts_send: Sender | None = None,
+    indexnow: IndexNowSender | None = None,
 ) -> list[ApiSourceRunner]:
     """API source runners available with the configured credentials."""
     runners: list[ApiSourceRunner] = []
@@ -182,7 +184,9 @@ def build_runners(
 
         posts = PostService(repo, publisher, registry, download, utcnow, web_links_site(settings))
         runners.append(EndedPostsSource(repo, posts, clock))
-        runners.append(GuideAnnouncer(repo, publisher, download, settings.site_url, clock))
+        runners.append(
+            GuideAnnouncer(repo, publisher, download, settings.site_url, clock, indexnow=indexnow)
+        )
     return runners
 
 
@@ -224,6 +228,7 @@ async def run(settings: Settings) -> int:
         repo = SupabaseRepository(supabase_client)
         publisher = TelegramPublisher(bot, settings.target_channel)
         registry = build_registry(settings, http, amazon_http)
+        indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
         pipeline = Pipeline(
             repo,
             resolver,
@@ -232,6 +237,7 @@ async def run(settings: Settings) -> int:
             settings,
             registry=registry,
             image_downloader=lambda url: download_photo(http, url),
+            indexnow=indexnow,
         )
         if alerts is not None:
             register_handlers(alerts, AlertService(repo, registry, resolver, settings.site_url))
@@ -245,6 +251,7 @@ async def run(settings: Settings) -> int:
                 http,
                 bot=bot,
                 alerts_send=make_sender(alerts) if alerts is not None else None,
+                indexnow=indexnow,
             ),
         )
         runner = JobRunner(

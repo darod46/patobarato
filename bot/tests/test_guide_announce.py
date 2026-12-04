@@ -286,3 +286,31 @@ async def test_mark_failure_is_logged_with_message_id(caplog):
         await _announcer(repo, FakePublisher()).run(_source())
 
     assert "teles announced (message 500) but not marked" in caplog.text
+
+
+class FakeIndexNow:
+    def __init__(self):
+        self.calls: list[list[str]] = []
+
+    async def notify(self, urls):
+        self.calls.append(list(urls))
+
+
+async def test_announced_guide_is_sent_to_indexnow():
+    repo = InMemoryRepository()
+    repo.add_guide(1, "que-kindle-comprar", "Qué Kindle comprar", None, published_at=NOW - timedelta(minutes=5))
+    indexnow = FakeIndexNow()
+    announcer = GuideAnnouncer(repo, FakePublisher(), FakeDownload(), SITE, clock=lambda: NOW, indexnow=indexnow)
+    await announcer.run(_source())
+    assert indexnow.calls == [[f"{SITE}/guias/que-kindle-comprar"]]
+
+
+async def test_guide_not_announced_is_not_sent_to_indexnow():
+    repo = InMemoryRepository()
+    repo.add_guide(1, "que-kindle-comprar", "Qué Kindle comprar", None, published_at=NOW - timedelta(minutes=5))
+    indexnow = FakeIndexNow()
+    announcer = GuideAnnouncer(
+        repo, FakePublisher(fail_publish=True), FakeDownload(), SITE, clock=lambda: NOW, indexnow=indexnow
+    )
+    await announcer.run(_source())
+    assert indexnow.calls == []

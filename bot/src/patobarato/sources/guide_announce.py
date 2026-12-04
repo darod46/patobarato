@@ -9,6 +9,7 @@ from typing import Protocol
 
 from patobarato.core.pipeline import utcnow
 from patobarato.models import ApiSource, GuideToAnnounce
+from patobarato.publishing.indexnow import IndexNowSender
 from patobarato.publishing.telegram_publisher import can_retry_without_photo
 from patobarato.storage.repository import Repository
 
@@ -50,8 +51,10 @@ class GuideAnnouncer:
         download: PhotoDownloader,
         site_url: str,
         clock: Callable[[], datetime] = utcnow,
+        indexnow: IndexNowSender | None = None,
     ) -> None:
         self._repo = repo
+        self._indexnow = indexnow
         self._publisher = publisher
         self._download = download
         self._site_url = site_url.rstrip("/")
@@ -86,6 +89,9 @@ class GuideAnnouncer:
             )
             return
         logger.info("GuideAnnounce: %s announced (message %d)", guide.slug, message_id)
+        if self._indexnow is not None:
+            # Once per guide, when it goes out: Bing and the other IndexNow engines crawl it sooner.
+            await self._indexnow.notify([f"{self._site_url}/guias/{guide.slug}"])
 
     async def _publish(
         self, guide: GuideToAnnounce, caption: str, photo: bytes | None

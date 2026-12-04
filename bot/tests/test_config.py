@@ -104,3 +104,22 @@ def test_site_url_default_and_env(monkeypatch):
     assert Settings(_env_file=None).site_url == "https://www.patobarato.com"
     monkeypatch.setenv("SITE_URL", "https://staging.patobarato.com")
     assert Settings(_env_file=None).site_url == "https://staging.patobarato.com"
+
+
+def test_indexnow_key_default_is_served_by_the_web(monkeypatch):
+    """IndexNow checks the key at https://www.patobarato.com/<key>.txt: the web must serve that file."""
+    from pathlib import Path
+
+    for name, value in REQUIRED_ENV.items():
+        monkeypatch.setenv(name, value)
+    key = Settings(_env_file=None).indexnow_key
+    assert key and len(key) == 32
+    served = Path(__file__).resolve().parents[2] / "web" / "public" / f"{key}.txt"
+    assert served.read_text().strip() == key
+
+
+def test_indexnow_can_be_turned_off_with_an_empty_key(monkeypatch):
+    for name, value in REQUIRED_ENV.items():
+        monkeypatch.setenv(name, value)
+    monkeypatch.setenv("INDEXNOW_KEY", "")
+    assert not Settings(_env_file=None).indexnow_key
