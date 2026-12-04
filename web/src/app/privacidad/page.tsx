@@ -11,7 +11,7 @@ export const metadata = legalMetadata('Política de privacidad', '/privacidad', 
 
 export default function PrivacidadPage() {
   return (
-    <LegalLayout title="Política de privacidad" updated="3 de diciembre de 2026" year={YEAR}>
+    <LegalLayout title="Política de privacidad" updated="4 de diciembre de 2026" year={YEAR}>
       <h2>Responsable</h2>
       <p>El responsable del tratamiento es David Rodríguez, NIF 46456500L, Carrer Canigó, 15, 08901 L'Hospitalet de Llobregat (Barcelona), correo <a href="mailto:hola@patobarato.com">hola@patobarato.com</a>.</p>
       <h2>Qué datos tratamos</h2>
@@ -19,9 +19,8 @@ export default function PrivacidadPage() {
         Navegar por patobarato.com no requiere registro ni facilitar datos personales. El sitio no tiene
         formularios ni cuentas de usuario. El proveedor de alojamiento (Vercel) registra de forma automática
         datos técnicos de las conexiones (dirección IP, navegador, páginas visitadas) con la única finalidad
-        de prestar el servicio, garantizar su seguridad y obtener estadísticas agregadas. También mide, sin
-        cookies, la velocidad de carga de las páginas (Vercel Speed Insights), de forma agregada y sin datos
-        que te identifiquen.
+        de prestar el servicio, garantizar su seguridad y obtener estadísticas agregadas. También cuenta las visitas y las páginas vistas (Vercel Web Analytics) y mide la velocidad de carga de las páginas (Vercel
+        Speed Insights), sin cookies, de forma agregada y sin datos que te identifiquen.
         {FLAGS.telegram && ' Contamos los clics en los botones de Telegram (botón y página) sin guardar ningún dato que te identifique.'}
       </p>
       {FLAGS.telegram && (

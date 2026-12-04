@@ -10,12 +10,15 @@ export const metadata = legalMetadata('Política de cookies', '/cookies', 'Las c
 
 export default function CookiesPage() {
   return (
-    <LegalLayout title="Política de cookies" updated="3 de diciembre de 2026" year={YEAR}>
+    <LegalLayout title="Política de cookies" updated="4 de diciembre de 2026" year={YEAR}>
       <h2>Qué cookies usamos</h2>
       <p>
         patobarato.com utiliza cookies y almacenamiento técnicos, imprescindibles para que el sitio funcione
         (por ejemplo, para servir las páginas desde la caché del alojamiento) y para recordar tus elecciones
         sobre cookies. También usa cookies de analítica. No utilizamos cookies de publicidad.
+      </p>
+      <p>
+        Además contamos las visitas con Vercel Web Analytics, que no usa cookies ni guarda datos que te identifiquen, así que no necesita tu consentimiento.
       </p>
       <h2>Cookies de analítica</h2>
       <p>

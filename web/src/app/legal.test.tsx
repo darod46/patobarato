@@ -50,4 +50,14 @@ describe('legal pages', () => {
     render(<PrivacidadPage />)
     expect(screen.getByText(/Mientras no lo aceptes, no se envía nada a Awin/)).toBeInTheDocument()
   })
+
+  it('privacy and cookies explain the cookieless visit count (Vercel Web Analytics)', () => {
+    const { unmount } = render(<PrivacidadPage />)
+    expect(screen.getByText(/cuenta las visitas y las páginas vistas \(Vercel Web Analytics\)/)).toBeInTheDocument()
+    unmount()
+    render(<CookiesPage />)
+    expect(
+      screen.getByText(/Además contamos las visitas con Vercel Web Analytics, que no usa cookies ni guarda datos que te identifiquen, así que no necesita tu consentimiento\./),
+    ).toBeInTheDocument()
+  })
 })

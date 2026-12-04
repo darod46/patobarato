@@ -1,3 +1,4 @@
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
@@ -40,6 +41,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         {/* Core Web Vitals of real visits (Vercel Speed Insights): no cookies and no personal data, so it needs
             no consent. Search Console only shows them once Chrome has enough traffic (CrUX). */}
         <SpeedInsights />
+        {/* Visit counts (Vercel Web Analytics): no cookies and nothing that identifies the reader, so it loads for
+            everyone, including readers who have not answered the cookie notice. */}
+        <VercelAnalytics />
       </body>
     </html>
   )
