@@ -3,12 +3,15 @@ import { dealCategory, isCategoryArt } from '../lib/category-art'
 import { discountPercent, formatDayMonth, formatPrice, timeAgo } from '../lib/format'
 import { guidePath } from '../lib/guides'
 import { storeInfo } from '../lib/stores'
-import type { Deal } from '../lib/types'
+import type { PricePoint } from '../lib/price-history'
+import type { Deal, GuideSummary } from '../lib/types'
 import { dealParentCrumb, slugify, tagPath } from '../lib/urls'
 import { BuyButton } from './BuyButton'
 import { CouponCode, couponCode } from './CouponCode'
 import { DealCard } from './DealCard'
+import { GuideTile } from './GuideTile'
 import { NextDealCta } from './NextDealCta'
+import { PriceHistory } from './PriceHistory'
 import { FLAGS } from '../lib/flags'
 
 const PLACEHOLDER = '/pato-placeholder.svg'
@@ -26,9 +29,13 @@ type Props = {
   now: string
   /** Guides that feature this offer. */
   guides?: { slug: string; title: string }[]
+  /** The product's publications on PatoBarato, oldest first. */
+  history?: PricePoint[]
+  /** Newest guides of the product's category, shown when no guide features the product. */
+  categoryGuides?: GuideSummary[]
 }
 
-export function ProductView({ deal, related, now, guides = [] }: Props) {
+export function ProductView({ deal, related, now, guides = [], history = [], categoryGuides = [] }: Props) {
   const clock = new Date(now)
   const store = storeInfo(deal.store)
   const ended = deal.status === 'ended'
@@ -220,7 +227,24 @@ export function ProductView({ deal, related, now, guides = [] }: Props) {
         </div>
       </article>
 
+      <PriceHistory points={history} />
+
       {FLAGS.telegram && <NextDealCta hashtags={deal.hashtags} />}
+
+      {guides.length === 0 && category && categoryGuides.length > 0 && (
+        <section aria-labelledby="guias-categoria" className="mt-12">
+          <h2 id="guias-categoria" className="mb-5 font-display text-2xl font-bold tracking-[-0.02em]">
+            {`Guías de ${category.name.toLowerCase()}`}
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6">
+            {categoryGuides.map((g) => (
+              <li key={g.slug}>
+                <GuideTile guide={g} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-12">

@@ -5,8 +5,10 @@ import { Footer } from '../../../../components/Footer'
 import { Header } from '../../../../components/Header'
 import { ProductPreview } from '../../../../components/ProductPreview'
 import { ProductView } from '../../../../components/ProductView'
+import { dealCategory } from '../../../../lib/category-art'
 import { fetchDealByProduct, fetchRelatedDeals } from '../../../../lib/deals'
-import { fetchGuidesByProduct } from '../../../../lib/guides-data'
+import { fetchGuidesByCategory, fetchGuidesByProduct } from '../../../../lib/guides-data'
+import { fetchPriceHistory } from '../../../../lib/price-history'
 import { breadcrumbJsonLd, jsonLdScript, productJsonLd, productMetadata, type BreadcrumbItem } from '../../../../lib/seo'
 import { getSupabase } from '../../../../lib/supabase'
 import { SITE_URL, dealParentCrumb, parseProductSlug, productPath } from '../../../../lib/urls'
@@ -62,6 +64,13 @@ export default async function ProductPage({ params, searchParams }: Props) {
   const guides = await Promise.resolve()
     .then(() => fetchGuidesByProduct(getSupabase(), deal.productId))
     .catch(() => [])
+  // The product's publication history and the newest guides of its category are optional as well.
+  const history = await fetchPriceHistory(getSupabase(), deal.productId, deal.country, deal.store).catch(() => [])
+  const category = dealCategory(deal)
+  const categoryGuides =
+    guides.length === 0 && category
+      ? await fetchGuidesByCategory(getSupabase(), category.name, 3).catch(() => [])
+      : []
   const now = new Date().toISOString()
   const productLd = productJsonLd(deal, SITE_URL + canonical)
   // Inicio › category (or store) › product: the same levels as the visible breadcrumbs.
@@ -74,7 +83,7 @@ export default async function ProductPage({ params, searchParams }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(breadcrumbJsonLd(crumbs))} />
       <Header />
       <main className="mx-auto max-w-[1200px] px-4 pt-24 pb-12 md:px-8 md:pt-24 md:pb-16">
-        <ProductView deal={deal} related={related} now={now} guides={guides} />
+        <ProductView deal={deal} related={related} now={now} guides={guides} history={history} categoryGuides={categoryGuides} />
       </main>
       <Footer year={new Date(now).getUTCFullYear()} />
     </div>

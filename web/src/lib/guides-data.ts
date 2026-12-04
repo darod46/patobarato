@@ -168,6 +168,22 @@ export async function fetchLatestGuides(client: SupabaseClient, limit: number): 
   return ((data ?? []) as GuideRow[]).map(toSummary)
 }
 
+/** Newest published guides of a category (its display name, e.g. "Hogar"), up to the limit. */
+export async function fetchGuidesByCategory(
+  client: SupabaseClient,
+  category: string,
+  limit: number,
+): Promise<GuideSummary[]> {
+  const { data, error } = await client
+    .from('web_guides')
+    .select('*')
+    .eq('category', category)
+    .order('published_at', { ascending: false })
+    .limit(limit)
+  if (error) throw new Error(error.message)
+  return ((data ?? []) as GuideRow[]).map(toSummary)
+}
+
 /** One guide with its items grouped from `web_guide_items`; null when the slug does not exist. */
 export async function fetchGuide(client: SupabaseClient, slug: string): Promise<Guide | null> {
   const [guideRes, itemsRes] = await Promise.all([

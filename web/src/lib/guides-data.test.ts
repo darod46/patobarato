@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 import { fakeClient, type FakeResult } from '../test-utils/fakeClient'
 import { FLAGS } from './flags'
-import { fetchGuide, fetchGuides, fetchGuidesByProduct, fetchLatestGuides } from './guides-data'
+import { fetchGuide, fetchGuides, fetchGuidesByCategory, fetchGuidesByProduct, fetchLatestGuides } from './guides-data'
 
 /** Routes `from(table)` to a per-table fake so one client can answer several queries. */
 function multiClient(results: Record<string, FakeResult>) {
@@ -101,6 +101,21 @@ describe('fetchLatestGuides', () => {
     expect(guides.map((g) => g.slug)).toEqual(['mejores-aspiradoras'])
     const empty = fakeClient({ data: [], error: null })
     expect(await fetchLatestGuides(empty.client, 4)).toEqual([])
+  })
+})
+
+describe('fetchGuidesByCategory', () => {
+  it('reads the newest published guides of a category up to the limit', async () => {
+    const { client, calls } = fakeClient({ data: [summaryRow], error: null })
+    const guides = await fetchGuidesByCategory(client, 'Hogar', 3)
+    expect(calls).toEqual([
+      ['from', ['web_guides']],
+      ['select', ['*']],
+      ['eq', ['category', 'Hogar']],
+      ['order', ['published_at', { ascending: false }]],
+      ['limit', [3]],
+    ])
+    expect(guides.map((g) => g.slug)).toEqual(['mejores-aspiradoras'])
   })
 })
 

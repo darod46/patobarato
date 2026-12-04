@@ -250,3 +250,43 @@ describe('ProductView breadcrumbs', () => {
     expect(within(nav).getByRole('link', { name: 'Tecnología' })).toHaveAttribute('href', tagPath('tecnologia'))
   })
 })
+
+describe('ProductView history and category guides', () => {
+  const guide = {
+    slug: 'freidoras-de-aire-menos-100',
+    title: 'Freidoras de aire por menos de 100 €',
+    subtitle: null,
+    category: 'Hogar',
+    author: 'el Pato',
+    readingMinutes: 5,
+    publishedAt: '2026-11-23T06:00:00Z',
+    updatedAt: '2026-11-23T06:00:00Z',
+    items: 5,
+    pricesCheckedAt: null,
+    kind: 'compra' as const,
+  }
+
+  it('shows the price history when there are publications', () => {
+    render(<ProductView deal={deal} related={[]} now={now} history={[{ publishedAt: '2026-11-04T11:19:00Z', price: 13.9 }]} />)
+    expect(screen.getByRole('heading', { name: 'Historial de precio en PatoBarato' })).toBeInTheDocument()
+  })
+
+  it('without guides featuring the product, links the newest guides of its category', () => {
+    render(<ProductView deal={deal} related={[]} now={now} categoryGuides={[guide]} />)
+    expect(screen.getByRole('heading', { name: 'Guías de hogar' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: guide.title })).toHaveAttribute('href', '/guias/freidoras-de-aire-menos-100')
+  })
+
+  it('does not repeat category guides when a guide already features the product', () => {
+    render(
+      <ProductView
+        deal={deal}
+        related={[]}
+        now={now}
+        guides={[{ slug: 'mejores-freidoras', title: 'Mejores freidoras' }]}
+        categoryGuides={[guide]}
+      />,
+    )
+    expect(screen.queryByRole('heading', { name: 'Guías de hogar' })).toBeNull()
+  })
+})

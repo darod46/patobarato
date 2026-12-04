@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { fetchDealByProduct } from '../../../../lib/deals'
-import { fetchGuidesByProduct } from '../../../../lib/guides-data'
+import { fetchGuidesByCategory, fetchGuidesByProduct } from '../../../../lib/guides-data'
+import { fetchPriceHistory } from '../../../../lib/price-history'
 import type { Deal } from '../../../../lib/types'
 import { productPath } from '../../../../lib/urls'
 import nextConfig from '../../../../../next.config'
@@ -39,9 +40,34 @@ vi.mock('../../../../lib/deals', () => ({
 
 vi.mock('../../../../lib/guides-data', () => ({
   fetchGuidesByProduct: vi.fn(async () => [{ slug: 'mejores-freidoras', title: 'Mejores freidoras' }]),
+  fetchGuidesByCategory: vi.fn(async () => []),
+}))
+vi.mock('../../../../lib/price-history', async (orig) => ({
+  ...(await orig<typeof import('../../../../lib/price-history')>()),
+  fetchPriceHistory: vi.fn(async () => [{ publishedAt: '2026-11-04T11:19:00Z', price: null }]),
 }))
 
 describe('ProductPage', () => {
+  it('shows the price history and asks for the category guides; both are optional', async () => {
+    const slug = productPath(deal).split('/').pop()!
+    vi.mocked(fetchGuidesByProduct).mockImplementationOnce(async () => [])
+    const { unmount } = render(await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }) }))
+    expect(fetchPriceHistory).toHaveBeenLastCalledWith({}, 7, 'es', 'amazon')
+    expect(fetchGuidesByCategory).toHaveBeenLastCalledWith({}, 'Hogar', 3)
+    expect(screen.getByRole('heading', { name: 'Historial de precio en PatoBarato' })).toBeInTheDocument()
+    unmount()
+    vi.mocked(fetchPriceHistory).mockImplementationOnce(async () => {
+      throw new Error('down')
+    })
+    vi.mocked(fetchGuidesByCategory).mockImplementationOnce(async () => {
+      throw new Error('down')
+    })
+    vi.mocked(fetchGuidesByProduct).mockImplementationOnce(async () => [])
+    render(await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }) }))
+    expect(screen.getByRole('heading', { level: 1, name: deal.title })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Historial de precio en PatoBarato' })).toBeNull()
+  })
+
   it('links the guides featuring the product, and renders without them when the query fails', async () => {
     const slug = productPath(deal).split('/').pop()!
     const { unmount } = render(await ProductPage({ params: Promise.resolve({ store: 'amazon', slug }) }))

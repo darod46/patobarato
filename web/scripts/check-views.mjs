@@ -41,7 +41,7 @@ for (const col of ['store', 'deals', 'coupons']) {
 const sources = await rest('sources?select=*&limit=1')
 if (sources.status === 200) problems.push('sources table is readable by anon (expected permission denied)')
 
-for (const view of ['web_guides', 'web_guide_items', 'web_guides_by_product']) {
+for (const view of ['web_guides', 'web_guide_items', 'web_guides_by_product', 'web_price_history']) {
   const r = await rest(`${view}?select=*&limit=1`)
   if (r.status !== 200 || !Array.isArray(r.body)) problems.push(`${view}: HTTP ${r.status}`)
 }
