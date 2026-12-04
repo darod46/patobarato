@@ -1,0 +1,141 @@
+{
+  "slug": "que-kindle-comprar",
+  "title": "Qué Kindle comprar: básico, Paperwhite, Colorsoft o Kobo",
+  "subtitle": "Los Kindle de última generación frente a dos Kobo: pantalla, color, resistencia al agua, autonomía y qué conviene si lees libros de la biblioteca.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "Un lector de libros electrónicos es uno de los regalos de Navidad más socorridos, y Amazon ha renovado este año toda la gama Kindle: el básico, el Paperwhite y el Colorsoft son ahora más finos y ligeros, y tienen batería reemplazable.\n\nEsta guía compara los tres con dos Kobo, la alternativa más habitual, que se venden en Amazon. La diferencia principal no está en la pantalla, sino en la tienda de libros a la que te atas y en si quieres leer préstamos de la biblioteca.\n\nEn [los chollos de tecnología](/chollos/tecnologia) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Kindle o Kobo\n\nUn **Kindle** lee los libros de la tienda de Amazon y los que le envías con Send to Kindle, incluidos los EPUB sin protección. Si ya tienes libros comprados en Amazon, es lo más cómodo.\n\nUn **Kobo** lee EPUB, incluidos los protegidos con Adobe DRM, que es el formato de muchas tiendas y del préstamo digital de las bibliotecas. Tiene su propia tienda, Kobo, y su tarifa plana, Kobo Plus.\n\n## 6 o 7 pulgadas\n\nLas de 6 pulgadas (Kindle básico, Kobo Clara) caben en un bolsillo grande y pesan menos. Las de 7 (Paperwhite, Colorsoft, Kobo Libra) muestran más texto por página y se leen más cómodas en casa.\n\n## Color o blanco y negro\n\nLa pantalla en color sirve para cómics, novelas gráficas, portadas y subrayados de colores. Para novelas no aporta: el texto se ve igual de bien en blanco y negro.\n\n## Con o sin publicidad\n\nEl Kindle básico y el Paperwhite de esta guía son las versiones **con publicidad**: muestran ofertas de Amazon en la pantalla de bloqueo. Las versiones sin publicidad cuestan algo más. El Colorsoft viene sin publicidad.",
+  "faq": [
+    {
+      "q": "¿Puedo leer libros de eBiblio o de la biblioteca?",
+      "a_md": "El préstamo digital de las bibliotecas usa libros protegidos con Adobe DRM, que los Kobo pueden leer y los Kindle no. Si vas a leer sobre todo préstamos, mejor un Kobo."
+    },
+    {
+      "q": "¿Merece la pena cambiar si ya tengo un Kindle?",
+      "a_md": "Si tu Kindle funciona bien, no hace falta. Los nuevos son más finos y abren los libros más rápido, según Amazon, y tienen batería reemplazable, pero se lee igual."
+    },
+    {
+      "q": "¿El Kindle básico se puede mojar?",
+      "a_md": "Amazon no lo anuncia como resistente al agua. Si lees en la piscina o en la bañera, elige un Paperwhite, un Colorsoft o cualquiera de los dos Kobo de esta guía."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0G4SM81G1",
+      "name": "Amazon Kindle (2026, con publicidad)",
+      "award": "Para empezar",
+      "summary_md": "El Kindle básico de nueva generación: pantalla de 6 pulgadas sin reflejos, 16 GB, luz frontal y, según Amazon, hasta seis semanas de batería. Es más fino y ligero que el anterior, abre los libros un 30 % más rápido, según Amazon, y su batería se puede cambiar abriendo la tapa trasera. Lo vende Amazon. Lo que pega: no es resistente al agua, no tiene luz cálida y esta versión muestra publicidad en la pantalla de bloqueo.",
+      "pros": [
+        "Pequeño y ligero",
+        "Batería reemplazable",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "No es resistente al agua",
+        "Sin luz cálida",
+        "Versión con publicidad"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6\"" },
+        { "label": "Color", "value": "Blanco y negro" },
+        { "label": "Resistente al agua", "value": "No" },
+        { "label": "Autonomía (según la marca)", "value": "Hasta 6 semanas" },
+        { "label": "Almacenamiento", "value": "16 GB" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0GV5YVVCD",
+      "name": "Amazon Kindle Paperwhite (2026, con publicidad)",
+      "award": "El más equilibrado",
+      "summary_md": "Pantalla de 7 pulgadas de alto contraste con luz cálida ajustable, resistente al agua y, según Amazon, hasta doce semanas de batería, el doble que el básico. Como toda la gama nueva, es más fino y tiene batería reemplazable. Es el que más gente debería mirar primero. Lo vende Amazon. Lo que pega: esta versión trae publicidad y es bastante más caro que el básico.",
+      "pros": [
+        "Pantalla de 7 pulgadas con luz cálida",
+        "Resistente al agua",
+        "La mayor autonomía de la guía, según la marca"
+      ],
+      "cons": [
+        "Versión con publicidad",
+        "Bastante más caro que el básico"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "7\"" },
+        { "label": "Color", "value": "Blanco y negro" },
+        { "label": "Resistente al agua", "value": "Sí" },
+        { "label": "Autonomía (según la marca)", "value": "Hasta 12 semanas" },
+        { "label": "Almacenamiento", "value": "16 GB" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0GV642G9D",
+      "name": "Amazon Kindle Colorsoft (2026)",
+      "award": "Para cómics y novela gráfica",
+      "summary_md": "El Kindle con pantalla en color de 7 pulgadas, pensada para cómics, novelas gráficas y subrayados de colores. Tiene luz cálida, modo oscuro, es resistente al agua y viene sin publicidad. Según Amazon, la batería dura hasta ocho semanas. Lo vende Amazon. Lo que pega: el color se ve apagado comparado con una tablet, y para leer novelas no aporta frente al Paperwhite.",
+      "pros": [
+        "Pantalla en color",
+        "Sin publicidad",
+        "Resistente al agua"
+      ],
+      "cons": [
+        "El color es apagado, como el papel",
+        "El más caro de los Kindle de la guía"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "7\"" },
+        { "label": "Color", "value": "Color" },
+        { "label": "Resistente al agua", "value": "Sí" },
+        { "label": "Autonomía (según la marca)", "value": "Hasta 8 semanas" },
+        { "label": "Almacenamiento", "value": "16 GB" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0CZXYV8GT",
+      "name": "Kobo Clara BW",
+      "award": "Para leer de la biblioteca",
+      "summary_md": "El Kobo de 6 pulgadas en blanco y negro. Lee EPUB, incluidos los protegidos con Adobe DRM del préstamo digital de las bibliotecas, tiene luz con temperatura de color ajustable, modo oscuro y es resistente al agua (IPX8). También reproduce audiolibros de Kobo por Bluetooth. Tiene más de 3.000 valoraciones con muy buena nota. Lo vende Amazon. Lo que pega: no lee los libros que hayas comprado en la tienda de Amazon.",
+      "pros": [
+        "Lee préstamos de biblioteca",
+        "Resistente al agua (IPX8)",
+        "Audiolibros por Bluetooth"
+      ],
+      "cons": [
+        "No lee libros de la tienda Kindle",
+        "Pantalla de 6 pulgadas"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "6\"" },
+        { "label": "Color", "value": "Blanco y negro" },
+        { "label": "Resistente al agua", "value": "Sí (IPX8)" },
+        { "label": "Autonomía (según la marca)", "value": "Semanas (la ficha no da cifra)" },
+        { "label": "Almacenamiento", "value": "16 GB" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0CZXX465Z",
+      "name": "Kobo Libra Colour",
+      "award": "El más completo",
+      "summary_md": "Pantalla en color de 7 pulgadas, botones físicos para pasar página, 32 GB y resistencia al agua IPX8. Admite el lápiz Kobo Stylus 2, que se vende aparte, para subrayar y tomar notas en los libros. Como el Clara, lee EPUB de cualquier tienda y préstamos de biblioteca. Tiene más de 4.000 valoraciones. Lo vende Amazon. Lo que pega: el lápiz se paga aparte y es el más caro de los Kobo.",
+      "pros": [
+        "Botones para pasar página",
+        "Pantalla en color y 32 GB",
+        "Lee préstamos de biblioteca"
+      ],
+      "cons": [
+        "El lápiz se vende aparte",
+        "No lee libros de la tienda Kindle"
+      ],
+      "specs": [
+        { "label": "Pantalla", "value": "7\"" },
+        { "label": "Color", "value": "Color" },
+        { "label": "Resistente al agua", "value": "Sí (IPX8)" },
+        { "label": "Autonomía (según la marca)", "value": "Semanas (la ficha no da cifra)" },
+        { "label": "Almacenamiento", "value": "32 GB" }
+      ]
+    }
+  ]
+}

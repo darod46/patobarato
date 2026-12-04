@@ -4,9 +4,13 @@
   "subtitle": "Calefactores cerámicos, de torre y radiadores de aceite para calentar una habitación concreta sin disparar la factura ni encender toda la calefacción.",
   "category": "Hogar",
   "reading_minutes": 6,
-  "intro_md": "En pleno enero, encender la calefacción de toda la casa para estar en una sola habitación es tirar el dinero. Un buen aparato de apoyo calienta el despacho, el dormitorio o el salón justo cuando lo usas y se apaga cuando te vas.\n\nPara esta guía hemos revisado las fichas técnicas de cada modelo y lo que cuentan los compradores en sus opiniones públicas, y hemos elegido cinco aparatos que cubren los tres tipos que vas a encontrar: calefactores cerámicos, de torre y radiadores de aceite. Cada uno tiene su sitio, y elegir mal el tipo pesa más que elegir mal la marca.\n\nUn aviso honesto antes de empezar: «bajo consumo» es más una etiqueta comercial que una tecnología. Lo que de verdad ahorra es un buen termostato, el temporizador y usarlo en la habitación adecuada. Si quieres ver más ofertas de este tipo, pásate por [chollos de hogar](/chollos/hogar).",
+  "intro_md": "Con el frío, encender la calefacción de toda la casa para estar en una sola habitación es tirar el dinero. Un buen aparato de apoyo calienta el despacho, el dormitorio o el salón justo cuando lo usas y se apaga cuando te vas.\n\nEsta guía compara cinco aparatos con muchas valoraciones en Amazon que cubren los tres tipos que vas a encontrar: calefactores cerámicos, de torre y radiadores de aceite. Cada uno tiene su sitio, y elegir mal el tipo pesa más que elegir mal la marca.\n\nAntes de empezar: «bajo consumo» es más una etiqueta comercial que una tecnología. Lo que de verdad ahorra es un buen termostato, el temporizador y usarlo en la habitación adecuada. Si quieres ver más ofertas de este tipo, pásate por [chollos de hogar](/chollos/hogar).",
   "how_to_choose_md": "## Cerámico, de torre o de aceite\n\nLos **calefactores cerámicos** son pequeños, calientan en segundos y llevan ventilador. Son ideales para ratos cortos: el baño antes de ducharte o el escritorio mientras trabajas. Al apagarlos, el calor se va igual de rápido.\n\nLos **calefactores de torre** son la misma idea en formato vertical, con más potencia y normalmente oscilación, así que reparten mejor el aire en un cuarto mediano o un salón pequeño.\n\nLos **radiadores de aceite** no tienen ventilador: calientan el aceite interior y este va soltando calor despacio. Tardan más en notarse, pero no hacen ruido, no resecan tanto el ambiente y siguen templando un rato después de apagarse. Son la opción más adecuada para muchas horas seguidas o para dormir.\n\n## El mito del bajo consumo\n\nTodos los calefactores eléctricos convierten la electricidad en calor de forma muy parecida: 2000 W consumen 2000 W en cualquier marca. Lo que cambia la factura es cuánto tiempo están a máxima potencia. Por eso conviene que tenga termostato (para que se corte al llegar a la temperatura), varios niveles de potencia y, si puede ser, temporizador o modo eco.\n\n## Seguridad y tamaño de la habitación\n\nBusca siempre protección contra sobrecalentamiento y apagado si se vuelca, sobre todo con niños o mascotas. Para un dormitorio o despacho pequeño basta con 1500 W; para un salón de unos 20 m², mejor 2000 W. Un error común es comprar uno pequeño para una estancia grande y tenerlo siempre al máximo.\n\n## Cuándo comprar\n\nLos precios suben con la primera ola de frío. Las mejores ocasiones suelen ser el Black Friday y las rebajas de enero, y también el final del invierno, cuando las tiendas liquidan stock. Puedes seguir las fechas clave en [eventos](/eventos).",
   "faq": [
+    {
+      "q": "¿Cuánto gasta al mes un calefactor de 2.000 W?",
+      "a_md": "A máxima potencia gasta 2 kWh por cada hora encendido. Dos horas al día durante un mes son unos 120 kWh; multiplica por el precio del kWh de tu factura. Con el termostato, el aparato se corta al llegar a la temperatura y gasta menos que eso."
+    },
     {
       "q": "¿Puedo dejar un radiador de aceite encendido toda la noche?",
       "a_md": "Están pensados para uso prolongado, pero lo sensato es usar el termostato y, si lo tiene, el temporizador para que se ajuste solo. Déjalo siempre lejos de cortinas y ropa y enchufado directamente a la pared, no a una regleta."
@@ -37,10 +41,10 @@
         "El calor se va pronto al apagarlo"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Torre cerámica"},
-        {"label": "Potencia", "value": "Hasta 2000 W"},
-        {"label": "Termostato", "value": "Programable"},
-        {"label": "Extras", "value": "Oscilación de 60° y app Philips Air+"}
+        { "label": "Tipo", "value": "Torre cerámica" },
+        { "label": "Potencia", "value": "Hasta 2000 W" },
+        { "label": "Termostato", "value": "Programable" },
+        { "label": "Extras", "value": "Oscilación de 60° y app Philips Air+" }
       ]
     },
     {
@@ -59,32 +63,32 @@
         "No guarda el calor tras apagarlo"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Cerámico (PTC)"},
-        {"label": "Potencia", "value": "1500 W"},
-        {"label": "Termostato", "value": "Sí"},
-        {"label": "Extras", "value": "Temporizador de 12 h, modo ECO y antivuelco"}
+        { "label": "Tipo", "value": "Cerámico (PTC)" },
+        { "label": "Potencia", "value": "1500 W" },
+        { "label": "Termostato", "value": "Sí" },
+        { "label": "Extras", "value": "Temporizador de 12 h, modo ECO y antivuelco" }
       ]
     },
     {
       "position": 3,
-      "asin": "B0FG2LVDSR",
-      "name": "Midea radiador de aceite 9 elementos",
+      "asin": "B09HKXC37S",
+      "name": "Cecotec ReadyWarm 9000 Space",
       "award": "La opción silenciosa",
-      "summary_md": "Si te molesta el zumbido del ventilador, este radiador de aceite es la alternativa. Tiene nueve elementos, tres niveles de potencia (800, 1200 y 2000 W) y termostato regulable entre 5 y 35 °C, todo con dos mandos giratorios sin pantalla. Al no tener ventilador no hace ruido, lo que lo hace buena opción para dormir o concentrarse. Lleva cuatro ruedas, asa, apagado si se vuelca y esquinas redondeadas. La pega: tarda más en notarse que un calefactor y no tiene temporizador ni mando a distancia.",
+      "summary_md": "Si te molesta el zumbido del ventilador, este radiador de aceite es la alternativa. Tiene nueve módulos, tres niveles de potencia (800, 1200 y 2000 W) y termostato regulable con una rueda y dos botones, sin pantalla. Al no tener ventilador no hace ruido, lo que lo hace buena opción para dormir o concentrarse. Lleva ruedas, asa, recogecables y protección contra sobrecalentamiento. Cecotec lo indica para estancias de hasta 20 m². La pega: tarda más en notarse que un calefactor y no tiene temporizador ni mando a distancia.",
       "pros": [
         "Sin ventilador, funciona en silencio",
         "Tres niveles de potencia para ajustar el consumo",
-        "Ruedas y asa para moverlo con facilidad"
+        "Ruedas, asa y recogecables"
       ],
       "cons": [
         "Tarda más en calentar la habitación",
         "Sin temporizador ni pantalla"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Radiador de aceite, 9 elementos"},
-        {"label": "Potencia", "value": "800 / 1200 / 2000 W"},
-        {"label": "Termostato", "value": "5–35 °C"},
-        {"label": "Extras", "value": "Mando giratorio"}
+        { "label": "Tipo", "value": "Radiador de aceite, 9 módulos" },
+        { "label": "Potencia", "value": "800 / 1200 / 2000 W" },
+        { "label": "Termostato", "value": "Regulable" },
+        { "label": "Extras", "value": "Ruedas, recogecables y protección contra sobrecalentamiento" }
       ]
     },
     {
@@ -103,10 +107,10 @@
         "Lento para calentar desde frío"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Radiador de aceite, 9 elementos"},
-        {"label": "Potencia", "value": "2000 W, 3 niveles"},
-        {"label": "Termostato", "value": "Ajustable, con antiheladas"},
-        {"label": "Extras", "value": "Para hasta 20 m²"}
+        { "label": "Tipo", "value": "Radiador de aceite, 9 elementos" },
+        { "label": "Potencia", "value": "2000 W, 3 niveles" },
+        { "label": "Termostato", "value": "Ajustable, con antiheladas" },
+        { "label": "Extras", "value": "Para hasta 20 m²" }
       ]
     },
     {
@@ -125,10 +129,10 @@
         "Ruido de ventilador perceptible"
       ],
       "specs": [
-        {"label": "Tipo", "value": "Calefactor de ventilador"},
-        {"label": "Potencia", "value": "1000 / 2000 W"},
-        {"label": "Termostato", "value": "Ajustable"},
-        {"label": "Extras", "value": "Modo ventilador y protección contra sobrecalentamiento"}
+        { "label": "Tipo", "value": "Calefactor de ventilador" },
+        { "label": "Potencia", "value": "1000 / 2000 W" },
+        { "label": "Termostato", "value": "Ajustable" },
+        { "label": "Extras", "value": "Modo ventilador y protección contra sobrecalentamiento" }
       ]
     }
   ]

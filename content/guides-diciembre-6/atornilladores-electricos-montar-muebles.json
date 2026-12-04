@@ -1,0 +1,142 @@
+{
+  "slug": "atornilladores-electricos-montar-muebles",
+  "title": "Atornilladores eléctricos para montar muebles",
+  "subtitle": "Cinco atornilladores pequeños de batería de Bosch, Black+Decker, Einhell, HYCHIKA y Hi-Spec para montar muebles y colgar cosas sin un taladro.",
+  "category": "Bricolaje",
+  "reading_minutes": 5,
+  "intro_md": "Para montar un mueble de kit, apretar bisagras o cambiar un enchufe no hace falta un taladro. Un atornillador eléctrico pequeño, de 3,6 o 4 voltios, hace el trabajo sin cansar la muñeca, cabe en un cajón y es un regalo práctico.\n\nEsta guía compara cinco que se venden en Amazon, desde uno muy básico hasta un maletín con herramientas manuales. Todos llevan batería de litio y se cargan con cable.\n\nEn [los chollos de bricolaje](/chollos/bricolaje) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Para qué sirven\n\nLos atornilladores de 3,6 y 4 V sirven para tornillos de muebles, bisagras, cajas de enchufes y juguetes. No sirven para taladrar pared ni para tornillos largos en madera dura: para eso hace falta un taladro atornillador de 12 o 18 V.\n\n## El par\n\nEl par, en newton metro (Nm), indica la fuerza al girar. Con 3 Nm basta para tornillos pequeños; con 5 o 6 Nm vas holgado en cualquier mueble de kit. Para el último apretón, muchos dejan bloquear el eje y girarlos a mano.\n\n## Batería y carga\n\nCuantos más amperios hora (Ah), más tornillos por carga. Los que se cargan por USB son los más cómodos: valen el cargador del móvil. Solo el Bosch de esta guía tiene la batería extraíble.\n\n## Recto o en pistola\n\nLos que tienen el mango articulado (HYCHIKA, Einhell) se usan rectos, como un destornillador, para espacios estrechos, o en forma de pistola para hacer más fuerza.",
+  "faq": [
+    {
+      "q": "¿Bastan 4 V para montar muebles?",
+      "a_md": "Sí. Los muebles de kit usan tornillos pequeños que un atornillador de 3,6 o 4 V aprieta sin problema. Para taladrar pared o atornillar en madera maciza necesitas un taladro."
+    },
+    {
+      "q": "¿Sirve para tornillos Allen?",
+      "a_md": "Sí, si trae puntas hexagonales del tamaño de tus tornillos. Los atornilladores de esta guía usan puntas de 1/4\", el estándar, así que puedes comprar cualquier juego."
+    },
+    {
+      "q": "¿Hay que tener cuidado con los muebles de aglomerado?",
+      "a_md": "Sí. Ve despacio en los últimos giros y termina a mano si hace falta: un par alto puede pasar de rosca el tornillo en el aglomerado."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B07RGK11RY",
+      "name": "HYCHIKA atornillador eléctrico 3,6 V 6 Nm",
+      "award": "El más completo por menos",
+      "summary_md": "Atornillador de 3,6 V con 6 Nm de par y batería de 2,0 Ah, de las más grandes de la guía. El mango se pone recto o en pistola, tiene dos luces LED y trae 35 accesorios y estuche. Se carga por USB. Tiene más de 13.000 valoraciones y lo vende Amazon. Lo que pega: es una marca poco conocida y las puntas largas necesitan el alargador.",
+      "pros": [
+        "Más de 13.000 valoraciones",
+        "6 Nm y batería de 2,0 Ah",
+        "35 accesorios"
+      ],
+      "cons": [
+        "Marca poco conocida",
+        "La batería no es extraíble"
+      ],
+      "specs": [
+        { "label": "Voltaje", "value": "3,6 V" },
+        { "label": "Par máximo", "value": "6 Nm" },
+        { "label": "Batería", "value": "2,0 Ah" },
+        { "label": "Carga", "value": "USB" },
+        { "label": "Incluye", "value": "35 accesorios y estuche" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0GTWFK23C",
+      "name": "Bosch IXO8",
+      "award": "El de marca",
+      "summary_md": "La nueva generación del clásico IXO de Bosch: 4 V, 6,5 Nm de par, el más alto de los atornilladores pequeños de la guía, y la única batería extraíble (2,0 Ah), que se carga por USB. Admite accesorios de Bosch que lo convierten en sacacorchos, cortador o taladro ligero. Trae 10 puntas y caja. Lo vende Amazon. Lo que pega: es el más caro de los pequeños y los accesorios se compran aparte.",
+      "pros": [
+        "6,5 Nm de par",
+        "Batería extraíble",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "El más caro de los pequeños",
+        "Solo 10 puntas",
+        "Accesorios aparte"
+      ],
+      "specs": [
+        { "label": "Voltaje", "value": "4 V" },
+        { "label": "Par máximo", "value": "6,5 Nm" },
+        { "label": "Batería", "value": "2,0 Ah, extraíble" },
+        { "label": "Carga", "value": "USB" },
+        { "label": "Incluye", "value": "10 puntas y caja" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B07TFHGZXF",
+      "name": "Black+Decker BCF611CK",
+      "award": "Carga en una hora",
+      "summary_md": "Atornillador de 3,6 V con 5,5 Nm, luz LED y portapuntas estándar de 1/4\". Su batería de 1,5 Ah se carga en una hora con el cargador rápido que incluye. Trae 10 puntas y estuche rígido. Tiene más de 1.700 valoraciones. Lo que pega: no lo vende Amazon sino una tienda de herramientas, y no se carga por USB.",
+      "pros": [
+        "Carga completa en una hora",
+        "Marca conocida",
+        "Estuche rígido"
+      ],
+      "cons": [
+        "No se carga por USB",
+        "Vendido por una tienda externa"
+      ],
+      "specs": [
+        { "label": "Voltaje", "value": "3,6 V" },
+        { "label": "Par máximo", "value": "5,5 Nm" },
+        { "label": "Batería", "value": "1,5 Ah" },
+        { "label": "Carga", "value": "Cargador rápido (1 h)" },
+        { "label": "Incluye", "value": "10 puntas y estuche" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B00YPDNJ0G",
+      "name": "Einhell TC-SD 3,6 Li",
+      "award": "El más barato",
+      "summary_md": "El más sencillo y barato de la guía: 3,6 V, 3 Nm, batería de 1,3 Ah e indicador de carga de tres niveles. El mango articulado se pone recto o en pistola. Suficiente para tornillos pequeños de muebles y juguetes. Lo vende Amazon. Lo que pega: tiene la mitad de par que el resto y la ficha no detalla qué puntas incluye.",
+      "pros": [
+        "El más barato de la guía",
+        "Mango articulado",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Solo 3 Nm",
+        "La ficha no detalla los accesorios"
+      ],
+      "specs": [
+        { "label": "Voltaje", "value": "3,6 V" },
+        { "label": "Par máximo", "value": "3 Nm" },
+        { "label": "Batería", "value": "1,3 Ah" },
+        { "label": "Carga", "value": "La ficha no lo indica" },
+        { "label": "Incluye", "value": "La ficha no lo detalla" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0FX215VSK",
+      "name": "Hi-Spec caja de herramientas con atornillador 8 V",
+      "award": "Para regalar a quien empieza",
+      "summary_md": "Un maletín con un atornillador taladro de 8 V, que según el anuncio da 10 Nm y hasta 800 rpm, más brocas, puntas y herramientas manuales básicas como alicates y martillo. Se carga por USB. Es la opción si quien lo recibe no tiene ni caja de herramientas. Lo vende una tienda externa. Lo que pega: la ficha da cifras de par contradictorias y las herramientas manuales son básicas.",
+      "pros": [
+        "Atornillador y herramientas en un maletín",
+        "8 V, sirve también para taladrar madera blanda",
+        "Carga por USB"
+      ],
+      "cons": [
+        "Ficha con datos contradictorios",
+        "Herramientas manuales básicas",
+        "Vendido por una tienda externa"
+      ],
+      "specs": [
+        { "label": "Voltaje", "value": "8 V" },
+        { "label": "Par máximo", "value": "10 Nm (según el anuncio)" },
+        { "label": "Batería", "value": "1,5 Ah" },
+        { "label": "Carga", "value": "USB" },
+        { "label": "Incluye", "value": "Brocas, puntas y herramientas manuales" }
+      ]
+    }
+  ]
+}

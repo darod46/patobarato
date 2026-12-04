@@ -1,0 +1,141 @@
+{
+  "slug": "robots-aspiradores-que-friegan",
+  "title": "Robots aspiradores que friegan: Dyson, Roborock o Dreame",
+  "subtitle": "El Dyson Spot+Scrub Ai frente a robots de Roborock y Dreame con base que lava y seca las mopas: cómo friegan, cómo se limpian y quién los vende.",
+  "category": "Hogar",
+  "reading_minutes": 6,
+  "intro_md": "Los robots que aspiran y friegan con base de autolimpieza ya no son solo de gama alta. El Dyson Spot+Scrub Ai ha bajado de precio tras el Black Friday y es el que más se ve estos días, pero compite con modelos de Roborock y Dreame que llevan más tiempo en el mercado.\n\nEsta guía compara cinco que se venden en Amazon. La diferencia importante no es la succión, sino cómo friegan y si la base lava y seca las mopas sola.\n\nEn [los chollos de hogar](/chollos/hogar) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## Rodillo o mopas giratorias\n\nEl Dyson friega con un **rodillo** que se humedece y se aclara con agua limpia mientras pasa. Los Roborock y Dreame usan **dos mopas giratorias** que presionan el suelo y que el robot saca hacia fuera para llegar a los bordes. Las mopas giratorias llegan mejor a esquinas y zócalos.\n\n## La base\n\nLas bases de esta guía vacían el polvo solas. Las de Roborock y Dreame además lavan las mopas con agua caliente y las secan con aire, rellenan el depósito del robot y recogen el agua sucia. Así no tienes que tocar las mopas durante semanas.\n\n## Altura\n\nSi tienes camas o sofás bajos, mira la altura del robot. Los que bajan de 8 cm entran donde otros se quedan atascados.\n\n## No te fíes de los Pa\n\nLa succión en pascales la mide cada marca a su manera. Entre robots de esta gama, la diferencia se nota más en la navegación, el cepillo antienredos y la base que en la cifra de succión.",
+  "faq": [
+    {
+      "q": "¿Merece la pena el Dyson?",
+      "a_md": "Su valoración media en Amazon es la más baja de la guía, y las primeras reseñas de la prensa especializada, como TechRadar y T3, son tibias. Su punto fuerte es la luz verde que detecta manchas y el rodillo que se lava solo. Si buscas el que mejor friega bordes y esquinas, los de mopas giratorias de Roborock y Dreame son más completos."
+    },
+    {
+      "q": "¿Y si quiero gastar menos?",
+      "a_md": "Hay robots que friegan con base de vaciado bastante más baratos, como algunos de Cecotec. Lo que suele faltar en ellos es el lavado y secado automático de las mopas."
+    },
+    {
+      "q": "¿Se mojan las alfombras?",
+      "a_md": "Los cinco detectan las alfombras y levantan el rodillo o las mopas para no mojarlas, según los fabricantes. En alfombras de pelo largo, mejor marcar la zona en la app para que no la frieguen."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0GMGT447Q",
+      "name": "Roborock Qrevo Edge 2",
+      "award": "El más equilibrado",
+      "summary_md": "Robot de solo 7,98 cm de alto con 25.000 Pa de succión, según la marca, y doble sistema antienredos. Sus dos mopas presionan el suelo y un cepillo lateral en arco llega a esquinas y zócalos. La base lava las mopas con agua a 80 °C, las seca con aire caliente y vacía el polvo. Es el mejor valorado de la guía, con más de 1.600 valoraciones. Lo vende la tienda oficial de Roborock. Lo que pega: la ficha no indica qué altura de obstáculo puede superar.",
+      "pros": [
+        "El mejor valorado de la guía",
+        "Muy bajo, entra bajo sofás",
+        "Base que lava y seca con calor"
+      ],
+      "cons": [
+        "No lo vende Amazon",
+        "La ficha no indica los obstáculos que supera"
+      ],
+      "specs": [
+        { "label": "Succión (según la marca)", "value": "25.000 Pa" },
+        { "label": "Fregado", "value": "2 mopas giratorias" },
+        { "label": "Lavado de la mopa", "value": "En la base, agua a 80 °C y secado" },
+        { "label": "Altura del robot", "value": "7,98 cm" },
+        { "label": "Vendido por", "value": "Roborock (tienda oficial)" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0DJ3284BS",
+      "name": "Roborock Saros 10R",
+      "award": "Para casas con umbrales",
+      "summary_md": "También de 7,98 cm de alto, pero sin la torreta del láser: se orienta con sensores 3D. Su chasis con ruedas laterales sube obstáculos de hasta 4 cm, como umbrales, y la mopa se extiende hacia los bordes. La base lava con agua a 80 °C, seca con aire caliente y aguanta 60 días sin vaciar, según la marca. Lo vende la tienda oficial de Roborock. Lo que pega: su valoración media es más baja que la del Qrevo Edge 2.",
+      "pros": [
+        "Supera umbrales de hasta 4 cm",
+        "Muy bajo",
+        "Base completa"
+      ],
+      "cons": [
+        "No lo vende Amazon",
+        "Valoración media más baja que el Qrevo Edge 2"
+      ],
+      "specs": [
+        { "label": "Succión (según la marca)", "value": "22.000 Pa" },
+        { "label": "Fregado", "value": "2 mopas giratorias, extensibles" },
+        { "label": "Lavado de la mopa", "value": "En la base, agua a 80 °C y secado" },
+        { "label": "Altura del robot", "value": "7,98 cm" },
+        { "label": "Vendido por", "value": "Roborock (tienda oficial)" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0DPB7RN2L",
+      "name": "Dreame X50 Ultra Complete",
+      "award": "Para obstáculos altos",
+      "summary_md": "Su punto fuerte son las patas retráctiles con las que sube umbrales y obstáculos de hasta 6 cm, el que más de la guía. Baja hasta 8,9 cm para pasar bajo los muebles y tiene un cepillo doble para el pelo. La base lava las mopas con agua a 80 °C, tiene luz UV, las seca y dosifica el detergente sola. Lo vende Amazon. Lo que pega: la base es grande y pesa mucho.",
+      "pros": [
+        "Supera obstáculos de hasta 6 cm",
+        "Dosifica el detergente",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Base voluminosa",
+        "Algo más alto que los Roborock"
+      ],
+      "specs": [
+        { "label": "Succión (según la marca)", "value": "20.000 Pa" },
+        { "label": "Fregado", "value": "2 mopas giratorias, extensibles" },
+        { "label": "Lavado de la mopa", "value": "En la base, agua a 80 °C, UV y secado" },
+        { "label": "Altura del robot", "value": "8,9 cm" },
+        { "label": "Vendido por", "value": "Amazon" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0FVF575J4",
+      "name": "Dyson Spot+Scrub Ai",
+      "award": "El que detecta las manchas",
+      "summary_md": "Dyson friega con un rodillo que se aclara con agua limpia, y caliente, en cada giro, y una luz verde y una cámara con IA detectan manchas y suciedad que no se ven. Lo levanta 10 mm en las alfombras. La base vacía el polvo con ciclones, sin bolsa. Tiene 18.000 Pa, según la marca, y lo vende Amazon. Lo que pega: su valoración media es la más baja de la guía, con muchas opiniones tibias, y la base no lava ni seca el rodillo como las de Roborock y Dreame.",
+      "pros": [
+        "Detecta manchas con luz verde",
+        "Rodillo que se aclara mientras friega",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "La valoración más baja de la guía",
+        "La base no lava ni seca el rodillo",
+        "El más alto de los que indican la altura"
+      ],
+      "specs": [
+        { "label": "Succión (según la marca)", "value": "18.000 Pa" },
+        { "label": "Fregado", "value": "Rodillo húmedo" },
+        { "label": "Lavado de la mopa", "value": "En el propio robot, con agua caliente" },
+        { "label": "Altura del robot", "value": "11 cm" },
+        { "label": "Vendido por", "value": "Amazon" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0H2FKQRNG",
+      "name": "Dreame L50 Ultra Ae-A",
+      "award": "El más barato de la guía",
+      "summary_md": "El más asequible de los cinco y el que más succión anuncia, 28.000 Pa. Su base lava las mopas a 100 °C, la temperatura más alta de la guía, y tiene un cepillo con cuchilla que corta los pelos enredados. El brazo extensible lleva el cepillo lateral y la mopa a los bordes. Lo vende Amazon. Lo que pega: es un modelo reciente con pocas valoraciones, y la ficha no indica su altura.",
+      "pros": [
+        "El más barato de la guía",
+        "Lavado de mopas a 100 °C",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Pocas valoraciones",
+        "La ficha no indica la altura"
+      ],
+      "specs": [
+        { "label": "Succión (según la marca)", "value": "28.000 Pa" },
+        { "label": "Fregado", "value": "Mopa extensible" },
+        { "label": "Lavado de la mopa", "value": "En la base, a 100 °C" },
+        { "label": "Altura del robot", "value": "La ficha no lo indica" },
+        { "label": "Vendido por", "value": "Amazon" }
+      ]
+    }
+  ]
+}

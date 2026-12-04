@@ -1,0 +1,141 @@
+{
+  "slug": "mac-mini-m6-o-m4",
+  "title": "Mac mini M6: qué configuración elegir y si compensa el M4",
+  "subtitle": "Las configuraciones del Mac mini M6 y del M5 Pro que vende Amazon, y cuándo tiene sentido un M4 reacondicionado.",
+  "category": "Tecnología",
+  "reading_minutes": 6,
+  "intro_md": "El Mac mini es uno de los ordenadores de sobremesa más vendidos en Amazon. Apple lo renovó en septiembre con el chip M6, con el mismo diseño de 12,7 × 12,7 cm, y lo acompaña de una versión con M5 Pro para trabajos exigentes.\n\nEl M4 ya no se vende nuevo en Amazon, solo reacondicionado o de segunda mano. Esta guía compara tres configuraciones del M6, el M5 Pro y un M4 reacondicionado para que elijas cuánta memoria y almacenamiento necesitas.\n\nSi te basta con Windows y quieres gastar menos, mira [los mini PC por menos de 400 €](/guias/mini-pc-menos-400). En [los chollos de tecnología](/chollos/tecnologia) publicamos las rebajas en cuanto aparecen.",
+  "how_to_choose_md": "## M6 o M4\n\nSegún Apple, el M6 tiene hasta un 40 % más de rendimiento de CPU que el M4 y hasta el doble en gráficos. Además trae Ethernet de 2,5 Gb, Wi-Fi 7 y Bluetooth 6. Para navegar, ofimática o editar alguna foto, un M4 va igual de bien en el día a día. Un M4 reacondicionado solo compensa si cuesta claramente menos que un M6 nuevo; si la diferencia es pequeña, mejor el nuevo, con su garantía de Apple.\n\n## Memoria: 16 o 24 GB\n\nLa memoria no se puede ampliar después. 16 GB bastan para el uso de casa y de oficina. Si editas vídeo, trabajas con muchas apps abiertas o quieres probar modelos de IA en local, ve a 24 GB o más.\n\n## Almacenamiento: 256 o 512 GB\n\nTampoco se amplía por dentro. Con 256 GB vas justo si guardas fotos y vídeos; se puede añadir un disco externo por USB-C o Thunderbolt, pero queda otro aparato en la mesa. Si no quieres depender de él, 512 GB.\n\n## M5 Pro\n\nTrae Thunderbolt 5, más núcleos y más memoria. Solo compensa para trabajo profesional sostenido: edición de vídeo, desarrollo, 3D o IA local con modelos grandes.\n\n## Lo que no viene en la caja\n\nEl Mac mini no trae teclado, ratón ni pantalla. Cuenta con ellos al hacer el presupuesto.",
+  "faq": [
+    {
+      "q": "¿Bastan 256 GB?",
+      "a_md": "Para documentos, navegar y algo de fotos, sí. Si guardas mucho vídeo o muchas fotos, se quedan cortos pronto y no se pueden ampliar por dentro. Un disco externo es la solución barata."
+    },
+    {
+      "q": "¿Cuántos monitores admite?",
+      "a_md": "Según Apple, el M6 admite hasta tres monitores externos y el M5 Pro también, con resoluciones de hasta 6K."
+    },
+    {
+      "q": "¿Qué es un reacondicionado de Amazon?",
+      "a_md": "Un equipo usado que ha revisado un proveedor. Amazon da un año para devolverlo o cambiarlo si no funciona como se espera, pero puede traer accesorios no originales y no lo certifica Apple."
+    }
+  ],
+  "items": [
+    {
+      "position": 1,
+      "asin": "B0HGGKGRVR",
+      "name": "Mac mini M6 (16 GB, 256 GB)",
+      "award": "La de entrada",
+      "summary_md": "La configuración más barata del Mac mini nuevo: chip M6 con CPU y GPU de 12 núcleos, 16 GB de memoria y 256 GB. Tiene tres puertos Thunderbolt 4, HDMI y Ethernet de 2,5 Gb detrás, y dos USB-C y salida de auriculares delante. Lo vende Amazon. Lo que pega: 256 GB se quedan justos si guardas fotos y vídeos.",
+      "pros": [
+        "El Mac mini nuevo más barato",
+        "Puertos delante y detrás",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "256 GB se quedan justos",
+        "No se puede ampliar por dentro"
+      ],
+      "specs": [
+        { "label": "Chip", "value": "Apple M6 (CPU y GPU de 12 núcleos)" },
+        { "label": "Memoria", "value": "16 GB" },
+        { "label": "Almacenamiento", "value": "256 GB" },
+        { "label": "Puertos traseros", "value": "3 Thunderbolt 4, HDMI, Ethernet 2,5 Gb" },
+        { "label": "Estado", "value": "Nuevo" }
+      ]
+    },
+    {
+      "position": 2,
+      "asin": "B0HGGBHF72",
+      "name": "Mac mini M6 (16 GB, 512 GB)",
+      "award": "La más equilibrada",
+      "summary_md": "El mismo M6 con el doble de almacenamiento. Es la configuración que recomendamos a la mayoría: 512 GB dan margen para fotos y apps sin depender de un disco externo, y 16 GB de memoria bastan para el uso de casa y oficina. Lo vende Amazon. Lo que pega: si vas a editar vídeo o usar IA en local, 16 GB pueden quedarse cortos y no se amplían.",
+      "pros": [
+        "512 GB de almacenamiento",
+        "Mismo chip y puertos",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "16 GB no se pueden ampliar",
+        "Más caro que la de entrada"
+      ],
+      "specs": [
+        { "label": "Chip", "value": "Apple M6 (CPU y GPU de 12 núcleos)" },
+        { "label": "Memoria", "value": "16 GB" },
+        { "label": "Almacenamiento", "value": "512 GB" },
+        { "label": "Puertos traseros", "value": "3 Thunderbolt 4, HDMI, Ethernet 2,5 Gb" },
+        { "label": "Estado", "value": "Nuevo" }
+      ]
+    },
+    {
+      "position": 3,
+      "asin": "B0HGGHQ59P",
+      "name": "Mac mini M6 (24 GB, 512 GB)",
+      "award": "Para editar e IA en local",
+      "summary_md": "El M6 con 24 GB de memoria y 512 GB. La memoria extra se nota al editar vídeo, trabajar con muchas apps abiertas o ejecutar modelos de IA en el propio ordenador. Lo vende Amazon. Lo que pega: para uso doméstico es pagar de más.",
+      "pros": [
+        "24 GB de memoria",
+        "512 GB",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Más caro que las de 16 GB",
+        "Excesivo para uso doméstico"
+      ],
+      "specs": [
+        { "label": "Chip", "value": "Apple M6 (CPU y GPU de 12 núcleos)" },
+        { "label": "Memoria", "value": "24 GB" },
+        { "label": "Almacenamiento", "value": "512 GB" },
+        { "label": "Puertos traseros", "value": "3 Thunderbolt 4, HDMI, Ethernet 2,5 Gb" },
+        { "label": "Estado", "value": "Nuevo" }
+      ]
+    },
+    {
+      "position": 4,
+      "asin": "B0HGGL3M5N",
+      "name": "Mac mini M5 Pro (24 GB, 512 GB)",
+      "award": "Para profesionales",
+      "summary_md": "La versión con chip M5 Pro, con más núcleos y más ancho de banda de memoria que el M6, y tres puertos Thunderbolt 5. Admite hasta 64 GB de memoria si se configura en Apple. Es para trabajo profesional sostenido: vídeo, desarrollo, 3D o IA con modelos grandes. Lo vende Amazon. Lo que pega: cuesta mucho más que el M6 y para el uso normal no se nota.",
+      "pros": [
+        "Thunderbolt 5",
+        "Más potencia sostenida",
+        "Vendido por Amazon"
+      ],
+      "cons": [
+        "Mucho más caro",
+        "Solo compensa para uso profesional"
+      ],
+      "specs": [
+        { "label": "Chip", "value": "Apple M5 Pro" },
+        { "label": "Memoria", "value": "24 GB" },
+        { "label": "Almacenamiento", "value": "512 GB" },
+        { "label": "Puertos traseros", "value": "3 Thunderbolt 5, HDMI, Ethernet 2,5 Gb" },
+        { "label": "Estado", "value": "Nuevo" }
+      ]
+    },
+    {
+      "position": 5,
+      "asin": "B0DSV17HR4",
+      "name": "Mac mini M4 (16 GB, 256 GB) reacondicionado",
+      "award": "Solo si baja de precio",
+      "summary_md": "El Mac mini de 2024 con chip M4 de 10 núcleos, 16 GB y 256 GB, reacondicionado. Para el día a día va igual de bien que el M6, pero tiene Ethernet Gigabit, Wi-Fi 6E y menos potencia gráfica. Lo vende una tienda externa con la garantía de reacondicionados de Amazon. Lo que pega: el anuncio apenas tiene valoraciones y la diferencia con un M6 nuevo es pequeña; solo compensa si baja claramente.",
+      "pros": [
+        "Mismo tamaño y puertos parecidos",
+        "Suficiente para casa y oficina",
+        "Un año de garantía de Amazon"
+      ],
+      "cons": [
+        "Poca diferencia con un M6 nuevo",
+        "Vendido por una tienda externa",
+        "Accesorios pueden no ser originales"
+      ],
+      "specs": [
+        { "label": "Chip", "value": "Apple M4 (CPU y GPU de 10 núcleos)" },
+        { "label": "Memoria", "value": "16 GB" },
+        { "label": "Almacenamiento", "value": "256 GB" },
+        { "label": "Puertos traseros", "value": "3 Thunderbolt 4, HDMI, Ethernet Gigabit" },
+        { "label": "Estado", "value": "Reacondicionado" }
+      ]
+    }
+  ]
+}

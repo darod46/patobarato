@@ -1,0 +1,77 @@
+[
+  {
+    "week": 1,
+    "day": "2026-12-04",
+    "hour": 11,
+    "slug": "calefactores-bajo-consumo",
+    "title": "Calefactores y radiadores de bajo consumo",
+    "category": "Hogar",
+    "asins": [
+      "B0CDQJVJ8Q",
+      "B0C9D4KL9D",
+      "B09HKXC37S",
+      "B00ZUUEBOQ",
+      "B075MND4SV"
+    ]
+  },
+  {
+    "week": 2,
+    "day": "2026-12-04",
+    "hour": 13,
+    "slug": "que-kindle-comprar",
+    "title": "Qué Kindle comprar: básico, Paperwhite, Colorsoft o Kobo",
+    "category": "Tecnología",
+    "asins": [
+      "B0G4SM81G1",
+      "B0GV5YVVCD",
+      "B0GV642G9D",
+      "B0CZXYV8GT",
+      "B0CZXX465Z"
+    ]
+  },
+  {
+    "week": 3,
+    "day": "2026-12-04",
+    "hour": 15,
+    "slug": "mac-mini-m6-o-m4",
+    "title": "Mac mini M6: qué configuración elegir y si compensa el M4",
+    "category": "Tecnología",
+    "asins": [
+      "B0HGGKGRVR",
+      "B0HGGBHF72",
+      "B0HGGHQ59P",
+      "B0HGGL3M5N",
+      "B0DSV17HR4"
+    ]
+  },
+  {
+    "week": 4,
+    "day": "2026-12-04",
+    "hour": 17,
+    "slug": "robots-aspiradores-que-friegan",
+    "title": "Robots aspiradores que friegan: Dyson, Roborock o Dreame",
+    "category": "Hogar",
+    "asins": [
+      "B0GMGT447Q",
+      "B0DJ3284BS",
+      "B0DPB7RN2L",
+      "B0FVF575J4",
+      "B0H2FKQRNG"
+    ]
+  },
+  {
+    "week": 5,
+    "day": "2026-12-04",
+    "hour": 19,
+    "slug": "atornilladores-electricos-montar-muebles",
+    "title": "Atornilladores eléctricos para montar muebles",
+    "category": "Bricolaje",
+    "asins": [
+      "B07RGK11RY",
+      "B0GTWFK23C",
+      "B07TFHGZXF",
+      "B00YPDNJ0G",
+      "B0FX215VSK"
+    ]
+  }
+]
