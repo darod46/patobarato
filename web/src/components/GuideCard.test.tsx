@@ -21,7 +21,7 @@ describe('GuideCard', () => {
   it('shows the cover above the title when the guide has one', () => {
     render(<GuideCard guide={summary} />)
     const img = document.querySelector('img')!
-    expect(img).toHaveAttribute('alt', '')
+    expect(img).toHaveAttribute('alt', 'El pato de PatoBarato con el producto de la guía: Freidoras de aire por menos de 100 €')
     expect(img).toHaveAttribute('src', '/guias/freidoras-de-aire-menos-100.jpeg')
     expect(img).toHaveAttribute('loading', 'lazy')
     expect(screen.getByRole('link', { name: summary.title })).toHaveAttribute('href', '/guias/freidoras-de-aire-menos-100')

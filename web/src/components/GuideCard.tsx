@@ -17,7 +17,7 @@ export function GuideCard({ guide, headingLevel = 2 }: { guide: GuideSummary; he
       {cover && (
         <img
           src={cover.url}
-          alt=""
+          alt={cover.alt}
           width={cover.width}
           height={cover.height}
           loading="lazy"

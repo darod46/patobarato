@@ -13,7 +13,7 @@ export function GuideTile({ guide, headingLevel = 3 }: { guide: GuideSummary; he
       style={{ backgroundColor: GUIDE_COVER_BG }}
     >
       {cover ? (
-        <img src={cover.url} alt="" width={cover.width} height={cover.height} loading="lazy" className="aspect-video w-full object-cover" />
+        <img src={cover.url} alt={cover.alt} width={cover.width} height={cover.height} loading="lazy" className="aspect-video w-full object-cover" />
       ) : (
         <div aria-hidden="true" className="flex aspect-video w-full items-center justify-center text-primary/60">
           <BookOpen size={40} />

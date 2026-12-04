@@ -52,7 +52,7 @@ function CategoryCard({ category, guides }: { category: HashtagCount; guides: Gu
         className="flex items-center gap-4 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {cover ? (
-          <img src={cover} alt="" width={640} height={640} loading="lazy" className="size-20 shrink-0 rounded-xl object-cover" />
+          <img src={cover} alt={`Ilustración de la categoría ${name}`} width={640} height={640} loading="lazy" className="size-20 shrink-0 rounded-xl object-cover" />
         ) : (
           <span className="flex size-20 shrink-0 items-center justify-center rounded-xl bg-surface text-primary">
             <Tag size={28} aria-hidden="true" />

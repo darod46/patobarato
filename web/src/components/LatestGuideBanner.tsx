@@ -64,7 +64,7 @@ export function LatestGuideBanner({ guide, now, priority = false, className = 'p
         {cover && (
           <img
             src={cover.url}
-            alt=""
+            alt={cover.alt}
             width={cover.width}
             height={cover.height}
             loading={priority ? 'eager' : 'lazy'}
