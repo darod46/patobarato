@@ -139,3 +139,27 @@ test('a shopping guide still needs a store on every item', () => {
     /neither asin nor stores/,
   )
 })
+
+test('guides only link to guides published no later than themselves (a later one would be a 404)', async () => {
+  const { guideLinkProblems } = await import('./build-guides-migration.mjs')
+  const root = mkdtempSync(join(tmpdir(), 'links-'))
+  const dir = join(root, 'a')
+  const { mkdirSync } = await import('node:fs')
+  mkdirSync(dir)
+  const g = (slug, intro) => ({ slug, intro_md: intro, how_to_choose_md: '', faq: [] })
+  writeFileSync(join(dir, '_calendar.json'), JSON.stringify([
+    { week: 1, day: '2026-12-04', hour: 10, slug: 'early' },
+    { week: 2, day: '2026-12-10', slug: 'late' },
+  ]))
+  writeFileSync(join(dir, 'early.json'), JSON.stringify(g('early', 'Mira [la otra](/guias/late) y [esta](/guias/nope).')))
+  writeFileSync(join(dir, 'late.json'), JSON.stringify(g('late', 'Antes salió [esta](/guias/early).')))
+  assert.deepEqual(guideLinkProblems(root), [
+    'early links to late, published later (2026-12-10T06:00:00Z)',
+    'early links to nope, which is not in any calendar',
+  ])
+})
+
+test('all guides in content/ only link to guides already published when they go out', async () => {
+  const { guideLinkProblems } = await import('./build-guides-migration.mjs')
+  assert.deepEqual(guideLinkProblems(join(import.meta.dirname, '..', 'content')), [])
+})

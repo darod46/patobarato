@@ -2,7 +2,7 @@
 // Builds a Supabase migration from content/guides/*.json (one guide per file) and
 // content/guides/_calendar.json (publication days). Idempotent: guides upsert by slug and
 // their items are replaced. Usage: node scripts/build-guides-migration.mjs [contentDir] [header] > supabase/migrations/<version>_guides_calendar.sql
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
 const DEFAULT_DIR = join(process.cwd(), 'content', 'guides')
@@ -149,7 +149,45 @@ export function build(dir = DEFAULT_DIR, header = DEFAULT_HEADER) {
   return out.join('\n')
 }
 
+/**
+ * Links between guides (`(/guias/<slug>)` in any text) that would be a 404 when the linking guide goes out:
+ * the target is in no calendar under `root`, or it is published later. One message per broken link.
+ */
+export function guideLinkProblems(root) {
+  const when = new Map()
+  const files = []
+  for (const sub of readdirSync(root, { withFileTypes: true })) {
+    if (!sub.isDirectory()) continue
+    const cal = join(root, sub.name, '_calendar.json')
+    if (!existsSync(cal)) continue
+    for (const entry of JSON.parse(readFileSync(cal, 'utf8'))) {
+      when.set(entry.slug, publishedAt(entry.day ?? entry.monday, entry.hour))
+      files.push({ slug: entry.slug, path: join(root, sub.name, `${entry.slug}.json`) })
+    }
+  }
+  const problems = []
+  for (const { slug, path } of files) {
+    if (!existsSync(path)) continue
+    const text = readFileSync(path, 'utf8')
+    const seen = new Set()
+    for (const [, target] of text.matchAll(/\(\/guias\/([a-z0-9-]+)[)#?]/g)) {
+      if (seen.has(target) || target === slug) continue
+      seen.add(target)
+      if (!when.has(target)) problems.push(`${slug} links to ${target}, which is not in any calendar`)
+      else if (when.get(target) > when.get(slug)) problems.push(`${slug} links to ${target}, published later (${when.get(target)})`)
+    }
+  }
+  return problems
+}
+
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/^.*\//, ''))) {
   const [dir, header] = process.argv.slice(2)
-  process.stdout.write(build(dir ? resolve(dir) : undefined, header))
+  const contentDir = dir ? resolve(dir) : DEFAULT_DIR
+  const ours = new Set(readdirSync(contentDir).filter((f) => f.endsWith('.json') && !f.startsWith('_')).map((f) => f.slice(0, -5)))
+  const broken = guideLinkProblems(resolve(contentDir, '..')).filter((p) => ours.has(p.split(' ')[0]))
+  if (broken.length > 0) {
+    process.stderr.write(`Enlaces a guías que darían 404:\n${broken.map((p) => `  ${p}`).join('\n')}\n`)
+    process.exit(1)
+  }
+  process.stdout.write(build(contentDir, header))
 }
