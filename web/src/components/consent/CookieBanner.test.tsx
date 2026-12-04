@@ -14,7 +14,7 @@ beforeEach(() => {
   nav.pathname = '/'
 })
 
-const banner = () => screen.queryByRole('dialog', { name: 'Aviso de cookies' })
+const banner = () => screen.queryByRole('region', { name: 'Aviso de cookies' })
 
 describe('CookieBanner', () => {
   it('asks until the reader decides, with reject and accept side by side and a link to the policy', () => {
@@ -23,28 +23,20 @@ describe('CookieBanner', () => {
     expect(screen.getByRole('button', { name: 'Rechazar' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Aceptar' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Configurar' })).toHaveAttribute('href', '/cookies#preferencias')
-    expect(banner()).toHaveTextContent('Usamos cookies propias y de terceros para analizar el uso de la web y para los enlaces de afiliado. Para continuar, acéptalas o recházalas. También puedes elegir cuáles.')
+    expect(banner()).toHaveTextContent('Usamos cookies propias y de terceros para analizar el uso de la web y para los enlaces de afiliado. Puedes aceptarlas, rechazarlas o elegir cuáles.')
   })
 
-  it('is a modal that blocks the page until the reader answers', () => {
+  it('does not block the page: no modal, nothing inert, scrolling as usual', () => {
     const page = document.createElement('main')
-    page.textContent = 'Contenido'
     document.body.appendChild(page)
     render(<CookieBanner />)
-    const dialog = banner()!
-    expect(dialog).toHaveAttribute('aria-modal', 'true')
-    expect(document.activeElement).toBe(dialog)
-    expect(page).toHaveAttribute('inert')
-    expect(document.body.style.overflow).toBe('hidden')
-    fireEvent.keyDown(dialog, { key: 'Escape' })
-    expect(banner()).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Rechazar' }))
+    expect(banner()).not.toHaveAttribute('aria-modal')
     expect(page).not.toHaveAttribute('inert')
     expect(document.body.style.overflow).toBe('')
     page.remove()
   })
 
-  it.each(['/cookies', '/privacidad'])('does not block %s, where the reader reads the policy and chooses', (path) => {
+  it.each(['/cookies', '/privacidad'])('does not show on %s, where the reader reads the policy and chooses', (path) => {
     nav.pathname = path
     render(<CookieBanner />)
     expect(banner()).toBeNull()
