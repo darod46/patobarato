@@ -44,7 +44,7 @@ export function AboutBlock({ highlights, members = null }: Props) {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-4">
               {/* Small mascot on mobile; the big one with its badges is md+. */}
-              <img src="/pato-heroe.svg" alt="Mascota de PatoBarato, un pato superhéroe" width={64} height={64} className="h-16 w-16 shrink-0 object-contain md:hidden" />
+              <img src="/pato-heroe.svg" alt="" width={64} height={64} className="h-16 w-16 shrink-0 object-contain md:hidden" />
               <h2 id="sobre-titulo" className="font-display text-2xl font-bold tracking-[-0.02em] text-ink md:text-[34px]">
                 Hola, soy el Pato
               </h2>
