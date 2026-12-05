@@ -13,6 +13,7 @@ import { DealCard } from './DealCard'
 import { GuideTile } from './GuideTile'
 import { NextDealCta } from './NextDealCta'
 import { PriceHistory } from './PriceHistory'
+import { ProductReference } from './ProductReference'
 import { FLAGS } from '../lib/flags'
 
 const PLACEHOLDER = '/pato-placeholder.svg'
@@ -229,6 +230,8 @@ export function ProductView({ deal, related, now, guides = [], history = [], cat
       </article>
 
       <PriceHistory points={history} />
+
+      <ProductReference deal={deal} />
 
       {FLAGS.telegram && <NextDealCta hashtags={deal.hashtags} />}
 

@@ -35,6 +35,18 @@ const row = (i: number) => ({
 })
 
 describe('fetchDeals', () => {
+  it('keeps the store title next to the short web title, only when they differ', async () => {
+    const long = 'Bosch IXO8 atornillador a batería (incl. set de 10 puntas), 06039E0000'
+    const { client } = fakeClient({
+      data: [{ ...row(0), short_title: 'Atornillador Bosch IXO 8', title: long }, { ...row(1), short_title: null }, { ...row(2), short_title: ' Item 2 ' }],
+      error: null,
+    })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    expect(deals[0]).toMatchObject({ title: 'Atornillador Bosch IXO 8', storeTitle: long })
+    expect('storeTitle' in deals[1]).toBe(false)
+    expect('storeTitle' in deals[2]).toBe(false)
+  })
+
   it('never exposes an Amazon-hosted image: Amazon deals get their category art, other stores keep theirs', async () => {
     const amazon = { ...row(1), hashtags: ['#hogar'], image_url: 'https://m.media-amazon.com/images/I/71abc.jpg' }
     const ali = { ...row(2), store: 'aliexpress', image_url: 'https://ae-pic-a1.aliexpress-media.com/kf/x.jpg' }

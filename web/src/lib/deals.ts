@@ -73,6 +73,7 @@ function toDeal(row: DealRow): Deal {
   // Hidden prices never leave the server, not even in the page payload (lib/flags.ts).
   // A tracked product whose price was never read has none to show either.
   const hide = !pricesVisible(row.store) || row.price === null
+  const title = row.short_title?.trim() || row.title
   return {
     publicationId: Number(row.publication_id),
     publishedAt: row.published_at,
@@ -82,7 +83,7 @@ function toDeal(row: DealRow): Deal {
     hashtags: row.hashtags ?? [],
     affiliateUrl: row.affiliate_url,
     // The short name DeepSeek writes for the web (or the admin); the store's long title until there is one.
-    title: row.short_title?.trim() || row.title,
+    title,
     // Never an Amazon-hosted image (see category-art.ts): Amazon deals show their category's duck.
     imageUrl: row.store === 'amazon' ? categoryArt(key) : displayImage(row.image_url, key),
     asin: row.asin,
@@ -99,6 +100,7 @@ function toDeal(row: DealRow): Deal {
     description: row.description?.trim() || null,
     category: row.category ?? null,
     ...(hide && { priceHidden: true }),
+    ...(row.title && row.title.trim() !== title && { storeTitle: row.title.trim() }),
     ...(row.publication_id === null && { tracked: true }),
   }
 }

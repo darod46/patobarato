@@ -31,6 +31,8 @@ export type Deal = {
   description?: string | null
   /** Product category (one of the web's category keys or `otros`); null until assigned. */
   category?: string | null
+  /** The store's own product title, when `title` is the shorter name written for the web. */
+  storeTitle?: string
   /** Only followed by a price alert, never published as a deal (no publication): not indexed. */
   tracked?: boolean
 }

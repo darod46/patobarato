@@ -271,6 +271,13 @@ describe('ProductView history and category guides', () => {
     expect(screen.getByRole('heading', { name: 'Historial de precio en PatoBarato' })).toBeInTheDocument()
   })
 
+  it('shows the store reference, and the full store name when the page shows a short one', () => {
+    render(<ProductView deal={{ ...deal, storeTitle: 'Cecotec Accesorios Freidora de aire Cecofry 5500, 04983' }} related={[]} now={now} />)
+    expect(screen.getByRole('heading', { name: 'Referencia del producto' })).toBeInTheDocument()
+    expect(screen.getByText('Cecotec Accesorios Freidora de aire Cecofry 5500, 04983')).toBeInTheDocument()
+    expect(screen.getByText('B0ABCDEF12')).toBeInTheDocument()
+  })
+
   it('without guides featuring the product, links the newest guides of its category', () => {
     render(<ProductView deal={deal} related={[]} now={now} categoryGuides={[guide]} />)
     expect(screen.getByRole('heading', { name: 'Guías de hogar' })).toBeInTheDocument()
