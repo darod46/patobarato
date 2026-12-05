@@ -6,6 +6,7 @@ import { RelatedGuides } from '../../../components/RelatedGuides'
 import { StoreClient } from '../../../components/StoreClient'
 import { MAX_STORE_COUPONS, fetchCoupons } from '../../../lib/coupons'
 import { fetchCategories } from '../../../lib/categories-data'
+import { toCardDeals } from '../../../lib/card-deal'
 import { fetchDeals } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
 import { fetchGuideSlugsByStore, fetchGuides } from '../../../lib/guides-data'
@@ -88,7 +89,7 @@ export default async function StorePage({ params }: Props) {
       <StoreClient
         store={data.store}
         now={new Date().toISOString()}
-        initialDeals={{ q: '', tag: null, store: data.store, sort: 'recientes', ...data.page }}
+        initialDeals={{ q: '', tag: null, store: data.store, sort: 'recientes', hasMore: data.page.hasMore, deals: toCardDeals(data.page.deals) }}
         initialTags={data.tags.map((h) => h.tag)}
         stores={data.stores}
         coupons={data.coupons}

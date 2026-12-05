@@ -2,6 +2,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { CatalogProduct } from '../../lib/catalog'
+import { toCardDeal } from '../../lib/card-deal'
 import type { Coupon, Deal, EventPhase, SiteEvent } from '../../lib/types'
 import { tagPath } from '../../lib/urls'
 import { CouponsBlock } from '../CouponsBlock'
@@ -48,7 +49,7 @@ export function EventView({ event, phase, next, deals, coupons, promos, now, sto
       </h2>
       <div className={DEAL_GRID}>
         {shown.map((d) => (
-          <DealCard key={d.publicationId} deal={d} now={now} />
+          <DealCard key={d.publicationId} deal={toCardDeal(d)} now={now} />
         ))}
       </div>
       {tag && (

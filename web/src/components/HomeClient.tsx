@@ -7,6 +7,7 @@ import { storeNames } from '../lib/stores'
 import type { StoreStats } from '../lib/stores-data'
 import { getSupabase } from '../lib/supabase'
 import { formatMembers, type ChannelLive } from '../lib/telegram'
+import type { CardDeal } from '../lib/card-deal'
 import type { Coupon, Deal, GuideSummary, SiteEvent } from '../lib/types'
 import { AboutBlock } from './AboutBlock'
 import { AnnouncementBar } from './AnnouncementBar'
@@ -26,7 +27,7 @@ type Props = {
   /** Server render time (ISO); the first client render uses it so hydration matches. */
   now: string
   /** Newest deals (page 0 rendered on the server); the carousel shows the first few. Empty when the fetch failed. */
-  deals?: Deal[]
+  deals?: CardDeal[]
   fetchLatestDeal?: () => Promise<Deal | null>
   /** Facts for the mascot badges in «Hola, soy el Pato»; computed on the server from the first page. */
   highlights?: HeroHighlights

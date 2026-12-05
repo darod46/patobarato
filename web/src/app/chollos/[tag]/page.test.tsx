@@ -162,6 +162,15 @@ describe('/chollos/[tag]', () => {
     for (const key of ['introMd', 'aMd', 'copy']) expect(keys.has(key)).toBe(false)
   })
 
+  it('hands the client only what the deal cards show, not the description or the affiliate URL', async () => {
+    given({ n: 3, withCopy: true })
+    const client = propsOf(await HashtagPage(props()), HashtagClient)
+    expect(client.initialDeals!.deals).toHaveLength(3)
+    const keys = payloadKeys(client.initialDeals)
+    for (const key of ['affiliateUrl', 'description', 'hashtags', 'productId', 'country']) expect(keys.has(key)).toBe(false)
+    for (const key of ['publicationId', 'title', 'asin', 'store', 'price']) expect(keys.has(key)).toBe(true)
+  })
+
   it('renders the page even when the events read fails', async () => {
     given({ n: 3, withCopy: false })
     vi.mocked(eventsData.fetchEvents).mockRejectedValue(new Error('down'))

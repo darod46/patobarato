@@ -2,10 +2,10 @@
 
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useRef, useState } from 'react'
-import type { Deal } from '../lib/types'
+import type { CardDeal } from '../lib/card-deal'
 import { DealCard } from './DealCard'
 
-type Props = { deals: Deal[]; now: Date }
+type Props = { deals: CardDeal[]; now: Date }
 
 const MAX_DEALS = 10
 const FOCUS = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { DealCard } from '../../../../components/DealCard'
 import { Footer } from '../../../../components/Footer'
 import { Header } from '../../../../components/Header'
+import { toCardDeal } from '../../../../lib/card-deal'
 import { fetchDeals } from '../../../../lib/deals'
 import { getSupabase } from '../../../../lib/supabase'
 import type { Deal } from '../../../../lib/types'
@@ -45,7 +46,7 @@ export default async function ProductNotFound() {
             <h2 className="mb-5 font-display text-2xl font-bold tracking-[-0.02em]">Chollos de hoy</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
               {deals.map((d) => (
-                <DealCard key={d.publicationId} deal={d} now={now} />
+                <DealCard key={d.publicationId} deal={toCardDeal(d)} now={now} />
               ))}
             </div>
           </section>

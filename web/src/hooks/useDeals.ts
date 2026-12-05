@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { DealSort } from '../lib/deals'
-import type { Deal } from '../lib/types'
+import type { CardDeal } from '../lib/card-deal'
 
 export type DealsFetcher = (params: {
   q?: string
@@ -8,14 +8,14 @@ export type DealsFetcher = (params: {
   store?: string
   sort?: DealSort
   page: number
-}) => Promise<{ deals: Deal[]; hasMore: boolean }>
+}) => Promise<{ deals: CardDeal[]; hasMore: boolean }>
 
 type Status = 'loading' | 'ready' | 'error'
 
 type Filters = { q: string; tag: string | null; store?: string | null; sort?: DealSort }
 
 /** Page 0 for the given filters, typically rendered on the server. */
-export type InitialDeals = Filters & { deals: Deal[]; hasMore: boolean }
+export type InitialDeals = Filters & { deals: CardDeal[]; hasMore: boolean }
 
 const filtersKey = ({ q, tag, store, sort }: Filters) =>
   JSON.stringify([q, tag, sort ?? 'recientes', store ?? null])
@@ -31,7 +31,7 @@ export function useDeals(fetcher: DealsFetcher, filters: Filters, initial?: Init
   const key = filtersKey(filters)
   // The initial page counts only if it was fetched for the first render's filters.
   const [initialKey] = useState(() => (initial && filtersKey(initial) === key ? key : null))
-  const [deals, setDeals] = useState<Deal[]>(() => (initialKey ? initial!.deals : []))
+  const [deals, setDeals] = useState<CardDeal[]>(() => (initialKey ? initial!.deals : []))
   const [status, setStatus] = useState<Status>(initialKey ? 'ready' : 'loading')
   const [hasMore, setHasMore] = useState(() => (initialKey ? initial!.hasMore : false))
   const [loadingMore, setLoadingMore] = useState(false)

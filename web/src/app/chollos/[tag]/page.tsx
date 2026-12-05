@@ -5,6 +5,7 @@ import { HashtagClient } from '../../../components/HashtagClient'
 import { PageFaq, PageIntro } from '../../../components/PageIntro'
 import { GuideLinks, RelatedGuides } from '../../../components/RelatedGuides'
 import { fetchCategories } from '../../../lib/categories-data'
+import { toCardDeals } from '../../../lib/card-deal'
 import { fetchDeals, fetchHashtagCount } from '../../../lib/deals'
 import { fetchEvents } from '../../../lib/events-data'
 import { guidesForCategory } from '../../../lib/guides'
@@ -87,7 +88,7 @@ export default async function HashtagPage({ params }: Props) {
       <HashtagClient
         tag={data.tag}
         now={new Date().toISOString()}
-        initialDeals={{ q: '', tag: data.tag, ...data.page }}
+        initialDeals={{ q: '', tag: data.tag, hasMore: data.page.hasMore, deals: toCardDeals(data.page.deals) }}
         initialTags={tags.map((h) => h.tag)}
         intro={
           <>

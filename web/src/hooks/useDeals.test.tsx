@@ -30,7 +30,7 @@ function deferred() {
   const promise = new Promise<Result>((res) => (resolve = res))
   return { promise, resolve }
 }
-const ids = (deals: Deal[]) => deals.map((d) => d.publicationId)
+const ids = (deals: { publicationId: number }[]) => deals.map((d) => d.publicationId)
 
 describe('useDeals store filter', () => {
   it('passes the store to the fetcher and refetches when it changes', async () => {

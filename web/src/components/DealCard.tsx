@@ -6,11 +6,11 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { formatPrice, timeAgo } from '../lib/format'
 import { storeInfo } from '../lib/stores'
-import type { Deal } from '../lib/types'
+import type { CardDeal } from '../lib/card-deal'
 import { productPath } from '../lib/urls'
 
 const PLACEHOLDER = '/pato-placeholder.svg'
-type Props = { deal: Deal; now: Date }
+type Props = { deal: CardDeal; now: Date }
 
 export function DealCard({ deal, now }: Props) {
   const [failed, setFailed] = useState(false)

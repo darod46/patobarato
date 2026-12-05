@@ -166,6 +166,13 @@ describe('StorePage', () => {
     for (const key of ['introMd', 'aMd', 'copy']) expect(keys.has(key)).toBe(false)
   })
 
+  it('hands the client only what the deal cards show, not the description or the affiliate URL', async () => {
+    const client = propsOf(await StorePage(params('aliexpress')), StoreClient)
+    expect(client.initialDeals!.deals.length).toBeGreaterThan(0)
+    const keys = payloadKeys(client.initialDeals)
+    for (const key of ['affiliateUrl', 'description', 'hashtags', 'productId', 'country']) expect(keys.has(key)).toBe(false)
+  })
+
   it('reads the next event together with the other secondary reads', async () => {
     let eventsStarted = false
     vi.mocked(fetchEvents).mockImplementation(async () => {

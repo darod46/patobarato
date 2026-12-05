@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { HomeClient } from '../components/HomeClient'
 import { fetchCoupons } from '../lib/coupons'
+import { toCardDeals } from '../lib/card-deal'
 import { fetchDeals, fetchLatestDeal } from '../lib/deals'
 import { ANNOUNCE_WINDOW_DAYS, nextEvent, upcomingEvents } from '../lib/events'
 import { fetchEvents } from '../lib/events-data'
@@ -50,7 +51,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(siteJsonLd())} />
       <HomeClient
         now={now.toISOString()}
-        deals={page?.deals.slice(0, 5)}
+        deals={page && toCardDeals(page.deals.slice(0, 5))}
         highlights={heroHighlights(page?.deals ?? [], couponList)}
         coupons={couponList}
         stores={stores ?? []}

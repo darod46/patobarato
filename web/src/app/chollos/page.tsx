@@ -3,6 +3,7 @@ import { cache } from 'react'
 import { DealsClient } from '../../components/DealsClient'
 import { PageFaq, PageIntro } from '../../components/PageIntro'
 import { fetchCategories } from '../../lib/categories-data'
+import { toCardDeals } from '../../lib/card-deal'
 import { fetchDeals } from '../../lib/deals'
 import { fetchEvents } from '../../lib/events-data'
 import { ANNOUNCE_WINDOW_DAYS, nextEvent } from '../../lib/events'
@@ -84,7 +85,7 @@ export default async function DealsPage({ searchParams }: { searchParams?: Promi
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(crumbs)} />
       <DealsClient
         now={new Date().toISOString()}
-        initialDeals={page && { q: '', ...filters, ...page }}
+        initialDeals={page && { q: '', ...filters, hasMore: page.hasMore, deals: toCardDeals(page.deals) }}
         initialTags={(tags ?? []).map((h) => h.tag)}
         stores={stores ?? []}
         intro={

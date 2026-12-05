@@ -1,4 +1,5 @@
 import { ChevronRight, Clock, Store, TrendingDown } from 'lucide-react'
+import { toCardDeal } from '../lib/card-deal'
 import { dealCategory, isCategoryArt } from '../lib/category-art'
 import { discountPercent, formatDayMonth, formatPrice, timeAgo } from '../lib/format'
 import { guidePath } from '../lib/guides'
@@ -253,7 +254,7 @@ export function ProductView({ deal, related, now, guides = [], history = [], cat
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-6">
             {related.map((d) => (
-              <DealCard key={d.publicationId} deal={d} now={clock} />
+              <DealCard key={d.publicationId} deal={toCardDeal(d)} now={clock} />
             ))}
           </div>
         </section>

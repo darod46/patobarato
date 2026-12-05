@@ -48,6 +48,20 @@ describe('/chollos', () => {
     expect(fetchDeals).toHaveBeenCalledTimes(1)
   })
 
+  it('hands the client only what the deal cards show, not the description or the affiliate URL', async () => {
+    const full = {
+      publicationId: 1, status: 'active' as const, endedAt: null, publishedAt: '2026-11-04T11:55:00Z', price: 10,
+      previousPrice: null, coupon: null, hashtags: ['hogar'], affiliateUrl: 'https://amzn.to/x', title: 'Chollo',
+      imageUrl: null, asin: 'B000000001', country: 'es', store: 'amazon', productId: 1, discountPct: null,
+      previousMinPrice: null, isLowest: false, priceBeforeCoupon: false, description: 'Texto largo',
+    }
+    vi.mocked(deals.fetchDeals).mockResolvedValue({ deals: [full], hasMore: true })
+    const client = propsOf(await DealsPage(), DealsClient)
+    expect(client.initialDeals).toMatchObject({ hasMore: true, deals: [{ publicationId: 1, title: 'Chollo' }] })
+    const keys = payloadKeys(client.initialDeals)
+    for (const key of ['affiliateUrl', 'description', 'hashtags', 'productId', 'country']) expect(keys.has(key)).toBe(false)
+  })
+
   it('ignores malformed filters and uses the first value of a repeated one', async () => {
     const fetchDeals = vi.mocked(deals.fetchDeals).mockResolvedValue({ deals: [], hasMore: false })
     render(await DealsPage({ searchParams: Promise.resolve({ tag: ['a}', 'b'], orden: 'xyz', tienda: 'a b' }) }))
