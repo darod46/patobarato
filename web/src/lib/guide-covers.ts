@@ -48,6 +48,7 @@ export const GUIDE_COVER_SLUGS: ReadonlySet<string> = new Set([
   'moldeadores-de-pelo',
   'monitores-27-teletrabajo',
   'moviles-menos-300',
+  'moviles-poco-redmi-menos-350',
   'munecas-para-regalar',
   'neumaticos-all-season',
   'neumaticos-furgoneta-215-65-r16c',
