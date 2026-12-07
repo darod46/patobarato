@@ -9,14 +9,13 @@ const notes = {
 }
 
 describe('BuyNotes', () => {
-  it('lists who the product suits, who it does not and what to check, and says it is not a test', () => {
+  it('lists who the product suits, who it does not and what to check', () => {
     render(<BuyNotes notes={notes} />)
     const section = screen.getByRole('region', { name: '¿Es para ti?' })
     expect(within(section).getByRole('heading', { level: 3, name: 'Te encaja si…' })).toBeInTheDocument()
     expect(within(section).getByText('Hogares de tres o cuatro personas')).toBeInTheDocument()
     expect(within(section).getByText('Familias grandes: 5,5 litros se quedan cortos')).toBeInTheDocument()
     expect(within(section).getByText('Que te cabe en la encimera')).toBeInTheDocument()
-    expect(within(section).getByText(/no lo hemos probado/)).toBeInTheDocument()
   })
 
   it('leaves out an empty group and renders nothing without notes', () => {

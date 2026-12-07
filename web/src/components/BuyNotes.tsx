@@ -9,8 +9,7 @@ const GROUPS = [
 
 /**
  * «¿Es para ti?»: who the product suits, who it does not and what to check in the store before buying.
- * Written by DeepSeek from the product's name and description (bot runner `product_facets`), so the block
- * says so: it is orientation, not a test of the product.
+ * Written by DeepSeek from the product's name and description (bot runner `product_facets`).
  */
 export function BuyNotes({ notes }: { notes: Notes }) {
   const groups = GROUPS.filter((g) => notes[g.key].length > 0)
@@ -35,10 +34,6 @@ export function BuyNotes({ notes }: { notes: Notes }) {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-xs text-muted">
-        Orientación elaborada a partir del nombre y la descripción del producto; no lo hemos probado. Confirma los
-        detalles en la tienda.
-      </p>
     </section>
   )
 }
