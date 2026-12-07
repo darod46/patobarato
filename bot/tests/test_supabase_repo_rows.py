@@ -775,11 +775,14 @@ async def test_save_amazon_api_readings_without_rows_makes_no_request():
 
 async def test_products_for_facets_reads_described_products_without_facets():
     client = _Client([{"id": 9, "title": "Cosori freidora", "description": "Una freidora.", "facets_attempts": 1}])
-    products = await SupabaseRepository(client).products_for_facets(40)
+    products = await SupabaseRepository(client).products_for_facets(40, NOW)
     assert [(p.id, p.title, p.description, p.attempts) for p in products] == [(9, "Cosori freidora", "Una freidora.", 1)]
     assert ("is_", ("facets_at", "null"), {}) in client.log
     assert ("lt", ("facets_attempts", 3), {}) in client.log
     assert ("limit", (40,), {}) in client.log
+    # Only products with a deal published since the given date (not the old catalogue).
+    assert ("gte", ("publications.published_at", NOW.isoformat()), {}) in client.log
+    assert ("neq", ("publications.status", "draft"), {}) in client.log
 
 
 async def test_save_product_facets_stores_the_notes_and_keeps_a_known_brand_when_none_is_given():

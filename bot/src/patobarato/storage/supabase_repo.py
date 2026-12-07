@@ -912,16 +912,19 @@ class SupabaseRepository:
 
         await asyncio.to_thread(run)
 
-    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
+    async def products_for_facets(self, limit: int, since: datetime) -> list[ProductForFacets]:
         def run():
             return (
                 self._client.table("products")
-                .select("id, title, description, facets_attempts")
+                .select("id, title, description, facets_attempts, publications!inner(id)")
                 .not_.is_("description", "null")
                 .is_("facets_at", "null")
                 .lt("facets_attempts", 3)
+                .neq("publications.status", "draft")
+                .gte("publications.published_at", since.isoformat())
                 .order("id", desc=True)
                 .limit(limit)
+                .limit(1, foreign_table="publications")
                 .execute()
             )
 

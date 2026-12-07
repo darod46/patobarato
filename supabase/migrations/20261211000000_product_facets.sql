@@ -174,7 +174,8 @@ alter table sources add constraint sources_type_check check (type in
      'chollometro', 'channel_stats', 'ended_posts', 'guide_announce', 'product_enrich', 'price_alerts',
      'guide_aliexpress', 'amazon_api', 'product_facets'));
 
--- Cada 10 minutos, 40 productos por pasada: los productos nuevos al momento y el catálogo ya descrito en un día.
+-- Cada 10 minutos, hasta 40 productos por pasada. Solo los que tienen un chollo publicado desde el 7 de diciembre
+-- de 2026 (config.since cambia la fecha): el catálogo antiguo se queda como está hasta que vuelva a salir en oferta.
 insert into sources (type, identifier, country, active, every_minutes, config)
     values ('product_facets', 'deepseek', 'ES', true, 10, '{"batch": 40}'::jsonb)
 on conflict (type, identifier) do nothing;

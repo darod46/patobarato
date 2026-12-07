@@ -170,3 +170,16 @@ async def test_tagline_writer_never_raises_nor_delays_the_post():
             raise RuntimeError("db down")
 
     assert await TaglineWriter(_Client([]), _BrokenRepo()).tagline_for(1, TITLE) is None
+
+
+async def test_runner_only_takes_products_with_a_deal_since_the_feature_went_live():
+    from patobarato.sources.product_facets import DEFAULT_SINCE
+
+    repo = InMemoryRepository()
+    await ProductFacetsRunner(_Client([]), repo, lambda: NOW).run(_source())
+    assert repo.facets_since == DEFAULT_SINCE == datetime(2026, 12, 7, tzinfo=UTC)
+    for raw, expected in [("2026-11-01", datetime(2026, 11, 1, tzinfo=UTC)), ("no es fecha", DEFAULT_SINCE)]:
+        source = ApiSource(id=1, type="product_facets", identifier="deepseek", country="ES",
+                           config={"since": raw}, every_minutes=10, hashtags=[], last_run_at=None)
+        await ProductFacetsRunner(_Client([]), repo, lambda: NOW).run(source)
+        assert repo.facets_since == expected

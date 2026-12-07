@@ -2,11 +2,14 @@
 
 Runs after ``product_enrich``: it takes the newest products that already have a description and no
 facets yet, and gives each one up to three passes before leaving it alone.
+
+Only products with a deal published since the feature went live are done (``config.since`` overrides the
+date): the old catalogue is left as it is, and an old product gets its facets when a new deal brings it back.
 """
 
 import logging
 from collections.abc import Callable
-from datetime import datetime
+from datetime import UTC, datetime
 
 from patobarato.core.pipeline import utcnow
 from patobarato.enrich.deepseek import DeepSeekClient, DeepSeekError, DeepSeekFatal
@@ -18,6 +21,19 @@ from patobarato.storage.repository import Repository
 logger = logging.getLogger("patobarato.product_facets")
 
 DEFAULT_BATCH = 40
+# The day the feature went live. sources.config.since (an ISO date or timestamp) moves it.
+DEFAULT_SINCE = datetime(2026, 12, 7, tzinfo=UTC)
+
+
+def _since(config: dict) -> datetime:
+    raw = config.get("since")
+    if isinstance(raw, str):
+        try:
+            parsed = datetime.fromisoformat(raw)
+            return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+        except ValueError:
+            logger.warning("ProductFacets: config.since no es una fecha válida; se usa la de por defecto")
+    return DEFAULT_SINCE
 
 
 class ProductFacetsRunner:
@@ -35,7 +51,7 @@ class ProductFacetsRunner:
 
     async def run(self, source: ApiSource) -> None:
         batch = int(source.config.get("batch", DEFAULT_BATCH))
-        products = await self._repo.products_for_facets(batch)
+        products = await self._repo.products_for_facets(batch, _since(source.config))
         done = failed = 0
         for product in products:
             try:

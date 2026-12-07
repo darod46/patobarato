@@ -175,8 +175,8 @@ class Repository(Protocol):
         """Sets ``enrich_attempts``; the product leaves the queue at 3."""
         ...
 
-    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
-        """Newest products with a description, no facets yet and < 3 attempts."""
+    async def products_for_facets(self, limit: int, since: datetime) -> list[ProductForFacets]:
+        """Newest products with a description, no facets yet, < 3 attempts and a deal published since ``since``."""
         ...
 
     async def save_product_facets(self, product_id: int, facets: "ProductFacets", at: datetime) -> None:
@@ -812,7 +812,8 @@ class InMemoryRepository(Repository):
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
         self.enrich_attempts[product_id] = attempts
 
-    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
+    async def products_for_facets(self, limit: int, since: datetime) -> list[ProductForFacets]:
+        self.facets_since = since
         return [p for p in self.facets_queue if p.id not in self.product_facets][:limit]
 
     async def save_product_facets(self, product_id: int, facets: "ProductFacets", at: datetime) -> None:
