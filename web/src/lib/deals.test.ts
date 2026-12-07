@@ -1,5 +1,4 @@
-import { FLAGS } from './flags'
-import { describe, expect, it, onTestFinished } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { fakeClient, type FakeResult as Result } from '../test-utils/fakeClient'
 import {
@@ -34,7 +33,59 @@ const row = (i: number) => ({
   is_lowest: true,
 })
 
+/** What the bot stores from Amazon's API (the views add it to Amazon rows), read a moment ago. */
+const apiReading = () => ({
+  api_price: '27.50',
+  api_previous_price: '55.00',
+  api_image_url: 'https://m.media-amazon.com/images/I/71api._SL500_.jpg',
+  api_checked_at: new Date(Date.now() - 3_600_000).toISOString(),
+})
+
 describe('fetchDeals', () => {
+  it('shows of an Amazon deal the price and photo its API reported, never the published ones', async () => {
+    const reading = apiReading()
+    const { client } = fakeClient({ data: [{ ...row(1), coupon: 'PATO5', image_url: 'https://m.media-amazon.com/images/I/page.jpg', ...reading }], error: null })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    expect(deals[0]).toMatchObject({
+      price: 27.5,
+      previousPrice: 55,
+      discountPct: 50,
+      previousMinPrice: null,
+      isLowest: false,
+      priceBeforeCoupon: true,
+      imageUrl: reading.api_image_url,
+      priceCheckedAt: reading.api_checked_at,
+    })
+    expect(deals[0].priceHidden).toBeUndefined()
+  })
+
+  it('hides the price of an Amazon deal without an API reading of the last 24 hours, or already ended', async () => {
+    const stale = { ...apiReading(), api_checked_at: new Date(Date.now() - 25 * 3_600_000).toISOString() }
+    const { client } = fakeClient({
+      data: [row(1), { ...row(2), ...stale }, { ...row(3), ...apiReading(), api_price: null }, { ...row(4), ...apiReading(), status: 'ended' }],
+      error: null,
+    })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    for (const deal of deals) {
+      expect(deal).toMatchObject({ price: 0, previousPrice: null, discountPct: null, isLowest: false, priceHidden: true })
+      expect(deal.priceCheckedAt).toBeUndefined()
+    }
+    // The photo is the API's while its reading is fresh, even without a price.
+    expect(deals.map((d) => d.imageUrl)).toEqual([
+      '/categorias/general.jpeg',
+      '/categorias/general.jpeg',
+      'https://m.media-amazon.com/images/I/71api._SL500_.jpg',
+      'https://m.media-amazon.com/images/I/71api._SL500_.jpg',
+    ])
+  })
+
+  it('keeps the published prices of the other stores', async () => {
+    const { client } = fakeClient({ data: [{ ...row(1), store: 'aliexpress', ...apiReading() }], error: null })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    expect(deals[0]).toMatchObject({ price: 29.99, previousPrice: 49.99, discountPct: 40, previousMinPrice: 34.99, isLowest: true })
+    expect(deals[0].priceCheckedAt).toBeUndefined()
+  })
+
   it('keeps the store title next to the short web title, only when they differ', async () => {
     const long = 'Bosch IXO8 atornillador a batería (incl. set de 10 puntas), 06039E0000'
     const { client } = fakeClient({
@@ -101,7 +152,7 @@ describe('fetchDeals', () => {
   })
 
   it('queries the first page with ordering and range, and detects more pages', async () => {
-    const { client, calls } = fakeClient({ data: Array.from({ length: 25 }, (_, i) => row(i)), error: null })
+    const { client, calls } = fakeClient({ data: Array.from({ length: 25 }, (_, i) => ({ ...row(i), store: 'aliexpress' })), error: null })
     const { deals, hasMore } = await fetchDeals(client, { page: 0 })
     expect(calls).toEqual([
       ['from', ['web_deals']],
@@ -121,10 +172,10 @@ describe('fetchDeals', () => {
       hashtags: ['lego'],
       affiliateUrl: 'https://amzn.to/x',
       title: 'Item 0',
-      imageUrl: '/categorias/general.jpeg',
+      imageUrl: null,
       asin: 'B000000000',
       country: 'ES',
-      store: 'amazon',
+      store: 'aliexpress',
       productId: 0,
       discountPct: 40,
       previousMinPrice: 34.99,
@@ -185,7 +236,7 @@ describe('fetchDeals', () => {
 
   it('maps price_before_coupon, false when absent', async () => {
     const { client } = fakeClient({
-      data: [{ ...row(1), price_before_coupon: true }, row(2), { ...row(3), price_before_coupon: null }],
+      data: [{ ...row(1), price_before_coupon: true }, row(2), { ...row(3), price_before_coupon: null }].map((r) => ({ ...r, store: 'aliexpress' })),
       error: null,
     })
     const { deals } = await fetchDeals(client, { page: 0 })
@@ -327,13 +378,9 @@ describe('fetchAllDealRefs', () => {
     const refs = await fetchAllDealRefs(client, NOW)
     expect(ranges).toEqual([[0, 999], [1000, 1999]])
     expect(refs).toHaveLength(1001)
-    expect(refs[0]).toEqual({ store: 'amazon', asin: 'B000000000', title: 'Item 0', slug: null, publishedAt: '2026-11-04T10:00:00Z', status: 'active', endedAt: null })
+    expect(refs[0]).toEqual({ store: 'amazon', asin: 'B000000000', title: 'Item 0', slug: null, publishedAt: '2026-11-04T10:00:00Z', status: 'active', endedAt: null, priceHidden: true })
   })
-  it('leaves out thin pages: Amazon (prices hidden) without a description', async () => {
-    FLAGS.amazonPrices = false
-    onTestFinished(() => {
-      FLAGS.amazonPrices = true
-    })
+  it('leaves out thin pages: no price to show (Amazon without an API reading) and no description', async () => {
     const { client } = fakeClient({
       data: [
         { ...row(1), store: 'amazon', asin: 'B1', description: null },
@@ -345,6 +392,7 @@ describe('fetchAllDealRefs', () => {
     })
     const refs = await fetchAllDealRefs(client, NOW)
     expect(refs.map((r) => r.asin)).toEqual(['B2', 'A3'])
+    expect(refs.map((r) => r.priceHidden)).toEqual([true, undefined])
   })
   it('reads web_deal_pages keeping active and recently ended deals', async () => {
     const { client, calls } = fakeClient({ data: [{ ...row(1), description: 'Texto.', status: 'ended', ended_at: '2026-11-20T00:00:00Z' }], error: null })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { discountPercent, escapeIlike, formatDayMonth, formatLongDate, formatPrice, timeAgo } from './format'
+import { discountPercent, escapeIlike, formatDayMonth, formatLongDate, formatPrice, formatPriceTime, timeAgo } from './format'
 
 describe('formatPrice', () => {
   it('uses es-ES separators with a non-breaking space before the euro sign', () => {
@@ -57,5 +57,12 @@ describe('formatDayMonth', () => {
   it('formats a short Spanish day and month in Madrid time', () => {
     expect(formatDayMonth('2026-11-23T10:00:00Z')).toBe('23 nov')
     expect(formatDayMonth('2026-11-30T23:30:00Z')).toBe('1 dic')
+  })
+})
+
+describe('formatPriceTime', () => {
+  it('formats day, short month and 24-hour time in Madrid time', () => {
+    expect(formatPriceTime('2026-12-07T12:05:00Z')).toBe('7 dic, 13:05')
+    expect(formatPriceTime('2026-11-30T23:30:00Z')).toBe('1 dic, 00:30')
   })
 })

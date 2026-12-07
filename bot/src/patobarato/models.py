@@ -301,3 +301,17 @@ class AlertToNotify:
     chat_id: int
     # None while the price has never been read: the first reading sets it, with no notice.
     baseline_price: Decimal | None
+
+
+@dataclass(frozen=True)
+class AmazonApiReading:
+    """What Amazon's API (Creators API) said about a product: the only Amazon data the web shows."""
+
+    asin: str
+    country: str
+    # None: the API serves no offer whose price may be shown, or does not serve the product at all.
+    price: Decimal | None
+    previous_price: Decimal | None
+    image_url: str | None
+    availability: str | None
+    checked_at: datetime

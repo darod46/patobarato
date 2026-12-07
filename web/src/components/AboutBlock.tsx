@@ -6,7 +6,7 @@ import { ChannelButton } from './ChannelButton'
 const LINK =
   'inline-flex items-center gap-1.5 self-start font-semibold text-primary hover:text-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary'
 
-// «Precio comprobado» only while the web shows prices of every store (see lib/flags.ts).
+// «Precio comprobado» only while the web shows Amazon's API prices too (see lib/flags.ts).
 const guarantees = () => [
   FLAGS.amazonPrices ? 'Precio comprobado' : 'Enlace directo a la tienda',
   'Cupón incluido cuando existe',

@@ -7,10 +7,9 @@ import { guidePath, isGuideIndexable } from './guides'
 import { storeFromSlug, storeInfo } from './stores'
 import { storeCouponsPath } from './store-coupons'
 import { productPath, tagPath } from './urls'
-import { pricesVisible } from './flags'
 import { listedCategories } from './categories'
 
-export type DealRef = Pick<Deal, 'store' | 'asin' | 'title' | 'publishedAt'> & Partial<Pick<Deal, 'status' | 'endedAt' | 'slug'>>
+export type DealRef = Pick<Deal, 'store' | 'asin' | 'title' | 'publishedAt'> & Partial<Pick<Deal, 'status' | 'endedAt' | 'slug' | 'priceHidden'>>
 
 /** The sitemaps listed by the index at `/sitemap.xml`, each served at `/sitemaps/{name}.xml`. */
 export const SITEMAP_NAMES = ['chollos', 'paginas', 'eventos'] as const
@@ -61,18 +60,18 @@ export function buildSitemapXml(entries: MetadataRoute.Sitemap): string {
   return `${XML_HEAD}\n<urlset xmlns="${XMLNS}">\n${items.join('\n')}${items.length ? '\n' : ''}</urlset>\n`
 }
 
-/** Days a deal without visible price (Amazon in review mode) stays in the `chollos` sitemap. */
+/** Days a deal without visible price (an Amazon product without a fresh API price) stays in the `chollos` sitemap. */
 export const HIDDEN_PRICE_SITEMAP_DAYS = 3
 
 /**
- * Deals worth listing in the sitemap. While a store's prices are hidden (lib/flags.ts) its pages cannot get
- * product rich results, so only its active deals of the last HIDDEN_PRICE_SITEMAP_DAYS are listed: Google's
+ * Deals worth listing in the sitemap. A page without a visible price cannot get product rich results,
+ * so of those only the active deals of the last HIDDEN_PRICE_SITEMAP_DAYS are listed: Google's
  * small crawl budget then goes to the pages with a price (AliExpress and others). The rest stay indexable.
  */
 export function sitemapDeals<T extends DealRef>(deals: T[], now: Date): T[] {
   const since = now.getTime() - HIDDEN_PRICE_SITEMAP_DAYS * 86_400_000
   return deals.filter(
-    (d) => pricesVisible(d.store) || (d.status !== 'ended' && new Date(d.publishedAt).getTime() >= since),
+    (d) => !d.priceHidden || (d.status !== 'ended' && new Date(d.publishedAt).getTime() >= since),
   )
 }
 

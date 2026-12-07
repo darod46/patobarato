@@ -1,5 +1,5 @@
 import { amazonProductUrl } from '../../lib/amazonLink'
-import { formatPrice } from '../../lib/format'
+import { formatPrice, formatPriceTime } from '../../lib/format'
 import { finalPrice, hasAffiliate, isRecent } from '../../lib/guides'
 import { storeInfo } from '../../lib/stores'
 import type { GuideCoupon, GuideStoreOffer } from '../../lib/types'
@@ -89,6 +89,11 @@ export function StoreRow({
           <span className="price font-display text-xl font-bold">{formatPrice(offer.price)}</span>
           {offer.previousPrice !== null && offer.previousPrice > offer.price && (
             <s className="price text-sm text-muted">{formatPrice(offer.previousPrice)}</s>
+          )}
+          {offer.store === 'amazon' && offer.checkedAt && (
+            <span data-testid="price-checked-at" className="text-xs text-muted">
+              {`Precio a ${formatPriceTime(offer.checkedAt)}`}
+            </span>
           )}
         </div>
         {offer.coupon && showCoupon && (

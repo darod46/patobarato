@@ -6,7 +6,6 @@ import { buildRobots, buildSitemapIndex, buildSitemapXml, dealEntries, eventEntr
 import { siteEvent } from '../test-utils/siteEvent'
 import type { GuideSummary, PageCopy } from './types'
 import { SITE_URL } from './urls'
-import { FLAGS } from './flags'
 
 vi.mock('./deals', async (orig) => ({ ...(await orig<typeof import('./deals')>()), fetchAllDealRefs: vi.fn(async () => []) }))
 
@@ -274,12 +273,13 @@ describe('buildRobots', () => {
 
 describe('sitemapDeals', () => {
   const now = new Date('2026-11-30T12:00:00Z')
-  const ref = (store: string, asin: string, publishedAt: string, status: 'active' | 'ended' = 'active') => ({
+  const ref = (store: string, asin: string, publishedAt: string, status: 'active' | 'ended' = 'active', priceHidden = false) => ({
     store,
     asin,
     title: asin,
     publishedAt,
     status,
+    ...(priceHidden && { priceHidden: true }),
   })
   const deals = [
     ref('amazon', 'B0NEW00001', '2026-11-29T10:00:00Z'),
@@ -292,12 +292,8 @@ describe('sitemapDeals', () => {
     expect(sitemapDeals(deals, now)).toHaveLength(4)
   })
 
-  it('in review mode keeps only the active Amazon deals of the last days, and every other store', () => {
-    FLAGS.amazonPrices = false
-    try {
-      expect(sitemapDeals(deals, now).map((d) => d.asin)).toEqual(['B0NEW00001', '1005000000000001'])
-    } finally {
-      FLAGS.amazonPrices = true
-    }
+  it('of the deals without a visible price keeps only the active ones of the last days', () => {
+    const hidden = deals.map((d) => (d.store === 'amazon' ? { ...d, priceHidden: true } : d))
+    expect(sitemapDeals(hidden, now).map((d) => d.asin)).toEqual(['B0NEW00001', '1005000000000001'])
   })
 })

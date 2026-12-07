@@ -296,4 +296,10 @@ describe('ProductView history and category guides', () => {
     )
     expect(screen.queryByRole('heading', { name: 'Guías de hogar' })).toBeNull()
   })
+
+  it('shows when Amazon\'s API reported the price instead of the generic «El precio puede cambiar»', () => {
+    render(<ProductView deal={{ ...deal, priceCheckedAt: '2026-12-07T12:05:00Z' }} related={[]} now={now} />)
+    expect(screen.getByTestId('price-checked-at')).toHaveTextContent('Precio de Amazon a 7 dic, 13:05. Puede haber cambiado')
+    expect(screen.queryByText(/· El precio puede cambiar/)).not.toBeInTheDocument()
+  })
 })

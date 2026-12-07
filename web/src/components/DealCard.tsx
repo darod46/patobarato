@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { isCategoryArt } from '../lib/category-art'
 import Link from 'next/link'
 import { useState } from 'react'
-import { formatPrice, timeAgo } from '../lib/format'
+import { formatPrice, formatPriceTime, timeAgo } from '../lib/format'
 import { storeInfo } from '../lib/stores'
 import type { CardDeal } from '../lib/card-deal'
 import { productPath } from '../lib/urls'
@@ -73,7 +73,8 @@ export function DealCard({ deal, now }: Props) {
             {`Precio en ${storeInfo(deal.store).short}`}
           </p>
         ) : (
-        <div className="mt-auto flex items-baseline gap-2">
+        <div className="mt-auto flex flex-col">
+        <div className="flex items-baseline gap-2">
           <span className="price font-display text-xl leading-tight font-bold tracking-[-0.02em] text-ink sm:text-2xl">
             {formatPrice(deal.price)}
           </span>
@@ -85,6 +86,12 @@ export function DealCard({ deal, now }: Props) {
           {deal.previousPrice !== null && (
             <s className="price text-xs text-muted sm:text-sm">{formatPrice(deal.previousPrice)}</s>
           )}
+        </div>
+        {deal.priceCheckedAt && (
+          <span data-testid="price-checked-at" className="text-[11px] text-muted">
+            {`Precio a ${formatPriceTime(deal.priceCheckedAt)}`}
+          </span>
+        )}
         </div>
         )}
         <span className="flex h-10 items-center justify-center gap-1.5 rounded-[10px] bg-primary-soft text-sm font-semibold text-primary group-hover:bg-primary-soft-hover">

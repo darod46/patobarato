@@ -1,4 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { amazonApiData, type AmazonApiColumns } from './amazon-api'
 import { isAmazonImage } from './category-art'
 import { numOrNull } from './coupons'
 import { pricesVisible } from './flags'
@@ -55,7 +56,7 @@ type GuideItemRow = {
   min_purchase: Num
   release_date?: string | null
   launch_price?: Num
-}
+} & AmazonApiColumns
 
 /** jsonb normally arrives parsed, but accept a JSON string too; anything unusable becomes an empty list. */
 export function jsonList<T>(value: unknown): T[] {
@@ -87,8 +88,11 @@ function toSummary(row: GuideRow): GuideSummary {
 }
 
 function toOffer(row: GuideItemRow & { store: string }): GuideStoreOffer {
-  // Hidden prices never leave the server (lib/flags.ts): the row shows «Ver precio en …» instead.
-  const hide = !pricesVisible(row.store)
+  // Amazon: only what its API reported in the last 24 hours (lib/amazon-api.ts); without it the row shows
+  // «Ver precio en Amazon». Hidden prices never leave the server.
+  const amazon = row.store === 'amazon'
+  const api = amazon ? amazonApiData(row) : null
+  const hide = amazon || !pricesVisible(row.store)
   return {
     store: row.store,
     externalId: row.external_id,
@@ -96,10 +100,10 @@ function toOffer(row: GuideItemRow & { store: string }): GuideStoreOffer {
     affiliateUrl: row.affiliate_url ?? null,
     note: row.note,
     productId: numOrNull(row.product_id),
-    price: hide ? null : numOrNull(row.price),
-    previousPrice: hide ? null : numOrNull(row.previous_price),
+    price: amazon ? (api?.price ?? null) : hide ? null : numOrNull(row.price),
+    previousPrice: amazon ? (api?.previousPrice ?? null) : hide ? null : numOrNull(row.previous_price),
     currency: row.currency,
-    checkedAt: row.checked_at,
+    checkedAt: amazon ? (api?.checkedAt ?? row.checked_at) : row.checked_at,
     priceError: row.price_error === true,
     previousMinPrice: hide ? null : numOrNull(row.previous_min_price),
     coupon:
@@ -132,7 +136,7 @@ function groupItems(rows: GuideItemRow[]): GuideItem[] {
         pros: row.pros ?? [],
         cons: row.cons ?? [],
         specs: jsonList<{ label: string; value: string }>(row.specs),
-        // Never an Amazon-hosted image (see category-art.ts): without a licensed photo the card shows its rank tile.
+        // An Amazon-hosted image only when Amazon's API gave it (below); without a photo the card shows its rank tile.
         imageUrl: row.image_url && !isAmazonImage(row.image_url) ? row.image_url : null,
         stores: [],
         releaseDate: row.release_date ?? null,
@@ -142,8 +146,11 @@ function groupItems(rows: GuideItemRow[]): GuideItem[] {
     }
     // A new model with no store yet comes as one row without store data.
     if (row.store === null) continue
-    // Amazon's photo is never shown (licence): the first other store with one (AliExpress) gives the image.
-    if (item.imageUrl === null && row.image_url && !isAmazonImage(row.image_url)) item.imageUrl = row.image_url
+    // The first store with a photo the web may show gives the image: Amazon's only from its API's fresh reading.
+    if (item.imageUrl === null) {
+      if (row.store === 'amazon') item.imageUrl = amazonApiData(row)?.imageUrl ?? null
+      else if (row.image_url && !isAmazonImage(row.image_url)) item.imageUrl = row.image_url
+    }
     item.stores.push(toOffer(row as GuideItemRow & { store: string }))
   }
   // Before the left join, an item with no store never reached the web: only a launch guide's new model may.

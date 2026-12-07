@@ -37,6 +37,13 @@ export function formatLongDate(iso: string): string {
   return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })
 }
 
+/** Day, short month and time (e.g. "7 dic, 13:05") in Madrid time: when a price was read. */
+export function formatPriceTime(iso: string): string {
+  const date = new Date(iso)
+  const time = date.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Madrid' })
+  return `${formatDayMonth(iso)}, ${time}`
+}
+
 /** Spanish day and short month (e.g. "23 nov") in Madrid time. */
 export function formatDayMonth(iso: string): string {
   return new Date(iso)

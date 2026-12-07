@@ -1,7 +1,7 @@
 import { ChevronRight, Clock, Store, TrendingDown } from 'lucide-react'
 import { toCardDeal } from '../lib/card-deal'
 import { dealCategory, isCategoryArt } from '../lib/category-art'
-import { discountPercent, formatDayMonth, formatPrice, timeAgo } from '../lib/format'
+import { discountPercent, formatDayMonth, formatPrice, formatPriceTime, timeAgo } from '../lib/format'
 import { guidePath } from '../lib/guides'
 import { storeInfo } from '../lib/stores'
 import type { PricePoint } from '../lib/price-history'
@@ -158,15 +158,20 @@ export function ProductView({ deal, related, now, guides = [], history = [], cat
           {saving !== null && (
             <p className="price text-sm font-semibold text-success">{`Ahorras ${formatPrice(saving)}`}</p>
           )}
+          {deal.priceCheckedAt && (
+            <p data-testid="price-checked-at" className="text-sm text-muted">
+              {`Precio de Amazon a ${formatPriceTime(deal.priceCheckedAt)}. Puede haber cambiado: el que vale es el que veas en Amazon al comprar.`}
+            </p>
+          )}
           {deal.coupon && <CouponCode coupon={deal.coupon} />}
           {/* A tracked product (price alerts) was never published: no publication date. */}
           {deal.tracked ? (
-            !deal.priceHidden && <p className="text-sm text-muted">El precio puede cambiar</p>
+            !deal.priceHidden && !deal.priceCheckedAt && <p className="text-sm text-muted">El precio puede cambiar</p>
           ) : (
             <p className="text-sm text-muted">
               {ended
                 ? `Publicado ${timeAgo(deal.publishedAt, clock)}`
-                : deal.priceHidden
+                : deal.priceHidden || deal.priceCheckedAt
                   ? `Publicado ${timeAgo(deal.publishedAt, clock)}`
                   : `Publicado ${timeAgo(deal.publishedAt, clock)} · El precio puede cambiar`}
             </p>

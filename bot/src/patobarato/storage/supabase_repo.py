@@ -7,6 +7,7 @@ from postgrest.exceptions import APIError
 from supabase import Client
 
 from patobarato.models import (
+    AmazonApiReading,
     AdminJob,
     AlertToNotify,
     ApiSource,
@@ -1082,6 +1083,48 @@ class SupabaseRepository:
             self._client.table("channel_stats").upsert(
                 {"id": 1, "members": members, "checked_at": checked_at.isoformat()}
             ).execute()
+
+        await asyncio.to_thread(run)
+
+    async def list_amazon_api_asins(self, country: str) -> list[str]:
+        def run():
+            asins: list[str] = []
+            start = 0
+            while True:
+                page = (
+                    self._client.table("amazon_api_asins")
+                    .select("asin")
+                    .eq("country", country)
+                    .order("asin")
+                    .range(start, start + CATALOG_PAGE - 1)
+                    .execute()
+                    .data
+                )
+                asins.extend(row["asin"] for row in page)
+                if len(page) < CATALOG_PAGE:
+                    return asins
+                start += CATALOG_PAGE
+
+        return await asyncio.to_thread(run)
+
+    async def save_amazon_api_readings(self, readings: list[AmazonApiReading]) -> None:
+        if not readings:
+            return
+        rows = [
+            {
+                "asin": r.asin,
+                "country": r.country,
+                "price": str(r.price) if r.price is not None else None,
+                "previous_price": str(r.previous_price) if r.previous_price is not None else None,
+                "image_url": r.image_url,
+                "availability": r.availability,
+                "checked_at": r.checked_at.isoformat(),
+            }
+            for r in readings
+        ]
+
+        def run():
+            self._client.table("amazon_api_items").upsert(rows, on_conflict="asin,country").execute()
 
         await asyncio.to_thread(run)
 

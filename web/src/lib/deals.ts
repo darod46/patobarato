@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { categoryArt, categoryKey, dealCategory, displayImage } from './category-art'
 import { madridDayBounds } from './events'
+import { amazonApiData, discountPct, type AmazonApiColumns } from './amazon-api'
 import { pricesVisible } from './flags'
 import { escapeIlike } from './format'
 import type { Deal, HashtagCount } from './types'
@@ -66,40 +67,55 @@ type DealRow = {
   description?: string | null
   category?: string | null
   short_title?: string | null
+} & AmazonApiColumns
+
+/** True when the web has no price to show for a row: an Amazon product without a fresh API price, or a product never priced. */
+function rowPriceHidden(row: Pick<DealRow, 'store' | 'price' | 'status'> & AmazonApiColumns): boolean {
+  // An ended deal shows the price it had, and Amazon's is not ours to keep: an ended Amazon deal shows none.
+  if (row.store === 'amazon') return row.status === 'ended' || (amazonApiData(row)?.price ?? null) === null
+  return !pricesVisible(row.store) || row.price === null
 }
 
 function toDeal(row: DealRow): Deal {
   const key = categoryKey(row.hashtags ?? [], row.category)
-  // Hidden prices never leave the server, not even in the page payload (lib/flags.ts).
+  // Amazon: only what its API reported in the last 24 hours (lib/amazon-api.ts), never the published price.
+  const amazon = row.store === 'amazon'
+  const api = amazon ? amazonApiData(row) : null
+  // Hidden prices never leave the server, not even in the page payload.
   // A tracked product whose price was never read has none to show either.
-  const hide = !pricesVisible(row.store) || row.price === null
+  const hide = rowPriceHidden(row)
+  const price = hide ? 0 : amazon ? api!.price! : Number(row.price)
+  const previousPrice = hide ? null : amazon ? api!.previousPrice : row.previous_price == null ? null : Number(row.previous_price)
   const title = row.short_title?.trim() || row.title
   return {
     publicationId: Number(row.publication_id),
     publishedAt: row.published_at,
-    price: hide ? 0 : Number(row.price),
-    previousPrice: hide || row.previous_price == null ? null : Number(row.previous_price),
+    price,
+    previousPrice,
     coupon: row.coupon,
     hashtags: row.hashtags ?? [],
     affiliateUrl: row.affiliate_url,
     // The short name DeepSeek writes for the web (or the admin); the store's long title until there is one.
     title,
-    // Never an Amazon-hosted image (see category-art.ts): Amazon deals show their category's duck.
-    imageUrl: row.store === 'amazon' ? categoryArt(key) : displayImage(row.image_url, key),
+    // Amazon: the photo its API gave, else the category's duck (never a photo taken from Amazon's page).
+    imageUrl: amazon ? (api?.imageUrl ?? categoryArt(key)) : displayImage(row.image_url, key),
     asin: row.asin,
     country: row.country,
     store: row.store,
     productId: Number(row.product_id),
-    discountPct: hide || row.discount_pct == null ? null : Number(row.discount_pct),
-    previousMinPrice: hide || row.previous_min_price == null ? null : Number(row.previous_min_price),
-    isLowest: !hide && row.is_lowest === true,
-    priceBeforeCoupon: !hide && row.price_before_coupon === true,
+    discountPct: hide ? null : amazon ? discountPct(price, previousPrice) : row.discount_pct == null ? null : Number(row.discount_pct),
+    // The history of published prices is not Amazon API data: no minimums for Amazon.
+    previousMinPrice: hide || amazon || row.previous_min_price == null ? null : Number(row.previous_min_price),
+    isLowest: !hide && !amazon && row.is_lowest === true,
+    // Amazon's API price never includes the coupon the post advertises.
+    priceBeforeCoupon: !hide && (amazon ? Boolean(row.coupon) : row.price_before_coupon === true),
     status: row.status === 'ended' ? 'ended' : 'active',
     endedAt: row.ended_at ?? null,
     slug: row.slug ?? null,
     description: row.description?.trim() || null,
     category: row.category ?? null,
     ...(hide && { priceHidden: true }),
+    ...(amazon && !hide && { priceCheckedAt: api!.checkedAt }),
     ...(row.title && row.title.trim() !== title && { storeTitle: row.title.trim() }),
     ...(row.publication_id === null && { tracked: true }),
   }
@@ -252,19 +268,19 @@ async function fetchAllPages<T>(
 export async function fetchAllDealRefs(
   client: SupabaseClient,
   now: Date,
-): Promise<Pick<Deal, 'store' | 'asin' | 'title' | 'slug' | 'publishedAt' | 'status' | 'endedAt'>[]> {
+): Promise<(Pick<Deal, 'store' | 'asin' | 'title' | 'slug' | 'publishedAt' | 'status' | 'endedAt'> & Pick<Deal, 'priceHidden'>)[]> {
   const cutoff = new Date(now.getTime() - ENDED_INDEXABLE_DAYS * 86400000).toISOString()
   const rows = await fetchAllPages<DealRow>((from, to) =>
     client
       .from('web_deal_pages')
-      .select('store, asin, title, slug, published_at, status, ended_at, price, description')
+      .select('store, asin, title, slug, published_at, status, ended_at, price, description, api_price, api_checked_at')
       .or(`status.eq.active,ended_at.gt.${cutoff}`)
       .order('published_at', { ascending: false })
       .order('publication_id', { ascending: false })
       .range(from, to),
   )
   // Same rule as the page's robots: thin pages are noindex, so they stay out of the sitemap too.
-  const listed = rows.filter((r) => !isThinDeal({ priceHidden: !pricesVisible(r.store) || r.price === null, description: r.description }))
+  const listed = rows.filter((r) => !isThinDeal({ priceHidden: rowPriceHidden(r), description: r.description }))
   return listed.map((r) => ({
     store: r.store,
     asin: r.asin,
@@ -273,6 +289,7 @@ export async function fetchAllDealRefs(
     publishedAt: r.published_at,
     status: r.status === 'ended' ? ('ended' as const) : ('active' as const),
     endedAt: r.ended_at ?? null,
+    ...(rowPriceHidden(r) && { priceHidden: true }),
   }))
 }
 

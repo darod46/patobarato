@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { fakeClient } from '../test-utils/fakeClient'
-import { FLAGS } from './flags'
 import { fetchPriceHistory, summarizePriceHistory } from './price-history'
 
 describe('fetchPriceHistory', () => {
@@ -27,8 +26,7 @@ describe('fetchPriceHistory', () => {
     ])
   })
 
-  it('drops the prices of stores whose prices the web may not show (Amazon in review mode)', async () => {
-    FLAGS.amazonPrices = false
+  it('drops the prices of Amazon: its published prices are not API readings', async () => {
     const { client } = fakeClient({ data: [{ published_at: '2026-10-01T10:00:00Z', price: 20 }], error: null })
     expect(await fetchPriceHistory(client, 7, 'ES', 'amazon')).toEqual([{ publishedAt: '2026-10-01T10:00:00Z', price: null }])
   })

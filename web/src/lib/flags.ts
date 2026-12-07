@@ -1,14 +1,17 @@
-// Amazon Associates reviews the web before approving the account, and only the web is registered there.
-// Until approval the web shows no Amazon prices (they may only come from Amazon's API) and nothing about
-// the Telegram channel. Once approved: set both to true (the tests already cover that mode).
+// Amazon Associates approved the account (December 2026): the web may show Amazon prices and photos, but
+// only the ones its API (Creators API) reported in the last 24 hours (lib/amazon-api.ts). The bot stores
+// those readings; an Amazon product without a fresh one shows its category's duck and no price.
 export const FLAGS = {
-  /** Amazon prices, previous prices, discounts and "Mínimo histórico" on the web. */
-  amazonPrices: false,
+  /** Amazon prices and photos read from Amazon's API. Off: no Amazon price or photo anywhere on the web. */
+  amazonPrices: true,
   /** Every link to and mention of the Telegram channel on the web. */
-  telegram: false,
+  telegram: true,
 }
 
-/** Whether the web may show prices for a store's products. */
+/**
+ * Whether the web may show the prices the bot recorded for a store's products (published prices, history,
+ * minimums). Never Amazon's: its prices only come from its API readings (lib/amazon-api.ts).
+ */
 export function pricesVisible(store: string): boolean {
-  return FLAGS.amazonPrices || store !== 'amazon'
+  return store !== 'amazon'
 }

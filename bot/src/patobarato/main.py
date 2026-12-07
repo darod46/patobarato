@@ -32,6 +32,7 @@ from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
 from patobarato.publishing.telegram_publisher import TelegramPublisher
 from patobarato.sources.aliexpress_source import AliExpressSource
+from patobarato.sources.amazon_api_refresh import AmazonApiRefresher
 from patobarato.sources.api_scheduler import ApiScheduler, ApiSourceRunner
 from patobarato.sources.awin_feeds import AwinFeedsSource
 from patobarato.sources.awin_source import AwinClient, AwinPromotionsSource
@@ -49,6 +50,7 @@ from patobarato.storage.repository import Repository
 from patobarato.storage.supabase_repo import SupabaseRepository
 from patobarato.stores.aliexpress import AliExpressStore
 from patobarato.stores.aliexpress_client import AliExpressClient, AliExpressError
+from patobarato.stores.amazon_creators import CreatorsApiClient, CreatorsApiError
 from patobarato.stores.registry import StoreRegistry, build_registry
 
 logger = logging.getLogger("patobarato.main")
@@ -165,6 +167,11 @@ def build_runners(
     runners.append(
         GuidePriceRefresher(registry, repo, clock, delay_seconds=settings.guide_price_delay_seconds)
     )
+    if settings.amazon_creators_credential_id and settings.amazon_creators_credential_secret:
+        creators = _creators_client(
+            settings, http or httpx.AsyncClient(timeout=settings.http_timeout_seconds)
+        )
+        runners.append(AmazonApiRefresher(creators, repo, clock))
     if settings.deepseek_api_key:
         deepseek = DeepSeekClient(
             httpx.AsyncClient(timeout=60.0),  # LLM answers take longer than the shared timeout
@@ -361,6 +368,55 @@ async def promos(settings: Settings) -> int:
     return 0
 
 
+AMAZON_API_NO_CREDENTIALS_MESSAGE = (
+    "Faltan AMAZON_CREATORS_CREDENTIAL_ID y AMAZON_CREATORS_CREDENTIAL_SECRET en el .env "
+    "(se crean en Afiliados de Amazon > Herramientas > Creators API)."
+)
+AMAZON_API_DONE_MESSAGE = "Precios y fotos de Amazon leídos de su API (detalle en el registro de arriba)."
+
+
+def _creators_client(settings: Settings, http: httpx.AsyncClient) -> CreatorsApiClient:
+    return CreatorsApiClient(
+        http,
+        settings.amazon_creators_credential_id or "",
+        settings.amazon_creators_credential_secret or "",
+        settings.affiliate_tag,
+        version=settings.amazon_creators_version,
+    )
+
+
+async def amazon_api(settings: Settings) -> int:
+    """Reads the Amazon prices and photos from the Creators API once, without Telegram: checks the
+    credentials and fills ``amazon_api_items`` (safe to run beside the live bot)."""
+    if not (settings.amazon_creators_credential_id and settings.amazon_creators_credential_secret):
+        print(AMAZON_API_NO_CREDENTIALS_MESSAGE, file=sys.stderr)
+        return 1
+    repo = SupabaseRepository(
+        create_client(settings.supabase_url, settings.supabase_service_key)
+    )
+    async with httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http:
+        refresher = AmazonApiRefresher(_creators_client(settings, http), repo, utcnow)
+        try:
+            await refresher.run(
+                ApiSource(
+                    id=0,
+                    type=refresher.type,
+                    identifier="creators",
+                    country=settings.default_country,
+                    config={},
+                    every_minutes=0,
+                    hashtags=[],
+                    last_run_at=None,
+                )
+            )
+        except (CreatorsApiError, ValueError) as e:
+            # No traceback: the message already names the HTTP status and Amazon's reason, nothing secret.
+            print(f"La API de Amazon ha fallado: {e}", file=sys.stderr)
+            return 1
+    print(AMAZON_API_DONE_MESSAGE)
+    return 0
+
+
 GUIDE_PRICES_DONE_MESSAGE = "Precios de guías actualizados (detalle en el registro de arriba)."
 
 
@@ -452,7 +508,7 @@ def _config_error_message(error: ValidationError) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="patobarato")
-    parser.add_argument("command", choices=["login", "run", "backfill-images", "promos", "guide-prices", "check-deals"])
+    parser.add_argument("command", choices=["login", "run", "backfill-images", "promos", "guide-prices", "check-deals", "amazon-api"])
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
@@ -483,6 +539,8 @@ def main(argv: list[str] | None = None) -> int:
         return asyncio.run(promos(settings))
     if args.command == "guide-prices":
         return asyncio.run(guide_prices(settings))
+    if args.command == "amazon-api":
+        return asyncio.run(amazon_api(settings))
     if args.command == "check-deals":
         return asyncio.run(check_deals(settings, dry_run=args.dry_run))
     try:

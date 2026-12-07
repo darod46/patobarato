@@ -698,3 +698,100 @@ def test_build_runners_passes_indexnow_to_the_guide_announcer():
     )
     [announcer] = [r for r in runners if r.type == "guide_announce"]
     assert announcer._indexnow is sentinel
+
+
+# --- Amazon Creators API ------------------------------------------------------
+
+
+def _runner_types(settings):
+    import httpx
+
+    from patobarato.storage.repository import InMemoryRepository
+    from patobarato.stores.registry import build_registry
+
+    http = httpx.AsyncClient()
+    registry = build_registry(settings, http, http)
+    return [r.type for r in main_module.build_runners(registry, InMemoryRepository(), settings, lambda: None)]
+
+
+def test_build_runners_includes_amazon_api_only_with_both_credentials():
+    assert "amazon_api" not in _runner_types(_ali_settings())
+    assert "amazon_api" not in _runner_types(_ali_settings(amazon_creators_credential_id="id"))
+    assert "amazon_api" in _runner_types(
+        _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
+    )
+
+
+@pytest.mark.asyncio
+async def test_amazon_api_command_reads_once_without_telegram(monkeypatch, capsys):
+    from patobarato.storage.repository import InMemoryRepository
+
+    repo = InMemoryRepository()
+    built: list[tuple] = []
+    runs: list[str] = []
+
+    class FakeClient:
+        def __init__(self, http, credential_id, credential_secret, partner_tag, version):
+            built.append((credential_id, credential_secret, partner_tag, version))
+
+    class FakeRefresher:
+        type = "amazon_api"
+
+        def __init__(self, api, repo_arg, clock):
+            assert repo_arg is repo
+
+        async def run(self, source):
+            runs.append(f"{source.type}:{source.country}")
+
+    monkeypatch.setattr(main_module, "create_client", lambda url, key: object())
+    monkeypatch.setattr(main_module, "SupabaseRepository", lambda client: repo)
+    monkeypatch.setattr(main_module, "CreatorsApiClient", FakeClient)
+    monkeypatch.setattr(main_module, "AmazonApiRefresher", FakeRefresher)
+    monkeypatch.setattr(main_module, "_client", lambda *a, **k: pytest.fail("Telegram must not be used"))
+
+    settings = _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
+    assert await main_module.amazon_api(settings) == 0
+    assert built == [("id", "secret", "patobarato-21", "3.2")]
+    assert runs == ["amazon_api:ES"]
+    assert "Precios y fotos de Amazon leídos de su API" in capsys.readouterr().out
+
+
+@pytest.mark.asyncio
+async def test_amazon_api_command_without_credentials_exits_1(capsys):
+    assert await main_module.amazon_api(_ali_settings()) == 1
+    assert "AMAZON_CREATORS_CREDENTIAL_ID" in capsys.readouterr().err
+
+
+@pytest.mark.asyncio
+async def test_amazon_api_command_reports_an_api_error_without_a_traceback(monkeypatch, capsys):
+    from patobarato.storage.repository import InMemoryRepository
+    from patobarato.stores.amazon_creators import CreatorsApiError
+
+    class FailingRefresher:
+        type = "amazon_api"
+
+        def __init__(self, *a, **k):
+            pass
+
+        async def run(self, source):
+            raise CreatorsApiError("getItems failed: HTTP 403 (AccessDeniedException, AssociateNotEligible)")
+
+    monkeypatch.setattr(main_module, "create_client", lambda url, key: object())
+    monkeypatch.setattr(main_module, "SupabaseRepository", lambda client: InMemoryRepository())
+    monkeypatch.setattr(main_module, "AmazonApiRefresher", FailingRefresher)
+    settings = _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
+    assert await main_module.amazon_api(settings) == 1
+    assert "AssociateNotEligible" in capsys.readouterr().err
+
+
+def test_main_accepts_amazon_api_command(monkeypatch):
+    called = []
+    monkeypatch.setattr(main_module, "get_settings", lambda: _ali_settings())
+
+    async def fake(settings):
+        called.append(settings)
+        return 0
+
+    monkeypatch.setattr(main_module, "amazon_api", fake)
+    assert main_module.main(["amazon-api"]) == 0
+    assert len(called) == 1

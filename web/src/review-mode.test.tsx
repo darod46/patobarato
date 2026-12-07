@@ -1,4 +1,4 @@
-// The site while Amazon Associates reviews it (lib/flags.ts): no Amazon prices and no Telegram channel.
+// The site with both flags off (lib/flags.ts), as it was while Amazon Associates reviewed it: no Amazon prices and no Telegram channel.
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { DealCard } from './components/DealCard'

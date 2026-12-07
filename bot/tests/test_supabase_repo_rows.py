@@ -730,3 +730,44 @@ async def test_products_to_check_retries_products_without_price_and_flags_placeh
                                            "product_prices": {"checked_at": recent, "price": None, "affiliate_url": "x"}}}]
     [due] = await SupabaseRepository(_Client(rows)).products_to_check(NOW - timedelta(hours=12), 10)
     assert due.needs_title is True
+
+
+async def test_list_amazon_api_asins_reads_the_view_for_the_country_page_by_page():
+    client = _Client([{"asin": "B0AAAAAAA1"}, {"asin": "B0AAAAAAA2"}])
+    assert await SupabaseRepository(client).list_amazon_api_asins("ES") == ["B0AAAAAAA1", "B0AAAAAAA2"]
+    assert ("table", ("amazon_api_asins",), {}) in client.log
+    assert ("eq", ("country", "ES"), {}) in client.log
+    assert ("range", (0, 999), {}) in client.log
+
+
+async def test_save_amazon_api_readings_upserts_by_asin_and_country():
+    from decimal import Decimal
+
+    from patobarato.models import AmazonApiReading
+
+    client = _Client([])
+    await SupabaseRepository(client).save_amazon_api_readings(
+        [
+            AmazonApiReading("B0AAAAAAA1", "ES", Decimal("19.99"), Decimal("29.99"), "https://m.media-amazon.com/a.jpg", "IN_STOCK", NOW),
+            AmazonApiReading("B0AAAAAAA2", "ES", None, None, None, None, NOW),
+        ]
+    )
+    assert ("table", ("amazon_api_items",), {}) in client.log
+    _, args, kwargs = next(e for e in client.log if e[0] == "upsert")
+    assert kwargs == {"on_conflict": "asin,country"}
+    assert args[0] == [
+        {
+            "asin": "B0AAAAAAA1", "country": "ES", "price": "19.99", "previous_price": "29.99",
+            "image_url": "https://m.media-amazon.com/a.jpg", "availability": "IN_STOCK", "checked_at": NOW.isoformat(),
+        },
+        {
+            "asin": "B0AAAAAAA2", "country": "ES", "price": None, "previous_price": None,
+            "image_url": None, "availability": None, "checked_at": NOW.isoformat(),
+        },
+    ]
+
+
+async def test_save_amazon_api_readings_without_rows_makes_no_request():
+    client = _Client([])
+    await SupabaseRepository(client).save_amazon_api_readings([])
+    assert client.log == []

@@ -112,4 +112,12 @@ describe('StoreRow', () => {
     render(<StoreRow offer={offer({ store: 'amazon', externalId: 'B0X', affiliateUrl: null })} now={NOW} />)
     expect(screen.getByRole('link', { name: 'Ver en Amazon' })).toHaveAttribute('href', 'https://www.amazon.es/dp/B0X?tag=patobarato-21')
   })
+
+  it('shows when the price was read next to an Amazon price, not next to other stores', () => {
+    const { unmount } = render(<StoreRow offer={offer({ store: 'amazon', checkedAt: '2026-11-07T06:00:00Z' })} now={NOW} />)
+    expect(screen.getByTestId('price-checked-at')).toHaveTextContent('Precio a 7 nov, 07:00')
+    unmount()
+    render(<StoreRow offer={offer({ store: 'aliexpress', affiliateUrl: 'https://s.click.aliexpress.com/e/x' })} now={NOW} />)
+    expect(screen.queryByTestId('price-checked-at')).not.toBeInTheDocument()
+  })
 })

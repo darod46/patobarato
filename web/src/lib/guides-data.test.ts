@@ -1,7 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { describe, expect, it } from 'vitest'
 import { fakeClient, type FakeResult } from '../test-utils/fakeClient'
-import { FLAGS } from './flags'
 import { fetchGuide, fetchGuides, fetchGuidesByCategory, fetchGuidesByProduct, fetchLatestGuides } from './guides-data'
 
 /** Routes `from(table)` to a per-table fake so one client can answer several queries. */
@@ -162,19 +161,27 @@ describe('fetchGuide', () => {
     expect(guide!.items[0].stores.map((st) => st.store)).toEqual(['amazon', 'aliexpress'])
   })
 
-  it('review mode: Amazon offers come without any price, other stores keep theirs', async () => {
-    FLAGS.amazonPrices = false
+  it('Amazon offers show only the price and photo its API reported in the last 24 hours; other stores keep theirs', async () => {
     const m = multiClient({
       web_guides: { data: [summaryRow], error: null },
       web_guide_items: { data: itemRows, error: null },
     })
     const guide = await fetchGuide(m.client, 'mejores-aspiradoras')
     expect(guide!.items[0].stores[0]).toMatchObject({ store: 'amazon', price: null, previousPrice: null, previousMinPrice: null })
-    // Same rows with the flag on: the Amazon price is there, and other stores never change.
-    FLAGS.amazonPrices = true
-    const shown = await fetchGuide(multiClient({ web_guides: { data: [summaryRow], error: null }, web_guide_items: { data: itemRows, error: null } }).client, 'mejores-aspiradoras')
-    expect(shown!.items[0].stores[0]).toMatchObject({ store: 'amazon', price: 99.5, previousPrice: 120 })
+    expect(guide!.items[0].imageUrl).toBeNull()
+    // Same rows with a fresh API reading: its price, reference price, time and photo.
+    const checked = new Date(Date.now() - 3_600_000).toISOString()
+    const api = { api_price: '89.00', api_previous_price: '110.00', api_image_url: 'https://m.media-amazon.com/images/I/api.jpg', api_checked_at: checked }
+    const rows = itemRows.map((r) => (r.store === 'amazon' ? { ...r, ...api } : r))
+    const shown = await fetchGuide(multiClient({ web_guides: { data: [summaryRow], error: null }, web_guide_items: { data: rows, error: null } }).client, 'mejores-aspiradoras')
+    expect(shown!.items[0].stores[0]).toMatchObject({ store: 'amazon', price: 89, previousPrice: 110, previousMinPrice: null, checkedAt: checked })
+    expect(shown!.items[0].imageUrl).toBe('https://m.media-amazon.com/images/I/api.jpg')
     expect(shown!.items[0].stores[1]).toEqual(guide!.items[0].stores[1])
+    // A reading of more than 24 hours is as good as none.
+    const old = rows.map((r) => (r.store === 'amazon' ? { ...r, api_checked_at: new Date(Date.now() - 25 * 3_600_000).toISOString() } : r))
+    const stale = await fetchGuide(multiClient({ web_guides: { data: [summaryRow], error: null }, web_guide_items: { data: old, error: null } }).client, 'mejores-aspiradoras')
+    expect(stale!.items[0].stores[0]).toMatchObject({ price: null, previousPrice: null })
+    expect(stale!.items[0].imageUrl).toBeNull()
   })
 
   it('queries both views by slug and groups store rows into ordered items', async () => {
@@ -200,7 +207,7 @@ describe('fetchGuide', () => {
       [2, 'B', ['amazon']],
     ])
     const [a1, a2] = guide!.items[0].stores
-    expect(a1).toMatchObject({ productId: 5, price: 99.5, previousPrice: 120, previousMinPrice: 95, coupon: null, affiliateUrl: 'https://aff/u1' })
+    expect(a1).toMatchObject({ productId: 5, price: null, previousPrice: null, previousMinPrice: null, coupon: null, affiliateUrl: 'https://aff/u1' })
     expect(a2).toMatchObject({ productId: null, price: null, previousPrice: null, previousMinPrice: null, affiliateUrl: null })
     expect(a2.coupon).toEqual({
       code: 'PATO6',

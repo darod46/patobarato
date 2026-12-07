@@ -5,6 +5,7 @@ from decimal import Decimal
 from typing import Protocol
 
 from patobarato.models import (
+    AmazonApiReading,
     AdminJob,
     AlertToNotify,
     ApiSource,
@@ -299,6 +300,14 @@ class Repository(Protocol):
         """Stores the channel member count in the single ``channel_stats`` row."""
         ...
 
+    async def list_amazon_api_asins(self, country: str) -> list[str]:
+        """ASINs the web shows: active deals, products with a price alert and guide products."""
+        ...
+
+    async def save_amazon_api_readings(self, readings: list[AmazonApiReading]) -> None:
+        """Stores (replacing the earlier one) what Amazon's API said about each product."""
+        ...
+
     async def list_deals_to_check(
         self, now: datetime, max_age_days: int, recheck_hours: int, limit: int
     ) -> list[DealToCheck]:
@@ -371,6 +380,8 @@ class InMemoryRepository(Repository):
         self._source_names: dict[str, str] = {}
         self._products: dict[tuple[str, str, str], int] = {}
         self.product_titles: dict[int, str] = {}
+        self.amazon_api_asins: list[str] = []
+        self.amazon_api_readings: dict[tuple[str, str], AmazonApiReading] = {}
         self.product_images: dict[int, str] = {}
         self.product_urls: dict[int, str] = {}
         self.product_slugs: dict[int, str] = {}
@@ -1015,6 +1026,13 @@ class InMemoryRepository(Repository):
 
     async def upsert_channel_stats(self, members: int, checked_at: datetime) -> None:
         self.channel_stats = {"members": members, "checked_at": checked_at}
+
+    async def list_amazon_api_asins(self, country: str) -> list[str]:
+        return list(self.amazon_api_asins)
+
+    async def save_amazon_api_readings(self, readings: list[AmazonApiReading]) -> None:
+        for reading in readings:
+            self.amazon_api_readings[(reading.asin, reading.country)] = reading
 
     def _amazon_telegram_active(self, pub: dict) -> bool:
         store = next(k[0] for k, v in self._products.items() if v == pub["product_id"])

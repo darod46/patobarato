@@ -38,6 +38,12 @@ class Settings(BaseSettings):
     # While Amazon Associates reviews the web (the only registered site), Amazon posts link to the deal
     # page on the web instead of Amazon. Set AMAZON_LINKS_TO_WEB=false once the account is approved.
     amazon_links_to_web: bool = True
+    # Amazon Creators API (Associates Central > Herramientas > Creators API): the only source of the Amazon
+    # prices and photos the web shows. Without both credentials the runner amazon_api is not registered and
+    # the web shows no Amazon price or photo. Version 3.2 = Europe.
+    amazon_creators_credential_id: str | None = None
+    amazon_creators_credential_secret: str | None = None
+    amazon_creators_version: str = "3.2"
     # IndexNow (Bing, Yandex, Seznam, Naver, Yep): new deal pages and guides are sent as they go out. The key
     # is public by design and the web serves it at /<key>.txt (web/public). INDEXNOW_KEY= (empty) turns it off.
     indexnow_key: str | None = "1514af70cd289a3aed897b9429c9c7e4"

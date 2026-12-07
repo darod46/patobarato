@@ -120,4 +120,12 @@ describe('DealCard', () => {
     img.dispatchEvent(new Event('error'))
     return vi.waitFor(() => expect(img).toHaveAttribute('src', '/pato-placeholder.svg'))
   })
+
+  it('shows when Amazon\'s API reported the price, only on deals that carry that time', () => {
+    const { unmount } = render(<DealCard deal={{ ...full, priceCheckedAt: '2026-12-07T12:05:00Z' }} now={now} />)
+    expect(screen.getByTestId('price-checked-at')).toHaveTextContent('Precio a 7 dic, 13:05')
+    unmount()
+    render(<DealCard deal={full} now={now} />)
+    expect(screen.queryByTestId('price-checked-at')).not.toBeInTheDocument()
+  })
 })
