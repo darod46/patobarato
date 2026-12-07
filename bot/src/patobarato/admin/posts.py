@@ -49,6 +49,7 @@ def caption_for(
         image_url=post.image_url,
         affiliate_url=post.affiliate_url,
         price_before_coupon=post.price_before_coupon,
+        tagline=post.tagline,
     )
     web_url = (
         deal_url(site_url, post.store, post.asin, post.slug, preview=True)

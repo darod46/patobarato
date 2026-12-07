@@ -27,6 +27,12 @@ export type Deal = {
   slug?: string | null
   /** The web may not show this store's prices (lib/flags.ts): `price` is 0 and every price field empty. */
   priceHidden?: boolean
+  /** Brand, type of product («freidora de aire») and model, extracted by DeepSeek; absent until then. */
+  brand?: string
+  productType?: string
+  model?: string
+  /** «¿Es para ti?»: who the product suits, who it does not and what to check before buying. */
+  buyNotes?: BuyNotes
   /** Amazon only: when its API reported the price shown (shown next to it, as Amazon requires). */
   priceCheckedAt?: string
   /** Short product description (written by DeepSeek or by hand in the admin); null until there is one. */
@@ -38,6 +44,8 @@ export type Deal = {
   /** Only followed by a price alert, never published as a deal (no publication): not indexed. */
   tracked?: boolean
 }
+
+export type BuyNotes = { forWhom: string[]; notFor: string[]; check: string[] }
 
 export type HashtagCount = { tag: string; count: number }
 

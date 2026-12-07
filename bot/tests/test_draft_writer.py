@@ -126,3 +126,16 @@ async def test_an_answer_about_the_missing_title_is_rejected():
     }
     with pytest.raises(DraftTextError):
         await DraftWriter(_FakeClient([meta, meta]), repo, lambda: NOW).write(pub)
+
+
+async def test_stores_the_tagline_for_the_post_when_the_answer_brings_a_usable_one():
+    repo = InMemoryRepository()
+    product_id, pub = await _draft(repo)
+    await DraftWriter(_FakeClient([{**GOOD, "tagline": "Para cocinar para tres o cuatro con muy poco aceite"}]), repo, lambda: NOW).write(pub)
+    assert repo.product_taglines[product_id] == "Para cocinar para tres o cuatro con muy poco aceite"
+    other = InMemoryRepository()
+    product_id, pub = await _draft(other)
+    client = _FakeClient([{**GOOD, "tagline": "¡El mejor precio!"}])
+    assert await DraftWriter(client, other, lambda: NOW).write(pub) == {"text": "deepseek"}
+    assert other.product_taglines == {}
+    assert "tagline" in client.prompts[0]

@@ -1193,3 +1193,28 @@ async def test_failed_publish_is_not_sent_to_indexnow(make_pipeline):
     pipeline = make_pipeline(pub=FakePublisher(fail=True), indexnow=indexnow)
     assert await pipeline.process(_msg()) == [OfferStatus.PUBLISH_FAILED]
     assert indexnow.calls == []
+
+
+class _Taglines:
+    def __init__(self, line: str | None) -> None:
+        self.line = line
+        self.calls: list[tuple[int, str]] = []
+
+    async def tagline_for(self, product_id: int, title: str) -> str | None:
+        self.calls.append((product_id, title))
+        return self.line
+
+
+async def test_post_carries_the_tagline_under_the_title(make_pipeline, publisher):
+    taglines = _Taglines("Para escuchar música sin ruido en el transporte")
+    pipeline = make_pipeline(tagline_writer=taglines)
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
+    caption, _ = publisher.calls[0]
+    assert caption.split("\n")[1] == "💡 Para escuchar música sin ruido en el transporte"
+    assert len(taglines.calls) == 1
+
+
+async def test_post_goes_out_without_tagline_when_there_is_none(make_pipeline, publisher):
+    pipeline = make_pipeline(tagline_writer=_Taglines(None))
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
+    assert "💡" not in publisher.calls[0][0]

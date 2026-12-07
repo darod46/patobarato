@@ -795,3 +795,17 @@ def test_main_accepts_amazon_api_command(monkeypatch):
     monkeypatch.setattr(main_module, "amazon_api", fake)
     assert main_module.main(["amazon-api"]) == 0
     assert len(called) == 1
+
+
+def test_tagline_writer_needs_deepseek_and_can_be_switched_off():
+    from patobarato.storage.repository import InMemoryRepository
+
+    repo = InMemoryRepository()
+    assert main_module._tagline_writer(_ali_settings(), repo) is None
+    assert main_module._tagline_writer(_ali_settings(deepseek_api_key="k", post_taglines=False), repo) is None
+    assert main_module._tagline_writer(_ali_settings(deepseek_api_key="k"), repo) is not None
+
+
+def test_build_runners_includes_product_facets_only_with_deepseek_key():
+    assert "product_facets" not in _runner_types(_ali_settings())
+    assert "product_facets" in _runner_types(_ali_settings(deepseek_api_key="k"))

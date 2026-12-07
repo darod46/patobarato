@@ -79,6 +79,30 @@ describe('fetchDeals', () => {
     ])
   })
 
+  it('maps brand, type, model and the buying notes, and leaves them out when empty or malformed', async () => {
+    const notes = { for: ['Hogares de tres o cuatro personas', ' '], not_for: ['Familias grandes'], check: ['Que te cabe', 7] }
+    const { client } = fakeClient({
+      data: [
+        { ...row(1), brand: ' Cosori ', product_type: 'freidora de aire', model: 'CP158-AF', buy_notes: notes },
+        { ...row(2), brand: '', product_type: null, buy_notes: JSON.stringify({ for: ['Quien cocina a diario'] }) },
+        { ...row(3), buy_notes: { for: [], not_for: [], check: [] } },
+        { ...row(4), buy_notes: 'no es json' },
+      ],
+      error: null,
+    })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    expect(deals[0]).toMatchObject({
+      brand: 'Cosori',
+      productType: 'freidora de aire',
+      model: 'CP158-AF',
+      buyNotes: { forWhom: ['Hogares de tres o cuatro personas'], notFor: ['Familias grandes'], check: ['Que te cabe'] },
+    })
+    expect(deals[1].buyNotes).toEqual({ forWhom: ['Quien cocina a diario'], notFor: [], check: [] })
+    expect('brand' in deals[1] || 'productType' in deals[1]).toBe(false)
+    expect(deals[2].buyNotes).toBeUndefined()
+    expect(deals[3].buyNotes).toBeUndefined()
+  })
+
   it('keeps the published prices of the other stores', async () => {
     const { client } = fakeClient({ data: [{ ...row(1), store: 'aliexpress', ...apiReading() }], error: null })
     const { deals } = await fetchDeals(client, { page: 0 })
@@ -347,6 +371,32 @@ describe('fetchRelatedDeals', () => {
     await fetchRelatedDeals(client, { ...deal, hashtags: [] })
     expect(calls.find((c) => c[0] === 'contains')).toBeUndefined()
     expect(calls).toContainEqual(['neq', ['publication_id', 5]])
+  })
+  it('puts deals of the same type of product first, then fills up with the category, without repeats', async () => {
+    let n = 0
+    const results = [
+      [{ ...row(1), store: 'aliexpress' }, { ...row(2), store: 'aliexpress' }],
+      [{ ...row(2), store: 'aliexpress' }, { ...row(3), store: 'aliexpress' }, { ...row(4), store: 'aliexpress' }],
+    ]
+    const { client, calls } = fakeClient({ data: [], error: null })
+    const builder = (client.from as unknown as () => Record<string, unknown>)()
+    builder.then = (resolve: (r: Result) => unknown) => Promise.resolve({ data: results[n++], error: null }).then(resolve)
+    const out = await fetchRelatedDeals(client, { ...deal, hashtags: ['hogar'], productType: 'freidora de aire' }, 3)
+    expect(calls).toContainEqual(['eq', ['product_type', 'freidora de aire']])
+    expect(calls).toContainEqual(['neq', ['product_id', 5]])
+    expect(out.map((d) => d.productId)).toEqual([1, 2, 3])
+  })
+  it('does not ask for the type of a product that has none, and survives a failure of that query', async () => {
+    const plain = fakeClient({ data: [row(1)], error: null })
+    await fetchRelatedDeals(plain.client, { ...deal, hashtags: ['hogar'] })
+    expect(plain.calls.find((c) => c[0] === 'eq' && c[1][0] === 'product_type')).toBeUndefined()
+    let n = 0
+    const results: Result[] = [{ data: null, error: { message: 'column product_type does not exist' } }, { data: [row(7)], error: null }]
+    const { client } = fakeClient({ data: [], error: null })
+    const builder = (client.from as unknown as () => Record<string, unknown>)()
+    builder.then = (resolve: (r: Result) => unknown) => Promise.resolve(results[n++]).then(resolve)
+    const out = await fetchRelatedDeals(client, { ...deal, hashtags: ['hogar'], productType: 'freidora de aire' })
+    expect(out.map((d) => d.publicationId)).toEqual([7])
   })
   it('falls back to latest when the category has no other deals', async () => {
     let n = 0

@@ -30,6 +30,14 @@ const bare: Deal = { ...deal, previousPrice: null, coupon: null, hashtags: [], i
 const url = SITE_URL + productPath(deal)
 
 describe('productJsonLd', () => {
+  it('adds the brand, the model and the type of product when they are known', () => {
+    const ld = productJsonLd({ ...deal, imageUrl: 'https://ae-pic-a1.aliexpress-media.com/kf/x.jpg', brand: 'Cosori', model: 'CP158-AF', productType: 'freidora de aire' }, url) as Record<string, unknown>
+    expect(ld.brand).toEqual({ '@type': 'Brand', name: 'Cosori' })
+    expect(ld.model).toBe('CP158-AF')
+    expect(ld.category).toBe('freidora de aire')
+    const plain = productJsonLd({ ...deal, imageUrl: 'https://ae-pic-a1.aliexpress-media.com/kf/x.jpg' }, url) as Record<string, unknown>
+    expect('brand' in plain || 'model' in plain || 'category' in plain).toBe(false)
+  })
   it('describes a full deal as a Product with an in-stock offer', () => {
     const ld = productJsonLd(deal, url) as Record<string, any>
     expect(ld['@context']).toBe('https://schema.org')

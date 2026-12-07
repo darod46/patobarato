@@ -18,4 +18,10 @@ describe('ProductReference', () => {
     expect(terms()).toEqual(['Referencia de AliExpress'])
     expect(values()).toEqual(['1005012442093396'])
   })
+
+  it('shows the brand and the model when they are known', () => {
+    render(<ProductReference deal={{ store: 'aliexpress', asin: '1005012442093396', brand: 'Cosori', model: 'CP158-AF' }} />)
+    expect(terms()).toEqual(['Marca', 'Modelo', 'Referencia de AliExpress'])
+    expect(values()).toEqual(['Cosori', 'CP158-AF', '1005012442093396'])
+  })
 })

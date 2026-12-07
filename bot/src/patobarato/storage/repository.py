@@ -2,10 +2,11 @@ import dataclasses
 import logging
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
-from typing import Protocol
+from typing import TYPE_CHECKING, Protocol
 
 from patobarato.models import (
     AmazonApiReading,
+    ProductForFacets,
     AdminJob,
     AlertToNotify,
     ApiSource,
@@ -31,6 +32,9 @@ from patobarato.models import (
 )
 from patobarato.publishing.format import normalize_hashtag
 from patobarato.publishing.web_links import product_slug
+
+if TYPE_CHECKING:
+    from patobarato.enrich.product_facets import ProductFacets
 
 logger = logging.getLogger("patobarato.repository")
 
@@ -170,6 +174,24 @@ class Repository(Protocol):
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
         """Sets ``enrich_attempts``; the product leaves the queue at 3."""
         ...
+
+    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
+        """Newest products with a description, no facets yet and < 3 attempts."""
+        ...
+
+    async def save_product_facets(self, product_id: int, facets: "ProductFacets", at: datetime) -> None:
+        """Stores brand, type, model and the buying notes of the deal page."""
+        ...
+
+    async def record_facets_failure(self, product_id: int, attempts: int) -> None:
+        """Sets ``facets_attempts``; the product leaves the queue at 3."""
+        ...
+
+    async def product_tagline(self, product_id: int) -> str | None:
+        """The stored one-line hook of the product's Telegram posts, if any."""
+        ...
+
+    async def set_product_tagline(self, product_id: int, tagline: str) -> None: ...
 
     async def mark_post_published(
         self, publication_id: int, chat_id: int, message_id: int, published_at: datetime
@@ -381,6 +403,10 @@ class InMemoryRepository(Repository):
         self._products: dict[tuple[str, str, str], int] = {}
         self.product_titles: dict[int, str] = {}
         self.amazon_api_asins: list[str] = []
+        self.facets_queue: list[ProductForFacets] = []
+        self.product_facets: dict[int, dict] = {}
+        self.facets_attempts: dict[int, int] = {}
+        self.product_taglines: dict[int, str] = {}
         self.amazon_api_readings: dict[tuple[str, str], AmazonApiReading] = {}
         self.product_images: dict[int, str] = {}
         self.product_urls: dict[int, str] = {}
@@ -630,6 +656,7 @@ class InMemoryRepository(Repository):
             published_at=pub.get("published_at"),
             asin=next(k[2] for k, v in self._products.items() if v == product_id),
             slug=self.product_slugs.get(product_id),
+            tagline=self.product_taglines.get(product_id),
         )
 
     async def get_product_slug(self, product_id: int) -> str | None:
@@ -784,6 +811,21 @@ class InMemoryRepository(Repository):
 
     async def record_enrich_failure(self, product_id: int, attempts: int) -> None:
         self.enrich_attempts[product_id] = attempts
+
+    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
+        return [p for p in self.facets_queue if p.id not in self.product_facets][:limit]
+
+    async def save_product_facets(self, product_id: int, facets: "ProductFacets", at: datetime) -> None:
+        self.product_facets[product_id] = {"facets": facets, "at": at}
+
+    async def record_facets_failure(self, product_id: int, attempts: int) -> None:
+        self.facets_attempts[product_id] = attempts
+
+    async def product_tagline(self, product_id: int) -> str | None:
+        return self.product_taglines.get(product_id)
+
+    async def set_product_tagline(self, product_id: int, tagline: str) -> None:
+        self.product_taglines[product_id] = tagline
 
     async def publication_product(self, publication_id: int) -> PublicationProduct | None:
         for pub in self._publications:

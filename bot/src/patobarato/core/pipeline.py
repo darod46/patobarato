@@ -37,6 +37,12 @@ class DraftError(Exception):
     """A pasted link cannot become a draft; the message is shown to the admin."""
 
 
+class TaglineSource(Protocol):
+    """Gives the one-line hook of a product's post; never raises (see enrich/tagline.py)."""
+
+    async def tagline_for(self, product_id: int, title: str) -> str | None: ...
+
+
 class Publisher(Protocol):
     async def publish(self, caption: str, photo: bytes | None) -> tuple[int, int]:
         """Publish the offer and return ``(chat_id, message_id)``; raise on failure."""
@@ -76,8 +82,10 @@ class Pipeline:
         image_downloader: ImageDownloader | None = None,
         price_fetch_timeout_seconds: float = PRICE_FETCH_TIMEOUT_SECONDS,
         indexnow: IndexNowSender | None = None,
+        tagline_writer: "TaglineSource | None" = None,
     ) -> None:
         self._indexnow = indexnow
+        self._taglines = tagline_writer
         self._repo = repo
         self._resolver = resolver
         self._publisher = publisher
@@ -258,7 +266,11 @@ class Pipeline:
         await self._wait_publish_slot()
         web_url = await self._web_link(offer, product_id)
         link = web_url or affiliate_url
-        caption = format_caption(offer, link, store.name, priced_at=self._clock(), web=web_url is not None)
+        shown = offer
+        if self._taglines is not None:
+            # Never raises nor waits long: without a line the post goes out as before.
+            shown = replace(offer, tagline=await self._taglines.tagline_for(product_id, offer.title))
+        caption = format_caption(shown, link, store.name, priced_at=self._clock(), web=web_url is not None)
         # A post that links to the web needs its deal page before anyone (or Telegram's link preview) can
         # open it: the publication goes in first and is removed if the post never goes out. It starts as a
         # web publication (the database requires Telegram ids on active Telegram ones) and becomes a

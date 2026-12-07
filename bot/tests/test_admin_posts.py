@@ -221,3 +221,11 @@ async def test_without_web_links_posts_keep_the_affiliate_link():
     service, _, publisher, pid = await make_service()
     await service.publish_draft(pid)
     assert URL in publisher.published[0][0]
+
+
+async def test_published_and_ended_posts_carry_the_product_tagline():
+    service, repo, publisher, pid = await make_service()
+    post = await repo.get_post(pid)
+    await repo.set_product_tagline(post.product_id, "Para escuchar música sin ruido")
+    await service.publish_draft(pid)
+    assert "💡 Para escuchar música sin ruido" in publisher.published[0][0]

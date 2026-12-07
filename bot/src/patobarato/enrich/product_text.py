@@ -127,10 +127,13 @@ class DraftText:
     text: ProductText
     # None when the model gave no usable title: the store's title stays.
     title: str | None = None
+    # One line for the post, under the title; None when the model gave no usable one.
+    tagline: str | None = None
 
 
 _DRAFT_EXAMPLE = {
     "title": "Cosori freidora de aire de 5,5 L con 11 programas y cesta antiadherente",
+    "tagline": "Para cocinar para tres o cuatro con muy poco aceite",
     **_EXAMPLE,
 }
 
@@ -145,8 +148,10 @@ def build_draft_prompt(title: str) -> str:
             "- title: título para la publicación en Telegram, en español, de 40 a 100 caracteres: marca, "
             "modelo si lo hay, qué es y una o dos características clave que aparezcan en el título original. "
             "Sin precios, ofertas, emojis, mayúsculas innecesarias ni punto final.",
+            "- tagline: una sola frase de 30 a 80 caracteres para acompañar al título en Telegram: para qué "
+            "sirve o para quién es, sin repetir marca ni modelo, sin precios, superlativos, emojis ni punto final.",
             "",
-            "Devuelve solo un objeto json con las claves title, short_title, description y category, "
+            "Devuelve solo un objeto json con las claves title, tagline, short_title, description y category, "
             "como en este ejemplo:",
             json.dumps(_DRAFT_EXAMPLE, ensure_ascii=False),
             "",
@@ -161,7 +166,9 @@ def parse_draft_answer(answer: dict) -> DraftText | None:
     text = parse_answer(answer)
     if text is None:
         return None
-    return DraftText(text, _title(answer.get("title")))
+    from patobarato.enrich.product_facets import parse_tagline
+
+    return DraftText(text, _title(answer.get("title")), parse_tagline(answer))
 
 
 def _title(value: object) -> str | None:

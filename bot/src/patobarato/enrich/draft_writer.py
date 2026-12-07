@@ -69,6 +69,8 @@ class DraftWriter:
                 continue
             if draft.title:
                 await self._repo.update_product_title(product.product_id, draft.title)
+            if draft.tagline:
+                await self._repo.set_product_tagline(product.product_id, draft.tagline)
             await self._repo.save_product_text(
                 product.product_id,
                 draft.text.description,

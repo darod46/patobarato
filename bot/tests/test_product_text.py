@@ -72,7 +72,7 @@ def test_draft_prompt_asks_for_a_post_title():
     from patobarato.enrich.product_text import build_draft_prompt
 
     prompt = build_draft_prompt("COSORI Freidora 5,5L")
-    assert "title, short_title, description y category" in prompt
+    assert "title, tagline, short_title, description y category" in prompt
     assert prompt.endswith("Título del producto: COSORI Freidora 5,5L")
 
 

@@ -129,6 +129,9 @@ export function productJsonLd(deal: Deal, url: string): Record<string, unknown> 
     description: deal.description || productDescription(deal),
     image,
     sku: deal.asin,
+    ...(deal.brand && { brand: { '@type': 'Brand', name: deal.brand } }),
+    ...(deal.model && { model: deal.model }),
+    ...(deal.productType && { category: deal.productType }),
     offers: {
       '@type': 'Offer',
       price: deal.price.toFixed(2),

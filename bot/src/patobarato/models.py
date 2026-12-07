@@ -57,6 +57,8 @@ class ParsedOffer:
     affiliate_url: str | None = None
     # The price came from the store's API and coupons in the message still lower it.
     price_before_coupon: bool = False
+    # One line for the post, under the title: what the product is for.
+    tagline: str | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,8 @@ class PostData:
     # Product id within its store and its fixed URL slug: the post's link to the deal page on the web.
     asin: str = ""
     slug: str | None = None
+    # One line under the title saying what the product is for (written once by DeepSeek); None without one.
+    tagline: str | None = None
 
 
 @dataclass(frozen=True)
@@ -160,6 +164,16 @@ class PublicationProduct:
     product_id: int
     title: str
     description_manual: bool
+
+
+@dataclass(frozen=True)
+class ProductForFacets:
+    """A described product still without brand, type and buying notes (``product_facets`` runner)."""
+
+    id: int
+    title: str
+    description: str | None
+    attempts: int
 
 
 @dataclass(frozen=True)

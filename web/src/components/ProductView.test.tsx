@@ -302,4 +302,13 @@ describe('ProductView history and category guides', () => {
     expect(screen.getByTestId('price-checked-at')).toHaveTextContent('Precio de Amazon a 7 dic, 13:05. Puede haber cambiado')
     expect(screen.queryByText(/· El precio puede cambiar/)).not.toBeInTheDocument()
   })
+
+  it('shows the «¿Es para ti?» notes only when the product has them', () => {
+    const notes = { forWhom: ['Hogares de tres o cuatro personas'], notFor: [], check: ['Que te cabe en la encimera'] }
+    const { unmount } = render(<ProductView deal={{ ...deal, buyNotes: notes }} related={[]} now={now} />)
+    expect(screen.getByRole('region', { name: '¿Es para ti?' })).toHaveTextContent('Hogares de tres o cuatro personas')
+    unmount()
+    render(<ProductView deal={deal} related={[]} now={now} />)
+    expect(screen.queryByRole('region', { name: '¿Es para ti?' })).not.toBeInTheDocument()
+  })
 })

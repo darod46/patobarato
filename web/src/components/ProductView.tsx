@@ -8,6 +8,7 @@ import type { PricePoint } from '../lib/price-history'
 import type { Deal, GuideSummary } from '../lib/types'
 import { dealParentCrumb, slugify, tagPath } from '../lib/urls'
 import { BuyButton } from './BuyButton'
+import { BuyNotes } from './BuyNotes'
 import { CouponCode, couponCode } from './CouponCode'
 import { DealCard } from './DealCard'
 import { GuideTile } from './GuideTile'
@@ -233,6 +234,8 @@ export function ProductView({ deal, related, now, guides = [], history = [], cat
           )}
         </div>
       </article>
+
+      {deal.buyNotes && <BuyNotes notes={deal.buyNotes} />}
 
       <PriceHistory points={history} />
 

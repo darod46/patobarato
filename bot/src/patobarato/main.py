@@ -27,6 +27,7 @@ from patobarato.core.backfill import backfill_images
 from patobarato.core.pipeline import Pipeline, utcnow
 from patobarato.enrich.deepseek import DeepSeekClient
 from patobarato.enrich.draft_writer import DraftWriter
+from patobarato.enrich.tagline import TaglineWriter
 from patobarato.models import ApiSource
 from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
@@ -45,6 +46,7 @@ from patobarato.publishing.indexnow import IndexNowNotifier, IndexNowSender
 from patobarato.sources.guide_announce import GuideAnnouncer
 from patobarato.sources.guide_prices import GuidePriceRefresher
 from patobarato.sources.product_enrich import ProductEnricher
+from patobarato.sources.product_facets import ProductFacetsRunner
 from patobarato.sources.telegram_listener import TelegramListener, make_photo_provider
 from patobarato.storage.repository import Repository
 from patobarato.storage.supabase_repo import SupabaseRepository
@@ -179,6 +181,7 @@ def build_runners(
             model=settings.deepseek_model,
         )
         runners.append(ProductEnricher(deepseek, repo, clock))
+        runners.append(ProductFacetsRunner(deepseek, repo, clock))
     if alerts_send is not None:
         runners.append(PriceAlertChecker(repo, registry, alerts_send, settings.site_url, clock))
     if bot is not None:
@@ -245,6 +248,7 @@ async def run(settings: Settings) -> int:
             registry=registry,
             image_downloader=lambda url: download_photo(http, url),
             indexnow=indexnow,
+            tagline_writer=_tagline_writer(settings, repo),
         )
         if alerts is not None:
             register_handlers(alerts, AlertService(repo, registry, resolver, settings.site_url))
@@ -480,6 +484,20 @@ async def check_deals(settings: Settings, dry_run: bool = False) -> int:
                 print(REVALIDATE_BY_HAND_MESSAGE)
         print(summary.format())
     return 0
+
+
+def _tagline_writer(settings: Settings, repo: Repository) -> TaglineWriter | None:
+    """The writer of the one-line hook of each post; None without DeepSeek or with POST_TAGLINES=false."""
+    if not settings.deepseek_api_key or not settings.post_taglines:
+        return None
+    # One short attempt: a post never waits for DeepSeek's retries.
+    client = DeepSeekClient(
+        httpx.AsyncClient(timeout=8.0),
+        settings.deepseek_api_key,
+        model=settings.deepseek_model,
+        attempts=1,
+    )
+    return TaglineWriter(client, repo)
 
 
 def web_links_site(settings: Settings) -> str | None:

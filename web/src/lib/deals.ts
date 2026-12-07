@@ -4,7 +4,7 @@ import { madridDayBounds } from './events'
 import { amazonApiData, discountPct, type AmazonApiColumns } from './amazon-api'
 import { pricesVisible } from './flags'
 import { escapeIlike } from './format'
-import type { Deal, HashtagCount } from './types'
+import type { BuyNotes, Deal, HashtagCount } from './types'
 
 export const PAGE_SIZE = 24
 
@@ -67,7 +67,31 @@ type DealRow = {
   description?: string | null
   category?: string | null
   short_title?: string | null
+  brand?: string | null
+  product_type?: string | null
+  model?: string | null
+  buy_notes?: unknown
 } & AmazonApiColumns
+
+function stringList(value: unknown): string[] {
+  return Array.isArray(value) ? value.filter((v): v is string => typeof v === 'string' && v.trim() !== '').map((v) => v.trim()) : []
+}
+
+/** The «¿Es para ti?» notes of a product (products.buy_notes), or null when there is nothing to show. */
+export function parseBuyNotes(value: unknown): BuyNotes | null {
+  let raw = value
+  if (typeof raw === 'string') {
+    try {
+      raw = JSON.parse(raw)
+    } catch {
+      return null
+    }
+  }
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const notes = raw as Record<string, unknown>
+  const out = { forWhom: stringList(notes.for), notFor: stringList(notes.not_for), check: stringList(notes.check) }
+  return out.forWhom.length + out.notFor.length + out.check.length > 0 ? out : null
+}
 
 /** True when the web has no price to show for a row: an Amazon product without a fresh API price, or a product never priced. */
 function rowPriceHidden(row: Pick<DealRow, 'store' | 'price' | 'status'> & AmazonApiColumns): boolean {
@@ -87,6 +111,7 @@ function toDeal(row: DealRow): Deal {
   const price = hide ? 0 : amazon ? api!.price! : Number(row.price)
   const previousPrice = hide ? null : amazon ? api!.previousPrice : row.previous_price == null ? null : Number(row.previous_price)
   const title = row.short_title?.trim() || row.title
+  const buyNotes = parseBuyNotes(row.buy_notes)
   return {
     publicationId: Number(row.publication_id),
     publishedAt: row.published_at,
@@ -116,6 +141,10 @@ function toDeal(row: DealRow): Deal {
     category: row.category ?? null,
     ...(hide && { priceHidden: true }),
     ...(amazon && !hide && { priceCheckedAt: api!.checkedAt }),
+    ...(row.brand?.trim() && { brand: row.brand.trim() }),
+    ...(row.product_type?.trim() && { productType: row.product_type.trim() }),
+    ...(row.model?.trim() && { model: row.model.trim() }),
+    ...(buyNotes && { buyNotes }),
     ...(row.title && row.title.trim() !== title && { storeTitle: row.title.trim() }),
     ...(row.publication_id === null && { tracked: true }),
   }
@@ -236,17 +265,40 @@ async function fetchOthers(client: SupabaseClient, deal: Deal, limit: number, ca
   return ((data ?? []) as DealRow[]).map(toDeal)
 }
 
-/** Deals of the same category (see `dealCategory`), else the latest deals. */
+/** Other active deals of the same type of product («freidora de aire»), newest first. */
+async function fetchSameType(client: SupabaseClient, deal: Deal, limit: number): Promise<Deal[]> {
+  if (!deal.productType) return []
+  const { data, error } = await client
+    .from('web_deals')
+    .select('*')
+    .eq('product_type', deal.productType)
+    .neq('product_id', deal.productId)
+    .order('published_at', { ascending: false })
+    .order('publication_id', { ascending: false })
+    .limit(limit)
+  if (error) throw new Error(error.message)
+  return ((data ?? []) as DealRow[]).map(toDeal)
+}
+
+/**
+ * Deals of the same type of product first, then of the same category (see `dealCategory`); without either,
+ * the latest deals.
+ */
 export async function fetchRelatedDeals(
   client: SupabaseClient,
   deal: Deal,
   limit = 10,
 ): Promise<Deal[]> {
+  // The type is an extra: if its query fails, the category deals still show.
+  const sameType = await fetchSameType(client, deal, limit).catch(() => [])
+  if (sameType.length >= limit) return sameType
   const category = dealCategory(deal)?.key
+  const seen = new Set(sameType.map((d) => d.productId))
   if (category) {
-    const related = await fetchOthers(client, deal, limit, category)
-    if (related.length) return related
+    const related = (await fetchOthers(client, deal, limit, category)).filter((d) => !seen.has(d.productId))
+    if (sameType.length + related.length) return [...sameType, ...related].slice(0, limit)
   }
+  if (sameType.length) return sameType
   return fetchOthers(client, deal, limit)
 }
 

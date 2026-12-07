@@ -265,3 +265,24 @@ def test_shared_cases(case):
     fmt = format_ended_caption if i["ended"] else format_caption
     at = datetime.fromisoformat(i["priced_at"].replace("Z", "+00:00")) if i["priced_at"] else None
     assert fmt(offer, i["link"], i["store_name"], priced_at=at, web=i.get("web", False)) == case["expected"]
+
+
+def test_tagline_goes_under_the_title_escaped_and_survives_a_long_title():
+    caption = cap(make_offer(tagline="Para escuchar música <sin> ruido en el transporte"))
+    lines = caption.split("\n")
+    assert lines[0] == "<b>Sony WH-1000XM5</b>"
+    assert lines[1] == "💡 Para escuchar música &lt;sin&gt; ruido en el transporte"
+    assert lines[2].startswith("✅ Precio")
+    long = cap(make_offer(title="x" * 2000, tagline="Para escuchar música sin ruido"))
+    assert len(long) <= 1024 and "💡 Para escuchar música sin ruido" in long and LINK in long
+
+
+def test_no_tagline_line_without_one_and_ended_posts_keep_it():
+    assert "💡" not in cap(make_offer())
+    ended = format_ended_caption(make_offer(tagline="Para escuchar música sin ruido"), LINK)
+    assert ended.split("\n")[2] == "💡 Para escuchar música sin ruido"
+
+
+def test_tagline_never_carries_a_link():
+    caption = cap(make_offer(tagline="Para oír música, más en https://otro.example/x"))
+    assert "otro.example" not in caption

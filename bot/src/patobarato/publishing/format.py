@@ -63,6 +63,10 @@ def _build(
     if ended:
         lines.append("❌ <b>OFERTA TERMINADA</b>")
     lines.append(f"<b>{html.escape(title)}</b>")
+    tagline = strip_urls(offer.tagline).strip() if offer.tagline else ""
+    if tagline:
+        # What the product is for, in one line (DeepSeek, from the title alone).
+        lines.append(f"💡 {html.escape(tagline)}")
     lines.append(
         f"✅ {label}: <s>{price} €</s>" if ended else f"✅ {label}: <b>{price} €</b>"
     )

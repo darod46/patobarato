@@ -771,3 +771,38 @@ async def test_save_amazon_api_readings_without_rows_makes_no_request():
     client = _Client([])
     await SupabaseRepository(client).save_amazon_api_readings([])
     assert client.log == []
+
+
+async def test_products_for_facets_reads_described_products_without_facets():
+    client = _Client([{"id": 9, "title": "Cosori freidora", "description": "Una freidora.", "facets_attempts": 1}])
+    products = await SupabaseRepository(client).products_for_facets(40)
+    assert [(p.id, p.title, p.description, p.attempts) for p in products] == [(9, "Cosori freidora", "Una freidora.", 1)]
+    assert ("is_", ("facets_at", "null"), {}) in client.log
+    assert ("lt", ("facets_attempts", 3), {}) in client.log
+    assert ("limit", (40,), {}) in client.log
+
+
+async def test_save_product_facets_stores_the_notes_and_keeps_a_known_brand_when_none_is_given():
+    from patobarato.enrich.product_facets import ProductFacets
+
+    client = _Client([])
+    facets = ProductFacets("Cosori", "freidora de aire", "CP158-AF", ["a"], ["b"], ["c"])
+    await SupabaseRepository(client).save_product_facets(9, facets, NOW)
+    update = next(a[0] for n, a, _ in client.log if n == "update")
+    assert update == {
+        "brand": "Cosori", "product_type": "freidora de aire", "model": "CP158-AF",
+        "buy_notes": {"for": ["a"], "not_for": ["b"], "check": ["c"]}, "facets_at": NOW.isoformat(),
+    }
+    client = _Client([])
+    await SupabaseRepository(client).save_product_facets(9, ProductFacets(None, "freidora de aire", None, ["a"], [], ["c"]), NOW)
+    assert "brand" not in next(a[0] for n, a, _ in client.log if n == "update")
+
+
+async def test_product_tagline_is_read_and_stored():
+    client = _Client([{"tagline": "Para cocinar con poco aceite"}])
+    assert await SupabaseRepository(client).product_tagline(9) == "Para cocinar con poco aceite"
+    assert await SupabaseRepository(_Client([{"tagline": None}])).product_tagline(9) is None
+    assert await SupabaseRepository(_Client([])).product_tagline(9) is None
+    client = _Client([])
+    await SupabaseRepository(client).set_product_tagline(9, "Para cocinar con poco aceite")
+    assert next(a[0] for n, a, _ in client.log if n == "update") == {"tagline": "Para cocinar con poco aceite"}

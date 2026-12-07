@@ -8,6 +8,7 @@ from supabase import Client
 
 from patobarato.models import (
     AmazonApiReading,
+    ProductForFacets,
     AdminJob,
     AlertToNotify,
     ApiSource,
@@ -266,7 +267,7 @@ class SupabaseRepository:
                     "id, offer_id, product_id, status, chat_id, message_id, country, published_at, "
                     "published_price::text, price_before_coupon, affiliate_url, "
                     "offers(previous_price::text, coupon, hashtags), "
-                    "products(title, store, image_url, asin, slug)"
+                    "products(title, store, image_url, asin, slug, tagline)"
                 )
                 .eq("id", publication_id)
                 .limit(1)
@@ -299,6 +300,7 @@ class SupabaseRepository:
             published_at=_parse_timestamp(row["published_at"]) if row.get("published_at") else None,
             asin=product.get("asin") or "",
             slug=product.get("slug"),
+            tagline=product.get("tagline") or None,
         )
 
     async def get_product_slug(self, product_id: int) -> str | None:
@@ -907,6 +909,64 @@ class SupabaseRepository:
             self._client.table("products").update({"enrich_attempts": attempts}).eq(
                 "id", product_id
             ).execute()
+
+        await asyncio.to_thread(run)
+
+    async def products_for_facets(self, limit: int) -> list[ProductForFacets]:
+        def run():
+            return (
+                self._client.table("products")
+                .select("id, title, description, facets_attempts")
+                .not_.is_("description", "null")
+                .is_("facets_at", "null")
+                .lt("facets_attempts", 3)
+                .order("id", desc=True)
+                .limit(limit)
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        return [
+            ProductForFacets(r["id"], r["title"] or "", r.get("description"), r["facets_attempts"] or 0)
+            for r in response.data or []
+        ]
+
+    async def save_product_facets(self, product_id: int, facets, at: datetime) -> None:
+        row = {
+            "product_type": facets.product_type,
+            "model": facets.model,
+            "buy_notes": {"for": facets.for_whom, "not_for": facets.not_for, "check": facets.check},
+            "facets_at": at.isoformat(),
+        }
+        # A brand already known (a store feed gave it) is kept when the title gives none.
+        if facets.brand is not None:
+            row["brand"] = facets.brand
+
+        def run():
+            self._client.table("products").update(row).eq("id", product_id).execute()
+
+        await asyncio.to_thread(run)
+
+    async def record_facets_failure(self, product_id: int, attempts: int) -> None:
+        def run():
+            self._client.table("products").update({"facets_attempts": attempts}).eq(
+                "id", product_id
+            ).execute()
+
+        await asyncio.to_thread(run)
+
+    async def product_tagline(self, product_id: int) -> str | None:
+        def run():
+            return (
+                self._client.table("products").select("tagline").eq("id", product_id).limit(1).execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        return (response.data[0].get("tagline") or None) if response.data else None
+
+    async def set_product_tagline(self, product_id: int, tagline: str) -> None:
+        def run():
+            self._client.table("products").update({"tagline": tagline}).eq("id", product_id).execute()
 
         await asyncio.to_thread(run)
 
