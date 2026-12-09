@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 
 from patobarato.core.pipeline import utcnow
 from patobarato.enrich.deepseek import DeepSeekClient, DeepSeekError, DeepSeekFatal
-from patobarato.enrich.product_facets import build_facets_prompt, parse_facets
+from patobarato.enrich.product_facets import build_facets_prompt, parse_facets, parse_tagline
 from patobarato.enrich.product_text import SYSTEM
 from patobarato.models import ApiSource
 from patobarato.storage.repository import Repository
@@ -71,6 +71,9 @@ class ProductFacetsRunner:
                 await self._repo.record_facets_failure(product.id, product.attempts + 1)
                 continue
             await self._repo.save_product_facets(product.id, facets, self._clock())
+            tagline = parse_tagline(answer) if answer is not None else None
+            if tagline is not None and not await self._repo.product_tagline(product.id):
+                await self._repo.set_product_tagline(product.id, tagline)
             done += 1
         if products:
             logger.info("ProductFacets: %d productos, %d fallidos", done, failed)

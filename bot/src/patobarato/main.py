@@ -492,7 +492,7 @@ def _tagline_writer(settings: Settings, repo: Repository) -> TaglineWriter | Non
         return None
     # One short attempt: a post never waits for DeepSeek's retries.
     client = DeepSeekClient(
-        httpx.AsyncClient(timeout=8.0),
+        httpx.AsyncClient(timeout=12.0),
         settings.deepseek_api_key,
         model=settings.deepseek_model,
         attempts=1,

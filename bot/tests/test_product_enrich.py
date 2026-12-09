@@ -97,3 +97,41 @@ async def test_fatal_error_stops_the_pass_without_counting_attempts(caplog):
     assert len(client.prompts) == 1
     assert repo.enrich_attempts == {} and repo.product_texts == {}
     assert "HTTP 402" in caplog.text
+
+
+FULL = {
+    "description": GOOD,
+    "category": "hogar",
+    "short_title": "Cosori freidora de aire 5,5 L",
+    "brand": "Cosori",
+    "product_type": "freidora de aire",
+    "model": None,
+    "for_whom": ["Hogares de tres o cuatro personas que cocinan a diario"],
+    "not_for": [],
+    "check": ["Que te cabe en la encimera: mira las medidas en la tienda"],
+    "tagline": "Para cocinar para tres o cuatro con muy poco aceite",
+}
+
+
+async def test_one_call_writes_the_description_the_facets_and_the_tagline():
+    repo = InMemoryRepository()
+    pid = await _product(repo, "A1", "Freidora Cosori 5,5 L")
+    client = _FakeClient([FULL])
+    await ProductEnricher(client, repo, lambda: NOW).run(_source())
+    assert len(client.prompts) == 1
+    assert "product_type" in client.prompts[0] and "tagline" in client.prompts[0]
+    assert repo.product_texts[pid]["description"] == GOOD
+    assert repo.product_facets[pid]["facets"].product_type == "freidora de aire"
+    assert repo.product_facets[pid]["facets"].brand == "Cosori"
+    assert repo.product_taglines[pid] == "Para cocinar para tres o cuatro con muy poco aceite"
+
+
+async def test_a_good_description_is_kept_when_the_rest_of_the_answer_is_unusable():
+    repo = InMemoryRepository()
+    pid = await _product(repo, "A1", "Freidora Cosori 5,5 L")
+    repo.product_taglines[pid] = "Para freír con muy poco aceite cada día"
+    await ProductEnricher(_FakeClient([{**FULL, "product_type": "", "tagline": "¡Oferta!"}]), repo, lambda: NOW).run(_source())
+    assert repo.product_texts[pid]["description"] == GOOD
+    assert pid not in repo.product_facets
+    # A line already written for an earlier post is never replaced.
+    assert repo.product_taglines[pid] == "Para freír con muy poco aceite cada día"

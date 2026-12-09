@@ -809,3 +809,12 @@ async def test_product_tagline_is_read_and_stored():
     client = _Client([])
     await SupabaseRepository(client).set_product_tagline(9, "Para cocinar con poco aceite")
     assert next(a[0] for n, a, _ in client.log if n == "update") == {"tagline": "Para cocinar con poco aceite"}
+
+
+async def test_product_enrich_state_tells_what_is_already_written():
+    client = _Client([{"description": "Una freidora.", "facets_at": NOW.isoformat(), "tagline": None}])
+    state = await SupabaseRepository(client).product_enrich_state(9)
+    assert (state.description, state.has_facets, state.tagline) == ("Una freidora.", True, None)
+    assert ("eq", ("id", 9), {}) in client.log
+    empty = await SupabaseRepository(_Client([])).product_enrich_state(9)
+    assert (empty.description, empty.has_facets, empty.tagline) == (None, False, None)

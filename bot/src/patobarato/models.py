@@ -167,6 +167,15 @@ class PublicationProduct:
 
 
 @dataclass(frozen=True)
+class ProductEnrichState:
+    """What DeepSeek has already written about a product (so nothing is asked for twice)."""
+
+    description: str | None
+    has_facets: bool
+    tagline: str | None
+
+
+@dataclass(frozen=True)
 class ProductForFacets:
     """A described product still without brand, type and buying notes (``product_facets`` runner)."""
 

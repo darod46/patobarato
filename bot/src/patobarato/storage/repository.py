@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Protocol
 
 from patobarato.models import (
     AmazonApiReading,
+    ProductEnrichState,
     ProductForFacets,
     AdminJob,
     AlertToNotify,
@@ -189,6 +190,10 @@ class Repository(Protocol):
 
     async def product_tagline(self, product_id: int) -> str | None:
         """The stored one-line hook of the product's Telegram posts, if any."""
+        ...
+
+    async def product_enrich_state(self, product_id: int) -> ProductEnrichState:
+        """Description, whether the facets exist and the tagline of a product (all empty if unknown)."""
         ...
 
     async def set_product_tagline(self, product_id: int, tagline: str) -> None: ...
@@ -824,6 +829,14 @@ class InMemoryRepository(Repository):
 
     async def product_tagline(self, product_id: int) -> str | None:
         return self.product_taglines.get(product_id)
+
+    async def product_enrich_state(self, product_id: int) -> ProductEnrichState:
+        text = self.product_texts.get(product_id)
+        return ProductEnrichState(
+            description=text["description"] if text else None,
+            has_facets=product_id in self.product_facets,
+            tagline=self.product_taglines.get(product_id),
+        )
 
     async def set_product_tagline(self, product_id: int, tagline: str) -> None:
         self.product_taglines[product_id] = tagline

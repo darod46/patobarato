@@ -8,6 +8,7 @@ from supabase import Client
 
 from patobarato.models import (
     AmazonApiReading,
+    ProductEnrichState,
     ProductForFacets,
     AdminJob,
     AlertToNotify,
@@ -966,6 +967,24 @@ class SupabaseRepository:
 
         response = await asyncio.to_thread(run)
         return (response.data[0].get("tagline") or None) if response.data else None
+
+    async def product_enrich_state(self, product_id: int) -> ProductEnrichState:
+        def run():
+            return (
+                self._client.table("products")
+                .select("description, facets_at, tagline")
+                .eq("id", product_id)
+                .limit(1)
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        row = response.data[0] if response.data else {}
+        return ProductEnrichState(
+            description=row.get("description") or None,
+            has_facets=row.get("facets_at") is not None,
+            tagline=row.get("tagline") or None,
+        )
 
     async def set_product_tagline(self, product_id: int, tagline: str) -> None:
         def run():

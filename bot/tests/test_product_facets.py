@@ -138,38 +138,82 @@ async def test_runner_stops_when_deepseek_is_unavailable_and_survives_one_failed
     assert len(client.prompts) == 2
 
 
-async def test_tagline_writer_reuses_the_stored_line_and_writes_a_new_one_once():
+FULL = {
+    **GOOD,
+    "description": "Una freidora de aire de 5,5 litros pensada para cocinar para tres o cuatro personas con muy poco aceite cada día.",
+    "category": "hogar",
+    "short_title": "Cosori freidora de aire 5,5 L",
+    "tagline": "Para cocinar para tres o cuatro con muy poco aceite",
+}
+
+
+async def test_writer_makes_no_call_for_a_product_that_already_has_its_line():
     repo = InMemoryRepository()
     repo.product_taglines[7] = "Para cocinar con muy poco aceite cada día"
-    client = _Client([{"tagline": "Para aspirar toda la casa sin cables por medio"}])
-    writer = TaglineWriter(client, repo)
-    assert await writer.tagline_for(7, TITLE) == "Para cocinar con muy poco aceite cada día"
+    client = _Client([])
+    assert await TaglineWriter(client, repo, lambda: NOW).tagline_for(7, TITLE) == "Para cocinar con muy poco aceite cada día"
     assert client.prompts == []
-    assert await writer.tagline_for(8, "Aspiradora sin cable Rowenta X-Force") == "Para aspirar toda la casa sin cables por medio"
-    assert repo.product_taglines[8] == "Para aspirar toda la casa sin cables por medio"
+
+
+async def test_writer_does_everything_in_one_call_for_a_new_product():
+    repo = InMemoryRepository()
+    client = _Client([FULL])
+    assert await TaglineWriter(client, repo, lambda: NOW).tagline_for(8, TITLE) == FULL["tagline"]
+    assert len(client.prompts) == 1
+    assert repo.product_texts[8]["description"] == FULL["description"]
+    assert repo.product_texts[8]["at"] == NOW
+    assert repo.product_facets[8]["facets"].product_type == "freidora de aire"
+    assert repo.product_taglines[8] == FULL["tagline"]
+    # Nothing is left for the runners: the next post of this product costs no call either.
+    assert await TaglineWriter(_Client([]), repo, lambda: NOW).tagline_for(8, TITLE) == FULL["tagline"]
+
+
+async def test_writer_asks_only_for_what_an_already_described_product_lacks():
+    repo = InMemoryRepository()
+    repo.product_texts[9] = {"description": DESCRIPTION, "category": "hogar", "short_title": None, "at": NOW}
+    client = _Client([{**GOOD, "tagline": FULL["tagline"]}])
+    assert await TaglineWriter(client, repo, lambda: NOW).tagline_for(9, TITLE) == FULL["tagline"]
+    assert DESCRIPTION in client.prompts[0] and "description y category" not in client.prompts[0]
+    assert repo.product_texts[9]["description"] == DESCRIPTION
+    assert repo.product_facets[9]["facets"].brand == "Cosori"
+    # With description and facets already there, only the line is asked for.
+    repo.product_texts[10] = repo.product_texts[9]
+    repo.product_facets[10] = repo.product_facets[9]
+    client = _Client([{"tagline": FULL["tagline"]}])
+    assert await TaglineWriter(client, repo, lambda: NOW).tagline_for(10, TITLE) == FULL["tagline"]
+    assert "product_type" not in client.prompts[0]
+
+
+async def test_facets_runner_also_stores_the_line_when_the_product_has_none():
+    repo = InMemoryRepository()
+    repo.facets_queue = [ProductForFacets(1, TITLE, DESCRIPTION, 0)]
+    client = _Client([{**GOOD, "tagline": FULL["tagline"]}])
+    await ProductFacetsRunner(client, repo, lambda: NOW).run(_source())
+    assert "tagline" in client.prompts[0]
+    assert repo.product_taglines[1] == FULL["tagline"]
 
 
 async def test_tagline_writer_never_raises_nor_delays_the_post():
     import asyncio
 
     repo = InMemoryRepository()
-    assert await TaglineWriter(_Client([DeepSeekError("HTTP 500")]), repo).tagline_for(1, TITLE) is None
-    assert await TaglineWriter(_Client([{"tagline": "¡Oferta!"}]), repo).tagline_for(1, TITLE) is None
-    assert await TaglineWriter(_Client([]), repo).tagline_for(1, "  ") is None
+    assert await TaglineWriter(_Client([DeepSeekError("HTTP 500")]), repo, lambda: NOW).tagline_for(1, TITLE) is None
+    assert await TaglineWriter(_Client([{"tagline": "¡Oferta!"}]), repo, lambda: NOW).tagline_for(1, TITLE) is None
+    assert await TaglineWriter(_Client([]), repo, lambda: NOW).tagline_for(1, "  ") is None
 
     class _Slow:
         async def json_completion(self, system, user, *, max_tokens=400):
             await asyncio.sleep(5)
-            return {"tagline": "Para cocinar con muy poco aceite cada día"}
+            return FULL
 
-    assert await TaglineWriter(_Slow(), repo, timeout_seconds=0.01).tagline_for(1, TITLE) is None
-    assert repo.product_taglines == {}
+    assert await TaglineWriter(_Slow(), repo, lambda: NOW, timeout_seconds=0.01).tagline_for(1, TITLE) is None
+    assert repo.product_taglines == {} and repo.product_texts == {}
 
     class _BrokenRepo(InMemoryRepository):
-        async def product_tagline(self, product_id):
+        async def product_enrich_state(self, product_id):
             raise RuntimeError("db down")
 
-    assert await TaglineWriter(_Client([]), _BrokenRepo()).tagline_for(1, TITLE) is None
+    assert await TaglineWriter(_Client([]), _BrokenRepo(), lambda: NOW).tagline_for(1, TITLE) is None
 
 
 async def test_runner_only_takes_products_with_a_deal_since_the_feature_went_live():

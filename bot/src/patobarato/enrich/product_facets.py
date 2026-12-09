@@ -14,7 +14,14 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from patobarato.enrich.product_text import FORBIDDEN, SHORT_FORBIDDEN
+from patobarato.enrich.product_text import (
+    FORBIDDEN,
+    SHORT_FORBIDDEN,
+    ProductText,
+    build_prompt,
+    parse_answer,
+)
+from patobarato.enrich.product_text import _EXAMPLE as _TEXT_EXAMPLE
 
 TYPE_MAX_CHARS = 40
 TYPE_MAX_WORDS = 4
@@ -54,34 +61,81 @@ _EXAMPLE = {
         "Si la cesta es apta para lavavajillas",
     ],
 }
+_TAGLINE_EXAMPLE = {"tagline": "Para cocinar para tres o cuatro con muy poco aceite"}
+
+
+_FACET_RULES = [
+    "- brand: la marca tal como aparece en el título, o null si el título no la dice.",
+    "- product_type: qué tipo de producto es, en minúsculas y singular, de 1 a 4 palabras, "
+    "genérico y sin marca ni modelo («freidora de aire», «auriculares inalámbricos», «taladro percutor»).",
+    "- model: el modelo o referencia tal como aparece en el título, o null si no lo hay.",
+    "- for_whom: 2 frases cortas sobre para quién o para qué uso encaja.",
+    "- not_for: 1 frase corta sobre para quién no es la mejor opción, deducida de sus datos "
+    "(capacidad, tamaño, tipo); lista vacía si no se puede deducir nada con seguridad.",
+    "- check: 2 o 3 cosas que conviene comprobar en la tienda antes de comprar este tipo de producto "
+    "(medidas, compatibilidad, qué incluye la caja, tipo de enchufe).",
+    "- Cada frase de for_whom, not_for y check, de 20 a 120 caracteres, sin punto final, sin emojis.",
+    "- tagline: una sola frase de 30 a 80 caracteres para acompañar al título en Telegram: para qué sirve "
+    "o para quién es, sin repetir marca ni modelo y sin punto final.",
+]
+
+_COMMON_RULES = [
+    "- Usa solo lo que se deduce del título y de la descripción. No inventes características.",
+    "- No hables de precios, descuentos, ofertas ni de la tienda. Nada de superlativos "
+    "(«el mejor», «imprescindible») ni digas que lo hemos probado.",
+]
 
 
 def build_facets_prompt(title: str, description: str | None) -> str:
+    """Facets and tagline of a product that already has its description."""
     return "\n".join(
         [
             "Analiza este producto para su ficha en la web y devuelve datos estructurados.",
-            "- brand: la marca tal como aparece en el título, o null si el título no la dice.",
-            "- product_type: qué tipo de producto es, en minúsculas y singular, de 1 a 4 palabras, "
-            "genérico y sin marca ni modelo («freidora de aire», «auriculares inalámbricos», «taladro percutor»).",
-            "- model: el modelo o referencia tal como aparece en el título, o null si no lo hay.",
-            "- for_whom: 2 frases cortas sobre para quién o para qué uso encaja.",
-            "- not_for: 1 frase corta sobre para quién no es la mejor opción, deducida de sus datos "
-            "(capacidad, tamaño, tipo); lista vacía si no se puede deducir nada con seguridad.",
-            "- check: 2 o 3 cosas que conviene comprobar en la tienda antes de comprar este tipo de producto "
-            "(medidas, compatibilidad, qué incluye la caja, tipo de enchufe).",
-            "- Cada frase, de 20 a 120 caracteres, sin punto final, sin emojis.",
-            "- Usa solo lo que se deduce del título y de la descripción. No inventes características.",
-            "- No hables de precios, descuentos, ofertas ni de la tienda. Nada de superlativos "
-            "(«el mejor», «imprescindible») ni digas que lo hemos probado.",
+            *_FACET_RULES,
+            *_COMMON_RULES,
             "",
-            "Devuelve solo un objeto json con las claves brand, product_type, model, for_whom, not_for y "
-            "check, como en este ejemplo:",
-            json.dumps(_EXAMPLE, ensure_ascii=False),
+            "Devuelve solo un objeto json con las claves brand, product_type, model, for_whom, not_for, "
+            "check y tagline, como en este ejemplo:",
+            json.dumps({**_EXAMPLE, **_TAGLINE_EXAMPLE}, ensure_ascii=False),
             "",
             f"Título del producto: {title}",
             f"Descripción: {description or '(sin descripción)'}",
         ]
     )
+
+
+def build_full_prompt(title: str) -> str:
+    """Everything DeepSeek writes about a new product, in one call: the description, short name and
+    category of ``product_text.build_prompt`` plus the facets and the tagline."""
+    head = build_prompt(title).partition("\nDevuelve solo")[0].rstrip("\n")
+    example = {**_TEXT_EXAMPLE, **_EXAMPLE, **_TAGLINE_EXAMPLE}
+    return "\n".join(
+        [
+            head,
+            "",
+            "Además, devuelve estos datos estructurados del producto:",
+            *_FACET_RULES,
+            "",
+            "Devuelve solo un objeto json con las claves short_title, description, category, brand, "
+            "product_type, model, for_whom, not_for, check y tagline, como en este ejemplo:",
+            json.dumps(example, ensure_ascii=False),
+            "",
+            f"Título del producto: {title}",
+        ]
+    )
+
+
+@dataclass(frozen=True)
+class FullAnswer:
+    """The usable parts of an answer; each one is None when it broke a rule."""
+
+    text: ProductText | None
+    facets: ProductFacets | None
+    tagline: str | None
+
+
+def parse_full(answer: dict, title: str) -> FullAnswer:
+    return FullAnswer(parse_answer(answer), parse_facets(answer, title), parse_tagline(answer))
 
 
 def _fold(text: str) -> str:
@@ -146,9 +200,6 @@ def parse_facets(answer: dict, title: str) -> ProductFacets | None:
         not_for=_bullets(answer.get("not_for"), MAX_NOT_FOR) or [],
         check=check,
     )
-
-
-_TAGLINE_EXAMPLE = {"tagline": "Para cocinar para tres o cuatro con muy poco aceite"}
 
 
 def build_tagline_prompt(title: str) -> str:
