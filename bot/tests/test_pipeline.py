@@ -1218,3 +1218,21 @@ async def test_post_goes_out_without_tagline_when_there_is_none(make_pipeline, p
     pipeline = make_pipeline(tagline_writer=_Taglines(None))
     assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
     assert "💡" not in publisher.calls[0][0]
+
+
+class _AmazonReader:
+    def __init__(self, publisher) -> None:
+        self._publisher = publisher
+        self.reads: list[tuple[str, str, int]] = []
+
+    async def read(self, asin: str, country: str) -> None:
+        # Records how many posts were out when the reading was taken.
+        self.reads.append((asin, country, len(self._publisher.calls)))
+
+
+async def test_amazon_price_is_read_from_the_api_before_the_post_goes_out(make_pipeline, publisher):
+    reader = _AmazonReader(publisher)
+    pipeline = make_pipeline(amazon_reader=reader)
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
+    # Before the post: whoever opens the deal page from Telegram already finds its price and photo.
+    assert reader.reads == [("B09XS7JWHH", "ES", 0)]

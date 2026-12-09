@@ -37,6 +37,12 @@ class DraftError(Exception):
     """A pasted link cannot become a draft; the message is shown to the admin."""
 
 
+class AmazonReadSource(Protocol):
+    """Stores what Amazon's API says about a product (price and photo for the web); never raises."""
+
+    async def read(self, asin: str, country: str) -> None: ...
+
+
 class TaglineSource(Protocol):
     """Gives the one-line hook of a product's post; never raises (see enrich/tagline.py)."""
 
@@ -83,7 +89,9 @@ class Pipeline:
         price_fetch_timeout_seconds: float = PRICE_FETCH_TIMEOUT_SECONDS,
         indexnow: IndexNowSender | None = None,
         tagline_writer: "TaglineSource | None" = None,
+        amazon_reader: "AmazonReadSource | None" = None,
     ) -> None:
+        self._amazon_reader = amazon_reader
         self._indexnow = indexnow
         self._taglines = tagline_writer
         self._repo = repo
@@ -266,6 +274,9 @@ class Pipeline:
         await self._wait_publish_slot()
         web_url = await self._web_link(offer, product_id)
         link = web_url or affiliate_url
+        if self._amazon_reader is not None and offer.store == "amazon":
+            # Before the post: whoever opens the deal page from Telegram finds its price and photo.
+            await self._amazon_reader.read(offer.asin, offer.country)
         shown = offer
         if self._taglines is not None:
             # Never raises nor waits long: without a line the post goes out as before.

@@ -33,7 +33,7 @@ from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
 from patobarato.publishing.telegram_publisher import TelegramPublisher
 from patobarato.sources.aliexpress_source import AliExpressSource
-from patobarato.sources.amazon_api_refresh import AmazonApiRefresher
+from patobarato.sources.amazon_api_refresh import AmazonApiReader, AmazonApiRefresher
 from patobarato.sources.api_scheduler import ApiScheduler, ApiSourceRunner
 from patobarato.sources.awin_feeds import AwinFeedsSource
 from patobarato.sources.awin_source import AwinClient, AwinPromotionsSource
@@ -144,6 +144,7 @@ def build_runners(
     bot: TelegramClient | None = None,
     alerts_send: Sender | None = None,
     indexnow: IndexNowSender | None = None,
+    creators: CreatorsApiClient | None = None,
 ) -> list[ApiSourceRunner]:
     """API source runners available with the configured credentials."""
     runners: list[ApiSourceRunner] = []
@@ -170,7 +171,8 @@ def build_runners(
         GuidePriceRefresher(registry, repo, clock, delay_seconds=settings.guide_price_delay_seconds)
     )
     if settings.amazon_creators_credential_id and settings.amazon_creators_credential_secret:
-        creators = _creators_client(
+        # One client for the whole bot when given: Amazon wants a single access token per hour.
+        creators = creators or _creators_client(
             settings, http or httpx.AsyncClient(timeout=settings.http_timeout_seconds)
         )
         runners.append(AmazonApiRefresher(creators, repo, clock))
@@ -239,6 +241,8 @@ async def run(settings: Settings) -> int:
         publisher = TelegramPublisher(bot, settings.target_channel)
         registry = build_registry(settings, http, amazon_http)
         indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
+        creators = _creators_client(settings, http) if _has_creators(settings) else None
+        amazon_reader = AmazonApiReader(creators, repo) if creators is not None else None
         pipeline = Pipeline(
             repo,
             resolver,
@@ -249,6 +253,7 @@ async def run(settings: Settings) -> int:
             image_downloader=lambda url: download_photo(http, url),
             indexnow=indexnow,
             tagline_writer=_tagline_writer(settings, repo),
+            amazon_reader=amazon_reader,
         )
         if alerts is not None:
             register_handlers(alerts, AlertService(repo, registry, resolver, settings.site_url))
@@ -263,6 +268,7 @@ async def run(settings: Settings) -> int:
                 bot=bot,
                 alerts_send=make_sender(alerts) if alerts is not None else None,
                 indexnow=indexnow,
+                creators=creators,
             ),
         )
         runner = JobRunner(
@@ -274,6 +280,7 @@ async def run(settings: Settings) -> int:
                 lambda url: download_photo(http, url),
                 utcnow,
                 web_links_site(settings),
+                amazon_reader,
             ),
             pipeline,
             UserAdmin(supabase_client, repo, settings.admin_url),
@@ -484,6 +491,10 @@ async def check_deals(settings: Settings, dry_run: bool = False) -> int:
                 print(REVALIDATE_BY_HAND_MESSAGE)
         print(summary.format())
     return 0
+
+
+def _has_creators(settings: Settings) -> bool:
+    return bool(settings.amazon_creators_credential_id and settings.amazon_creators_credential_secret)
 
 
 def _tagline_writer(settings: Settings, repo: Repository) -> TaglineWriter | None:

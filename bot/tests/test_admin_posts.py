@@ -229,3 +229,16 @@ async def test_published_and_ended_posts_carry_the_product_tagline():
     await repo.set_product_tagline(post.product_id, "Para escuchar música sin ruido")
     await service.publish_draft(pid)
     assert "💡 Para escuchar música sin ruido" in publisher.published[0][0]
+
+
+async def test_publishing_an_amazon_draft_reads_its_price_from_the_api_first():
+    service, repo, publisher, pid = await make_service()
+    reads: list[tuple[str, str, int]] = []
+
+    class _Reader:
+        async def read(self, asin, country):
+            reads.append((asin, country, len(publisher.published)))
+
+    service._amazon_reader = _Reader()
+    await service.publish_draft(pid)
+    assert reads == [("B000000001", "ES", 0)]

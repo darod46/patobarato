@@ -5,7 +5,7 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Protocol
 
-from patobarato.core.pipeline import ImageDownloader
+from patobarato.core.pipeline import AmazonReadSource, ImageDownloader
 from patobarato.models import ParsedOffer, PostData, PublicationStatus
 from patobarato.publishing.format import format_caption, format_ended_caption
 from patobarato.publishing.telegram_publisher import ChannelMismatchError, can_retry_without_photo
@@ -74,8 +74,10 @@ class PostService:
         image_downloader: ImageDownloader,
         clock: Callable[[], datetime],
         site_url: str | None = None,
+        amazon_reader: "AmazonReadSource | None" = None,
     ) -> None:
         self._site_url = site_url
+        self._amazon_reader = amazon_reader
         self._repo = repo
         self._publisher = publisher
         self._registry = registry
@@ -94,6 +96,9 @@ class PostService:
             raise PostError("La oferta no es un borrador")
         caption = caption_for(post, self._registry, self._clock(), self._site_url)
         photo = await self._download(post.image_url) if post.image_url else None
+        if self._amazon_reader is not None and post.store == "amazon" and post.asin:
+            # The web shows Amazon's price and photo only from its API: read them before the post goes out.
+            await self._amazon_reader.read(post.asin, post.country)
         try:
             chat_id, message_id = await self._publisher.publish(caption, photo)
         except Exception as exc:

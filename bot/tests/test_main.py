@@ -809,3 +809,20 @@ def test_tagline_writer_needs_deepseek_and_can_be_switched_off():
 def test_build_runners_includes_product_facets_only_with_deepseek_key():
     assert "product_facets" not in _runner_types(_ali_settings())
     assert "product_facets" in _runner_types(_ali_settings(deepseek_api_key="k"))
+
+
+def test_the_refresher_uses_the_shared_creators_client_when_given_one():
+    import httpx
+
+    from patobarato.storage.repository import InMemoryRepository
+    from patobarato.stores.registry import build_registry
+
+    settings = _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
+    assert main_module._has_creators(settings) and not main_module._has_creators(_ali_settings())
+    http = httpx.AsyncClient()
+    shared = main_module._creators_client(settings, http)
+    runners = main_module.build_runners(
+        build_registry(settings, http, http), InMemoryRepository(), settings, lambda: None, creators=shared
+    )
+    refresher = next(r for r in runners if r.type == "amazon_api")
+    assert refresher._api is shared

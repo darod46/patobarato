@@ -133,3 +133,56 @@ async def test_nothing_to_read_makes_no_request():
     api = _Api()
     await _refresher(api, InMemoryRepository()).run(_source())
     assert api.calls == []
+
+
+# --- AmazonApiReader: one product, right when its deal is published -------------
+
+
+def _reader(api, repo, sleeps=None, timeout=6.0):
+    from patobarato.sources.amazon_api_refresh import AmazonApiReader
+
+    async def sleep(seconds: float) -> None:
+        if sleeps is not None:
+            sleeps.append(seconds)
+
+    return AmazonApiReader(api, repo, lambda: NOW, sleep, timeout_seconds=timeout)
+
+
+async def test_reader_stores_the_reading_of_one_product():
+    repo, api = InMemoryRepository(), _Api()
+    await _reader(api, repo).read("B0AAAAAAA1", "ES")
+    assert api.calls == [["B0AAAAAAA1"]]
+    assert repo.amazon_api_readings[("B0AAAAAAA1", "ES")].price == Decimal("10.00")
+    assert repo.amazon_api_readings[("B0AAAAAAA1", "ES")].checked_at == NOW
+
+
+async def test_reader_stores_an_empty_reading_for_a_product_the_api_does_not_serve():
+    repo = InMemoryRepository()
+    await _reader(_Api(unknown={"B0AAAAAAA1"}), repo).read("B0AAAAAAA1", "ES")
+    assert repo.amazon_api_readings[("B0AAAAAAA1", "ES")].price is None
+
+
+async def test_reader_retries_once_when_throttled_and_never_raises():
+    repo, sleeps = InMemoryRepository(), []
+    await _reader(_Api(failures=[CreatorsThrottled(60)]), repo, sleeps).read("B0AAAAAAA1", "ES")
+    assert sleeps == [1.2]  # a short wait: a post is about to go out
+    assert ("B0AAAAAAA1", "ES") in repo.amazon_api_readings
+
+    other = InMemoryRepository()
+    await _reader(_Api(failures=[CreatorsThrottled(None), CreatorsThrottled(None)]), other).read("B0AAAAAAA1", "ES")
+    await _reader(_Api(failures=[CreatorsApiError("HTTP 500")]), other).read("B0AAAAAAA1", "ES")
+    await _reader(_Api(failures=[RuntimeError("boom")]), other).read("B0AAAAAAA1", "ES")
+    assert other.amazon_api_readings == {}
+
+
+async def test_reader_gives_up_on_a_slow_api_instead_of_holding_the_post():
+    import asyncio
+
+    class _Slow:
+        async def get_items(self, asins):
+            await asyncio.sleep(5)
+            return {}
+
+    repo = InMemoryRepository()
+    await _reader(_Slow(), repo, timeout=0.01).read("B0AAAAAAA1", "ES")
+    assert repo.amazon_api_readings == {}

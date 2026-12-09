@@ -30,6 +30,64 @@ class ItemsApi(Protocol):
     async def get_items(self, asins: list[str]) -> dict[str, CreatorsItem]: ...
 
 
+def _reading(asin: str, country: str, item: CreatorsItem | None, now: datetime) -> AmazonApiReading:
+    # A product the API does not serve is stored empty: its last reading must not stay on the web.
+    return AmazonApiReading(
+        asin=asin,
+        country=country,
+        price=item.price if item else None,
+        previous_price=item.previous_price if item else None,
+        image_url=item.image_url if item else None,
+        availability=item.availability if item else None,
+        checked_at=now,
+    )
+
+
+# A deal about to be posted waits this long for the API at most, and this long after being throttled.
+READ_TIMEOUT_SECONDS = 6.0
+READ_THROTTLE_WAIT_SECONDS = 1.2
+
+
+class AmazonApiReader:
+    """Reads one product right when its deal is published.
+
+    The refresher only passes every few hours; without this a new Amazon deal would sit on the web
+    without price or photo until the next pass. Never raises and never waits long: if the reading
+    fails, the deal goes out anyway and the refresher reads it later.
+    """
+
+    def __init__(
+        self,
+        api: ItemsApi,
+        repo: Repository,
+        clock: Callable[[], datetime] = utcnow,
+        sleep: Callable[[float], Awaitable[None]] = asyncio.sleep,
+        timeout_seconds: float = READ_TIMEOUT_SECONDS,
+    ) -> None:
+        self._api = api
+        self._repo = repo
+        self._clock = clock
+        self._sleep = sleep
+        self._timeout = timeout_seconds
+
+    async def _get(self, asin: str) -> dict[str, CreatorsItem]:
+        try:
+            return await self._api.get_items([asin])
+        except CreatorsThrottled:
+            # The refresher may be in the middle of a pass (one request per second).
+            await self._sleep(READ_THROTTLE_WAIT_SECONDS)
+            return await self._api.get_items([asin])
+
+    async def read(self, asin: str, country: str) -> None:
+        try:
+            items = await asyncio.wait_for(self._get(asin), self._timeout)
+            await self._repo.save_amazon_api_readings(
+                [_reading(asin, country, items.get(asin), self._clock())]
+            )
+        except Exception as e:  # never between a deal and its post
+            logger.info("AmazonApi: lectura al publicar fallida (%s)", type(e).__name__)
+
+
 class AmazonApiRefresher:
     type = "amazon_api"
 
@@ -65,18 +123,7 @@ class AmazonApiRefresher:
                         missing += 1
                     elif item.price is not None:
                         priced += 1
-                    # A product the API does not serve is stored empty: its last reading must not stay on the web.
-                    readings.append(
-                        AmazonApiReading(
-                            asin=asin,
-                            country=source.country,
-                            price=item.price if item else None,
-                            previous_price=item.previous_price if item else None,
-                            image_url=item.image_url if item else None,
-                            availability=item.availability if item else None,
-                            checked_at=now,
-                        )
-                    )
+                    readings.append(_reading(asin, source.country, item, now))
                 await self._repo.save_amazon_api_readings(readings)
         finally:
             if asins:
