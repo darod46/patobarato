@@ -286,3 +286,37 @@ def test_no_tagline_line_without_one_and_ended_posts_keep_it():
 def test_tagline_never_carries_a_link():
     caption = cap(make_offer(tagline="Para oír música, más en https://otro.example/x"))
     assert "otro.example" not in caption
+
+
+# --- when the store's promotion ends (Amazon's API) ---------------------------------
+
+PRICED = datetime(2026, 12, 9, 9, 0, tzinfo=UTC)  # 10:00 in Madrid
+
+
+def test_deal_end_line_says_today_tomorrow_or_the_date_in_madrid_time():
+    def line(ends_at, **kw):
+        caption = cap(make_offer(deal_ends_at=ends_at, **kw), priced_at=PRICED)
+        return next((ln for ln in caption.split("\n") if ln.startswith("⏳")), None)
+
+    assert line(datetime(2026, 12, 9, 22, 59, tzinfo=UTC)) == "⏳ Termina hoy a las 23:59"
+    assert line(datetime(2026, 12, 9, 23, 30, tzinfo=UTC)) == "⏳ Termina mañana a las 00:30"
+    assert line(datetime(2026, 12, 12, 8, 0, tzinfo=UTC)) == "⏳ Termina el 12/12 a las 09:00"
+    assert line(datetime(2026, 12, 9, 22, 59, tzinfo=UTC), prime_only=True) == "⏳ Termina hoy a las 23:59 · Solo Prime"
+
+
+def test_deal_end_line_goes_after_the_prices_and_before_the_link():
+    lines = cap(make_offer(previous_price=Decimal("349.00"), deal_ends_at=datetime(2026, 12, 9, 22, 59, tzinfo=UTC)), priced_at=PRICED).split("\n")
+    assert lines.index("⏳ Termina hoy a las 23:59") == lines.index(LINK_LINE) - 1
+
+
+def test_no_deal_end_line_when_it_is_over_unknown_or_the_post_is_ended():
+    assert "⏳" not in cap(make_offer(), priced_at=PRICED)
+    assert "⏳" not in cap(make_offer(deal_ends_at=datetime(2026, 12, 9, 8, 0, tzinfo=UTC)), priced_at=PRICED)
+    assert "⏳" not in cap(make_offer(deal_ends_at=datetime(2026, 12, 9, 22, 59, tzinfo=UTC)))
+    ended = format_ended_caption(make_offer(deal_ends_at=datetime(2026, 12, 9, 22, 59, tzinfo=UTC)), LINK, priced_at=PRICED)
+    assert "⏳" not in ended
+
+
+def test_prime_only_without_an_end_time_still_says_so():
+    assert "⭐ Solo para clientes Prime" in cap(make_offer(prime_only=True), priced_at=PRICED)
+    assert "Prime" not in cap(make_offer(), priced_at=PRICED)

@@ -22,6 +22,7 @@ export type CardDeal = Pick<
   | 'slug'
   | 'priceHidden'
   | 'priceCheckedAt'
+  | 'dealEndsAt'
 >
 
 export function toCardDeal(deal: Deal): CardDeal {
@@ -41,6 +42,7 @@ export function toCardDeal(deal: Deal): CardDeal {
     ...(deal.slug != null && { slug: deal.slug }),
     ...(deal.priceHidden && { priceHidden: true }),
     ...(deal.priceCheckedAt && { priceCheckedAt: deal.priceCheckedAt }),
+    ...(deal.dealEndsAt && { dealEndsAt: deal.dealEndsAt }),
   }
 }
 

@@ -66,3 +66,13 @@ describe('formatPriceTime', () => {
     expect(formatPriceTime('2026-11-30T23:30:00Z')).toBe('1 dic, 00:30')
   })
 })
+
+describe('formatDealEnd', () => {
+  const now = new Date('2026-12-09T09:00:00Z')
+  it('says today, tomorrow or the date, in Madrid time', async () => {
+    const { formatDealEnd } = await import('./format')
+    expect(formatDealEnd('2026-12-09T22:59:00Z', now)).toBe('hoy a las 23:59')
+    expect(formatDealEnd('2026-12-09T23:30:00Z', now)).toBe('mañana a las 00:30')
+    expect(formatDealEnd('2026-12-12T08:00:00Z', now)).toBe('el 12 dic a las 09:00')
+  })
+})

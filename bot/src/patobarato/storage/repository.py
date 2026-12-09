@@ -369,6 +369,14 @@ class Repository(Protocol):
 
     async def mark_checked(self, publication_id: int, now: datetime) -> None: ...
 
+    async def list_expired_deal_publications(self, now: datetime) -> list[int]:
+        """Active Amazon publications whose promotion is over, by Amazon's API.
+
+        The product's reading has a ``deal_ends_at`` already past, was taken while that promotion was
+        still running (a later reading describes another price) and the deal was published before it ended.
+        """
+        ...
+
     async def list_ended_posts_to_edit(self, limit: int) -> list[int]:
         """Ended publications with a Telegram message not yet edited.
 
@@ -401,6 +409,13 @@ PLACEHOLDER_TITLES = {"amazon": "Producto de Amazon", "aliexpress": "Producto de
 
 def is_placeholder_title(title: str) -> bool:
     return title in PLACEHOLDER_TITLES.values()
+
+
+def expired_deal(
+    ends_at: datetime | None, checked_at: datetime, published_at: datetime, now: datetime
+) -> bool:
+    """True when a promotion that was running at the reading and at the publication is now over."""
+    return ends_at is not None and ends_at <= now and checked_at < ends_at and published_at < ends_at
 
 
 class InMemoryRepository(Repository):
@@ -1162,6 +1177,19 @@ class InMemoryRepository(Repository):
 
     async def mark_checked(self, publication_id: int, now: datetime) -> None:
         self._pub_by_id(publication_id)["checked_at"] = now
+
+    async def list_expired_deal_publications(self, now: datetime) -> list[int]:
+        ids = []
+        for pub in self._publications:
+            if pub["status"] != PublicationStatus.ACTIVE:
+                continue
+            store, country, asin = next(k for k, v in self._products.items() if v == pub["product_id"])
+            reading = self.amazon_api_readings.get((asin, country))
+            if store != "amazon" or reading is None:
+                continue
+            if expired_deal(reading.deal_ends_at, reading.checked_at, pub["published_at"], now):
+                ids.append(pub["id"])
+        return ids
 
     def _ended_posts_to_edit(self) -> list[dict]:
         return [

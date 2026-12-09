@@ -128,4 +128,12 @@ describe('DealCard', () => {
     render(<DealCard deal={full} now={now} />)
     expect(screen.queryByTestId('price-checked-at')).not.toBeInTheDocument()
   })
+
+  it('says when the promotion ends while it is running, and nothing once it is over', () => {
+    const { unmount } = render(<DealCard deal={{ ...full, dealEndsAt: '2026-11-04T22:59:00Z' }} now={now} />)
+    expect(screen.getByTestId('deal-ends')).toHaveTextContent('Termina hoy a las 23:59')
+    unmount()
+    render(<DealCard deal={{ ...full, dealEndsAt: '2026-11-04T11:00:00Z' }} now={now} />)
+    expect(screen.queryByTestId('deal-ends')).not.toBeInTheDocument()
+  })
 })

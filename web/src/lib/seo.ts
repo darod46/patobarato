@@ -140,6 +140,8 @@ export function productJsonLd(deal: Deal, url: string): Record<string, unknown> 
       availability:
         deal.status === 'ended' ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock',
       ...(deal.status === 'ended' && deal.endedAt && { priceValidUntil: deal.endedAt.slice(0, 10) }),
+      // Amazon's own end of the promotion, when its API reports one.
+      ...(deal.status !== 'ended' && deal.dealEndsAt && { priceValidUntil: deal.dealEndsAt.slice(0, 10) }),
       url,
       seller: { '@type': 'Organization', name: storeInfo(deal.store).name },
     },

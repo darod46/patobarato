@@ -311,4 +311,18 @@ describe('ProductView history and category guides', () => {
     render(<ProductView deal={deal} related={[]} now={now} />)
     expect(screen.queryByRole('region', { name: '¿Es para ti?' })).not.toBeInTheDocument()
   })
+
+  it('says when the promotion ends and that it is for Prime members, only while the deal is live', () => {
+    const { unmount } = render(<ProductView deal={{ ...deal, dealEndsAt: '2026-11-04T22:59:00Z', primeOnly: true }} related={[]} now={now} />)
+    expect(screen.getByTestId('deal-ends')).toHaveTextContent('Termina hoy a las 23:59· Solo para clientes Prime')
+    unmount()
+    const prime = render(<ProductView deal={{ ...deal, primeOnly: true }} related={[]} now={now} />)
+    expect(screen.getByTestId('deal-ends')).toHaveTextContent('Solo para clientes Prime')
+    prime.unmount()
+    const over = render(<ProductView deal={{ ...deal, dealEndsAt: '2026-11-04T11:00:00Z' }} related={[]} now={now} />)
+    expect(screen.queryByTestId('deal-ends')).not.toBeInTheDocument()
+    over.unmount()
+    render(<ProductView deal={{ ...deal, status: 'ended', endedAt: now, dealEndsAt: '2026-11-04T22:59:00Z' }} related={[]} now={now} />)
+    expect(screen.queryByTestId('deal-ends')).not.toBeInTheDocument()
+  })
 })

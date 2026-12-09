@@ -33,11 +33,12 @@ from patobarato.models import (
     Source,
     TrackedProduct,
 )
-from patobarato.storage.repository import clean_hashtags, is_placeholder_title
+from patobarato.storage.repository import clean_hashtags, expired_deal, is_placeholder_title
 
 UNIQUE_VIOLATION = "23505"
 CATALOG_PAGE = 1000
 CATALOG_UPDATE_CHUNK = 500  # ids travel in the URL of the update request
+EXPIRY_ASIN_CHUNK = 100  # ASINs travel in the URL of the request
 
 logger = logging.getLogger("patobarato.supabase_repo")
 
@@ -1201,6 +1202,8 @@ class SupabaseRepository:
                 "image_url": r.image_url,
                 "availability": r.availability,
                 "checked_at": r.checked_at.isoformat(),
+                "deal_ends_at": r.deal_ends_at.isoformat() if r.deal_ends_at else None,
+                "deal_access": r.deal_access,
             }
             for r in readings
         ]
@@ -1214,7 +1217,10 @@ class SupabaseRepository:
         def run():
             return (
                 self._client.table("amazon_api_items")
-                .select("asin, country, price::text, previous_price::text, image_url, availability, checked_at")
+                .select(
+                    "asin, country, price::text, previous_price::text, image_url, availability, checked_at, "
+                    "deal_ends_at, deal_access"
+                )
                 .eq("asin", asin)
                 .eq("country", country)
                 .limit(1)
@@ -1233,6 +1239,8 @@ class SupabaseRepository:
             image_url=row.get("image_url"),
             availability=row.get("availability"),
             checked_at=_parse_timestamp(row["checked_at"]),
+            deal_ends_at=_parse_timestamp(row["deal_ends_at"]) if row.get("deal_ends_at") else None,
+            deal_access=row.get("deal_access"),
         )
 
     async def list_deals_to_check(
@@ -1336,6 +1344,51 @@ class SupabaseRepository:
 
     async def mark_checked(self, publication_id: int, now: datetime) -> None:
         await self._update_publication(publication_id, {"checked_at": now.isoformat()})
+
+    async def list_expired_deal_publications(self, now: datetime) -> list[int]:
+        # Promotions that ended in the last two days: older ones were handled long ago.
+        since = (now - timedelta(days=2)).isoformat()
+
+        def run():
+            readings = (
+                self._client.table("amazon_api_items")
+                .select("asin, country, deal_ends_at, checked_at")
+                .lte("deal_ends_at", now.isoformat())
+                .gte("deal_ends_at", since)
+                .order("deal_ends_at", desc=True)
+                .limit(CATALOG_PAGE)
+                .execute()
+                .data
+            )
+            ended: dict[tuple[str, str], tuple[datetime, datetime]] = {}
+            for r in readings:
+                ended[(r["asin"], r["country"])] = (
+                    _parse_timestamp(r["deal_ends_at"]),
+                    _parse_timestamp(r["checked_at"]),
+                )
+            asins = sorted({asin for asin, _ in ended})
+            ids: list[int] = []
+            for i in range(0, len(asins), EXPIRY_ASIN_CHUNK):
+                page = (
+                    self._client.table("publications")
+                    .select("id, published_at, country, products!inner(asin, store)")
+                    .eq("status", PublicationStatus.ACTIVE.value)
+                    .eq("products.store", "amazon")
+                    .in_("products.asin", asins[i : i + EXPIRY_ASIN_CHUNK])
+                    .limit(CATALOG_PAGE)
+                    .execute()
+                    .data
+                )
+                for row in page:
+                    reading = ended.get((row["products"]["asin"], row["country"]))
+                    if reading is None:
+                        continue
+                    ends_at, checked_at = reading
+                    if expired_deal(ends_at, checked_at, _parse_timestamp(row["published_at"]), now):
+                        ids.append(row["id"])
+            return ids
+
+        return await asyncio.to_thread(run)
 
     async def list_ended_posts_to_edit(self, limit: int) -> list[int]:
         def run():

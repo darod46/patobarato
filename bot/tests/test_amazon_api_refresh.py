@@ -126,7 +126,7 @@ async def test_logs_a_summary_without_asins(caplog):
     repo.amazon_api_asins = ["B0AAAAAAA1", "B0AAAAAAA2"]
     with caplog.at_level(logging.INFO):
         await _refresher(_Api(unknown={"B0AAAAAAA2"}), repo).run(_source())
-    assert "AmazonApi: 2 products, 1 with price, 1 not served" in caplog.text
+    assert "AmazonApi: 2 products, 1 with price, 1 not served, 0 with a deal end time" in caplog.text
 
 
 async def test_nothing_to_read_makes_no_request():

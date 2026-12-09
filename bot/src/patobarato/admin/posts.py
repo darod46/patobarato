@@ -5,8 +5,8 @@ from collections.abc import Callable
 from datetime import datetime
 from typing import Protocol
 
-from patobarato.core.pipeline import AmazonReadSource, ImageDownloader
-from patobarato.models import ParsedOffer, PostData, PublicationStatus
+from patobarato.core.pipeline import AmazonReadSource, ImageDownloader, with_deal_end
+from patobarato.models import AmazonApiReading, ParsedOffer, PostData, PublicationStatus
 from patobarato.publishing.format import format_caption, format_ended_caption
 from patobarato.publishing.telegram_publisher import ChannelMismatchError, can_retry_without_photo
 from patobarato.publishing.web_links import deal_url
@@ -27,7 +27,11 @@ class PostPublisher(Protocol):
 
 
 def caption_for(
-    post: PostData, registry: StoreRegistry, now: datetime, site_url: str | None = None
+    post: PostData,
+    registry: StoreRegistry,
+    now: datetime,
+    site_url: str | None = None,
+    reading: AmazonApiReading | None = None,
 ) -> str:
     """An ended post keeps the time its price was published; a new or edited one shows ``now``.
 
@@ -51,6 +55,8 @@ def caption_for(
         price_before_coupon=post.price_before_coupon,
         tagline=post.tagline,
     )
+    # The end of Amazon's promotion, from what its API last said about the product.
+    offer = with_deal_end(offer, reading)
     web_url = (
         deal_url(site_url, post.store, post.asin, post.slug, preview=True)
         if site_url and post.store == "amazon" and post.slug and post.asin
@@ -84,6 +90,16 @@ class PostService:
         self._image_downloader = image_downloader
         self._clock = clock
 
+    async def _stored_reading(self, post: PostData) -> AmazonApiReading | None:
+        """What Amazon's API last said about the post's product; a failure only loses the «termina» line."""
+        if post.store != "amazon" or not post.asin:
+            return None
+        try:
+            return await self._repo.get_amazon_api_reading(post.asin, post.country)
+        except Exception as e:
+            logger.info("Post %s: no API reading (%s)", post.publication_id, type(e).__name__)
+            return None
+
     async def _load(self, publication_id: int) -> PostData:
         post = await self._repo.get_post(publication_id)
         if post is None:
@@ -94,11 +110,14 @@ class PostService:
         post = await self._load(publication_id)
         if post.status != PublicationStatus.DRAFT:
             raise PostError("La oferta no es un borrador")
-        caption = caption_for(post, self._registry, self._clock(), self._site_url)
-        photo = await self._download(post.image_url) if post.image_url else None
+        reading = None
         if self._amazon_reader is not None and post.store == "amazon" and post.asin:
             # The web shows Amazon's price and photo only from its API: read them before the post goes out.
-            await self._amazon_reader.read(post.asin, post.country)
+            reading = await self._amazon_reader.read(post.asin, post.country)
+        if reading is None:
+            reading = await self._stored_reading(post)
+        caption = caption_for(post, self._registry, self._clock(), self._site_url, reading)
+        photo = await self._download(post.image_url) if post.image_url else None
         try:
             chat_id, message_id = await self._publisher.publish(caption, photo)
         except Exception as exc:
@@ -122,7 +141,11 @@ class PostService:
             return {"edited": False}
         try:
             await self._publisher.edit(
-                post.chat_id, post.message_id, caption_for(post, self._registry, self._clock(), self._site_url)
+                post.chat_id,
+                post.message_id,
+                caption_for(
+                    post, self._registry, self._clock(), self._site_url, await self._stored_reading(post)
+                ),
             )
         except ChannelMismatchError:
             raise PostError("No se encuentra el canal del post") from None

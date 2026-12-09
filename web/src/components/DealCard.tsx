@@ -4,7 +4,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { isCategoryArt } from '../lib/category-art'
 import Link from 'next/link'
 import { useState } from 'react'
-import { formatPrice, formatPriceTime, timeAgo } from '../lib/format'
+import { formatDealEnd, formatPrice, formatPriceTime, timeAgo } from '../lib/format'
 import { storeInfo } from '../lib/stores'
 import type { CardDeal } from '../lib/card-deal'
 import { productPath } from '../lib/urls'
@@ -87,6 +87,11 @@ export function DealCard({ deal, now }: Props) {
             <s className="price text-xs text-muted sm:text-sm">{formatPrice(deal.previousPrice)}</s>
           )}
         </div>
+        {deal.dealEndsAt && new Date(deal.dealEndsAt).getTime() > now.getTime() && (
+          <span data-testid="deal-ends" className="text-[11px] font-semibold text-danger">
+            {`Termina ${formatDealEnd(deal.dealEndsAt, now)}`}
+          </span>
+        )}
         {deal.priceCheckedAt && (
           <span data-testid="price-checked-at" className="text-[11px] text-muted">
             {`Precio a ${formatPriceTime(deal.priceCheckedAt)}`}

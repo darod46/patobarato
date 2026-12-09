@@ -748,7 +748,7 @@ async def test_save_amazon_api_readings_upserts_by_asin_and_country():
     client = _Client([])
     await SupabaseRepository(client).save_amazon_api_readings(
         [
-            AmazonApiReading("B0AAAAAAA1", "ES", Decimal("19.99"), Decimal("29.99"), "https://m.media-amazon.com/a.jpg", "IN_STOCK", NOW),
+            AmazonApiReading("B0AAAAAAA1", "ES", Decimal("19.99"), Decimal("29.99"), "https://m.media-amazon.com/a.jpg", "IN_STOCK", NOW, NOW, "ALL"),
             AmazonApiReading("B0AAAAAAA2", "ES", None, None, None, None, NOW),
         ]
     )
@@ -759,10 +759,12 @@ async def test_save_amazon_api_readings_upserts_by_asin_and_country():
         {
             "asin": "B0AAAAAAA1", "country": "ES", "price": "19.99", "previous_price": "29.99",
             "image_url": "https://m.media-amazon.com/a.jpg", "availability": "IN_STOCK", "checked_at": NOW.isoformat(),
+            "deal_ends_at": NOW.isoformat(), "deal_access": "ALL",
         },
         {
             "asin": "B0AAAAAAA2", "country": "ES", "price": None, "previous_price": None,
             "image_url": None, "availability": None, "checked_at": NOW.isoformat(),
+            "deal_ends_at": None, "deal_access": None,
         },
     ]
 
@@ -831,3 +833,32 @@ async def test_get_amazon_api_reading_parses_the_stored_row():
     assert (reading.price, reading.previous_price, reading.checked_at) == (Decimal("19.99"), None, NOW)
     assert ("eq", ("asin", "B0AAAAAAA1"), {}) in client.log and ("eq", ("country", "ES"), {}) in client.log
     assert await SupabaseRepository(_Client([])).get_amazon_api_reading("B0AAAAAAA1", "ES") is None
+
+
+async def test_list_expired_deal_publications_matches_readings_with_active_amazon_deals():
+    from datetime import timedelta
+
+    ends = NOW - timedelta(minutes=5)
+
+    class _TwoTables(_Client):
+        def table(self, name):
+            self.log.append(("table", (name,), {}))
+            if name == "amazon_api_items":
+                data = [
+                    {"asin": "B0OVER0001", "country": "ES", "deal_ends_at": ends.isoformat(), "checked_at": (ends - timedelta(hours=1)).isoformat()},
+                    {"asin": "B0REREAD01", "country": "ES", "deal_ends_at": ends.isoformat(), "checked_at": NOW.isoformat()},
+                ]
+            else:
+                data = [
+                    {"id": 1, "published_at": (ends - timedelta(hours=3)).isoformat(), "country": "ES", "products": {"asin": "B0OVER0001", "store": "amazon"}},
+                    {"id": 2, "published_at": NOW.isoformat(), "country": "ES", "products": {"asin": "B0OVER0001", "store": "amazon"}},
+                    {"id": 3, "published_at": (ends - timedelta(hours=3)).isoformat(), "country": "ES", "products": {"asin": "B0REREAD01", "store": "amazon"}},
+                ]
+            return _Query(self.log, data)
+
+    client = _TwoTables([])
+    assert await SupabaseRepository(client).list_expired_deal_publications(NOW) == [1]
+    assert ("lte", ("deal_ends_at", NOW.isoformat()), {}) in client.log
+    assert ("eq", ("status", "active"), {}) in client.log
+    assert ("eq", ("products.store", "amazon"), {}) in client.log
+    assert ("in_", ("products.asin", ["B0OVER0001", "B0REREAD01"]), {}) in client.log

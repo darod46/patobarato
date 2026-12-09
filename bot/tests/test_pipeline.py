@@ -1236,3 +1236,18 @@ async def test_amazon_price_is_read_from_the_api_before_the_post_goes_out(make_p
     assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
     # Before the post: whoever opens the deal page from Telegram already finds its price and photo.
     assert reader.reads == [("B09XS7JWHH", "ES", 0)]
+
+
+async def test_post_says_when_the_amazon_promotion_ends(make_pipeline, publisher):
+    from patobarato.models import AmazonApiReading
+
+    class _Reader:
+        async def read(self, asin, country):
+            return AmazonApiReading(
+                asin, country, Decimal("249.99"), None, None, "IN_STOCK", NOW,
+                deal_ends_at=NOW + timedelta(hours=3), deal_access="PRIME_EXCLUSIVE",
+            )
+
+    pipeline = make_pipeline(amazon_reader=_Reader())
+    assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
+    assert any(line.startswith("⏳ Termina ") and line.endswith("· Solo Prime") for line in publisher.calls[0][0].split("\n"))

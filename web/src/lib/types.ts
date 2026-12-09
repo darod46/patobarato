@@ -33,6 +33,10 @@ export type Deal = {
   model?: string
   /** «¿Es para ti?»: who the product suits, who it does not and what to check before buying. */
   buyNotes?: BuyNotes
+  /** Amazon only: when the store's promotion ends (a lightning or limited-time deal), by its API. */
+  dealEndsAt?: string
+  /** Amazon only: the price shown is for Prime members. */
+  primeOnly?: boolean
   /** Amazon only: when its API reported the price shown (shown next to it, as Amazon requires). */
   priceCheckedAt?: string
   /** Short product description (written by DeepSeek or by hand in the admin); null until there is one. */

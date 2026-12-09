@@ -826,3 +826,10 @@ def test_the_refresher_uses_the_shared_creators_client_when_given_one():
     )
     refresher = next(r for r in runners if r.type == "amazon_api")
     assert refresher._api is shared
+
+
+def test_build_runners_includes_deal_expiry_only_with_the_creators_credentials():
+    assert "deal_expiry" not in _runner_types(_ali_settings())
+    assert "deal_expiry" in _runner_types(
+        _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
+    )

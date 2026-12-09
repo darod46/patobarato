@@ -11,7 +11,7 @@ Docs: https://affiliate-program.amazon.com/creatorsapi/docs/en-us/
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from typing import Any
 from urllib.parse import urlsplit
@@ -38,7 +38,9 @@ RESOURCES = [
     "offersV2.listings.availability",
     "offersV2.listings.condition",
     "offersV2.listings.isBuyBoxWinner",
+    "offersV2.listings.dealDetails",
 ]
+DEAL_ACCESS_TYPES = {"ALL", "PRIME_EARLY_ACCESS", "PRIME_EXCLUSIVE"}
 UNAVAILABLE = {"OUT_OF_STOCK", "UNAVAILABLE"}
 _IMAGE_HOSTS = ("media-amazon.com", "images-amazon.com", "ssl-images-amazon.com")
 
@@ -63,6 +65,10 @@ class CreatorsItem:
     image_url: str | None
     availability: str | None
     title: str | None
+    # A named promotion (lightning deal, limited-time deal): when it ends and who may buy at that price.
+    # Both None for a plain price cut, and whenever there is no price to show.
+    deal_ends_at: datetime | None = None
+    deal_access: str | None = None
 
 
 def _utcnow() -> datetime:
@@ -79,6 +85,21 @@ def _amount(money: Any) -> Decimal | None:
     except InvalidOperation:
         return None
     return value if value > 0 else None
+
+
+def _time(value: Any) -> datetime | None:
+    """A deal's end time: an ISO string (UTC when it carries no offset) or milliseconds since the epoch."""
+    try:
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, float)):
+            return datetime.fromtimestamp(value / 1000, UTC)
+        if isinstance(value, str):
+            parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+            return (parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)).astimezone(UTC)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return None
 
 
 def _amazon_image(url: Any) -> str | None:
@@ -109,6 +130,8 @@ def parse_item(raw: dict) -> CreatorsItem | None:
     price: Decimal | None = None
     previous: Decimal | None = None
     availability: str | None = None
+    deal_ends_at: datetime | None = None
+    deal_access: str | None = None
     if listing is not None:
         availability = _dig(listing, "availability", "type")
         shown = (
@@ -121,6 +144,11 @@ def parse_item(raw: dict) -> CreatorsItem | None:
         if price is not None:
             basis = _amount(_dig(listing, "price", "savingBasis", "money"))
             previous = basis if basis is not None and basis > price else None
+            deal = listing.get("dealDetails")
+            if isinstance(deal, dict):
+                deal_ends_at = _time(deal.get("endTime"))
+                access = deal.get("accessType")
+                deal_access = access if access in DEAL_ACCESS_TYPES else None
     title = _dig(raw, "itemInfo", "title", "displayValue")
     return CreatorsItem(
         asin=asin,
@@ -129,6 +157,8 @@ def parse_item(raw: dict) -> CreatorsItem | None:
         image_url=_amazon_image(_dig(raw, "images", "primary", "large", "url")),
         availability=availability if isinstance(availability, str) else None,
         title=title if isinstance(title, str) else None,
+        deal_ends_at=deal_ends_at,
+        deal_access=deal_access,
     )
 
 

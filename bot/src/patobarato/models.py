@@ -59,6 +59,9 @@ class ParsedOffer:
     price_before_coupon: bool = False
     # One line for the post, under the title: what the product is for.
     tagline: str | None = None
+    # When the store's promotion ends and whether it is for Prime members only (Amazon's API).
+    deal_ends_at: datetime | None = None
+    prime_only: bool = False
 
 
 @dataclass(frozen=True)
@@ -338,3 +341,7 @@ class AmazonApiReading:
     image_url: str | None
     availability: str | None
     checked_at: datetime
+    # A named promotion (lightning or limited-time deal): when it ends and who it is for
+    # (ALL, PRIME_EARLY_ACCESS, PRIME_EXCLUSIVE). None for a plain price cut.
+    deal_ends_at: datetime | None = None
+    deal_access: str | None = None

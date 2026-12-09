@@ -248,3 +248,48 @@ async def test_more_than_ten_items_per_request_is_a_programming_error():
     with pytest.raises(ValueError):
         await _client(_Api()).get_items([f"B0AAAAAA{i:02d}" for i in range(11)])
     assert await _client(_Api()).get_items([]) == {}
+
+
+# --- dealDetails: when a named promotion ends and who it is for -------------------
+
+
+def _deal_listing(end="2026-12-07T22:59:00Z", access="ALL", **kw):
+    listing = _listing(19.99, 29.99, **kw)
+    listing["dealDetails"] = {"accessType": access, "badge": "Oferta flash", "endTime": end, "percentClaimed": 38}
+    return listing
+
+
+async def test_asks_for_deal_details_and_reads_the_end_time_and_access():
+    api = _Api([_item("B0AAAAAAA1", [_deal_listing(access="PRIME_EXCLUSIVE")])])
+    item = (await _client(api).get_items(["B0AAAAAAA1"]))["B0AAAAAAA1"]
+    assert "offersV2.listings.dealDetails" in json.loads(api.item_requests[0].content)["resources"]
+    assert item.deal_ends_at == datetime(2026, 12, 7, 22, 59, tzinfo=UTC)
+    assert item.deal_access == "PRIME_EXCLUSIVE"
+
+
+@pytest.mark.parametrize(
+    ("end", "expected"),
+    [
+        ("2026-12-07T23:59:00+01:00", datetime(2026, 12, 7, 22, 59, tzinfo=UTC)),
+        ("2026-12-07T22:59:00.000Z", datetime(2026, 12, 7, 22, 59, tzinfo=UTC)),
+        ("2026-12-07T22:59:00", datetime(2026, 12, 7, 22, 59, tzinfo=UTC)),  # the docs say UTC
+        (1796684340000, datetime(2026, 12, 7, 22, 59, tzinfo=UTC)),
+        ("pronto", None),
+        (None, None),
+    ],
+)
+async def test_end_time_formats(end, expected):
+    api = _Api([_item("B0AAAAAAA1", [_deal_listing(end=end)])])
+    item = (await _client(api).get_items(["B0AAAAAAA1"]))["B0AAAAAAA1"]
+    assert item.deal_ends_at == expected
+
+
+async def test_no_deal_data_without_deal_details_or_without_a_price_to_show():
+    plain = _Api([_item("B0AAAAAAA1", [_listing(10)])])
+    item = (await _client(plain).get_items(["B0AAAAAAA1"]))["B0AAAAAAA1"]
+    assert (item.deal_ends_at, item.deal_access) == (None, None)
+    used = _Api([_item("B0AAAAAAA1", [_deal_listing(condition="Used")])])
+    item = (await _client(used).get_items(["B0AAAAAAA1"]))["B0AAAAAAA1"]
+    assert (item.price, item.deal_ends_at, item.deal_access) == (None, None, None)
+    odd = _Api([_item("B0AAAAAAA1", [_deal_listing(access="SOMETHING_NEW")])])
+    assert (await _client(odd).get_items(["B0AAAAAAA1"]))["B0AAAAAAA1"].deal_access is None

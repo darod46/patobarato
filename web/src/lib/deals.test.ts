@@ -103,6 +103,24 @@ describe('fetchDeals', () => {
     expect(deals[3].buyNotes).toBeUndefined()
   })
 
+  it('carries the end of the Amazon promotion and hides the price once it is over', async () => {
+    const soon = new Date(Date.now() + 3 * 3_600_000).toISOString()
+    const past = new Date(Date.now() - 60_000).toISOString()
+    const { client } = fakeClient({
+      data: [
+        { ...row(1), ...apiReading(), api_deal_ends_at: soon, api_deal_access: 'PRIME_EXCLUSIVE' },
+        { ...row(2), ...apiReading(), api_deal_ends_at: past, api_deal_access: 'ALL' },
+        { ...row(3), store: 'aliexpress', api_deal_ends_at: soon },
+      ],
+      error: null,
+    })
+    const { deals } = await fetchDeals(client, { page: 0 })
+    expect(deals[0]).toMatchObject({ price: 27.5, dealEndsAt: soon, primeOnly: true })
+    expect(deals[1]).toMatchObject({ price: 0, priceHidden: true })
+    expect(deals[1].dealEndsAt).toBeUndefined()
+    expect(deals[2].dealEndsAt).toBeUndefined()
+  })
+
   it('keeps the published prices of the other stores', async () => {
     const { client } = fakeClient({ data: [{ ...row(1), store: 'aliexpress', ...apiReading() }], error: null })
     const { deals } = await fetchDeals(client, { page: 0 })

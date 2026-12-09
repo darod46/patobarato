@@ -1,7 +1,7 @@
-import { ChevronRight, Clock, Store, TrendingDown } from 'lucide-react'
+import { ChevronRight, Clock, Hourglass, Store, TrendingDown } from 'lucide-react'
 import { toCardDeal } from '../lib/card-deal'
 import { dealCategory, isCategoryArt } from '../lib/category-art'
-import { discountPercent, formatDayMonth, formatPrice, formatPriceTime, timeAgo } from '../lib/format'
+import { discountPercent, formatDayMonth, formatDealEnd, formatPrice, formatPriceTime, timeAgo } from '../lib/format'
 import { guidePath } from '../lib/guides'
 import { storeInfo } from '../lib/stores'
 import type { PricePoint } from '../lib/price-history'
@@ -40,6 +40,8 @@ type Props = {
 
 export function ProductView({ deal, related, now, guides = [], history = [], categoryGuides = [] }: Props) {
   const clock = new Date(now)
+  // Amazon's promotion is still on (its API gave an end time that has not passed).
+  const dealRunning = Boolean(deal.dealEndsAt) && new Date(deal.dealEndsAt!).getTime() > clock.getTime()
   const store = storeInfo(deal.store)
   const ended = deal.status === 'ended'
   // A coupon with a code: the buy button copies it before opening the store.
@@ -155,6 +157,13 @@ export function ProductView({ deal, related, now, guides = [], history = [], cat
               </span>
             )}
           </div>
+          )}
+          {!ended && !deal.priceHidden && (dealRunning || deal.primeOnly) && (
+            <p data-testid="deal-ends" className="inline-flex flex-wrap items-center gap-x-1.5 rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-semibold text-ink">
+              <Hourglass size={16} aria-hidden="true" className="text-danger" />
+              {dealRunning && <span>{`Termina ${formatDealEnd(deal.dealEndsAt!, clock)}`}</span>}
+              {deal.primeOnly && <span>{dealRunning ? '· Solo para clientes Prime' : 'Solo para clientes Prime'}</span>}
+            </p>
           )}
           {saving !== null && (
             <p className="price text-sm font-semibold text-success">{`Ahorras ${formatPrice(saving)}`}</p>

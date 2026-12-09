@@ -40,6 +40,8 @@ def _reading(asin: str, country: str, item: CreatorsItem | None, now: datetime) 
         image_url=item.image_url if item else None,
         availability=item.availability if item else None,
         checked_at=now,
+        deal_ends_at=item.deal_ends_at if item else None,
+        deal_access=item.deal_access if item else None,
     )
 
 
@@ -87,14 +89,16 @@ class AmazonApiReader:
             await self._sleep(READ_THROTTLE_WAIT_SECONDS)
             return await self._api.get_items([asin])
 
-    async def read(self, asin: str, country: str) -> None:
+    async def read(self, asin: str, country: str) -> AmazonApiReading | None:
+        """The reading just taken and stored, or None when the API did not answer in time."""
         try:
             items = await asyncio.wait_for(self._get(asin), self._timeout)
-            await self._repo.save_amazon_api_readings(
-                [_reading(asin, country, items.get(asin), self._clock())]
-            )
+            reading = _reading(asin, country, items.get(asin), self._clock())
+            await self._repo.save_amazon_api_readings([reading])
+            return reading
         except Exception as e:  # never between a deal and its post
             logger.info("AmazonApi: lectura al publicar fallida (%s)", type(e).__name__)
+            return None
 
 
 class AmazonApiRefresher:
@@ -117,7 +121,7 @@ class AmazonApiRefresher:
     async def run(self, source: ApiSource) -> None:
         """Raises on an API failure (the scheduler records it); what was read before stays stored."""
         asins = await self._repo.list_amazon_api_asins(source.country)
-        priced = missing = 0
+        priced = missing = timed = 0
         try:
             for start in range(0, len(asins), MAX_ITEMS):
                 if start:
@@ -132,12 +136,17 @@ class AmazonApiRefresher:
                         missing += 1
                     elif item.price is not None:
                         priced += 1
+                        timed += item.deal_ends_at is not None
                     readings.append(_reading(asin, source.country, item, now))
                 await self._repo.save_amazon_api_readings(readings)
         finally:
             if asins:
                 logger.info(
-                    "AmazonApi: %d products, %d with price, %d not served", len(asins), priced, missing
+                    "AmazonApi: %d products, %d with price, %d not served, %d with a deal end time",
+                    len(asins),
+                    priced,
+                    missing,
+                    timed,
                 )
 
     async def _get(self, batch: list[str]) -> dict[str, CreatorsItem]:

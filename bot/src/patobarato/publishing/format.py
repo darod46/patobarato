@@ -31,6 +31,14 @@ def priced_at_line(priced_at: datetime) -> str:
     return f"🕒 Precio y disponibilidad a las {local:%H:%M} del {local:%d/%m}; pueden cambiar."
 
 
+def deal_end_text(ends_at: datetime, now: datetime) -> str:
+    """«hoy a las 23:59», «mañana a las 00:30» or «el 12/12 a las 09:00», in Madrid time."""
+    end, today = ends_at.astimezone(MADRID), now.astimezone(MADRID).date()
+    days = (end.date() - today).days
+    day = "hoy" if days == 0 else "mañana" if days == 1 else f"el {end:%d/%m}"
+    return f"{day} a las {end:%H:%M}"
+
+
 def format_price(value: Decimal) -> str:
     """Spanish format: Decimal('1299.9') -> '1.299,90'."""
     text = f"{value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,.2f}"
@@ -77,6 +85,14 @@ def _build(
         )
     if coupon:
         lines.append(f"🎟️ Cupón: <code>{html.escape(coupon)}</code>")
+    if not ended:
+        # The store's own promotion (Amazon's API): when it ends, and whether it is for Prime members only.
+        running = offer.deal_ends_at is not None and priced_at is not None and offer.deal_ends_at > priced_at
+        if running:
+            prime = " · Solo Prime" if offer.prime_only else ""
+            lines.append(f"⏳ Termina {deal_end_text(offer.deal_ends_at, priced_at)}{prime}")
+        elif offer.prime_only:
+            lines.append("⭐ Solo para clientes Prime")
     label = WEB_LINK_LABEL if web else link_label(store_name)
     lines.append(f"{label} {html.escape(link, quote=False)}")
     if priced_at is not None:

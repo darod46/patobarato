@@ -242,3 +242,22 @@ async def test_publishing_an_amazon_draft_reads_its_price_from_the_api_first():
     service._amazon_reader = _Reader()
     await service.publish_draft(pid)
     assert reads == [("B000000001", "ES", 0)]
+
+
+async def test_posts_carry_the_end_of_the_amazon_promotion_from_the_stored_reading():
+    from datetime import timedelta
+
+    from patobarato.models import AmazonApiReading
+
+    service, repo, publisher, pid = await make_service()
+    await repo.save_amazon_api_readings(
+        [AmazonApiReading("B000000001", "ES", Decimal("9.99"), None, None, "IN_STOCK", NOW, deal_ends_at=NOW + timedelta(hours=2))]
+    )
+    await service.publish_draft(pid)
+    assert "⏳ Termina " in publisher.published[0][0]
+    # Editing the post later keeps the line while the promotion runs, and an ended post never has it.
+    await service.sync_post(pid)
+    assert "⏳ Termina " in publisher.edits[-1][2]
+    await repo.end_publication(pid, NOW)
+    await service.sync_post(pid)
+    assert "⏳" not in publisher.edits[-1][2]

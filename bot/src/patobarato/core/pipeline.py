@@ -10,7 +10,13 @@ from typing import Protocol
 
 from patobarato.config import Settings
 from patobarato.core.decision import decide
-from patobarato.models import OfferStatus, ParsedOffer, PublicationStatus, SourceMessage
+from patobarato.models import (
+    AmazonApiReading,
+    OfferStatus,
+    ParsedOffer,
+    PublicationStatus,
+    SourceMessage,
+)
 from patobarato.parsing.extract import extract_offers
 from patobarato.parsing.links import UrlResolver
 from patobarato.parsing.title_match import titles_mismatch
@@ -37,10 +43,21 @@ class DraftError(Exception):
     """A pasted link cannot become a draft; the message is shown to the admin."""
 
 
+def with_deal_end(offer: ParsedOffer, reading: AmazonApiReading | None) -> ParsedOffer:
+    """The offer with the end of the store's promotion, for the post, when Amazon's API reported one."""
+    if reading is None or reading.price is None:
+        return offer
+    return replace(
+        offer,
+        deal_ends_at=reading.deal_ends_at,
+        prime_only=reading.deal_access == "PRIME_EXCLUSIVE",
+    )
+
+
 class AmazonReadSource(Protocol):
     """Stores what Amazon's API says about a product (price and photo for the web); never raises."""
 
-    async def read(self, asin: str, country: str) -> None: ...
+    async def read(self, asin: str, country: str) -> AmazonApiReading | None: ...
 
 
 class TaglineSource(Protocol):
@@ -276,11 +293,13 @@ class Pipeline:
         link = web_url or affiliate_url
         if self._amazon_reader is not None and offer.store == "amazon":
             # Before the post: whoever opens the deal page from Telegram finds its price and photo.
-            await self._amazon_reader.read(offer.asin, offer.country)
-        shown = offer
+            reading = await self._amazon_reader.read(offer.asin, offer.country)
+            shown = with_deal_end(offer, reading)
+        else:
+            shown = offer
         if self._taglines is not None:
             # Never raises nor waits long: without a line the post goes out as before.
-            shown = replace(offer, tagline=await self._taglines.tagline_for(product_id, offer.title))
+            shown = replace(shown, tagline=await self._taglines.tagline_for(product_id, offer.title))
         caption = format_caption(shown, link, store.name, priced_at=self._clock(), web=web_url is not None)
         # A post that links to the web needs its deal page before anyone (or Telegram's link preview) can
         # open it: the publication goes in first and is removed if the post never goes out. It starts as a

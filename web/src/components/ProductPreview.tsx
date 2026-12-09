@@ -1,5 +1,5 @@
 import { isCategoryArt } from '../lib/category-art'
-import { formatPrice, formatPriceTime } from '../lib/format'
+import { formatDealEnd, formatPrice, formatPriceTime } from '../lib/format'
 import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
 import { slugify } from '../lib/urls'
@@ -12,7 +12,7 @@ const PLACEHOLDER = '/pato-placeholder.svg'
  * Short deal page for links opened from Telegram (`?preview`): the product's picture, its name, its price
  * when the web may show one, and the store button, nothing else to scroll past. A link leads to the full page.
  */
-export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: string }) {
+export function ProductPreview({ deal, fullPath, now = new Date() }: { deal: Deal; fullPath: string; now?: Date }) {
   const store = storeInfo(deal.store)
   const ended = deal.status === 'ended'
   const image = deal.imageUrl ?? PLACEHOLDER
@@ -50,6 +50,11 @@ export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: strin
                 <span className="rounded-lg bg-danger px-2 py-0.5 text-xs font-bold text-on-danger">-{deal.discountPct}%</span>
               )}
             </div>
+            {deal.dealEndsAt && new Date(deal.dealEndsAt).getTime() > now.getTime() && (
+              <p data-testid="deal-ends" className="text-sm font-semibold text-danger">
+                {`Termina ${formatDealEnd(deal.dealEndsAt, now)}${deal.primeOnly ? ' · Solo Prime' : ''}`}
+              </p>
+            )}
             <p className="text-xs text-muted">
               {deal.priceCheckedAt
                 ? `Precio de Amazon a ${formatPriceTime(deal.priceCheckedAt)}. Puede haber cambiado.`

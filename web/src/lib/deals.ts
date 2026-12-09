@@ -141,6 +141,8 @@ function toDeal(row: DealRow): Deal {
     category: row.category ?? null,
     ...(hide && { priceHidden: true }),
     ...(amazon && !hide && { priceCheckedAt: api!.checkedAt }),
+    ...(amazon && !hide && api!.dealEndsAt && { dealEndsAt: api!.dealEndsAt }),
+    ...(amazon && !hide && api!.primeOnly && { primeOnly: true }),
     ...(row.brand?.trim() && { brand: row.brand.trim() }),
     ...(row.product_type?.trim() && { productType: row.product_type.trim() }),
     ...(row.model?.trim() && { model: row.model.trim() }),

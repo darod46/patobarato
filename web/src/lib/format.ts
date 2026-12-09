@@ -37,6 +37,23 @@ export function formatLongDate(iso: string): string {
   return new Date(iso).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Madrid' })
 }
 
+function madridDay(date: Date): number {
+  const [y, m, d] = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(date)
+    .split('-')
+    .map(Number)
+  return Date.UTC(y, m - 1, d) / 86_400_000
+}
+
+/** When a promotion ends, in Madrid time: "hoy a las 23:59", "mañana a las 00:30" or "el 12 dic a las 09:00". */
+export function formatDealEnd(iso: string, now: Date): string {
+  const end = new Date(iso)
+  const days = madridDay(end) - madridDay(now)
+  const time = end.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'Europe/Madrid' })
+  const day = days === 0 ? 'hoy' : days === 1 ? 'mañana' : `el ${formatDayMonth(iso)}`
+  return `${day} a las ${time}`
+}
+
 /** Day, short month and time (e.g. "7 dic, 13:05") in Madrid time: when a price was read. */
 export function formatPriceTime(iso: string): string {
   const date = new Date(iso)

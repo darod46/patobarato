@@ -39,6 +39,7 @@ from patobarato.sources.awin_feeds import AwinFeedsSource
 from patobarato.sources.awin_source import AwinClient, AwinPromotionsSource
 from patobarato.sources.channel_stats import ChannelStatsSource
 from patobarato.sources.deal_check import DealChecker
+from patobarato.sources.deal_expiry import DealExpirySource
 from patobarato.sources.ended_posts import EndedPostsSource
 from patobarato.sources.event_promos import EventPromosSource
 from patobarato.sources.guide_aliexpress import GuideAliExpressMatcher
@@ -176,6 +177,8 @@ def build_runners(
             settings, http or httpx.AsyncClient(timeout=settings.http_timeout_seconds)
         )
         runners.append(AmazonApiRefresher(creators, repo, clock))
+        # The readings say when Amazon's promotions end: the deals are ended at that time.
+        runners.append(DealExpirySource(repo, clock))
     if settings.deepseek_api_key:
         deepseek = DeepSeekClient(
             httpx.AsyncClient(timeout=60.0),  # LLM answers take longer than the shared timeout

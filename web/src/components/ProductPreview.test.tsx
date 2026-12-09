@@ -52,4 +52,9 @@ describe('ProductPreview', () => {
     expect(screen.queryByTestId('preview-price')).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Ver precio actual en Amazon/ })).toBeInTheDocument()
   })
+
+  it('says when the promotion ends', () => {
+    render(<ProductPreview deal={{ ...deal, dealEndsAt: '2026-12-09T22:59:00Z', primeOnly: true }} fullPath="/x" now={new Date('2026-12-09T09:00:00Z')} />)
+    expect(screen.getByTestId('deal-ends')).toHaveTextContent('Termina hoy a las 23:59 · Solo Prime')
+  })
 })

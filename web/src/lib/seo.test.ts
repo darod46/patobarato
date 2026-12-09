@@ -30,6 +30,10 @@ const bare: Deal = { ...deal, previousPrice: null, coupon: null, hashtags: [], i
 const url = SITE_URL + productPath(deal)
 
 describe('productJsonLd', () => {
+  it('says until when the price holds when Amazon reports the end of the promotion', () => {
+    const ld = productJsonLd({ ...deal, imageUrl: 'https://ae-pic-a1.aliexpress-media.com/kf/x.jpg', dealEndsAt: '2026-12-09T22:59:00Z' }, url) as { offers: Record<string, unknown> }
+    expect(ld.offers.priceValidUntil).toBe('2026-12-09')
+  })
   it('adds the brand, the model and the type of product when they are known', () => {
     const ld = productJsonLd({ ...deal, imageUrl: 'https://ae-pic-a1.aliexpress-media.com/kf/x.jpg', brand: 'Cosori', model: 'CP158-AF', productType: 'freidora de aire' }, url) as Record<string, unknown>
     expect(ld.brand).toEqual({ '@type': 'Brand', name: 'Cosori' })

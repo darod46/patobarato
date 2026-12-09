@@ -9,6 +9,8 @@ export type AmazonApiColumns = {
   api_previous_price?: number | string | null
   api_image_url?: string | null
   api_checked_at?: string | null
+  api_deal_ends_at?: string | null
+  api_deal_access?: string | null
 }
 
 export type AmazonApiData = {
@@ -18,6 +20,10 @@ export type AmazonApiData = {
   previousPrice: number | null
   imageUrl: string | null
   checkedAt: string
+  /** When Amazon's promotion ends (lightning or limited-time deal); null for a plain price cut. */
+  dealEndsAt: string | null
+  /** The price is for Prime members only. */
+  primeOnly: boolean
 }
 
 /**
@@ -28,13 +34,19 @@ export function amazonApiData(row: AmazonApiColumns, now: number = Date.now()): 
   if (!FLAGS.amazonPrices || !row.api_checked_at) return null
   const age = now - new Date(row.api_checked_at).getTime()
   if (!(age < AMAZON_API_MAX_AGE_MS)) return null
-  const price = row.api_price == null ? null : Number(row.api_price)
+  // A promotion that has already ended: the price read while it ran is no longer Amazon's price.
+  const ends = row.api_deal_ends_at ? new Date(row.api_deal_ends_at).getTime() : NaN
+  const over = Number.isFinite(ends) && ends <= now
+  const raw = row.api_price == null || over ? null : Number(row.api_price)
+  const price = raw !== null && raw > 0 ? raw : null
   const previous = row.api_previous_price == null ? null : Number(row.api_previous_price)
   return {
-    price: price !== null && price > 0 ? price : null,
+    price,
     previousPrice: price !== null && previous !== null && previous > price ? previous : null,
     imageUrl: row.api_image_url || null,
     checkedAt: row.api_checked_at,
+    dealEndsAt: price !== null && Number.isFinite(ends) ? row.api_deal_ends_at! : null,
+    primeOnly: price !== null && row.api_deal_access === 'PRIME_EXCLUSIVE',
   }
 }
 
