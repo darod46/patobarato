@@ -1251,3 +1251,22 @@ async def test_post_says_when_the_amazon_promotion_ends(make_pipeline, publisher
     pipeline = make_pipeline(amazon_reader=_Reader())
     assert await pipeline.process(_msg()) == [OfferStatus.PUBLISHED]
     assert any(line.startswith("⏳ Termina ") and line.endswith("· Solo Prime") for line in publisher.calls[0][0].split("\n"))
+
+
+async def test_create_draft_says_why_an_aliexpress_link_has_no_price(make_pipeline):
+    class _Reason(PricedStore):
+        def __init__(self, reason):
+            super().__init__(None)
+            self._reason = reason
+
+        @property
+        def last_failure(self):
+            return self._reason
+
+    for reason, text in (
+        ("not in the affiliate API", "AliExpress no devuelve este producto en su API de afiliados"),
+        ("API error (AliExpressError 50001)", r"La API de la tienda ha fallado \(API error \(AliExpressError 50001\)\)"),
+    ):
+        pipeline = make_pipeline(registry=StoreRegistry([_Reason(reason)]))
+        with pytest.raises(DraftError, match=text):
+            await pipeline.create_draft(FAKE_URL, 1)

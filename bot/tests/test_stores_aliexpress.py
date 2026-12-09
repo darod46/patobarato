@@ -163,3 +163,23 @@ async def test_fetch_price_malformed_payload_is_none():
 
 def test_registry(ali):
     assert StoreRegistry([ali]).store_for(URL) is ali
+
+
+async def test_fetch_price_says_why_there_is_no_price(caplog):
+    import logging
+
+    missing = AliExpressStore(FakeClient(product=None))
+    with caplog.at_level(logging.WARNING):
+        assert await missing.fetch_price("1005006123456789", URL) is None
+    assert missing.last_failure == "not in the affiliate API"
+    assert "1005006123456789 not found: the affiliate API returned no product" in caplog.text
+
+    failing = AliExpressStore(FakeClient(error=AliExpressError("50001", "invalid session")))
+    assert await failing.fetch_price("1005006123456789", URL) is None
+    assert failing.last_failure == "API error (AliExpressError 50001)"
+
+    ok = AliExpressStore(FakeClient(product=None))
+    await ok.fetch_price("1", URL)
+    ok._client = FakeClient(product=product("10.00", None))
+    await ok.fetch_price("1005006123456789", URL)
+    assert ok.last_failure is None

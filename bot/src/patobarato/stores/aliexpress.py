@@ -13,6 +13,7 @@ from patobarato.stores.base import BaseStore
 log = logging.getLogger(__name__)
 
 COUNTRY = "ES"
+NOT_IN_AFFILIATE_API = "not in the affiliate API"
 SHORTENER_HOSTS = {"s.click.aliexpress.com", "a.aliexpress.com"}
 _PRODUCT_ID = re.compile(r"(?:/item/|/i/)(\d+)\.html")
 
@@ -28,6 +29,12 @@ class AliExpressStore(BaseStore):
 
     def __init__(self, client: AliExpressClient) -> None:
         self._client = client
+        self._last_failure: str | None = None
+
+    @property
+    def last_failure(self) -> str | None:
+        """Why the latest fetch_price gave no price: the API does not serve the product, or it failed."""
+        return self._last_failure
 
     @property
     def client(self) -> AliExpressClient:
@@ -61,14 +68,20 @@ class AliExpressStore(BaseStore):
         return product.image_url if product else None
 
     async def fetch_price(self, product_id: str, canonical_url: str) -> PriceQuote | None:
+        self._last_failure = None
         try:
             product = await self._client.product_detail(product_id)
         except Exception as exc:  # the reader never raises: any failure is a missing price
             log.warning(
                 "AliExpress price for %s not found: %s: %s", product_id, type(exc).__name__, exc
             )
+            code = f" {exc.code}" if isinstance(exc, AliExpressError) and exc.code else ""
+            self._last_failure = f"API error ({type(exc).__name__}{code})"
             return None
         if product is None:
+            # Not every AliExpress product is in the affiliate programme: the API answers with an empty list.
+            log.warning("AliExpress price for %s not found: the affiliate API returned no product", product_id)
+            self._last_failure = NOT_IN_AFFILIATE_API
             return None
         original = product.original_price
         previous = original if original is not None and original > product.price else None

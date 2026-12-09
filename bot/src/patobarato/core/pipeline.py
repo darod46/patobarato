@@ -54,6 +54,19 @@ def with_deal_end(offer: ParsedOffer, reading: AmazonApiReading | None) -> Parse
     )
 
 
+def _no_price_message(store: Store | None) -> str:
+    """Why a pasted link gave no price, in words the admin can act on."""
+    reason = getattr(store, "last_failure", None) or ""
+    if reason == "not in the affiliate API":
+        return (
+            "AliExpress no devuelve este producto en su API de afiliados: no está en el programa o no se "
+            "envía a España. Prueba con otro anuncio del mismo producto"
+        )
+    if reason.startswith("API error"):
+        return f"La API de la tienda ha fallado ({reason}). Prueba de nuevo en un rato"
+    return "No he encontrado el precio en la tienda"
+
+
 class AmazonReadSource(Protocol):
     """Stores what Amazon's API says about a product (price and photo for the web); never raises."""
 
@@ -228,7 +241,7 @@ class Pipeline:
             offer = replace(offer, title=(store_title or "").strip()[:300] or PLACEHOLDER_TITLES.get(offer.store, "Producto"))
         price = offer.price
         if price is None:
-            raise DraftError("No he encontrado el precio en la tienda")
+            raise DraftError(_no_price_message(self._registry.get(offer.store)))
         store = self._registry.get(offer.store)
         if store is None:  # extract_offers only yields registered stores
             raise DraftError("No reconozco la tienda de ese enlace")
