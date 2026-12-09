@@ -1,4 +1,5 @@
 import { isCategoryArt } from '../lib/category-art'
+import { formatPrice, formatPriceTime } from '../lib/format'
 import { storeInfo } from '../lib/stores'
 import type { Deal } from '../lib/types'
 import { slugify } from '../lib/urls'
@@ -8,8 +9,8 @@ import { AFFILIATE_DISCLAIMER, GENERIC_DISCLAIMER } from './ProductView'
 const PLACEHOLDER = '/pato-placeholder.svg'
 
 /**
- * Short deal page for links opened from Telegram (`?preview`): the product's picture, its name and the
- * store button, nothing else to scroll past. A link leads to the full page.
+ * Short deal page for links opened from Telegram (`?preview`): the product's picture, its name, its price
+ * when the web may show one, and the store button, nothing else to scroll past. A link leads to the full page.
  */
 export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: string }) {
   const store = storeInfo(deal.store)
@@ -36,6 +37,26 @@ export function ProductPreview({ deal, fullPath }: { deal: Deal; fullPath: strin
           />
         </div>
         <h1 className="font-display text-xl leading-tight font-bold tracking-[-0.02em] md:text-2xl">{deal.title}</h1>
+        {/* An ended deal's price is no longer the store's: the button says so instead. */}
+        {!deal.priceHidden && !ended && (
+          <div data-testid="preview-price" className="flex flex-col items-center gap-1">
+            <div className="flex flex-wrap items-baseline justify-center gap-2.5">
+              <span className="price font-display text-3xl font-bold tracking-[-0.02em]">{formatPrice(deal.price)}</span>
+              {deal.priceBeforeCoupon && deal.coupon && <span className="text-sm text-muted">sin cupón</span>}
+              {deal.previousPrice !== null && deal.previousPrice > deal.price && (
+                <s className="price text-base text-muted">{formatPrice(deal.previousPrice)}</s>
+              )}
+              {deal.discountPct !== null && (
+                <span className="rounded-lg bg-danger px-2 py-0.5 text-xs font-bold text-on-danger">-{deal.discountPct}%</span>
+              )}
+            </div>
+            <p className="text-xs text-muted">
+              {deal.priceCheckedAt
+                ? `Precio de Amazon a ${formatPriceTime(deal.priceCheckedAt)}. Puede haber cambiado.`
+                : 'El precio puede cambiar.'}
+            </p>
+          </div>
+        )}
         <BuyButton
           url={deal.affiliateUrl}
           store={deal.store}
