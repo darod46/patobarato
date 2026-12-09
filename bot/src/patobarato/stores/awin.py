@@ -21,12 +21,14 @@ AWIN_HOSTS: dict[str, list[str]] = {
     "mediamarkt": ["mediamarkt.es"],
     "elcorteingles": ["elcorteingles.es"],
     "neumaticos": ["neumaticos.es"],
+    "mibro": ["es.mibrofit.com"],
 }
 AWIN_NAMES: dict[str, str] = {
     "pccomponentes": "PcComponentes",
     "mediamarkt": "MediaMarkt",
     "elcorteingles": "El Corte Inglés",
     "neumaticos": "Neumaticos.es",
+    "mibro": "Mibro",
 }
 _TRACKING = {"awc", "gclid", "fbclid"}
 # Path segments (lowercase, ".html" removed) of search/listing pages, which are not products.

@@ -6,6 +6,7 @@ const STORE_NAMES: Record<string, string> = {
   mediamarkt: 'MediaMarkt',
   elcorteingles: 'El Corte Inglés',
   decathlon: 'Decathlon',
+  mibro: 'Mibro',
 }
 
 /** Display name of a store id; unknown ids are shown as they are. */

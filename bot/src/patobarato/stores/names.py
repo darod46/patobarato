@@ -10,6 +10,7 @@ STORE_ALIASES: dict[str, tuple[str, ...]] = {
     "elcorteingles": ("elcorteingles", "el corte ingles", "corte ingles", "eci"),
     "mediamarkt": ("mediamarkt", "media markt"),
     "pccomponentes": ("pccomponentes", "pc componentes"),
+    "mibro": ("mibro", "mibrofit"),
     "carrefour": ("carrefour",),
     "fnac": ("fnac",),
     "worten": ("worten",),

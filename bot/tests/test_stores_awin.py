@@ -18,6 +18,7 @@ def test_constants():
         "mediamarkt": ["mediamarkt.es"],
         "elcorteingles": ["elcorteingles.es"],
         "neumaticos": ["neumaticos.es"],
+        "mibro": ["es.mibrofit.com"],
     }
     assert set(AWIN_NAMES) == set(AWIN_HOSTS)
 
@@ -149,3 +150,37 @@ def test_real_eci_product_url_keeps_working():
     url = "https://www.elcorteingles.es/electrodomesticos/A47512345-lavadora-x/"
     assert s.product_id(url) == "A47512345-lavadora-x"
     assert s.product_id("https://www.elcorteingles.es/moda/1234/") == "1234"
+
+
+async def test_mibro_is_a_known_awin_merchant_on_its_spanish_shop():
+    from patobarato.stores.awin import awin_store
+
+    store = awin_store("mibro", 131533, "3145511", None)
+    url = "https://es.mibrofit.com/products/mibro-watch-gs-pro?utm_source=x"
+    assert store.name == "Mibro"
+    assert store.matches(url)
+    assert not store.matches("https://www.mibrofit.com/products/mibro-watch-gs-pro")
+    assert store.product_id(url) == "mibro-watch-gs-pro"
+    canonical = store.canonical_for(url, "ES")
+    assert canonical == "https://es.mibrofit.com/products/mibro-watch-gs-pro"
+    assert await store.affiliate_url(canonical, "mibro-watch-gs-pro") == (
+        "https://www.awin1.com/cread.php?awinmid=131533&awinaffid=3145511"
+        "&ued=https%3A%2F%2Fes.mibrofit.com%2Fproducts%2Fmibro-watch-gs-pro"
+    )
+
+
+def test_registry_accepts_mibro_from_the_merchants_setting(caplog):
+    import httpx
+
+    from patobarato.config import Settings
+    from patobarato.stores.registry import build_registry
+
+    settings = Settings(
+        _env_file=None, telegram_api_id=1, telegram_api_hash="h", telegram_bot_token="t",
+        supabase_url="https://x.supabase.co", supabase_service_key="k", awin_publisher_id="3145511",
+        awin_merchants={"mibro": 131533},
+    )
+    http = httpx.AsyncClient()
+    registry = build_registry(settings, http, http)
+    assert "mibro" in registry.ids
+    assert "unknown Awin merchant" not in caplog.text
