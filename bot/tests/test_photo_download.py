@@ -149,3 +149,60 @@ async def test_redirects_are_capped_at_three():
     LIMIT = 4
     async with _client(handler) as http:
         assert await _download(http, URL) is None
+
+
+def _image(fmt: str) -> bytes:
+    import io
+
+    from PIL import Image
+
+    out = io.BytesIO()
+    Image.new("RGBA" if fmt == "PNG" else "RGB", (40, 30), (200, 30, 30)).save(out, fmt)
+    return out.getvalue()
+
+
+@pytest.mark.parametrize(
+    ("content_type", "fmt"),
+    [
+        ("image/webp", "WEBP"),
+        ("image/avif", "AVIF"),
+        # Store CDNs serve WebP under a .jpg URL and sometimes under a JPEG content type too.
+        ("image/jpeg", "WEBP"),
+    ],
+)
+async def test_webp_and_avif_are_converted_to_jpeg_for_telegram(content_type, fmt):
+    import io
+
+    from PIL import Image
+
+    body = _image(fmt)
+    async with _client(lambda r: httpx.Response(200, headers={"Content-Type": content_type}, content=body)) as http:
+        photo = await _download(http, URL)
+    assert photo is not None and photo[:2] == b"\xff\xd8"
+    assert Image.open(io.BytesIO(photo)).size == (40, 30)
+
+
+async def test_real_jpeg_and_png_pass_through_untouched():
+    for content_type, fmt in (("image/jpeg", "JPEG"), ("image/png", "PNG")):
+        body = _image(fmt)
+        async with _client(lambda r: httpx.Response(200, headers={"Content-Type": content_type}, content=body)) as http:
+            assert await _download(http, URL) == body
+
+
+async def test_asks_for_jpeg_or_png_first():
+    seen: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.headers.get("accept", ""))
+        return httpx.Response(200, headers={"Content-Type": "image/jpeg"}, content=b"jpg")
+
+    async with _client(handler) as http:
+        await _download(http, URL)
+    assert seen[0].startswith("image/jpeg,image/png")
+
+
+async def test_a_broken_webp_is_not_sent(caplog):
+    body = b"RIFF\x00\x00\x00\x00WEBPbroken"
+    async with _client(lambda r: httpx.Response(200, headers={"Content-Type": "image/webp"}, content=body)) as http:
+        assert await _download(http, URL) is None
+    assert "could not be converted" in caplog.text

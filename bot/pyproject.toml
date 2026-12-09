@@ -13,6 +13,8 @@ dependencies = [
     "pydantic-settings==2.16.2",
     # IANA zones for zoneinfo on systems without them (python:slim image, Windows).
     "tzdata==2025.2",
+    # Converts the WebP/AVIF photos some stores serve into JPEG for Telegram (AVIF needs 11.3 or later).
+    "pillow==13.0.0",
 ]
 
 [project.optional-dependencies]

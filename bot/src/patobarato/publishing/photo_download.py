@@ -6,6 +6,7 @@ loopback, link-local or reserved address.
 """
 
 import asyncio
+import io
 import ipaddress
 import logging
 import socket
@@ -21,6 +22,11 @@ PHOTO_TIMEOUT_SECONDS = 15.0
 MAX_PHOTO_REDIRECTS = 3
 # Formats Telegram reliably accepts as a photo (the publisher sends them as "photo.jpg").
 PHOTO_TYPES = frozenset({"image/jpeg", "image/jpg", "image/png"})
+# Formats store CDNs like to serve (AliExpress, often under a .jpg URL): converted to JPEG first.
+CONVERTED_TYPES = frozenset({"image/webp", "image/avif"})
+# JPEG or PNG when the server can choose; anything else only as a last resort.
+ACCEPT = "image/jpeg,image/png;q=0.9,image/webp;q=0.5,*/*;q=0.1"
+JPEG_QUALITY = 90
 
 HostResolver = Callable[[str], Awaitable[list[str]]]
 
@@ -83,7 +89,9 @@ async def download_photo(
             if reason is not None:
                 logger.warning("Photo %s not downloaded: %s", current, reason)
                 return None
-            async with http.stream("GET", current, follow_redirects=False, timeout=timeout) as response:
+            async with http.stream(
+                "GET", current, follow_redirects=False, timeout=timeout, headers={"Accept": ACCEPT}
+            ) as response:
                 if response.is_redirect:
                     location = response.headers.get("Location")
                     if not location:
@@ -105,7 +113,7 @@ async def _read_photo(response: httpx.Response, url: str, max_bytes: int) -> byt
         logger.warning("Photo %s not downloaded: HTTP %s", url, response.status_code)
         return None
     content_type = response.headers.get("Content-Type", "").split(";")[0].strip().lower()
-    if content_type not in PHOTO_TYPES:
+    if content_type not in PHOTO_TYPES and content_type not in CONVERTED_TYPES:
         logger.warning("Photo %s not downloaded: content type %r", url, content_type)
         return None
     length = response.headers.get("Content-Length")
@@ -118,4 +126,37 @@ async def _read_photo(response: httpx.Response, url: str, max_bytes: int) -> byt
         if len(data) > max_bytes:
             logger.warning("Photo %s not downloaded: over %d bytes", url, max_bytes)
             return None
-    return bytes(data) or None
+    if not data:
+        return None
+    photo = bytes(data)
+    # The content type is not to be trusted: a CDN may send WebP under «image/jpeg».
+    if content_type in CONVERTED_TYPES or _is_webp_or_avif(photo):
+        return _to_jpeg(photo, url)
+    return photo
+
+
+def _is_webp_or_avif(data: bytes) -> bool:
+    return (data[:4] == b"RIFF" and data[8:12] == b"WEBP") or data[4:12] in (b"ftypavif", b"ftypavis")
+
+
+def _to_jpeg(data: bytes, url: str) -> bytes | None:
+    """The image as a JPEG Telegram accepts, or None when it cannot be read."""
+    try:
+        from PIL import Image
+
+        with Image.open(io.BytesIO(data)) as image:
+            image.load()
+            if image.mode in ("RGBA", "LA", "P"):
+                # Transparent areas become white, like a product photo's background.
+                rgba = image.convert("RGBA")
+                flat = Image.new("RGB", rgba.size, (255, 255, 255))
+                flat.paste(rgba, mask=rgba.split()[-1])
+                image = flat
+            else:
+                image = image.convert("RGB")
+            out = io.BytesIO()
+            image.save(out, "JPEG", quality=JPEG_QUALITY)
+            return out.getvalue()
+    except Exception as exc:
+        logger.warning("Photo %s could not be converted to JPEG: %s", url, type(exc).__name__)
+        return None
