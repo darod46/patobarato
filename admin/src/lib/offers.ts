@@ -14,6 +14,8 @@ export type OfferRow = {
   channel: Channel
   hasMessage: boolean
   publishedAt: string
+  /** Amazon only: when the store's promotion ends, by its API (the bot's last reading); null without one. */
+  dealEndsAt: string | null
 }
 
 export type OfferDetail = {
@@ -45,6 +47,11 @@ export type OfferDetail = {
   descriptionManual: boolean
   /** Draft only: when the bot auto-published the same product after this draft was created. */
   botPublishedAt: string | null
+  /** The line under the title of the Telegram post (the bot writes it once per product). */
+  tagline: string | null
+  /** Amazon only, from the bot's last API reading: when the promotion ends and whether it is Prime only. */
+  dealEndsAt: string | null
+  primeOnly: boolean
 }
 
 export type OfferPatch = {
@@ -61,7 +68,7 @@ export type OfferPatch = {
 const JOINED = '*, offers(previous_price, coupon, hashtags), products(title, store, image_url, asin, slug)'
 const JOINED_INNER = '*, offers(previous_price, coupon, hashtags), products!inner(title, store, image_url, asin, slug)'
 const JOINED_DETAIL =
-  '*, offers(previous_price, coupon, hashtags), products(title, store, image_url, asin, slug, description, category, short_title, description_manual)'
+  '*, offers(previous_price, coupon, hashtags), products(title, store, image_url, asin, slug, description, category, short_title, description_manual, tagline)'
 const LIMIT = 200
 
 // oxlint-disable-next-line no-explicit-any
@@ -69,6 +76,33 @@ type Row = any
 
 function fail(error: { message: string } | null): void {
   if (error) throw new Error(error.message)
+}
+
+export type DealEnd = { endsAt: string; primeOnly: boolean }
+
+/**
+ * When Amazon's promotion ends for each ASIN, from the bot's API readings (amazon_api_items). Extra
+ * information: a failure (or a database without the table yet) just leaves the offers without it.
+ */
+export async function fetchDealEnds(client: SupabaseClient, asins: string[]): Promise<Map<string, DealEnd>> {
+  const out = new Map<string, DealEnd>()
+  const unique = [...new Set(asins.filter(Boolean))]
+  if (unique.length === 0) return out
+  try {
+    const { data, error } = await client
+      .from('amazon_api_items')
+      .select('asin, deal_ends_at, deal_access')
+      .in('asin', unique)
+      .eq('country', 'ES')
+      .not('deal_ends_at', 'is', null)
+    if (error) return out
+    for (const r of (data ?? []) as Row[]) {
+      out.set(r.asin, { endsAt: r.deal_ends_at, primeOnly: r.deal_access === 'PRIME_EXCLUSIVE' })
+    }
+  } catch {
+    // Optional data.
+  }
+  return out
 }
 
 export async function listOffers(
@@ -80,7 +114,13 @@ export async function listOffers(
   if (term) query = query.ilike('products.title', `%${term}%`)
   const { data, error } = await query.order('published_at', { ascending: false }).limit(LIMIT)
   fail(error)
-  return ((data ?? []) as Row[]).map((r) => ({
+  const rows = (data ?? []) as Row[]
+  const ends = await fetchDealEnds(
+    client,
+    rows.filter((r) => r.products?.store === 'amazon').map((r) => r.products?.asin ?? ''),
+  )
+  return rows.map((r) => ({
+    dealEndsAt: (r.products?.store === 'amazon' && ends.get(r.products?.asin)?.endsAt) || null,
     id: r.id,
     title: r.products?.title ?? '',
     store: r.products?.store ?? '',
@@ -122,6 +162,16 @@ export async function getOffer(client: SupabaseClient, publicationId: number | s
     shortTitle: r.products?.short_title ?? null,
     descriptionManual: Boolean(r.products?.description_manual),
     botPublishedAt: null,
+    tagline: r.products?.tagline ?? null,
+    dealEndsAt: null,
+    primeOnly: false,
+  }
+  if (detail.store === 'amazon' && detail.asin) {
+    const end = (await fetchDealEnds(client, [detail.asin])).get(detail.asin)
+    if (end) {
+      detail.dealEndsAt = end.endsAt
+      detail.primeOnly = end.primeOnly
+    }
   }
   if (detail.status === 'draft') {
     detail.botPublishedAt = await telegramPublicationAfter(client, detail.productId, detail.publishedAt)

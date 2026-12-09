@@ -261,6 +261,9 @@ def test_shared_cases(case):
         canonical_url="https://example.com",
         product_url="https://example.com",
         price_before_coupon=i["price_before_coupon"],
+        tagline=i.get("tagline"),
+        deal_ends_at=datetime.fromisoformat(i["deal_ends_at"].replace("Z", "+00:00")) if i.get("deal_ends_at") else None,
+        prime_only=i.get("prime_only", False),
     )
     fmt = format_ended_caption if i["ended"] else format_caption
     at = datetime.fromisoformat(i["priced_at"].replace("Z", "+00:00")) if i["priced_at"] else None

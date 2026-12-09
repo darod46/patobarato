@@ -6,6 +6,7 @@ import { ListPanelLayout, usePanelId } from '../../components/ListPanelLayout'
 import { formatPrice } from '../../lib/money'
 import { deleteDrafts, listOffers, type OfferFilter, type OfferRow } from '../../lib/offers'
 import { storeName } from '../../lib/stores'
+import { dealEndText } from '../../lib/telegram-format'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
 import { NewOfferDialog } from './NewOfferDialog'
 import { OfferPanel } from './OfferPanel'
@@ -236,6 +237,9 @@ function Ofertas() {
                       <span className="badge">{storeName(r.store)}</span>
                       {r.channel === 'web' && <span className="badge badge-primary">Solo web</span>}
                       <span>{madridShort.format(new Date(r.publishedAt))}</span>
+                      {r.dealEndsAt && new Date(r.dealEndsAt).getTime() > Date.now() && (
+                        <span className="badge badge-warn">{`Termina ${dealEndText(r.dealEndsAt, new Date().toISOString())}`}</span>
+                      )}
                     </span>
                   </span>
                 </span>

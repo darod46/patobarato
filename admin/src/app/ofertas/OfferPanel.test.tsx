@@ -50,6 +50,9 @@ const base: OfferDetail = {
   shortTitle: 'Logitech ratón inalámbrico',
   descriptionManual: false,
   botPublishedAt: null,
+  tagline: null,
+  dealEndsAt: null,
+  primeOnly: false,
 }
 
 function setup(detail: Partial<OfferDetail> = {}) {
@@ -169,6 +172,21 @@ describe('OfferPanel', () => {
     expect(screen.queryByRole('button', { name: 'Guardar y actualizar Telegram' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Guardar' }))
     await waitFor(() => expect(m.enqueueJob).toHaveBeenCalledWith(expect.anything(), 'revalidate', {}))
+  })
+
+  it('shows when the Amazon promotion ends, and the post preview carries the line and the tagline', async () => {
+    const soon = new Date(Date.now() + 2 * 3_600_000).toISOString()
+    setup({ dealEndsAt: soon, primeOnly: true, tagline: 'Para trabajar cómodo todo el día' })
+    expect(await screen.findByTestId('deal-ends')).toHaveTextContent(/La oferta de Amazon termina (hoy|mañana) a las \d\d:\d\d · Solo Prime/)
+    const text = screen.getByTestId('preview').textContent ?? ''
+    expect(text).toMatch(/⏳ Termina (hoy|mañana) a las \d\d:\d\d · Solo Prime/)
+    expect(text).toContain('💡 Para trabajar cómodo todo el día')
+  })
+
+  it('says a promotion already ended and leaves the line out of the preview', async () => {
+    setup({ dealEndsAt: new Date(Date.now() - 3_600_000).toISOString() })
+    expect(await screen.findByTestId('deal-ends')).toHaveTextContent(/La oferta de Amazon terminó/)
+    expect(screen.getByTestId('preview').textContent).not.toContain('⏳')
   })
 
   it('previews an Amazon post with the link to its deal page, like the bot', async () => {

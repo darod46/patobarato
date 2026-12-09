@@ -16,6 +16,12 @@ export type PostInput = {
   pricedAt?: string | null
   /** `link` is the deal page on our web, not the store's affiliate link (no disclosure line). */
   web?: boolean
+  /** One line under the title saying what the product is for (the bot writes it once per product). */
+  tagline?: string | null
+  /** ISO instant the store's promotion ends (Amazon's API); the line shows only while it is running. */
+  dealEndsAt?: string | null
+  /** The price is for Prime members only. */
+  primeOnly?: boolean
 }
 
 const LINK_TLDS = 'es|com|net|org|eu|to|ly|co|io|me|gl|link|info|shop|store|de|fr|it|uk'
@@ -59,6 +65,21 @@ export function pricedAtLine(iso: string): string {
   return `🕒 Precio y disponibilidad a las ${parts.hour}:${parts.minute} del ${parts.day}/${parts.month}; pueden cambiar.`
 }
 
+const MADRID_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' })
+
+function madridDay(iso: string): number {
+  const [y, m, d] = MADRID_DAY.format(new Date(iso)).split('-').map(Number)
+  return Date.UTC(y, m - 1, d) / 86_400_000
+}
+
+/** Port of `deal_end_text`: «hoy a las 23:59», «mañana a las 00:30» or «el 12/12 a las 09:00», in Madrid time. */
+export function dealEndText(endsAt: string, now: string): string {
+  const parts = Object.fromEntries(MADRID_TIME.formatToParts(new Date(endsAt)).map((p) => [p.type, p.value.padStart(2, '0')]))
+  const days = madridDay(endsAt) - madridDay(now)
+  const day = days === 0 ? 'hoy' : days === 1 ? 'mañana' : `el ${parts.day}/${parts.month}`
+  return `${day} a las ${parts.hour}:${parts.minute}`
+}
+
 export const WEB_LINK_LABEL = '🛒 Ver la oferta:'
 
 export function linkLabel(storeName: string): string {
@@ -86,11 +107,18 @@ function build(p: PostInput, title: string, coupon: string | null): string {
   const lines: string[] = []
   if (p.ended) lines.push('❌ <b>OFERTA TERMINADA</b>')
   lines.push(`<b>${escapeHtml(title)}</b>`)
+  const tagline = p.tagline ? stripUrls(p.tagline).trim() : ''
+  if (tagline) lines.push(`💡 ${escapeHtml(tagline)}`)
   lines.push(p.ended ? `✅ ${label}: <s>${price} €</s>` : `✅ ${label}: <b>${price} €</b>`)
   if (p.previousPrice !== null) {
     lines.push(`❌ Antes: <s>${formatPrice(p.previousPrice)} €</s> (-${discountPercent(p.price, p.previousPrice)}%)`)
   }
   if (coupon) lines.push(`🎟️ Cupón: <code>${escapeHtml(coupon)}</code>`)
+  if (!p.ended) {
+    const running = Boolean(p.dealEndsAt && p.pricedAt) && new Date(p.dealEndsAt!).getTime() > new Date(p.pricedAt!).getTime()
+    if (running) lines.push(`⏳ Termina ${dealEndText(p.dealEndsAt!, p.pricedAt!)}${p.primeOnly ? ' · Solo Prime' : ''}`)
+    else if (p.primeOnly) lines.push('⭐ Solo para clientes Prime')
+  }
   lines.push(`${p.web ? WEB_LINK_LABEL : linkLabel(p.storeName)} ${escapeHtml(p.link, false)}`)
   if (p.pricedAt) lines.push(pricedAtLine(p.pricedAt))
   if (!p.web) lines.push(AFFILIATE_LINE)

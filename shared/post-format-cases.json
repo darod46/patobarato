@@ -366,5 +366,169 @@
       "web": true
     },
     "expected": "❌ <b>OFERTA TERMINADA</b>\n<b>Sony WH-1000XM5</b>\n✅ Precio: <s>149,00 €</s>\n❌ Antes: <s>199,00 €</s> (-25%)\n🎟️ Cupón: <code>SONY10</code>\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh\n🕒 Precio y disponibilidad a las 10:42 del 26/11; pueden cambiar.\n\n#auriculares #sony"
+  },
+  {
+    "name": "tagline under the title",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "tagline": "Para escuchar música <sin> ruido en el transporte"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n💡 Para escuchar música &lt;sin&gt; ruido en el transporte\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "deal ends today",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "deal_ends_at": "2026-12-09T22:59:00Z"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n⏳ Termina hoy a las 23:59\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "deal ends tomorrow, prime only",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "deal_ends_at": "2026-12-09T23:30:00Z",
+      "prime_only": true,
+      "tagline": "Para escuchar música sin ruido"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n💡 Para escuchar música sin ruido\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n⏳ Termina mañana a las 00:30 · Solo Prime\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "deal ends on a later day",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": "SONY10",
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "deal_ends_at": "2026-12-12T08:00:00Z"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n🎟️ Cupón: <code>SONY10</code>\n⏳ Termina el 12/12 a las 09:00\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "deal already over shows no end line",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "deal_ends_at": "2026-12-09T08:00:00Z"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "prime only without end time",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "prime_only": true
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n⭐ Solo para clientes Prime\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "ended post keeps the tagline but no deal end",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": true,
+      "priced_at": "2026-12-09T09:00:00Z",
+      "web": true,
+      "deal_ends_at": "2026-12-09T22:59:00Z",
+      "prime_only": true,
+      "tagline": "Para escuchar música sin ruido"
+    },
+    "expected": "❌ <b>OFERTA TERMINADA</b>\n<b>Sony WH-1000XM5</b>\n💡 Para escuchar música sin ruido\n✅ Precio: <s>149,00 €</s>\n❌ Antes: <s>199,00 €</s> (-25%)\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n🕒 Precio y disponibilidad a las 10:00 del 09/12; pueden cambiar.\n\n#sony"
+  },
+  {
+    "name": "deal end without price time shows no end line",
+    "input": {
+      "title": "Sony WH-1000XM5",
+      "price": "149.00",
+      "previous_price": "199.00",
+      "coupon": null,
+      "hashtags": [
+        "sony"
+      ],
+      "link": "https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview",
+      "store_name": "Amazon",
+      "price_before_coupon": false,
+      "ended": false,
+      "priced_at": null,
+      "web": true,
+      "deal_ends_at": "2026-12-09T22:59:00Z"
+    },
+    "expected": "<b>Sony WH-1000XM5</b>\n✅ Precio: <b>149,00 €</b>\n❌ Antes: <s>199,00 €</s> (-25%)\n🛒 Ver la oferta: https://www.patobarato.com/oferta/amazon/sony-wh-1000xm5-b09xs7jwhh?preview\n\n#sony"
   }
 ]

@@ -17,6 +17,9 @@ type Case = {
     ended: boolean
     priced_at: string | null
     web?: boolean
+    tagline?: string | null
+    deal_ends_at?: string | null
+    prime_only?: boolean
   }
   expected: string
 }
@@ -34,6 +37,9 @@ function toPost(i: Case['input']): PostInput {
     ended: i.ended,
     pricedAt: i.priced_at,
     web: i.web ?? false,
+    tagline: i.tagline ?? null,
+    dealEndsAt: i.deal_ends_at ?? null,
+    primeOnly: i.prime_only ?? false,
   }
 }
 

@@ -112,6 +112,25 @@ describe('setOfferStatus', () => {
 })
 
 describe('listOffers', () => {
+  it('adds the end of the Amazon promotion from the bot readings, and survives without them', async () => {
+    const ends = '2026-12-09T22:59:00Z'
+    const offers = [
+      { id: 1, status: 'active', channel: 'telegram', message_id: 10, published_price: '12.5', published_at: '2026-12-09T10:00:00Z', products: { title: 'Ratón', store: 'amazon', asin: 'B0AAAAAAA1' } },
+      { id: 2, status: 'active', channel: 'telegram', message_id: 11, published_price: '9', published_at: '2026-12-09T10:00:00Z', products: { title: 'Cable', store: 'amazon', asin: 'B0AAAAAAA2' } },
+      { id: 3, status: 'active', channel: 'telegram', message_id: 12, published_price: '5', published_at: '2026-12-09T10:00:00Z', products: { title: 'Funda', store: 'aliexpress', asin: 'B0AAAAAAA1' } },
+    ]
+    const { client, calls } = mockClient((c) =>
+      c.table === 'amazon_api_items' ? { data: [{ asin: 'B0AAAAAAA1', deal_ends_at: ends, deal_access: 'ALL' }] } : { data: offers },
+    )
+    const rows = await listOffers(client, { filter: 'active' })
+    expect(rows.map((r) => r.dealEndsAt)).toEqual([ends, null, null])
+    const readings = calls.find((c) => c.table === 'amazon_api_items')!
+    expect(op(readings, 'in')).toEqual(['asin', ['B0AAAAAAA1', 'B0AAAAAAA2']])
+    // The table may not exist yet, or the query may fail: the list still loads.
+    const broken = mockClient((c) => (c.table === 'amazon_api_items' ? { error: { message: 'permission denied' } } : { data: offers }))
+    expect((await listOffers(broken.client, { filter: 'active' })).map((r) => r.dealEndsAt)).toEqual([null, null, null])
+  })
+
   it('filters by status, newest first, limit 200, and maps rows', async () => {
     const { client, calls } = mockClient(() => ({
       data: [

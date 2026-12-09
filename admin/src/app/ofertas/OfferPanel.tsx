@@ -18,7 +18,7 @@ import {
 } from '../../lib/offers'
 import { storeName } from '../../lib/stores'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
-import { cleanHashtags, telegramCaption, type PostInput } from '../../lib/telegram-format'
+import { cleanHashtags, dealEndText, telegramCaption, type PostInput } from '../../lib/telegram-format'
 import { whatsappOffer } from '../../lib/whatsapp'
 import { webDealUrl } from '../../lib/web-links'
 
@@ -146,6 +146,9 @@ function OfferForm({
     ended: detail.status === 'ended',
     // Like the bot: an ended post keeps its publish time; publishing or editing shows the current time.
     pricedAt: detail.status === 'ended' ? detail.publishedAt : new Date().toISOString(),
+    tagline: detail.tagline,
+    dealEndsAt: detail.dealEndsAt,
+    primeOnly: detail.primeOnly,
   }
 
   function validate(): OfferPatch | null {
@@ -251,6 +254,14 @@ function OfferForm({
             <span className="text-xs text-muted">{madridDate.format(new Date(detail.publishedAt))}</span>
           </div>
           <p className="line-clamp-2 text-sm font-semibold text-ink">{title || detail.title}</p>
+          {detail.dealEndsAt && (
+            <p data-testid="deal-ends" className="text-xs font-medium text-ink">
+              {new Date(detail.dealEndsAt).getTime() > Date.now()
+                ? `La oferta de Amazon termina ${dealEndText(detail.dealEndsAt, new Date().toISOString())}`
+                : `La oferta de Amazon terminó ${dealEndText(detail.dealEndsAt, new Date().toISOString())}`}
+              {detail.primeOnly && ' · Solo Prime'}
+            </p>
+          )}
           <a href={detail.affiliateUrl} target="_blank" rel="noreferrer" className="text-xs font-medium text-primary hover:underline">
             Abrir en la tienda
           </a>
