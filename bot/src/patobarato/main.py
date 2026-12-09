@@ -33,7 +33,7 @@ from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
 from patobarato.publishing.telegram_publisher import TelegramPublisher
 from patobarato.sources.aliexpress_source import AliExpressSource
-from patobarato.sources.amazon_api_refresh import AmazonApiReader, AmazonApiRefresher
+from patobarato.sources.amazon_api_refresh import AmazonApiReader, AmazonApiRefresher, reading_sink
 from patobarato.sources.api_scheduler import ApiScheduler, ApiSourceRunner
 from patobarato.sources.awin_feeds import AwinFeedsSource
 from patobarato.sources.awin_source import AwinClient, AwinPromotionsSource
@@ -239,9 +239,15 @@ async def run(settings: Settings) -> int:
         supabase_client = create_client(settings.supabase_url, settings.supabase_service_key)
         repo = SupabaseRepository(supabase_client)
         publisher = TelegramPublisher(bot, settings.target_channel)
-        registry = build_registry(settings, http, amazon_http)
-        indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
         creators = _creators_client(settings, http) if _has_creators(settings) else None
+        registry = build_registry(
+            settings,
+            http,
+            amazon_http,
+            amazon_api=creators,
+            on_amazon_reading=reading_sink(repo) if creators is not None else None,
+        )
+        indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
         amazon_reader = AmazonApiReader(creators, repo) if creators is not None else None
         pipeline = Pipeline(
             repo,

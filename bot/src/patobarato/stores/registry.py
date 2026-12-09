@@ -29,7 +29,12 @@ class StoreRegistry:
 
 
 def build_registry(
-    settings: "Settings", http: httpx.AsyncClient, amazon_http: httpx.AsyncClient
+    settings: "Settings",
+    http: httpx.AsyncClient,
+    amazon_http: httpx.AsyncClient,
+    *,
+    amazon_api=None,
+    on_amazon_reading=None,
 ) -> StoreRegistry:
     """Amazon, AliExpress (needs its three credentials) and one Awin store per merchant."""
     from patobarato.stores.aliexpress import AliExpressStore
@@ -37,7 +42,9 @@ def build_registry(
     from patobarato.stores.amazon import AmazonStore
     from patobarato.stores.awin import AWIN_HOSTS, AWIN_NAMES, awin_store
 
-    stores: list[Store] = [AmazonStore(settings.affiliate_tag, amazon_http)]
+    stores: list[Store] = [
+        AmazonStore(settings.affiliate_tag, amazon_http, api=amazon_api, on_reading=on_amazon_reading)
+    ]
     if (
         settings.aliexpress_app_key
         and settings.aliexpress_app_secret

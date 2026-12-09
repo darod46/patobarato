@@ -165,3 +165,93 @@ async def test_fetch_price_unsupported_country_leaves_a_failure(monkeypatch):
         store = AmazonStore("patobarato-21", client)
         assert await store.fetch_price("B09XS7JWHH", URL) is None
     assert store.last_failure == "unsupported country ES"
+
+
+# --- Creators API first when a listing is asked for (price alerts, pasted links) ---
+
+
+def _api_item(price="19.99", previous="29.99", title="Sony WH-1000XM5 auriculares"):
+    from decimal import Decimal
+
+    from patobarato.stores.amazon_creators import CreatorsItem
+
+    return CreatorsItem(
+        asin="B09XS7JWHH",
+        price=Decimal(price) if price else None,
+        previous_price=Decimal(previous) if previous else None,
+        image_url="https://m.media-amazon.com/images/I/api.jpg",
+        availability="IN_STOCK",
+        title=title,
+    )
+
+
+class _ItemsApi:
+    def __init__(self, item=None, error: Exception | None = None, delay: float = 0) -> None:
+        self.item, self.error, self.delay = item, error, delay
+        self.calls: list[list[str]] = []
+
+    async def get_items(self, asins):
+        import asyncio
+
+        self.calls.append(list(asins))
+        if self.delay:
+            await asyncio.sleep(self.delay)
+        if self.error:
+            raise self.error
+        return {self.item.asin: self.item} if self.item else {}
+
+
+def _page_client(calls: list):
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls.append(str(request.url))
+        return httpx.Response(503)
+
+    return httpx.AsyncClient(transport=httpx.MockTransport(handler))
+
+
+async def test_listing_comes_from_the_api_without_touching_the_page():
+    from decimal import Decimal
+
+    page_calls: list = []
+    readings: list = []
+
+    async def on_reading(asin, country, item):
+        readings.append((asin, country, item))
+
+    api = _ItemsApi(_api_item())
+    store = AmazonStore("patobarato-21", _page_client(page_calls), api=api, on_reading=on_reading)
+    quote = await store.fetch_listing("B09XS7JWHH", URL)
+    assert (quote.price, quote.previous_price) == (Decimal("19.99"), Decimal("29.99"))
+    assert quote.title == "Sony WH-1000XM5 auriculares"
+    assert quote.image_url == "https://m.media-amazon.com/images/I/api.jpg"
+    assert api.calls == [["B09XS7JWHH"]] and page_calls == []
+    # The reading is handed over so the web can show it at once.
+    assert readings == [("B09XS7JWHH", "ES", api.item)]
+
+
+@pytest.mark.parametrize("api", [
+    _ItemsApi(None),
+    _ItemsApi(_api_item(price=None, previous=None)),
+    _ItemsApi(error=RuntimeError("boom")),
+    _ItemsApi(_api_item(), delay=5),
+])
+async def test_listing_falls_back_to_the_page_when_the_api_gives_no_price(api):
+    page_calls: list = []
+    store = AmazonStore("patobarato-21", _page_client(page_calls), api=api, api_timeout_seconds=0.01 if api.delay else 6)
+    assert await store.fetch_listing("B09XS7JWHH", URL) is None
+    assert page_calls, "the page is still tried"
+
+
+async def test_a_failing_reading_callback_does_not_lose_the_quote():
+    async def on_reading(asin, country, item):
+        raise RuntimeError("db down")
+
+    store = AmazonStore("patobarato-21", None, api=_ItemsApi(_api_item()), on_reading=on_reading)
+    assert (await store.fetch_listing("B09XS7JWHH", URL)).title == "Sony WH-1000XM5 auriculares"
+
+
+async def test_plain_price_checks_do_not_spend_api_requests():
+    api = _ItemsApi(_api_item())
+    store = AmazonStore("patobarato-21", None, api=api)
+    assert await store.fetch_price("B09XS7JWHH", URL) is None
+    assert api.calls == []

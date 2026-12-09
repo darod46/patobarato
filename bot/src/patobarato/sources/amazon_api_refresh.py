@@ -43,6 +43,15 @@ def _reading(asin: str, country: str, item: CreatorsItem | None, now: datetime) 
     )
 
 
+def reading_sink(repo: Repository, clock: Callable[[], datetime] = utcnow):
+    """Callback for AmazonStore: stores what the API said when a listing was asked for."""
+
+    async def store(asin: str, country: str, item: CreatorsItem | None) -> None:
+        await repo.save_amazon_api_readings([_reading(asin, country, item, clock())])
+
+    return store
+
+
 # A deal about to be posted waits this long for the API at most, and this long after being throttled.
 READ_TIMEOUT_SECONDS = 6.0
 READ_THROTTLE_WAIT_SECONDS = 1.2
