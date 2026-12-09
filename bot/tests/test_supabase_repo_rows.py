@@ -862,3 +862,15 @@ async def test_list_expired_deal_publications_matches_readings_with_active_amazo
     assert ("eq", ("status", "active"), {}) in client.log
     assert ("eq", ("products.store", "amazon"), {}) in client.log
     assert ("in_", ("products.asin", ["B0OVER0001", "B0REREAD01"]), {}) in client.log
+
+
+async def test_list_api_priced_deals_to_check_filters_by_store_and_api_price():
+    from decimal import Decimal
+
+    client = _Client([{"id": 7, "product_id": 3, "published_price": "20.00", "products": {"asin": "1005", "url": None, "store": "aliexpress"}}])
+    deals = await SupabaseRepository(client).list_api_priced_deals_to_check("aliexpress", NOW, 30, 12, 200)
+    assert [(d.publication_id, d.asin, d.published_price) for d in deals] == [(7, "1005", Decimal("20.00"))]
+    assert ("eq", ("products.store", "aliexpress"), {}) in client.log
+    assert ("eq", ("price_before_coupon", True), {}) in client.log
+    assert ("eq", ("status", "active"), {}) in client.log
+    assert ("limit", (200,), {}) in client.log

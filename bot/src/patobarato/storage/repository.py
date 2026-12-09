@@ -369,6 +369,17 @@ class Repository(Protocol):
 
     async def mark_checked(self, publication_id: int, now: datetime) -> None: ...
 
+    async def list_api_priced_deals_to_check(
+        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+    ) -> list[DealToCheck]:
+        """Active publications of ``store`` whose published price came from the store's API.
+
+        Only those (``price_before_coupon``) can be compared with the API's price today: a price taken
+        from a channel's message may already include a coupon. Same age and recheck rules and the same
+        order as ``list_deals_to_check``.
+        """
+        ...
+
     async def list_expired_deal_publications(self, now: datetime) -> list[int]:
         """Active Amazon publications whose promotion is over, by Amazon's API.
 
@@ -1177,6 +1188,39 @@ class InMemoryRepository(Repository):
 
     async def mark_checked(self, publication_id: int, now: datetime) -> None:
         self._pub_by_id(publication_id)["checked_at"] = now
+
+    async def list_api_priced_deals_to_check(
+        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+    ) -> list[DealToCheck]:
+        oldest = now - timedelta(days=max_age_days)
+        recheck_before = now - timedelta(hours=recheck_hours)
+
+        def product(p: dict) -> tuple[str, str, str]:
+            return next(k for k, v in self._products.items() if v == p["product_id"])
+
+        picked = [
+            p
+            for p in self._publications
+            if p["status"] == PublicationStatus.ACTIVE
+            and product(p)[0] == store
+            and p["price_before_coupon"]
+            and p["published_at"] > oldest
+            and (p["checked_at"] is None or p["checked_at"] < recheck_before)
+        ]
+        picked.sort(key=lambda p: p["published_at"], reverse=True)
+        picked.sort(
+            key=lambda p: (p["checked_at"] is not None, p["checked_at"] or datetime.min.replace(tzinfo=UTC))
+        )
+        return [
+            DealToCheck(
+                publication_id=p["id"],
+                product_id=p["product_id"],
+                asin=product(p)[2],
+                url=self.product_urls.get(p["product_id"], ""),
+                published_price=p["published_price"],
+            )
+            for p in picked[:limit]
+        ]
 
     async def list_expired_deal_publications(self, now: datetime) -> list[int]:
         ids = []

@@ -32,6 +32,7 @@ from patobarato.models import ApiSource
 from patobarato.parsing.links import UrlResolver
 from patobarato.publishing.photo_download import download_photo
 from patobarato.publishing.telegram_publisher import TelegramPublisher
+from patobarato.sources.aliexpress_deal_check import AliExpressDealChecker
 from patobarato.sources.aliexpress_source import AliExpressSource
 from patobarato.sources.amazon_api_refresh import AmazonApiReader, AmazonApiRefresher, reading_sink
 from patobarato.sources.api_scheduler import ApiScheduler, ApiSourceRunner
@@ -153,6 +154,7 @@ def build_runners(
     if isinstance(ali_store, AliExpressStore):
         runners.append(AliExpressSource(ali_store.client, repo, settings, clock))
         runners.append(EventPromosSource(ali_store.client, repo, clock))
+        runners.append(AliExpressDealChecker(registry, repo, clock))
         runners.append(
             GuideAliExpressMatcher(
                 ali_store.client, repo, lambda pid: ali_store.canonical_url(pid, "ES"), clock

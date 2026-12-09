@@ -1280,6 +1280,39 @@ class SupabaseRepository:
             for row in response.data
         ]
 
+    async def list_api_priced_deals_to_check(
+        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+    ) -> list[DealToCheck]:
+        oldest = (now - timedelta(days=max_age_days)).isoformat()
+        recheck_before = (now - timedelta(hours=recheck_hours)).isoformat()
+
+        def run():
+            return (
+                self._client.table("publications")
+                .select("id, product_id, published_price::text, products!inner(asin, url, store)")
+                .eq("status", "active")
+                .eq("products.store", store)
+                .eq("price_before_coupon", True)
+                .gt("published_at", oldest)
+                .or_(f"checked_at.is.null,checked_at.lt.{recheck_before}")
+                .order("checked_at", desc=False, nullsfirst=True)
+                .order("published_at", desc=True)
+                .limit(limit)
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        return [
+            DealToCheck(
+                publication_id=row["id"],
+                product_id=row["product_id"],
+                asin=row["products"]["asin"],
+                url=row["products"]["url"] or "",
+                published_price=Decimal(row["published_price"]),
+            )
+            for row in response.data
+        ]
+
     async def list_stale_deals(self, now: datetime, max_age_days: int) -> list[int]:
         oldest = (now - timedelta(days=max_age_days)).isoformat()
 
