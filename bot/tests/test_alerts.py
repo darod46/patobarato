@@ -78,27 +78,82 @@ async def test_help_and_unknown_text():
     assert "No te he entendido" in await service.handle(USER, "hola")
 
 
-async def test_adding_a_link_creates_the_product_price_and_alert_and_answers_with_the_web_page():
+async def _follow(service, user, url: str) -> str:
+    """Sends a link and answers «sí» to the bot's question."""
+    await service.handle(user, url)
+    return await service.handle(user, "sí")
+
+
+async def test_a_link_gets_the_price_and_the_web_page_and_asks_before_following():
     repo, store, service = _setup()
     store.prices[_asin(1)] = Decimal("49.99")
     store.titles[_asin(1)] = "Freidora de aire Cosori 5,5 L"
     reply = await service.handle(USER, f"Mira esto https://www.amazon.es/dp/{_asin(1)}?ref=x")
-    assert "Añadido a tu lista</b> (1/10)" in reply
     assert "Freidora de aire Cosori 5,5 L" in reply
     assert "49,99 €" in reply and "Precio y disponibilidad a las 11:00 del 28/11" in reply
     product_id = await repo.find_product_id("amazon", "ES", _asin(1))
     slug = repo.product_slugs[product_id]
     assert f"{SITE}/oferta/amazon/{slug}-{_asin(1).lower()}?preview" in reply
+    assert "¿Quieres que te avise cuando baje de precio?" in reply
+    assert reply.buttons == (("✅ Sí, avísame", f"seguir:{product_id}"), ("No", f"no:{product_id}"))
+    # The page exists (price and link stored), but nothing is followed yet.
     assert repo.prices[product_id]["affiliate_url"].endswith("?tag=patobarato-21")
-    assert repo.alert_users[7]["username"] == "ana"
+    assert repo.price_alerts == {}
+    assert "Añadido" not in reply
+
+
+async def test_answering_yes_follows_the_product_with_the_price_it_had():
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("49.99")
+    store.titles[_asin(1)] = "Freidora de aire Cosori 5,5 L"
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    reply = await service.handle(USER, "Sí")
+    assert "Añadido a tu lista</b> (1/10)" in reply and "Freidora de aire Cosori 5,5 L" in reply
+    assert "Te aviso en cuanto baje de precio." in reply
+    product_id = await repo.find_product_id("amazon", "ES", _asin(1))
     [alert] = repo.price_alerts.values()
     assert (alert["product_id"], alert["baseline_price"]) == (product_id, Decimal("49.99"))
+    assert repo.alert_users[7]["username"] == "ana"
+    # The question was answered: another «sí» has nothing to follow.
+    assert "No tengo ningún producto pendiente" in await service.handle(USER, "sí")
+
+
+async def test_answering_no_follows_nothing():
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("49.99")
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    assert "no lo sigo" in await service.handle(USER, "no")
+    assert repo.price_alerts == {}
+    assert "No tengo ningún producto pendiente" in await service.handle(USER, "sí")
+    assert "No tengo ningún producto pendiente" in await service.handle(USER, "no")
+
+
+async def test_the_buttons_carry_their_product_and_work_without_the_pending_question():
+    from patobarato.alerts.service import parse_callback
+
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("49.99")
+    store.prices[_asin(2)] = Decimal("20")
+    first = await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(2)}")
+    # The button of the first question, pressed after asking about a second product.
+    product_id, follow = parse_callback(first.buttons[0][1])
+    assert follow is True
+    assert "Añadido a tu lista</b> (1/10)" in await service.confirm(USER, product_id, True)
+    [alert] = repo.price_alerts.values()
+    # Its price is no longer in memory: the checker sets the starting price on its first reading.
+    assert (alert["product_id"], alert["baseline_price"]) == (product_id, None)
+    # The second question is still open.
+    assert "Añadido a tu lista</b> (2/10)" in await service.handle(USER, "vale")
+    assert "Ya sigues ese producto" in await service.confirm(USER, product_id, True)
+    assert parse_callback("no:12") == (12, False)
+    assert parse_callback("otra:12") is None and parse_callback("seguir:x") is None and parse_callback("") is None
 
 
 async def test_short_links_are_resolved():
     repo, store, service = _setup({"https://amzn.to/abc": f"https://www.amazon.es/dp/{_asin(2)}"})
     store.prices[_asin(2)] = Decimal("10")
-    assert "Añadido" in await service.handle(USER, "amzn.to/abc")
+    assert "Añadido" in await _follow(service, USER, "amzn.to/abc")
 
 
 async def test_unsupported_links_and_duplicates():
@@ -107,29 +162,42 @@ async def test_unsupported_links_and_duplicates():
     assert await service.handle(USER, f"https://www.amazon.com/dp/{_asin(3)}") == UNSUPPORTED
     assert repo.price_alerts == {}
     store.prices[_asin(3)] = Decimal("5")
-    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(3)}")
+    await _follow(service, USER, f"https://www.amazon.es/dp/{_asin(3)}")
     assert "Ya sigues ese producto" in await service.handle(USER, f"https://www.amazon.es/dp/{_asin(3)}")
     assert len(repo.price_alerts) == 1
 
 
-async def test_a_product_whose_price_cannot_be_read_is_added_anyway_with_its_web_page():
+async def test_a_product_whose_price_cannot_be_read_can_be_followed_anyway():
     repo, store, service = _setup()
     reply = await service.handle(USER, f"https://www.amazon.es/dp/{_asin(4)}")
-    assert "Añadido a tu lista</b> (1/10)" in reply
     assert "no he podido leer el precio" in reply
     assert "/oferta/amazon/producto-de-amazon-" in reply
+    assert "¿Quieres que te avise" in reply
     product_id = await repo.find_product_id("amazon", "ES", _asin(4))
     assert repo.product_titles[product_id] == "Producto de Amazon"
     assert repo.prices[product_id]["price"] is None
     assert repo.prices[product_id]["affiliate_url"].endswith("?tag=patobarato-21")
+    followed = await service.handle(USER, "si")
+    assert "Añadido a tu lista</b> (1/10)" in followed and "en la próxima hora" in followed
     [alert] = repo.price_alerts.values()
     assert alert["baseline_price"] is None
     assert "precio pendiente" in await service.handle(USER, "/lista")
 
 
+async def test_an_existing_product_is_shown_with_its_stored_name():
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("10")
+    store.titles[_asin(1)] = "Freidora Cosori"
+    other = AlertUser(telegram_id=8, chat_id=8)
+    await _follow(service, other, f"https://www.amazon.es/dp/{_asin(1)}")
+    store.titles[_asin(1)] = "Otro nombre que da hoy la tienda"
+    reply = await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    assert "Freidora Cosori" in reply and "Otro nombre" not in reply
+
+
 async def test_the_checker_fills_the_title_and_starting_price_without_a_notice():
     repo, store, service = _setup()
-    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(4)}")
+    await _follow(service, USER, f"https://www.amazon.es/dp/{_asin(4)}")
     store.prices[_asin(4)] = Decimal("30")
     store.titles[_asin(4)] = "Altavoz Bluetooth"
     sent = []
@@ -156,12 +224,14 @@ async def test_the_list_is_limited_to_ten_products():
     repo, store, service = _setup()
     for n in range(MAX_ALERTS):
         store.prices[_asin(n)] = Decimal("5")
-        await service.handle(USER, f"https://www.amazon.es/dp/{_asin(n)}")
-    store.prices[_asin(99)] = Decimal("5")
+        await _follow(service, USER, f"https://www.amazon.es/dp/{_asin(n)}")
+    store.prices[_asin(99)] = Decimal("7.5")
     reply = await service.handle(USER, f"https://www.amazon.es/dp/{_asin(99)}")
-    assert "Ya sigues 10 productos, el máximo" in reply
+    # The price is still answered; following is not offered.
+    assert "7,50 €" in reply and "Ya sigues 10 productos, el máximo" in reply
+    assert "¿Quieres que te avise" not in reply and not getattr(reply, "buttons", ())
+    assert "No tengo ningún producto pendiente" in await service.handle(USER, "sí")
     assert len(repo.price_alerts) == MAX_ALERTS
-    assert _asin(99) not in store.fetches
 
 
 async def test_list_and_remove():
@@ -170,7 +240,7 @@ async def test_list_and_remove():
     for n, title in ((1, "Uno"), (2, "Dos")):
         store.prices[_asin(n)] = Decimal("12.5")
         store.titles[_asin(n)] = title
-        await service.handle(USER, f"https://www.amazon.es/dp/{_asin(n)}")
+        await _follow(service, USER, f"https://www.amazon.es/dp/{_asin(n)}")
     listing = await service.handle(USER, "/lista")
     assert "Tus productos</b> (2/10)" in listing
     assert "<b>1.</b> Uno" in listing and "<b>2.</b> Dos" in listing and "12,50 €" in listing
@@ -199,9 +269,9 @@ async def _tracked(price="50"):
     repo, store, service = _setup()
     store.prices[_asin(1)] = Decimal(price)
     store.titles[_asin(1)] = "Freidora"
-    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    await _follow(service, USER, f"https://www.amazon.es/dp/{_asin(1)}")
     other = AlertUser(telegram_id=8, chat_id=8)
-    await service.handle(other, f"https://www.amazon.es/dp/{_asin(1)}")
+    await _follow(service, other, f"https://www.amazon.es/dp/{_asin(1)}")
     return repo, store
 
 
@@ -270,3 +340,13 @@ async def test_checker_marks_users_who_blocked_the_bot_and_stops_notifying_them(
     assert repo.alert_users[7]["blocked_at"] == later
     product_id = next(iter(repo.price_alerts.values()))["product_id"]
     assert [a.telegram_id for a in await repo.alerts_for_product(product_id)] == [8]
+
+
+def test_inline_buttons_only_for_answers_that_ask_something():
+    from patobarato.alerts.service import Reply
+    from patobarato.alerts.telegram_bot import inline_buttons
+
+    assert inline_buttons("texto normal") is None
+    [row] = inline_buttons(Reply("¿Lo sigo?", buttons=(("Sí", "seguir:5"), ("No", "no:5"))))
+    assert [b.text for b in row] == ["Sí", "No"]
+    assert [b.to_dict()["type"]["data"] for b in row] == [b"seguir:5", b"no:5"]

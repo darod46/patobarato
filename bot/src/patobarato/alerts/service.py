@@ -1,8 +1,8 @@
 """@patobaratobot: price-drop alerts for Amazon and AliExpress products, one conversation per user.
 
-The user sends a product link and the bot starts following it (up to ``MAX_ALERTS`` products), creates the
-product on the web if needed and answers with its page. ``/lista`` shows the list and ``/borrar N`` removes
-one. The prices are re-read by the ``price_alerts`` runner (checker.py), which sends the notices.
+The user sends a product link; the bot creates the product on the web if needed, answers with its price and
+its page, and asks whether to follow it. On «sí» (a button or the word) it starts following it, up to
+``MAX_ALERTS`` products. ``/lista`` shows the list and ``/borrar N`` removes one. The prices are re-read by the ``price_alerts`` runner (checker.py), which sends the notices.
 """
 
 import html
@@ -34,7 +34,7 @@ WELCOME = (
     "🦆 <b>Alertas de precio de PatoBarato</b>\n\n"
     "Envíame el enlace de un producto de <b>Amazon</b> o <b>AliExpress</b> y te aviso cuando baje de precio.\n\n"
     f"Puedes seguir hasta {MAX_ALERTS} productos:\n"
-    "• Envía un enlace para añadirlo.\n"
+    "• Envía un enlace: te digo su precio y me dices si lo sigo.\n"
     "• /lista para ver tus productos.\n"
     "• /borrar 2 para quitar el producto número 2.\n"
     "• /ayuda para ver este mensaje."
@@ -42,9 +42,46 @@ WELCOME = (
 NOT_UNDERSTOOD = "No te he entendido. Envíame el enlace de un producto de Amazon o AliExpress, o usa /lista o /ayuda."
 UNSUPPORTED = "Ese enlace no es de un producto de Amazon España ni de AliExpress. Copia el enlace desde la página del producto."
 FAILED = "Algo ha fallado al añadir el producto. Prueba de nuevo dentro de un rato."
+NOTHING_PENDING = "No tengo ningún producto pendiente. Envíame el enlace del que quieras seguir."
 
 _BORRAR_RE = re.compile(r"^/?(?:borrar|eliminar|quitar)(?:@\w+)?\s+(\d+)\s*$", re.IGNORECASE)
 _COMMAND_RE = re.compile(r"^/(\w+)(?:@\w+)?\s*$")
+
+
+YES_WORDS = frozenset({"si", "sí", "s", "yes", "vale", "ok", "seguir"})
+NO_WORDS = frozenset({"no", "n"})
+FOLLOW_DATA = "seguir"
+SKIP_DATA = "no"
+
+
+class Reply(str):
+    """An answer that may carry inline buttons: rows of (label, callback data)."""
+
+    buttons: tuple[tuple[str, str], ...]
+
+    def __new__(cls, text: str, buttons: tuple[tuple[str, str], ...] = ()) -> "Reply":
+        reply = super().__new__(cls, text)
+        reply.buttons = buttons
+        return reply
+
+
+def confirm_buttons(product_id: int) -> tuple[tuple[str, str], ...]:
+    return (("✅ Sí, avísame", f"{FOLLOW_DATA}:{product_id}"), ("No", f"{SKIP_DATA}:{product_id}"))
+
+
+def parse_callback(data: str) -> tuple[int, bool] | None:
+    """(product id, follow?) of a pressed button; None for anything else."""
+    action, _, raw = data.partition(":")
+    if action not in (FOLLOW_DATA, SKIP_DATA) or not raw.isdigit():
+        return None
+    return int(raw), action == FOLLOW_DATA
+
+
+@dataclass(frozen=True)
+class PendingAlert:
+    product_id: int
+    # The price read when the link was sent: the alert's starting price.
+    price: Decimal | None
 
 
 @dataclass(frozen=True)
@@ -76,6 +113,9 @@ class AlertService:
         self._site_url = site_url
         self._clock = clock
         self._max = max_alerts
+        # The product each user was last asked about. In memory: after a restart the buttons still work
+        # (they carry the product), a typed «sí» does not.
+        self._pending: dict[int, PendingAlert] = {}
 
     def page_url(self, store: str, asin: str, slug: str | None) -> str | None:
         return deal_url(self._site_url, store, asin, slug, preview=True) if slug else None
@@ -94,16 +134,22 @@ class AlertService:
             return await self._list(user)
         if name in ("borrar", "eliminar", "quitar"):
             return "Indica el número del producto, por ejemplo: /borrar 2. Lo ves en /lista."
+        if name in YES_WORDS or name in NO_WORDS:
+            return await self.confirm(user, None, name in YES_WORDS)
         urls = URL_RE.findall(text)
         if not urls:
             return NOT_UNDERSTOOD
         try:
-            return await self._add(user, urls)
+            return await self._preview(user, urls)
         except Exception as e:
             logger.error("Alerts: adding a product failed: %s: %s", type(e).__name__, e)
             return FAILED
 
-    async def _add(self, user: AlertUser, urls: list[str]) -> str:
+    async def _preview(self, user: AlertUser, urls: list[str]) -> str:
+        """Answers a product link with its price and its page, and asks whether to follow it.
+
+        Nothing is followed yet: the alert is created by ``_confirm`` when the user says yes.
+        """
         links = [
             link
             for link in await _store_links(urls, self._resolver, self._registry)
@@ -116,18 +162,13 @@ class AlertService:
         product_id = await self._repo.find_product_id(link.store.id, COUNTRY, link.product_id)
         if product_id is not None and any(a.product_id == product_id for a in alerts):
             return "Ya sigues ese producto. Míralo en /lista."
-        if len(alerts) >= self._max:
-            return (
-                f"Ya sigues {self._max} productos, el máximo. Quita alguno con /borrar y vuelve a enviarme "
-                "el enlace."
-            )
         fetch = getattr(link.store, "fetch_listing", link.store.fetch_price)
         try:
             quote = await fetch(link.product_id, link.canonical)
         except Exception as e:
             logger.warning("Alerts: price of %s failed: %s", link.product_id, type(e).__name__)
             quote = None
-        # Without a price (the store page could not be read) the product is added anyway: the checker
+        # Without a price (the store could not be read) the product can be followed anyway: the checker
         # reads it within the hour and sets the starting price then.
         price = quote.price if quote is not None and quote.price is not None and quote.price > 0 else None
         now = self._clock()
@@ -149,11 +190,14 @@ class AlertService:
             )
             if quote is not None and quote.image_url:
                 await self._repo.set_product_image(product_id, quote.image_url)
+        else:
+            title = await self._repo.get_product_title(product_id) or PLACEHOLDER_TITLES[link.store.id]
         try:
             affiliate = await link.store.affiliate_url(link.canonical, link.product_id)
         except Exception as e:
             logger.warning("Alerts: no affiliate link for %s: %s", link.product_id, type(e).__name__)
             affiliate = None
+        # The product's page on the web needs this row (price and link), followed or not.
         if price is not None:
             await self._repo.upsert_product_price(
                 product_id,
@@ -166,36 +210,78 @@ class AlertService:
             await self._repo.upsert_product_price(
                 product_id,
                 checked_at=now,
-                error="PriceAlerts: no price when added",
+                error="PriceAlerts: no price when asked",
                 affiliate_url=affiliate,
+            )
+        full = len(alerts) >= self._max
+        if full:
+            self._pending.pop(user.telegram_id, None)
+        else:
+            self._pending[user.telegram_id] = PendingAlert(product_id, price)
+        store_name = STORE_NAMES[link.store.id]
+        slug = await self._repo.get_product_slug(product_id)
+        page = self.page_url(link.store.id, link.product_id, slug)
+        lines = [html.escape(_title(title))]
+        if price is not None:
+            lines += [f"💶 Precio ahora: <b>{format_price(price)} €</b> en {store_name}", priced_at_line(now)]
+        else:
+            lines += ["", f"Ahora mismo no he podido leer el precio en {store_name}."]
+        if page:
+            lines += ["", f"👉 {page}"]
+        if full:
+            lines += [
+                "",
+                f"Ya sigues {self._max} productos, el máximo. Si quieres seguir este, quita alguno con /borrar "
+                "y vuelve a enviarme el enlace.",
+            ]
+            return "\n".join(lines)
+        lines += ["", "¿Quieres que te avise cuando baje de precio? Responde <b>sí</b> o <b>no</b>."]
+        return Reply("\n".join(lines), buttons=confirm_buttons(product_id))
+
+    async def confirm(self, user: AlertUser, product_id: int | None, follow: bool) -> str:
+        """The answer to «¿quieres seguirlo?»: from the buttons (with their product) or a typed sí/no
+        (``product_id`` None: the product last asked about)."""
+        await self._repo.upsert_alert_user(user.telegram_id, user.chat_id, user.username, user.first_name)
+        pending = self._pending.get(user.telegram_id)
+        if product_id is None:
+            if pending is None:
+                return NOTHING_PENDING
+            product_id = pending.product_id
+        # A button pressed after a restart, or for an earlier product: followed without a starting price,
+        # which the checker sets on its first reading.
+        price = pending.price if pending is not None and pending.product_id == product_id else None
+        if pending is not None and pending.product_id == product_id:
+            del self._pending[user.telegram_id]
+        if not follow:
+            return "De acuerdo, no lo sigo. Si cambias de idea, envíame el enlace otra vez."
+        try:
+            return await self._follow(user, product_id, price)
+        except Exception as e:
+            logger.error("Alerts: following a product failed: %s: %s", type(e).__name__, e)
+            return FAILED
+
+    async def _follow(self, user: AlertUser, product_id: int, price: Decimal | None) -> str:
+        alerts = await self._repo.list_user_alerts(user.telegram_id)
+        if any(a.product_id == product_id for a in alerts):
+            return "Ya sigues ese producto. Míralo en /lista."
+        if len(alerts) >= self._max:
+            return (
+                f"Ya sigues {self._max} productos, el máximo. Quita alguno con /borrar y vuelve a enviarme "
+                "el enlace."
             )
         if not await self._repo.add_price_alert(user.telegram_id, product_id, price):
             return "Ya sigues ese producto. Míralo en /lista."
         alerts = await self._repo.list_user_alerts(user.telegram_id)
         added = next((a for a in alerts if a.product_id == product_id), None)
-        title = added.title if added else ""
-        slug = await self._repo.get_product_slug(product_id)
-        page = self.page_url(link.store.id, link.product_id, slug)
-        lines = [
-            f"✅ <b>Añadido a tu lista</b> ({len(alerts)}/{self._max})",
+        lines = [f"✅ <b>Añadido a tu lista</b> ({len(alerts)}/{self._max})"]
+        if added is not None:
+            lines += ["", html.escape(_title(added.title))]
+        lines += [
             "",
-            html.escape(_title(title)),
+            "Te aviso en cuanto baje de precio."
+            if price is not None
+            else "Compruebo el precio en la próxima hora y desde entonces te aviso si baja.",
         ]
-        if price is not None:
-            lines += [
-                f"💶 Precio ahora: <b>{format_price(price)} €</b> en {STORE_NAMES[link.store.id]}",
-                priced_at_line(now),
-                "",
-                "Te aviso en cuanto baje de precio.",
-            ]
-        else:
-            lines += [
-                "",
-                f"Ahora mismo no he podido leer el precio en {STORE_NAMES[link.store.id]}; lo compruebo en la "
-                "próxima hora y desde entonces te aviso si baja.",
-            ]
-        if page:
-            lines += ["", f"👉 {page}"]
         return "\n".join(lines)
 
     async def _list(self, user: AlertUser) -> str:

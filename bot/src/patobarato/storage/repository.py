@@ -103,6 +103,8 @@ class Repository(Protocol):
         """The product's fixed URL slug (set by the database when the product is created)."""
         ...
 
+    async def get_product_title(self, product_id: int) -> str | None: ...
+
     async def delete_publication(self, publication_id: int) -> None:
         """Removes a publication that never reached the channel."""
         ...
@@ -696,6 +698,9 @@ class InMemoryRepository(Repository):
 
     async def get_product_slug(self, product_id: int) -> str | None:
         return self.product_slugs.get(product_id)
+
+    async def get_product_title(self, product_id: int) -> str | None:
+        return self.product_titles.get(product_id)
 
     async def delete_publication(self, publication_id: int) -> None:
         self._publications = [p for p in self._publications if p["id"] != publication_id]

@@ -314,6 +314,15 @@ class SupabaseRepository:
         response = await asyncio.to_thread(run)
         return response.data[0]["slug"] if response.data else None
 
+    async def get_product_title(self, product_id: int) -> str | None:
+        def run():
+            return (
+                self._client.table("products").select("title").eq("id", product_id).limit(1).execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        return (response.data[0].get("title") or None) if response.data else None
+
     async def delete_publication(self, publication_id: int) -> None:
         def run():
             return self._client.table("publications").delete().eq("id", publication_id).execute()
