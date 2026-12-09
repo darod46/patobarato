@@ -372,13 +372,19 @@ class Repository(Protocol):
     async def mark_checked(self, publication_id: int, now: datetime) -> None: ...
 
     async def list_api_priced_deals_to_check(
-        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+        self,
+        store: str,
+        now: datetime,
+        max_age_days: int,
+        recheck_hours: int,
+        limit: int,
+        published_after: datetime | None = None,
     ) -> list[DealToCheck]:
         """Active publications of ``store`` whose published price came from the store's API.
 
         Only those (``price_before_coupon``) can be compared with the API's price today: a price taken
         from a channel's message may already include a coupon. Same age and recheck rules and the same
-        order as ``list_deals_to_check``.
+        order as ``list_deals_to_check``; ``published_after`` leaves older deals out.
         """
         ...
 
@@ -1195,9 +1201,17 @@ class InMemoryRepository(Repository):
         self._pub_by_id(publication_id)["checked_at"] = now
 
     async def list_api_priced_deals_to_check(
-        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+        self,
+        store: str,
+        now: datetime,
+        max_age_days: int,
+        recheck_hours: int,
+        limit: int,
+        published_after: datetime | None = None,
     ) -> list[DealToCheck]:
         oldest = now - timedelta(days=max_age_days)
+        if published_after is not None:
+            oldest = max(oldest, published_after)
         recheck_before = now - timedelta(hours=recheck_hours)
 
         def product(p: dict) -> tuple[str, str, str]:

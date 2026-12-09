@@ -11,7 +11,7 @@ may include a coupon or coins, and comparing it with the API's price would end g
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
-from datetime import datetime
+from datetime import UTC, datetime
 from decimal import Decimal
 
 from patobarato.core.pipeline import utcnow
@@ -29,6 +29,20 @@ DEFAULT_RECHECK_HOURS = 12
 # AliExpress prices move a few cents with the exchange rate: a rise within this margin is the same price.
 DEFAULT_TOLERANCE_PCT = 2
 DEFAULT_DELAY_SECONDS = 0.5
+# Since this day the bot asks the API for the price a buyer in Spain sees. Deals published before were
+# priced without that and are not comparable: they are left alone. sources.config.since moves the date.
+DEFAULT_SINCE = datetime(2026, 12, 10, tzinfo=UTC)
+
+
+def _since(config: dict) -> datetime:
+    raw = config.get("since")
+    if isinstance(raw, str):
+        try:
+            parsed = datetime.fromisoformat(raw)
+            return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+        except ValueError:
+            logger.warning("AliExpressDealCheck: config.since no es una fecha válida; se usa la de por defecto")
+    return DEFAULT_SINCE
 
 
 class AliExpressDealChecker:
@@ -60,6 +74,7 @@ class AliExpressDealChecker:
             int(config.get("max_age_days", DEFAULT_MAX_AGE_DAYS)),
             int(config.get("recheck_hours", DEFAULT_RECHECK_HOURS)),
             int(config.get("batch", DEFAULT_BATCH)),
+            published_after=_since(config),
         )
         ended = kept = unknown = failed = 0
         for index, deal in enumerate(deals):

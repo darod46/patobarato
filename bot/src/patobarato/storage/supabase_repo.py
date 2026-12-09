@@ -1290,9 +1290,18 @@ class SupabaseRepository:
         ]
 
     async def list_api_priced_deals_to_check(
-        self, store: str, now: datetime, max_age_days: int, recheck_hours: int, limit: int
+        self,
+        store: str,
+        now: datetime,
+        max_age_days: int,
+        recheck_hours: int,
+        limit: int,
+        published_after: datetime | None = None,
     ) -> list[DealToCheck]:
-        oldest = (now - timedelta(days=max_age_days)).isoformat()
+        cutoff = now - timedelta(days=max_age_days)
+        if published_after is not None:
+            cutoff = max(cutoff, published_after)
+        oldest = cutoff.isoformat()
         recheck_before = (now - timedelta(hours=recheck_hours)).isoformat()
 
         def run():

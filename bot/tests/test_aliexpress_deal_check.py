@@ -31,6 +31,8 @@ class FakeAli(BaseStore):
 
 
 def _source(**config):
+    # An early «since» by default: these tests are about everything else.
+    config = {"since": "2026-01-01", **config}
     return ApiSource(1, "aliexpress_deal_check", "aliexpress", "ES", config, 180, [], None)
 
 
@@ -131,3 +133,27 @@ async def test_respects_the_batch_and_does_nothing_without_the_store():
     await _checker(repo, store).run(_source(batch=2))
     assert len(store.calls) == 2
     await AliExpressDealChecker(StoreRegistry([]), repo, lambda: NOW).run(_source())
+
+
+async def test_only_deals_published_after_the_given_date_are_checked():
+    repo = InMemoryRepository()
+    before = await _deal(repo, "1001", age_hours=48)
+    after = await _deal(repo, "1002", age_hours=5)
+    store = FakeAli({"1001": "99.00", "1002": "99.00"})
+    since = (NOW - timedelta(hours=24)).isoformat()
+    await _checker(repo, store).run(_source(since=since))
+    assert store.calls == ["1002"]
+    assert _pub(repo, before)["status"] == PublicationStatus.ACTIVE
+    assert _pub(repo, after)["status"] == PublicationStatus.ENDED
+
+
+async def test_by_default_deals_from_before_the_price_change_are_left_alone():
+    from patobarato.sources.aliexpress_deal_check import DEFAULT_SINCE
+
+    repo = InMemoryRepository()
+    assert DEFAULT_SINCE == datetime(2026, 12, 10, tzinfo=UTC)
+    # NOW is 9 Dec: everything is older than the default date.
+    await _deal(repo, "1001", age_hours=5)
+    store = FakeAli({"1001": "99.00"})
+    await _checker(repo, store).run(ApiSource(1, "aliexpress_deal_check", "aliexpress", "ES", {}, 180, [], None))
+    assert store.calls == []

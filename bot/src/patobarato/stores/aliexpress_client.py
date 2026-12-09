@@ -15,6 +15,7 @@ import httpx
 DEFAULT_ENDPOINT = "https://api-sg.aliexpress.com/sync"
 TARGET_CURRENCY = "EUR"
 TARGET_LANGUAGE = "ES"
+SHIP_TO_COUNTRY = "ES"
 
 logger = logging.getLogger("patobarato.aliexpress")
 
@@ -237,6 +238,9 @@ class AliExpressClient:
         body = await self.call(
             "aliexpress.affiliate.productdetail.get",
             product_ids=product_id,
+            # Ship-to country: without it the API gives a generic price, not the one a buyer in Spain
+            # sees (local promotions such as SuperOfertas, taxes).
+            country=SHIP_TO_COUNTRY,
             target_currency=TARGET_CURRENCY,
             target_language=TARGET_LANGUAGE,
             tracking_id=self._tracking_id,

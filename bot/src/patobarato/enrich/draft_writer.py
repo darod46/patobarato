@@ -15,6 +15,7 @@ from patobarato.enrich.product_text import (
     SYSTEM,
     build_draft_prompt,
     parse_draft_answer,
+    why_rejected,
 )
 from patobarato.storage.repository import Repository, is_placeholder_title
 
@@ -66,6 +67,7 @@ class DraftWriter:
                 raise DraftTextError(str(e)) from e
             draft = parse_draft_answer(answer)
             if draft is None:
+                logger.info("DraftWriter: publicación %d, respuesta descartada: %s", publication_id, why_rejected(answer))
                 continue
             if draft.title:
                 await self._repo.update_product_title(product.product_id, draft.title)

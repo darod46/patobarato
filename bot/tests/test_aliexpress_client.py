@@ -116,6 +116,8 @@ async def test_product_detail():
         promotion_link="https://s.click.aliexpress.com/e/_oAbCdEf",
     )
     assert seen["product_ids"] == "1005006123456789"
+    # The price a buyer in Spain sees (local promotions, taxes), not the generic one.
+    assert seen["country"] == "ES"
 
 
 async def test_product_detail_empty_is_none():

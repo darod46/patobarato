@@ -88,3 +88,19 @@ def test_parse_draft_answer_validates_the_title():
     assert parse_draft_answer({"title": "Corto", "description": description}).title is None
     assert parse_draft_answer({"title": "La mejor freidora de aire del mercado", "description": description}).title is None
     assert parse_draft_answer({"title": "Cosori freidora de aire de 5,5 L", "description": "corta"}) is None
+
+
+def test_a_percentage_that_is_a_feature_is_fine_but_a_discount_is_not():
+    from patobarato.enrich.product_text import parse_answer, why_rejected
+
+    spec = (
+        "Un monitor de 27 pulgadas con panel IPS de 200 Hz que cubre el 95 % de la gama DCI-P3, "
+        "pensado para jugar con imagen fluida y colores fieles."
+    )
+    assert parse_answer({"description": spec, "category": "tecnologia"}) is not None
+    assert why_rejected({"description": spec, "category": "tecnologia"}) is None
+    for bad in (spec + " Ahora con un -30 % en la tienda.", spec + " Lleva un 30% de dto."):
+        assert parse_answer({"description": bad, "category": "tecnologia"}) is None
+        assert why_rejected({"description": bad, "category": "tecnologia"}).startswith("texto no permitido")
+    assert why_rejected({"category": "hogar"}) == "sin descripción"
+    assert why_rejected({"description": "Corta."}).startswith("longitud")

@@ -44,7 +44,10 @@ _EXAMPLE = {
 
 # Things the text must never say. Checked after generation; a hit means the answer is discarded.
 FORBIDDEN = re.compile(
-    r"€|%|\$|\beuros?\b|\bprecio|\bdescuento|\brebaj|\bahorr|\bofert|\bchollo|\bgratis\b"
+    # A bare «%» is allowed: it is often a feature («95 % DCI-P3», «100 % algodón»). Discounts are caught by
+    # their words and by the «-30 %» / «30 % de dto» shapes.
+    r"€|\$|\beuros?\b|\bprecio|\bdescuento|\brebaj|\bahorr|\bofert|\bchollo|\bgratis\b"
+    r"|-\s?\d+(?:[.,]\d+)?\s?%|\d\s?%\s*(?:de\s+)?(?:dto|menos|off)\b"
     r"|\bel mejor\b|\bla mejor\b|\blos mejores\b|\blas mejores\b|\bmejor del mercado\b"
     r"|\bn[º°o]\.?\s?1\b|\bnúmero uno\b|\bimprescindible|\binsuperable|\bincreíble|\binmejorable"
     r"|\bhemos probado\b|\blo hemos\b|\bgarantiz|\bamazon\b|\baliexpress\b"
@@ -109,6 +112,18 @@ def parse_answer(answer: dict) -> ProductText | None:
     if category not in CATEGORIES:
         category = "otros"
     return ProductText(description, category, _short_title(answer.get("short_title")))
+
+
+def why_rejected(answer: dict) -> str | None:
+    """Why ``parse_answer`` discards an answer (for the log), or None when it is usable."""
+    description = answer.get("description")
+    if not isinstance(description, str):
+        return "sin descripción"
+    description = " ".join(description.split())
+    if not MIN_CHARS <= len(description) <= MAX_CHARS:
+        return f"longitud {len(description)} (de {MIN_CHARS} a {MAX_CHARS})"
+    found = FORBIDDEN.search(description)
+    return f"texto no permitido «{found.group(0)}»" if found else None
 
 
 def _short_title(value: object) -> str | None:
