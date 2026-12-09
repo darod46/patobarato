@@ -292,3 +292,37 @@ async def test_without_amazon_store_still_ends_stale():
     assert summary.posts_pending == 1
 
 
+
+
+class TrackedStore(FakeStore):
+    """A store that keeps API readings: the checker must ask those, not the page."""
+
+    def __init__(self, tracked):
+        super().__init__()
+        self.tracked = tracked
+        self.tracked_calls: list[str] = []
+
+    async def fetch_tracked_price(self, product_id, canonical_url):
+        self.tracked_calls.append(product_id)
+        value = self.tracked.get(product_id)
+        if isinstance(value, PriceQuote):
+            self._last_failure = None
+            return value
+        self._last_failure = value
+        return None
+
+
+async def test_checks_against_the_stored_api_reading_when_the_store_has_one():
+    repo = InMemoryRepository()
+    up = await _seed(repo, "B01", "29.99")
+    same = await _seed(repo, "B02", "29.99")
+    gone = await _seed(repo, "B03", "29.99")
+    store = TrackedStore({"B01": _quote("34.99"), "B02": _quote("29.99"), "B03": "no price in the API reading"})
+    checker, _ = _make(repo, store)
+    summary = await checker.run()
+    assert sorted(store.tracked_calls) == ["B01", "B02", "B03"] and store.calls == []
+    assert _pub(repo, up)["status"] == PublicationStatus.ENDED
+    assert _pub(repo, same)["status"] == PublicationStatus.ACTIVE
+    # A reading without an offer is «nothing to compare», not a failure: the deal stays and is marked checked.
+    assert _pub(repo, gone)["status"] == PublicationStatus.ACTIVE and _pub(repo, gone)["checked_at"] == NOW
+    assert (summary.ended, summary.kept, summary.unknown, summary.failed) == (1, 1, 1, 0)

@@ -255,3 +255,78 @@ async def test_plain_price_checks_do_not_spend_api_requests():
     store = AmazonStore("patobarato-21", None, api=api)
     assert await store.fetch_price("B09XS7JWHH", URL) is None
     assert api.calls == []
+
+
+# --- Routine price checks read what the bot already stored from the API -----------
+
+
+def _stored(price="21.50", previous="30.00", age_hours=1.0):
+    from datetime import UTC, datetime, timedelta
+    from decimal import Decimal
+
+    from patobarato.models import AmazonApiReading
+
+    now = datetime(2026, 12, 9, 12, 0, tzinfo=UTC)
+    reading = AmazonApiReading(
+        asin="B09XS7JWHH", country="ES",
+        price=Decimal(price) if price else None,
+        previous_price=Decimal(previous) if previous else None,
+        image_url="https://m.media-amazon.com/images/I/api.jpg", availability="IN_STOCK",
+        checked_at=now - timedelta(hours=age_hours),
+    )
+
+    class _Readings:
+        def __init__(self):
+            self.asked: list[tuple[str, str]] = []
+
+        async def get_amazon_api_reading(self, asin, country):
+            self.asked.append((asin, country))
+            return reading
+
+    return _Readings(), now
+
+
+async def test_tracked_price_comes_from_the_stored_api_reading_without_any_request():
+    from decimal import Decimal
+
+    readings, now = _stored()
+    page_calls: list = []
+    api = _ItemsApi(_api_item())
+    store = AmazonStore("patobarato-21", _page_client(page_calls), api=api, readings=readings, clock=lambda: now)
+    quote = await store.fetch_tracked_price("B09XS7JWHH", URL)
+    assert (quote.price, quote.previous_price) == (Decimal("21.50"), Decimal("30.00"))
+    assert quote.image_url == "https://m.media-amazon.com/images/I/api.jpg"
+    assert readings.asked == [("B09XS7JWHH", "ES")]
+    assert page_calls == [] and api.calls == []
+    assert store.last_failure is None
+
+
+async def test_tracked_price_of_a_reading_without_offer_is_a_no_price_answer():
+    readings, now = _stored(price=None, previous=None)
+    page_calls: list = []
+    store = AmazonStore("patobarato-21", _page_client(page_calls), readings=readings, clock=lambda: now)
+    assert await store.fetch_tracked_price("B09XS7JWHH", URL) is None
+    # check-deals treats a «no price…» reason as «page read, nothing to compare», not as a failure.
+    assert store.last_failure.startswith("no price")
+    assert page_calls == []
+
+
+async def test_tracked_price_falls_back_to_the_page_without_a_recent_reading():
+    for readings, now in (_stored(age_hours=7), (None, None)):
+        page_calls: list = []
+        kwargs = {"readings": readings, "clock": lambda: now} if readings else {}
+        store = AmazonStore("patobarato-21", _page_client(page_calls), **kwargs)
+        assert await store.fetch_tracked_price("B09XS7JWHH", URL) is None
+        assert page_calls, "the page is read when there is no usable reading"
+        assert not (store.last_failure or "").startswith("no price in the API")
+
+
+async def test_tracked_price_survives_a_failing_readings_store():
+    class _Broken:
+        async def get_amazon_api_reading(self, asin, country):
+            raise RuntimeError("db down")
+
+    page_calls: list = []
+    store = AmazonStore("patobarato-21", _page_client(page_calls), readings=_Broken())
+    assert await store.fetch_tracked_price("B09XS7JWHH", URL) is None
+    assert page_calls

@@ -818,3 +818,16 @@ async def test_product_enrich_state_tells_what_is_already_written():
     assert ("eq", ("id", 9), {}) in client.log
     empty = await SupabaseRepository(_Client([])).product_enrich_state(9)
     assert (empty.description, empty.has_facets, empty.tagline) == (None, False, None)
+
+
+async def test_get_amazon_api_reading_parses_the_stored_row():
+    from decimal import Decimal
+
+    client = _Client([{
+        "asin": "B0AAAAAAA1", "country": "ES", "price": "19.99", "previous_price": None,
+        "image_url": "https://m.media-amazon.com/a.jpg", "availability": "IN_STOCK", "checked_at": NOW.isoformat(),
+    }])
+    reading = await SupabaseRepository(client).get_amazon_api_reading("B0AAAAAAA1", "ES")
+    assert (reading.price, reading.previous_price, reading.checked_at) == (Decimal("19.99"), None, NOW)
+    assert ("eq", ("asin", "B0AAAAAAA1"), {}) in client.log and ("eq", ("country", "ES"), {}) in client.log
+    assert await SupabaseRepository(_Client([])).get_amazon_api_reading("B0AAAAAAA1", "ES") is None

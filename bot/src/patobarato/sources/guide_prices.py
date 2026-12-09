@@ -149,7 +149,8 @@ class GuidePriceRefresher:
                 _URL.sub("<url>", str(e)),
             )
         self._network = True
-        quote = await store.fetch_price(product.external_id, canonical)
+        fetch = getattr(store, "fetch_tracked_price", store.fetch_price)
+        quote = await fetch(product.external_id, canonical)
         if quote is None:
             await self._repo.upsert_product_price(
                 product_id,

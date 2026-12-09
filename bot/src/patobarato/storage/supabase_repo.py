@@ -1210,6 +1210,31 @@ class SupabaseRepository:
 
         await asyncio.to_thread(run)
 
+    async def get_amazon_api_reading(self, asin: str, country: str) -> AmazonApiReading | None:
+        def run():
+            return (
+                self._client.table("amazon_api_items")
+                .select("asin, country, price::text, previous_price::text, image_url, availability, checked_at")
+                .eq("asin", asin)
+                .eq("country", country)
+                .limit(1)
+                .execute()
+            )
+
+        response = await asyncio.to_thread(run)
+        if not response.data:
+            return None
+        row = response.data[0]
+        return AmazonApiReading(
+            asin=row["asin"],
+            country=row["country"],
+            price=Decimal(row["price"]) if row.get("price") is not None else None,
+            previous_price=Decimal(row["previous_price"]) if row.get("previous_price") is not None else None,
+            image_url=row.get("image_url"),
+            availability=row.get("availability"),
+            checked_at=_parse_timestamp(row["checked_at"]),
+        )
+
     async def list_deals_to_check(
         self, now: datetime, max_age_days: int, recheck_hours: int, limit: int
     ) -> list[DealToCheck]:

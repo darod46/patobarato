@@ -91,7 +91,8 @@ class PriceAlertChecker:
         canonical = store.canonical_url(product.asin, product.country)
         now = self._clock()
         # A product added without its title (page unreadable then) gets it now.
-        fetch = getattr(store, "fetch_listing", store.fetch_price) if product.needs_title else store.fetch_price
+        tracked = getattr(store, "fetch_tracked_price", store.fetch_price)
+        fetch = getattr(store, "fetch_listing", store.fetch_price) if product.needs_title else tracked
         quote = await fetch(product.asin, canonical)
         if quote is None or quote.price is None or quote.price <= 0:
             reason = getattr(store, "last_failure", None) or "no price"

@@ -245,6 +245,7 @@ async def run(settings: Settings) -> int:
             http,
             amazon_http,
             amazon_api=creators,
+            amazon_readings=repo,
             on_amazon_reading=reading_sink(repo) if creators is not None else None,
         )
         indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
@@ -446,7 +447,7 @@ async def guide_prices(settings: Settings) -> int:
         httpx.AsyncClient(timeout=settings.http_timeout_seconds) as http,
         httpx.AsyncClient(timeout=settings.http_timeout_seconds, http2=True) as amazon_http,
     ):
-        registry = build_registry(settings, http, amazon_http)
+        registry = build_registry(settings, http, amazon_http, amazon_readings=repo)
         refresher = GuidePriceRefresher(
             registry, repo, utcnow, delay_seconds=settings.guide_price_delay_seconds
         )
@@ -479,7 +480,7 @@ async def check_deals(settings: Settings, dry_run: bool = False) -> int:
         repo = SupabaseRepository(
             create_client(settings.supabase_url, settings.supabase_service_key)
         )
-        registry = build_registry(settings, http, amazon_http)
+        registry = build_registry(settings, http, amazon_http, amazon_readings=repo)
         revalidator = WebRevalidator(http, settings.web_revalidate_url, settings.revalidate_secret)
         summary = await DealChecker(
             registry,

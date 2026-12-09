@@ -173,7 +173,9 @@ class DealChecker:
                 canonical = store.canonical_for(deal.url, COUNTRY)
             except ValueError:
                 canonical = store.canonical_url(deal.asin, COUNTRY)
-            quote = await store.fetch_price(deal.asin, canonical)
+            # A stored API reading when there is a recent one (no request at all), else the store page.
+            fetch = getattr(store, "fetch_tracked_price", store.fetch_price)
+            quote = await fetch(deal.asin, canonical)
         except Exception as e:
             # No traceback: HTTP errors may carry a request URL.
             return None, f"{type(e).__name__}: {_URL.sub('<url>', str(e))}"

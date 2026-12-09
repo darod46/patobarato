@@ -4,6 +4,7 @@ import asyncio
 import logging
 from collections.abc import Awaitable, Callable
 from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from typing import Protocol
 
 import httpx
@@ -15,7 +16,7 @@ from patobarato.parsing.links import (
     country_from_url,
     is_amazon_url,
 )
-from patobarato.models import PriceQuote
+from patobarato.models import AmazonApiReading, PriceQuote
 from patobarato.sources.amazon_page import (
     AmazonImageFinder,
     AmazonPageFetcher,
@@ -44,6 +45,15 @@ class ItemsApi(Protocol):
 
 ReadingSink = Callable[[str, str, CreatorsItem | None], Awaitable[None]]
 
+# The amazon_api runner reads every tracked product each 4 hours; a reading older than this means the
+# runner is not keeping up (or the product is not in its list) and the page is read instead.
+TRACKED_READING_MAX_AGE = timedelta(hours=6)
+NO_API_PRICE = "no price in the API reading"
+
+
+class ReadingSource(Protocol):
+    async def get_amazon_api_reading(self, asin: str, country: str) -> AmazonApiReading | None: ...
+
 
 class AmazonStore(BaseStore):
     id = "amazon"
@@ -57,6 +67,8 @@ class AmazonStore(BaseStore):
         api: ItemsApi | None = None,
         on_reading: ReadingSink | None = None,
         api_timeout_seconds: float = API_TIMEOUT_SECONDS,
+        readings: ReadingSource | None = None,
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         """``api``: the Creators API client; a listing is asked there first. ``on_reading`` receives
         what it answered (the web shows Amazon's price and photo only from those readings)."""
@@ -64,6 +76,9 @@ class AmazonStore(BaseStore):
         self._api = api
         self._on_reading = on_reading
         self._api_timeout = api_timeout_seconds
+        self._readings = readings
+        self._clock = clock
+        self._reading_failure: str | None = None
         self._images = (
             ChainImageFinder([AmazonImageFinder(http), PrecioRealImageFinder(http)])
             if http is not None
@@ -93,7 +108,39 @@ class AmazonStore(BaseStore):
 
     @property
     def last_failure(self) -> str | None:
+        if self._reading_failure is not None:
+            return self._reading_failure
         return self._prices.last_failure if self._prices else self._no_http_failure
+
+    async def fetch_tracked_price(self, product_id: str, canonical_url: str) -> PriceQuote | None:
+        """The price of a product the bot keeps track of (active deals, guides, price alerts).
+
+        Those are the products the amazon_api runner reads from Amazon's API every few hours, so the stored
+        reading answers without any request: no page to read, no captcha, no API quota. Without a recent
+        reading the page is read as before. Never for a deal about to be published: that needs the price
+        of this very moment (fetch_price / fetch_listing).
+        """
+        self._reading_failure = None
+        reading = await self._recent_reading(product_id, canonical_url)
+        if reading is None:
+            return await self.fetch_price(product_id, canonical_url)
+        if reading.price is None:
+            self._reading_failure = NO_API_PRICE
+            return None
+        return PriceQuote(reading.price, reading.previous_price, "EUR", reading.image_url)
+
+    async def _recent_reading(self, product_id: str, canonical_url: str) -> AmazonApiReading | None:
+        if self._readings is None:
+            return None
+        country = country_from_url(canonical_url) or DEFAULT_COUNTRY
+        try:
+            reading = await self._readings.get_amazon_api_reading(product_id, country)
+        except Exception as error:
+            logger.info("Amazon API reading of %s not available: %s", product_id, type(error).__name__)
+            return None
+        if reading is None or self._clock() - reading.checked_at > TRACKED_READING_MAX_AGE:
+            return None
+        return reading
 
     async def fetch_listing(self, product_id: str, canonical_url: str) -> PriceQuote | None:
         """Like fetch_price, also with the product's title (for products added by URL alone).
@@ -130,6 +177,7 @@ class AmazonStore(BaseStore):
         self, product_id: str, canonical_url: str, with_title: bool = False
     ) -> PriceQuote | None:
         # The title is left out by default: the pipeline compares a quote's title with the message's.
+        self._reading_failure = None
         if self._prices is None:
             self._no_http_failure = "no HTTP client"
             return None

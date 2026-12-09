@@ -335,6 +335,10 @@ class Repository(Protocol):
         """Stores (replacing the earlier one) what Amazon's API said about each product."""
         ...
 
+    async def get_amazon_api_reading(self, asin: str, country: str) -> AmazonApiReading | None:
+        """The last stored reading of a product, however old; None if it was never read."""
+        ...
+
     async def list_deals_to_check(
         self, now: datetime, max_age_days: int, recheck_hours: int, limit: int
     ) -> list[DealToCheck]:
@@ -1089,6 +1093,9 @@ class InMemoryRepository(Repository):
     async def save_amazon_api_readings(self, readings: list[AmazonApiReading]) -> None:
         for reading in readings:
             self.amazon_api_readings[(reading.asin, reading.country)] = reading
+
+    async def get_amazon_api_reading(self, asin: str, country: str) -> AmazonApiReading | None:
+        return self.amazon_api_readings.get((asin, country))
 
     def _amazon_telegram_active(self, pub: dict) -> bool:
         store = next(k[0] for k, v in self._products.items() if v == pub["product_id"])
