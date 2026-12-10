@@ -276,7 +276,7 @@ def test_build_runners_includes_aliexpress_with_credentials():
     runners = main_module.build_runners(registry, InMemoryRepository(), settings, lambda: None)
 
     assert [r.type for r in runners] == [
-        "aliexpress_api", "event_promos", "aliexpress_deal_check", "guide_aliexpress", "guide_prices"
+        "aliexpress_api", "event_promos", "aliexpress_deal_check", "guide_aliexpress", "guide_links", "guide_prices"
     ]
 
 

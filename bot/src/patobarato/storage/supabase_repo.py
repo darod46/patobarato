@@ -20,6 +20,7 @@ from patobarato.models import (
     EventRef,
     GuideItemToMatch,
     GuideProduct,
+    GuideStoreLink,
     GuideToAnnounce,
     LastPublication,
     OfferStatus,
@@ -591,6 +592,81 @@ class SupabaseRepository:
             if len(out) >= limit:
                 break
         return out
+
+    async def list_guide_store_links(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideStoreLink]:
+        def run():
+            links = (
+                self._client.table("guide_item_stores")
+                .select("id, guide_item_id, external_id, link_misses, guide_items!inner(name, guides!inner(status))")
+                .eq("store", store)
+                .eq("guide_items.guides.status", "published")
+                .or_(f"link_checked_at.is.null,link_checked_at.lt.{checked_before.isoformat()}")
+                .order("link_checked_at", desc=False, nullsfirst=True)
+                .order("id")
+                .limit(limit)
+                .execute()
+                .data
+            )
+            ids = sorted({row["external_id"] for row in links})
+            prices: dict[str, Decimal] = {}
+            if ids:
+                # The last price the bot read for each listing (kept when a later reading fails).
+                products = (
+                    self._client.table("products")
+                    .select("asin, product_prices(price::text)")
+                    .eq("store", store)
+                    .in_("asin", ids)
+                    .execute()
+                    .data
+                )
+                for product in products:
+                    stored = product.get("product_prices")
+                    stored = stored[0] if isinstance(stored, list) and stored else stored
+                    if isinstance(stored, dict) and stored.get("price") is not None:
+                        prices[product["asin"]] = Decimal(stored["price"])
+            return [
+                GuideStoreLink(
+                    id=int(row["id"]),
+                    item_id=int(row["guide_item_id"]),
+                    name=row["guide_items"]["name"],
+                    external_id=row["external_id"],
+                    misses=int(row.get("link_misses") or 0),
+                    last_price=prices.get(row["external_id"]),
+                )
+                for row in links
+            ]
+
+        return await asyncio.to_thread(run)
+
+    async def record_guide_link_check(
+        self, link_id: int, now: datetime, misses: int, unavailable: bool
+    ) -> None:
+        row = {
+            "link_checked_at": now.isoformat(),
+            "link_misses": misses,
+            "unavailable_at": now.isoformat() if unavailable else None,
+        }
+
+        def run():
+            self._client.table("guide_item_stores").update(row).eq("id", link_id).execute()
+
+        await asyncio.to_thread(run)
+
+    async def relink_guide_store(self, link_id: int, external_id: str, url: str, now: datetime) -> None:
+        row = {
+            "external_id": external_id,
+            "url": url,
+            "link_checked_at": now.isoformat(),
+            "link_misses": 0,
+            "unavailable_at": None,
+        }
+
+        def run():
+            self._client.table("guide_item_stores").update(row).eq("id", link_id).execute()
+
+        await asyncio.to_thread(run)
 
     async def add_guide_item_store(
         self, item_id: int, store: str, external_id: str, url: str, note: str | None

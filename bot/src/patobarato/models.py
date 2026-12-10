@@ -215,6 +215,20 @@ class GuideItemToMatch:
 
 
 @dataclass(frozen=True)
+class GuideStoreLink:
+    """One store of a guide item, to check that its listing still exists (``guide_links`` runner)."""
+
+    id: int
+    item_id: int
+    name: str
+    external_id: str
+    # Consecutive checks in which the store's API did not serve the listing.
+    misses: int
+    # The last price the bot read for it; None when the API never priced this listing.
+    last_price: Decimal | None
+
+
+@dataclass(frozen=True)
 class GuideToAnnounce:
     """A published guide not yet announced in the Telegram channel."""
 

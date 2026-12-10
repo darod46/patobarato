@@ -874,3 +874,48 @@ async def test_list_api_priced_deals_to_check_filters_by_store_and_api_price():
     assert ("eq", ("price_before_coupon", True), {}) in client.log
     assert ("eq", ("status", "active"), {}) in client.log
     assert ("limit", (200,), {}) in client.log
+
+
+async def test_list_guide_store_links_reads_the_links_and_their_last_price():
+    from decimal import Decimal
+
+    class _TwoTables(_Client):
+        def table(self, name):
+            self.log.append(("table", (name,), {}))
+            if name == "guide_item_stores":
+                data = [
+                    {"id": 4, "guide_item_id": 9, "external_id": "1005", "link_misses": 1, "guide_items": {"name": "POCO X8 Pro"}},
+                    {"id": 5, "guide_item_id": 10, "external_id": "1006", "link_misses": None, "guide_items": {"name": "Redmi 17"}},
+                ]
+            else:
+                data = [{"asin": "1005", "product_prices": {"price": "303.54"}}, {"asin": "1006", "product_prices": None}]
+            return _Query(self.log, data)
+
+    client = _TwoTables([])
+    links = await SupabaseRepository(client).list_guide_store_links("aliexpress", NOW, 30)
+    assert [(l.id, l.item_id, l.name, l.external_id, l.misses, l.last_price) for l in links] == [
+        (4, 9, "POCO X8 Pro", "1005", 1, Decimal("303.54")),
+        (5, 10, "Redmi 17", "1006", 0, None),
+    ]
+    assert ("eq", ("store", "aliexpress"), {}) in client.log
+    assert ("eq", ("guide_items.guides.status", "published"), {}) in client.log
+    assert ("limit", (30,), {}) in client.log
+    assert ("in_", ("asin", ["1005", "1006"]), {}) in client.log
+
+
+async def test_guide_link_check_and_relink_rows():
+    client = _Client([])
+    await SupabaseRepository(client).record_guide_link_check(4, NOW, 2, True)
+    assert next(a[0] for n, a, _ in client.log if n == "update") == {
+        "link_checked_at": NOW.isoformat(), "link_misses": 2, "unavailable_at": NOW.isoformat(),
+    }
+    client = _Client([])
+    await SupabaseRepository(client).record_guide_link_check(4, NOW, 0, False)
+    assert next(a[0] for n, a, _ in client.log if n == "update")["unavailable_at"] is None
+    client = _Client([])
+    await SupabaseRepository(client).relink_guide_store(4, "77", "https://es.aliexpress.com/item/77.html", NOW)
+    assert next(a[0] for n, a, _ in client.log if n == "update") == {
+        "external_id": "77", "url": "https://es.aliexpress.com/item/77.html",
+        "link_checked_at": NOW.isoformat(), "link_misses": 0, "unavailable_at": None,
+    }
+    assert ("eq", ("id", 4), {}) in client.log

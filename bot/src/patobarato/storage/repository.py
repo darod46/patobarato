@@ -18,6 +18,7 @@ from patobarato.models import (
     EventRef,
     GuideItemToMatch,
     GuideProduct,
+    GuideStoreLink,
     GuideToAnnounce,
     LastPublication,
     OfferStatus,
@@ -258,6 +259,24 @@ class Repository(Protocol):
         never searched for it or last searched before ``checked_before``; at most ``limit``."""
         ...
 
+    async def list_guide_store_links(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideStoreLink]:
+        """Links of ``store`` in published guides never checked or last checked before
+        ``checked_before``, oldest check first; at most ``limit``."""
+        ...
+
+    async def record_guide_link_check(
+        self, link_id: int, now: datetime, misses: int, unavailable: bool
+    ) -> None:
+        """Stores the result of a check. ``unavailable`` takes the link off the guide on the web (it
+        comes back when a later check finds the listing again)."""
+        ...
+
+    async def relink_guide_store(self, link_id: int, external_id: str, url: str, now: datetime) -> None:
+        """Points the link at another listing of the same product and makes it available again."""
+        ...
+
     async def add_guide_item_store(
         self, item_id: int, store: str, external_id: str, url: str, note: str | None
     ) -> None:
@@ -468,6 +487,9 @@ class InMemoryRepository(Repository):
         self._guide_products: list[tuple[GuideProduct, bool, datetime | None]] = []
         # item_id -> {"name", "published", "stores": [(store, external_id, url, note)], "ali_checked_at"}
         self.guide_items: dict[int, dict] = {}
+        self.guide_links: list[GuideStoreLink] = []
+        self.guide_link_checks: dict[int, dict] = {}
+        self.guide_relinks: dict[int, dict] = {}
         self._guides: list[dict] = []
         self.prices: dict[int, dict] = {}
         self.catalog: dict[tuple[str, str], CatalogRow] = {}
@@ -1024,6 +1046,20 @@ class InMemoryRepository(Repository):
             if it["published"] and "amazon" in stores and store not in stores and (checked is None or checked < checked_before):
                 out.append(GuideItemToMatch(item_id, it["name"]))
         return out[:limit]
+
+    async def list_guide_store_links(
+        self, store: str, checked_before: datetime, limit: int
+    ) -> list[GuideStoreLink]:
+        self.guide_links_asked = (store, checked_before, limit)
+        return list(self.guide_links)[:limit]
+
+    async def record_guide_link_check(
+        self, link_id: int, now: datetime, misses: int, unavailable: bool
+    ) -> None:
+        self.guide_link_checks[link_id] = {"at": now, "misses": misses, "unavailable": unavailable}
+
+    async def relink_guide_store(self, link_id: int, external_id: str, url: str, now: datetime) -> None:
+        self.guide_relinks[link_id] = {"external_id": external_id, "url": url, "at": now}
 
     async def add_guide_item_store(
         self, item_id: int, store: str, external_id: str, url: str, note: str | None

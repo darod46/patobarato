@@ -44,6 +44,7 @@ from patobarato.sources.deal_expiry import DealExpirySource
 from patobarato.sources.ended_posts import EndedPostsSource
 from patobarato.sources.event_promos import EventPromosSource
 from patobarato.sources.guide_aliexpress import GuideAliExpressMatcher
+from patobarato.sources.guide_links import GuideLinkChecker
 from patobarato.publishing.indexnow import IndexNowNotifier, IndexNowSender
 from patobarato.sources.guide_announce import GuideAnnouncer
 from patobarato.sources.guide_prices import GuidePriceRefresher
@@ -159,6 +160,9 @@ def build_runners(
             GuideAliExpressMatcher(
                 ali_store.client, repo, lambda pid: ali_store.canonical_url(pid, "ES"), clock
             )
+        )
+        runners.append(
+            GuideLinkChecker(ali_store.client, repo, lambda pid: ali_store.canonical_url(pid, "ES"), clock)
         )
     # Merchant ids may come from settings or from each source row's config.merchants;
     # the source itself warns and does nothing when it ends up with none.
