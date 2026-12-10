@@ -350,3 +350,34 @@ def test_inline_buttons_only_for_answers_that_ask_something():
     [row] = inline_buttons(Reply("¿Lo sigo?", buttons=(("Sí", "seguir:5"), ("No", "no:5"))))
     assert [b.text for b in row] == ["Sí", "No"]
     assert [b.to_dict()["type"]["data"] for b in row] == [b"seguir:5", b"no:5"]
+
+
+async def test_every_link_sent_is_recorded_with_its_price_and_whether_it_was_followed():
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("49.99")
+    store.prices[_asin(2)] = Decimal("20")
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    first = await repo.find_product_id("amazon", "ES", _asin(1))
+    assert repo.alert_requests == [
+        {"telegram_id": 7, "product_id": first, "price": Decimal("49.99"), "at": NOW, "followed_at": None}
+    ]
+    await service.handle(USER, "sí")
+    assert repo.alert_requests[0]["followed_at"] == NOW
+    # A link answered with «no» stays recorded as not followed; nothing unsupported is recorded.
+    await service.handle(USER, f"https://www.amazon.es/dp/{_asin(2)}")
+    await service.handle(USER, "no")
+    await service.handle(USER, "https://www.pccomponentes.com/algo")
+    assert [r["followed_at"] for r in repo.alert_requests] == [NOW, None]
+
+
+async def test_a_failure_recording_the_request_never_breaks_the_answer():
+    repo, store, service = _setup()
+    store.prices[_asin(1)] = Decimal("49.99")
+
+    async def boom(*args, **kwargs):
+        raise RuntimeError("db down")
+
+    repo.log_alert_request = boom
+    repo.mark_alert_request_followed = boom
+    assert "¿Quieres que te avise" in await service.handle(USER, f"https://www.amazon.es/dp/{_asin(1)}")
+    assert "Añadido a tu lista" in await service.handle(USER, "sí")

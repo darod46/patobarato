@@ -32,6 +32,10 @@ describe('AppNav', () => {
     render(<AppNav isOwner={false} />)
     expect(screen.getByRole('link', { name: 'Clics' })).toHaveAttribute('href', '/clics')
   })
+  it('links to Seguimiento', () => {
+    render(<AppNav isOwner={false} />)
+    expect(screen.getByRole('link', { name: 'Seguimiento' })).toHaveAttribute('href', '/seguimiento')
+  })
 
   it('signs out and goes to /login', async () => {
     render(<AppNav isOwner={false} />)

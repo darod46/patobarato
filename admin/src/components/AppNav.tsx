@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  BellRing,
   BookOpen,
   CalendarDays,
   ExternalLink,
@@ -24,6 +25,7 @@ const LINKS: { href: string; label: string; icon: LucideIcon }[] = [
   { href: '/guias', label: 'Guías', icon: BookOpen },
   { href: '/eventos', label: 'Eventos', icon: CalendarDays },
   { href: '/clics', label: 'Clics', icon: MousePointerClick },
+  { href: '/seguimiento', label: 'Seguimiento', icon: BellRing },
 ]
 
 const WEB_URL = process.env.NEXT_PUBLIC_WEB_URL

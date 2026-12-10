@@ -106,6 +106,16 @@ class Repository(Protocol):
 
     async def get_product_title(self, product_id: int) -> str | None: ...
 
+    async def log_alert_request(
+        self, telegram_id: int, product_id: int, price: Decimal | None, now: datetime
+    ) -> None:
+        """Records that a user sent the alerts bot a link to this product (shown in the admin)."""
+        ...
+
+    async def mark_alert_request_followed(self, telegram_id: int, product_id: int, now: datetime) -> None:
+        """Marks the user's requests of this product not yet followed as followed."""
+        ...
+
     async def delete_publication(self, publication_id: int) -> None:
         """Removes a publication that never reached the channel."""
         ...
@@ -487,6 +497,7 @@ class InMemoryRepository(Repository):
         self._guide_products: list[tuple[GuideProduct, bool, datetime | None]] = []
         # item_id -> {"name", "published", "stores": [(store, external_id, url, note)], "ali_checked_at"}
         self.guide_items: dict[int, dict] = {}
+        self.alert_requests: list[dict] = []
         self.guide_links: list[GuideStoreLink] = []
         self.guide_link_checks: dict[int, dict] = {}
         self.guide_relinks: dict[int, dict] = {}
@@ -729,6 +740,18 @@ class InMemoryRepository(Repository):
 
     async def get_product_title(self, product_id: int) -> str | None:
         return self.product_titles.get(product_id)
+
+    async def log_alert_request(
+        self, telegram_id: int, product_id: int, price: Decimal | None, now: datetime
+    ) -> None:
+        self.alert_requests.append(
+            {"telegram_id": telegram_id, "product_id": product_id, "price": price, "at": now, "followed_at": None}
+        )
+
+    async def mark_alert_request_followed(self, telegram_id: int, product_id: int, now: datetime) -> None:
+        for request in self.alert_requests:
+            if (request["telegram_id"], request["product_id"], request["followed_at"]) == (telegram_id, product_id, None):
+                request["followed_at"] = now
 
     async def delete_publication(self, publication_id: int) -> None:
         self._publications = [p for p in self._publications if p["id"] != publication_id]

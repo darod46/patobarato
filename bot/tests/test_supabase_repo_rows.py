@@ -919,3 +919,19 @@ async def test_guide_link_check_and_relink_rows():
         "link_checked_at": NOW.isoformat(), "link_misses": 0, "unavailable_at": None,
     }
     assert ("eq", ("id", 4), {}) in client.log
+
+
+async def test_alert_requests_are_inserted_and_marked_as_followed():
+    from decimal import Decimal
+
+    client = _Client([])
+    await SupabaseRepository(client).log_alert_request(7, 9, Decimal("49.99"), NOW)
+    assert ("table", ("alert_requests",), {}) in client.log
+    row = next(a[0] for n, a, _ in client.log if n == "insert")
+    assert row["telegram_id"] == 7 and row["product_id"] == 9 and row["created_at"] == NOW.isoformat()
+    assert float(row["price"]) == 49.99
+    client = _Client([])
+    await SupabaseRepository(client).mark_alert_request_followed(7, 9, NOW)
+    assert next(a[0] for n, a, _ in client.log if n == "update") == {"followed_at": NOW.isoformat()}
+    assert ("eq", ("telegram_id", 7), {}) in client.log and ("eq", ("product_id", 9), {}) in client.log
+    assert ("is_", ("followed_at", "null"), {}) in client.log

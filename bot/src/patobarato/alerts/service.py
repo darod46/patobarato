@@ -213,6 +213,11 @@ class AlertService:
                 error="PriceAlerts: no price when asked",
                 affiliate_url=affiliate,
             )
+        # Recorded for the admin (which products people ask about), followed or not.
+        try:
+            await self._repo.log_alert_request(user.telegram_id, product_id, price, now)
+        except Exception as e:
+            logger.info("Alerts: request not recorded (%s)", type(e).__name__)
         full = len(alerts) >= self._max
         if full:
             self._pending.pop(user.telegram_id, None)
@@ -271,6 +276,10 @@ class AlertService:
             )
         if not await self._repo.add_price_alert(user.telegram_id, product_id, price):
             return "Ya sigues ese producto. Míralo en /lista."
+        try:
+            await self._repo.mark_alert_request_followed(user.telegram_id, product_id, self._clock())
+        except Exception as e:
+            logger.info("Alerts: request not marked as followed (%s)", type(e).__name__)
         alerts = await self._repo.list_user_alerts(user.telegram_id)
         added = next((a for a in alerts if a.product_id == product_id), None)
         lines = [f"✅ <b>Añadido a tu lista</b> ({len(alerts)}/{self._max})"]

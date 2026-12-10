@@ -315,6 +315,34 @@ class SupabaseRepository:
         response = await asyncio.to_thread(run)
         return response.data[0]["slug"] if response.data else None
 
+    async def log_alert_request(
+        self, telegram_id: int, product_id: int, price: Decimal | None, now: datetime
+    ) -> None:
+        row = {
+            "telegram_id": telegram_id,
+            "product_id": product_id,
+            "price": _money(price),
+            "created_at": now.isoformat(),
+        }
+
+        def run():
+            self._client.table("alert_requests").insert(row).execute()
+
+        await asyncio.to_thread(run)
+
+    async def mark_alert_request_followed(self, telegram_id: int, product_id: int, now: datetime) -> None:
+        def run():
+            (
+                self._client.table("alert_requests")
+                .update({"followed_at": now.isoformat()})
+                .eq("telegram_id", telegram_id)
+                .eq("product_id", product_id)
+                .is_("followed_at", "null")
+                .execute()
+            )
+
+        await asyncio.to_thread(run)
+
     async def get_product_title(self, product_id: int) -> str | None:
         def run():
             return (
