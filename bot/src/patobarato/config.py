@@ -27,6 +27,7 @@ class Settings(BaseSettings):
     aliexpress_tracking_id: str | None = None
     awin_publisher_id: str | None = None
     awin_api_token: str | None = None
+    awin_datafeed_key: str | None = None
     admin_url: str | None = None
     web_revalidate_url: str | None = None
     revalidate_secret: str | None = None

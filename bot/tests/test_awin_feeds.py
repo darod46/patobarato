@@ -229,3 +229,23 @@ async def test_feed_locale_can_be_set_per_store_in_the_source_config():
     config = {"locales": {next(s for s, m in MERCHANTS.items() if m == 5678): "en_ES"}}
     await _source_runner(client, _SpyRepo()).run(_source(config))
     assert sorted(client.calls) == [(1234, "es_ES"), (5678, "en_ES")]
+
+
+async def test_legacy_feeds_are_downloaded_by_feed_id_with_the_locale_language():
+    class _LegacyClient(_FakeClient):
+        def __init__(self, feeds):
+            super().__init__(feeds)
+            self.legacy = []
+
+        async def download_legacy_feed(self, feed_id, language="es"):
+            self.legacy.append((feed_id, language))
+            yield _product(7)
+
+    client = _LegacyClient({5678: [_product(2)]})
+    config = {"legacy_feeds": {"pccomponentes": 22139}, "locales": {"pccomponentes": "en_ES"}}
+    repo = _SpyRepo()
+    await _source_runner(client, repo).run(_source(config))
+    assert client.legacy == [(22139, "en")]
+    assert client.calls == [5678]  # the other store keeps using the new-format feed
+    assert repo.feed_runs[("pccomponentes", 1234)]["last_error"] is None
+    assert repo.feed_runs[("pccomponentes", 1234)]["products"] == 1

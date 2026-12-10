@@ -171,6 +171,7 @@ def build_runners(
             http or httpx.AsyncClient(timeout=settings.http_timeout_seconds),
             settings.awin_publisher_id,
             settings.awin_api_token,
+            settings.awin_datafeed_key,
         )
         runners.append(AwinPromotionsSource(client, repo, settings))
         runners.append(AwinFeedsSource(client, repo, settings, clock))
@@ -552,17 +553,23 @@ def _config_error_message(error: ValidationError) -> str:
     return "\n".join(lines)
 
 
+def configure_logging() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        stream=sys.stdout,
+        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
+    )
+    # httpx logs every request URL at INFO, and some carry keys (the Awin data feed key, signed calls).
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="patobarato")
     parser.add_argument("command", choices=["login", "run", "backfill-images", "promos", "guide-prices", "check-deals", "amazon-api"])
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
 
-    logging.basicConfig(
-        level=logging.INFO,
-        stream=sys.stdout,
-        format="%(asctime)s %(levelname)s %(name)s: %(message)s",
-    )
+    configure_logging()
 
     try:
         settings = get_settings()

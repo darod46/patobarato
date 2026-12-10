@@ -1,8 +1,11 @@
 """Awin promotions (vouchers) synced into the ``coupons`` table."""
 
+import codecs
+import csv
 import json
 import logging
 import re
+import zlib
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -24,6 +27,27 @@ MAX_PAGES = 50  # safety bound against an API that never returns a short page
 REGION = "ES"
 MAX_FEED_LINES = 200_000  # safety bound against an endless feed
 DESCRIPTION_MAX = 500
+LEGACY_BASE = "https://productdata.awin.com/datafeed/download"
+# Columns asked of an old-format ("Awin") feed. The description is left out: it is long and unused.
+LEGACY_COLUMNS = (
+    "aw_product_id",
+    "product_name",
+    "brand_name",
+    "ean",
+    "merchant_category",
+    "category_name",
+    "search_price",
+    "product_price_old",
+    "rrp_price",
+    "currency",
+    "merchant_deep_link",
+    "aw_deep_link",
+    "merchant_image_url",
+    "in_stock",
+    "stock_status",
+)
+_LEGACY_REQUIRED = frozenset({"aw_product_id", "search_price", "merchant_deep_link", "aw_deep_link"})
+_LEGACY_SOLD_OUT = frozenset({"0", "no", "false", "out of stock", "outofstock", "sold out", "unavailable", "agotado"})
 
 
 class AwinFeedError(Exception):
@@ -137,6 +161,50 @@ def _parse_feed_object(raw: dict[str, Any]) -> AwinFeedProduct | None:
     )
 
 
+def _parse_legacy_row(row: dict[str, str]) -> AwinFeedProduct | None:
+    """Map one row of an old-format CSV feed; None when unusable (logged at DEBUG)."""
+    external_id = _text(row.get("aw_product_id"))
+    if external_id is None:
+        logger.debug("Awin feed: dropped line (reason=no_id)")
+        return None
+    currency = (_text(row.get("currency")) or "EUR").upper()
+    if currency != "EUR":
+        logger.debug("Awin feed: dropped product (reason=unsupported_currency)")
+        return None
+    current = parse_price(row.get("search_price"))
+    if current is None:
+        logger.debug("Awin feed: dropped product (reason=invalid_price)")
+        return None
+    url = _text(row.get("merchant_deep_link"))
+    affiliate_url = _text(row.get("aw_deep_link"))
+    if url is None or affiliate_url is None:
+        logger.debug("Awin feed: dropped product (reason=no_link)")
+        return None
+    # Only the store's own "old price" counts as a previous price; a recommended price (rrp) does not.
+    old = parse_price(row.get("product_price_old"))
+    on_sale = old is not None and old > current
+    stock = {(row.get(c) or "").strip().lower().replace("_", " ") for c in ("in_stock", "stock_status")}
+    return AwinFeedProduct(
+        external_id=external_id,
+        title=_text(row.get("product_name")) or "",
+        description=None,
+        brand=_text(row.get("brand_name")),
+        gtin=_text(row.get("ean")),
+        category=_text(row.get("merchant_category")) or _text(row.get("category_name")),
+        price=old if on_sale else current,
+        sale_price=current if on_sale else None,
+        # A feed that says nothing about stock lists products on sale.
+        in_stock=not (stock & _LEGACY_SOLD_OUT),
+        image_url=_text(row.get("merchant_image_url")),
+        url=url,
+        affiliate_url=affiliate_url,
+    )
+
+
+def _csv_record(text: str) -> list[str]:
+    return next(csv.reader([text]), [])
+
+
 def _decode_feed_line(line: str) -> dict[str, Any] | None:
     try:
         raw = json.loads(line)
@@ -160,7 +228,10 @@ def parse_feed_line(line: str) -> AwinFeedProduct | None:
 
 
 class AwinClient:
-    def __init__(self, http: httpx.AsyncClient, publisher_id: str, api_token: str) -> None:
+    def __init__(
+        self, http: httpx.AsyncClient, publisher_id: str, api_token: str, datafeed_key: str | None = None
+    ) -> None:
+        self._datafeed_key = datafeed_key
         self._http = http
         self._publisher_id = publisher_id
         self._token = api_token
@@ -244,6 +315,77 @@ class AwinClient:
                 dropped,
                 truncated,
             )
+
+
+    async def download_legacy_feed(self, feed_id: int, language: str = "es") -> AsyncIterator[AwinFeedProduct]:
+        """Stream an old-format ("Awin") feed: a gzipped CSV behind the data feed key.
+
+        Raises AwinFeedError on any failure. The URL carries the key, so it is never logged.
+        """
+        if not self._datafeed_key:
+            raise AwinFeedError("missing AWIN_DATAFEED_KEY")
+        url = (
+            f"{LEGACY_BASE}/apikey/{self._datafeed_key}/fid/{int(feed_id)}/format/csv/language/{language}"
+            f"/delimiter/%2C/compression/gzip/columns/{'%2C'.join(LEGACY_COLUMNS)}/"
+        )
+        yielded = dropped = 0
+        try:
+            async with self._http.stream("GET", url) as response:
+                if not response.is_success:
+                    raise AwinFeedError(f"HTTP {response.status_code}")
+                header: list[str] | None = None
+                async for record in _gzip_csv_records(response):
+                    if header is None:
+                        header = [c.strip() for c in record]
+                        if not _LEGACY_REQUIRED <= set(header):
+                            raise AwinFeedError("unexpected columns")
+                        continue
+                    if yielded + dropped >= MAX_FEED_LINES:
+                        logger.warning("Awin feed %s exceeded %d lines; truncated", feed_id, MAX_FEED_LINES)
+                        raise AwinFeedError("truncated")
+                    product = _parse_legacy_row(dict(zip(header, record)))
+                    if product is None:
+                        dropped += 1
+                        continue
+                    yielded += 1
+                    yield product
+                if header is None:
+                    raise AwinFeedError("empty feed")
+        except httpx.HTTPError as exc:
+            raise AwinFeedError(type(exc).__name__) from None
+        finally:
+            logger.info("Awin feed %s (old format): yielded=%d dropped=%d", feed_id, yielded, dropped)
+
+
+async def _gzip_csv_records(response: httpx.Response) -> AsyncIterator[list[str]]:
+    """CSV records of a gzipped body, read as it downloads (a quoted field may span lines)."""
+    inflate = zlib.decompressobj(wbits=31)
+    decode = codecs.getincrementaldecoder("utf-8")(errors="replace")
+    pending = ""  # lines of a record whose quotes are still open
+    tail = ""  # text after the last newline
+
+    def records(text: str, last: bool):
+        nonlocal pending, tail
+        lines = (tail + text).split("\n")
+        tail = "" if last else lines.pop()
+        for line in lines:
+            pending = f"{pending}\n{line}" if pending else line
+            if pending.count('"') % 2:  # inside a quoted field: the record goes on
+                continue
+            record, pending = pending.rstrip("\r"), ""
+            if record.strip():
+                yield _csv_record(record)
+
+    try:
+        async for chunk in response.aiter_raw():
+            for record in records(decode.decode(inflate.decompress(chunk)), False):
+                yield record
+    except zlib.error:
+        raise AwinFeedError("not a gzip file") from None
+    if not inflate.eof:
+        raise AwinFeedError("empty feed" if not (pending or tail) and not inflate.unused_data else "truncated")
+    for record in records(decode.decode(b"", final=True), True):
+        yield record
 
 
 async def _error_detail(response: httpx.Response) -> str:

@@ -835,3 +835,13 @@ def test_build_runners_includes_deal_expiry_only_with_the_creators_credentials()
     assert "deal_expiry" in _runner_types(
         _ali_settings(amazon_creators_credential_id="id", amazon_creators_credential_secret="secret")
     )
+
+
+def test_logging_setup_silences_the_http_client_request_lines():
+    import logging
+
+    from patobarato.main import configure_logging
+
+    # httpx logs every request URL at INFO, and some carry keys (the Awin data feed key, signed calls).
+    configure_logging()
+    assert logging.getLogger("httpx").level == logging.WARNING

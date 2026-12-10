@@ -47,24 +47,34 @@ class AwinFeedsSource:
             return
         # Feeds are published per language: es_ES unless config.locales names another for the store.
         locales = source.config.get("locales") or {}
+        # Stores whose advertiser only has an old-format ("Awin") feed: store -> feed id.
+        legacy = source.config.get("legacy_feeds") or {}
         failed = 0
         for index, (store, advertiser_id) in enumerate(feeds):
             if index:
                 await self._sleep(self._pause_seconds)
-            if not await self._sync_feed(store, advertiser_id, str(locales.get(store) or DEFAULT_LOCALE)):
+            locale = str(locales.get(store) or DEFAULT_LOCALE)
+            feed_id = legacy.get(store)
+            if not await self._sync_feed(store, advertiser_id, locale, int(feed_id) if feed_id else None):
                 failed += 1
         if failed == len(feeds):
             # Lets the scheduler record sources.last_error; partial failures live in catalog_feeds.
             raise RuntimeError(f"Awin feeds: all {failed} feeds failed")
 
-    async def _sync_feed(self, store: str, advertiser_id: int, locale: str = "es_ES") -> bool:
+    async def _sync_feed(
+        self, store: str, advertiser_id: int, locale: str = "es_ES", legacy_feed_id: int | None = None
+    ) -> bool:
         """Syncs one feed; True on success, False when it failed (already logged and recorded)."""
         ran_at = self._clock()
         seen: set[str] = set()
         batch: dict[str, CatalogRow] = {}
         duplicates = 0  # same-batch repeats only (the only duplicates an upsert cannot take)
         try:
-            async for product in self._client.download_feed(advertiser_id, locale):
+            if legacy_feed_id is None:
+                feed = self._client.download_feed(advertiser_id, locale)
+            else:
+                feed = self._client.download_legacy_feed(legacy_feed_id, locale.split("_")[0].lower())
+            async for product in feed:
                 if product.external_id in batch:
                     # One upsert statement cannot touch the same key twice; the last line wins.
                     duplicates += 1
