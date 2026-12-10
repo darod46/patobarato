@@ -5,8 +5,11 @@ import { SITE_URL } from './web-links'
 export type AlertRequest = {
   id: number
   createdAt: string
-  /** The price the bot read then; null when it could not read it. */
+  /** The price the bot read when the link was sent (the alert's starting price); null when it could not read it. */
   price: number | null
+  /** The last price the bot read for the product, and when; null without one. */
+  currentPrice: number | null
+  currentPriceAt: string | null
   followed: boolean
   /** Anonymous, stable reference of the person who sent it. */
   user: string
@@ -36,7 +39,7 @@ export async function listAlertRequests(client: SupabaseClient, days = 30, now: 
   const since = new Date(now - days * 86_400_000).toISOString()
   const { data, error } = await client
     .from('admin_alert_requests')
-    .select('id, created_at, price, followed_at, usuario, store, asin, slug, title, short_title, url')
+    .select('*')
     .gte('created_at', since)
     .order('created_at', { ascending: false })
     .limit(LIMIT)
@@ -45,6 +48,8 @@ export async function listAlertRequests(client: SupabaseClient, days = 30, now: 
     id: Number(r.id),
     createdAt: r.created_at,
     price: r.price === null || r.price === undefined ? null : Number(r.price),
+    currentPrice: r.current_price === null || r.current_price === undefined ? null : Number(r.current_price),
+    currentPriceAt: r.current_price_at ?? null,
     followed: r.followed_at !== null && r.followed_at !== undefined,
     user: r.usuario ?? '',
     store: r.store ?? '',
@@ -52,6 +57,13 @@ export async function listAlertRequests(client: SupabaseClient, days = 30, now: 
     pageUrl: productPageUrl(r.store, r.asin, r.slug),
     storeUrl: r.url || null,
   }))
+}
+
+/** Whole percentage the price moved since the link was sent (negative: cheaper now); null when unknown or unchanged. */
+export function priceChangePct(initial: number | null, current: number | null): number | null {
+  if (initial === null || current === null || initial <= 0) return null
+  const pct = Math.round(((current - initial) / initial) * 100)
+  return pct === 0 ? null : pct
 }
 
 /** Totals for the page header. */

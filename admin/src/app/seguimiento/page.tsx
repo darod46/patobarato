@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import { listAlertRequests, summarizeAlertRequests, type AlertRequest } from '../../lib/alert-requests'
+import { listAlertRequests, priceChangePct, summarizeAlertRequests, type AlertRequest } from '../../lib/alert-requests'
 import { formatPrice } from '../../lib/money'
 import { storeName } from '../../lib/stores'
 import { createBrowserSupabase } from '../../lib/supabase/browser'
@@ -16,6 +16,22 @@ const madridShort = new Intl.DateTimeFormat('es-ES', {
   minute: '2-digit',
   hourCycle: 'h23',
 })
+
+/** The product's last price, with how much it moved since the link was sent (green: cheaper now). */
+function CurrentPrice({ row }: { row: AlertRequest }) {
+  if (row.currentPrice === null) return <span className="text-muted">Sin precio</span>
+  const change = priceChangePct(row.price, row.currentPrice)
+  return (
+    <span title={row.currentPriceAt ? `Leído el ${madridShort.format(new Date(row.currentPriceAt))}` : undefined}>
+      {`${formatPrice(row.currentPrice)} €`}
+      {change !== null && (
+        <span className={`ml-1.5 text-xs font-semibold ${change < 0 ? 'text-success' : 'text-danger'}`}>
+          {`${change > 0 ? '+' : '−'}${Math.abs(change)} %`}
+        </span>
+      )}
+    </span>
+  )
+}
 
 /** The links people send to @patobaratobot: which products, at what price, and whether they followed them. */
 export default function SeguimientoPage() {
@@ -58,7 +74,8 @@ export default function SeguimientoPage() {
                   <th scope="col" className="py-2 pr-3">Fecha</th>
                   <th scope="col" className="px-2 py-2">Producto</th>
                   <th scope="col" className="px-2 py-2">Tienda</th>
-                  <th scope="col" className="px-2 py-2 text-right">Precio</th>
+                  <th scope="col" className="px-2 py-2 text-right">Precio inicial</th>
+                  <th scope="col" className="px-2 py-2 text-right">Precio actual</th>
                   <th scope="col" className="px-2 py-2">Seguimiento</th>
                   <th scope="col" className="px-2 py-2">Usuario</th>
                 </tr>
@@ -87,6 +104,9 @@ export default function SeguimientoPage() {
                     </td>
                     <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums">
                       {r.price === null ? <span className="text-muted">Sin precio</span> : `${formatPrice(r.price)} €`}
+                    </td>
+                    <td className="whitespace-nowrap px-2 py-2 text-right tabular-nums">
+                      <CurrentPrice row={r} />
                     </td>
                     <td className="px-2 py-2">
                       <span className={`badge ${r.followed ? 'badge-success' : ''}`}>{r.followed ? 'Sí' : 'No'}</span>
