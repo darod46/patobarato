@@ -209,7 +209,7 @@ class AwinClient:
                 "GET", url, headers={"Authorization": f"Bearer {self._token}"}
             ) as response:
                 if not response.is_success:
-                    raise AwinFeedError(f"HTTP {response.status_code}")
+                    raise AwinFeedError(f"HTTP {response.status_code}{await _error_detail(response)}")
                 async for line in response.aiter_lines():
                     if not line.strip():
                         continue
@@ -244,6 +244,16 @@ class AwinClient:
                 dropped,
                 truncated,
             )
+
+
+async def _error_detail(response: httpx.Response) -> str:
+    """Awin's own short reason (e.g. "Locale not found"), in parentheses; empty when it gives none."""
+    try:
+        body = json.loads((await response.aread())[:2000])
+    except Exception:
+        return ""
+    message = body.get("message") or body.get("error") if isinstance(body, dict) else None
+    return f" ({message[:100]})" if isinstance(message, str) and message.strip() else ""
 
 
 class AwinPromotionsSource:

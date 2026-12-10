@@ -216,3 +216,16 @@ async def test_truncated_feed_keeps_rows_skips_stock_marking_and_records_error(m
     assert len(repo.catalog) == 3
     assert repo.oos_calls == []
     assert "truncated" in repo.feed_runs[("pccomponentes", 1234)]["last_error"]
+
+
+async def test_feed_locale_can_be_set_per_store_in_the_source_config():
+    class _LocaleClient(_FakeClient):
+        async def download_feed(self, advertiser_id, locale="es_ES"):
+            self.calls.append((advertiser_id, locale))
+            for item in self.feeds[advertiser_id]:
+                yield item
+
+    client = _LocaleClient({1234: [_product(1)], 5678: [_product(2)]})
+    config = {"locales": {next(s for s, m in MERCHANTS.items() if m == 5678): "en_ES"}}
+    await _source_runner(client, _SpyRepo()).run(_source(config))
+    assert sorted(client.calls) == [(1234, "es_ES"), (5678, "en_ES")]

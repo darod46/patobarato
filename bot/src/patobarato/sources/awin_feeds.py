@@ -13,6 +13,7 @@ from patobarato.storage.repository import Repository
 from patobarato.stores.awin import canonical_awin_url
 
 logger = logging.getLogger("patobarato.awin_feeds")
+DEFAULT_LOCALE = "es_ES"
 
 
 class AwinFeedsSource:
@@ -44,24 +45,26 @@ class AwinFeedsSource:
         if not feeds:
             logger.warning("Awin feeds: no merchant ids configured for source %s; nothing to sync", source.id)
             return
+        # Feeds are published per language: es_ES unless config.locales names another for the store.
+        locales = source.config.get("locales") or {}
         failed = 0
         for index, (store, advertiser_id) in enumerate(feeds):
             if index:
                 await self._sleep(self._pause_seconds)
-            if not await self._sync_feed(store, advertiser_id):
+            if not await self._sync_feed(store, advertiser_id, str(locales.get(store) or DEFAULT_LOCALE)):
                 failed += 1
         if failed == len(feeds):
             # Lets the scheduler record sources.last_error; partial failures live in catalog_feeds.
             raise RuntimeError(f"Awin feeds: all {failed} feeds failed")
 
-    async def _sync_feed(self, store: str, advertiser_id: int) -> bool:
+    async def _sync_feed(self, store: str, advertiser_id: int, locale: str = "es_ES") -> bool:
         """Syncs one feed; True on success, False when it failed (already logged and recorded)."""
         ran_at = self._clock()
         seen: set[str] = set()
         batch: dict[str, CatalogRow] = {}
         duplicates = 0  # same-batch repeats only (the only duplicates an upsert cannot take)
         try:
-            async for product in self._client.download_feed(advertiser_id):
+            async for product in self._client.download_feed(advertiser_id, locale):
                 if product.external_id in batch:
                     # One upsert statement cannot touch the same key twice; the last line wins.
                     duplicates += 1

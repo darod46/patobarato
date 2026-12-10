@@ -155,3 +155,22 @@ async def test_download_feed_logs_totals_without_urls(caplog):
     messages = [r.getMessage() for r in caplog.records]
     assert any("yielded=7" in m and "truncated=False" in m for m in messages)
     assert all("http" not in m for m in messages)
+
+
+async def test_download_feed_http_error_carries_awin_message():
+    client = _client(lambda _r: httpx.Response(404, json={"message": "Locale not found"}))
+    with pytest.raises(AwinFeedError) as exc:
+        async for _ in client.download_feed(123):
+            pass
+    assert str(exc.value) == "HTTP 404 (Locale not found)"
+
+
+async def test_download_feed_uses_the_given_locale():
+    seen = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen.append(request.url.path)
+        return httpx.Response(200, content=b"")
+
+    [p async for p in _client(handler).download_feed(123, "en_ES")]
+    assert seen[0].endswith("/awinfeeds/download/123-retail-en_ES.jsonl")
