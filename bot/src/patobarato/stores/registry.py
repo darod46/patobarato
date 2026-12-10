@@ -36,6 +36,7 @@ def build_registry(
     amazon_api=None,
     on_amazon_reading=None,
     amazon_readings=None,
+    catalog=None,
 ) -> StoreRegistry:
     """Amazon, AliExpress (needs its three credentials) and one Awin store per merchant."""
     from patobarato.stores.aliexpress import AliExpressStore
@@ -77,7 +78,7 @@ def build_registry(
         if store_id not in AWIN_NAMES or store_id not in AWIN_HOSTS:
             logger.warning("Store %s skipped: unknown Awin merchant", store_id)
             continue
-        stores.append(awin_store(store_id, merchant_id, settings.awin_publisher_id, http))
+        stores.append(awin_store(store_id, merchant_id, settings.awin_publisher_id, http, catalog))
     registry = StoreRegistry(stores)
     logger.info("Active stores: %s", ", ".join(registry.ids))
     return registry

@@ -184,3 +184,123 @@ def test_registry_accepts_mibro_from_the_merchants_setting(caplog):
     registry = build_registry(settings, http, http)
     assert "mibro" in registry.ids
     assert "unknown Awin merchant" not in caplog.text
+
+
+MIBRO_URL = "https://es.mibrofit.com/products/mibro-watch-gs-pro"
+MIBRO_PAGE = (
+    '<meta property="og:image" content="https://cdn.example/gs.jpg">'
+    '<script type="application/ld+json">{"@type":"Product","name":"Mibro Watch GS Pro",'
+    '"offers":{"price":"59.99","priceCurrency":"EUR"}}</script>'
+)
+
+
+def _catalog_row(**changes):
+    from datetime import UTC, datetime
+    from decimal import Decimal
+
+    from patobarato.models import CatalogRow
+
+    row = dict(
+        store="mibro",
+        external_id="1",
+        title="Mibro Watch GS Pro (feed)",
+        description=None,
+        brand="Mibro",
+        gtin=None,
+        category=None,
+        price=Decimal("89.99"),
+        sale_price=Decimal("59.99"),
+        currency="EUR",
+        in_stock=True,
+        image_url="https://cdn.example/feed.jpg",
+        url=MIBRO_URL,
+        affiliate_url="https://www.awin1.com/x",
+        feed_updated_at=None,
+        updated_at=datetime(2026, 12, 10, 8, tzinfo=UTC),
+    )
+    row.update(changes)
+    return CatalogRow(**row)
+
+
+def _mibro(page: str | None, row, calls: list | None = None):
+    from datetime import UTC, datetime
+
+    def handler(request):
+        return httpx.Response(200, text=page) if page is not None else httpx.Response(503)
+
+    async def catalog(store, url):
+        if calls is not None:
+            calls.append((store, url))
+        return row
+
+    http = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    return AwinStore(
+        "mibro", "Mibro", ["es.mibrofit.com"], 131533, "1", http,
+        catalog=catalog, clock=lambda: datetime(2026, 12, 10, 12, tzinfo=UTC),
+    )
+
+
+async def test_fetch_listing_reads_the_title_from_the_page():
+    from decimal import Decimal
+
+    quote = await _mibro(MIBRO_PAGE, None).fetch_listing("mibro-watch-gs-pro", MIBRO_URL)
+    assert (quote.title, quote.price, quote.previous_price) == ("Mibro Watch GS Pro", Decimal("59.99"), None)
+
+
+async def test_fetch_listing_takes_the_previous_price_from_the_feed():
+    from decimal import Decimal
+
+    calls: list = []
+    quote = await _mibro(MIBRO_PAGE, _catalog_row(), calls).fetch_listing("mibro-watch-gs-pro", MIBRO_URL)
+    assert calls == [("mibro", MIBRO_URL)]
+    # The page is the live reading: its price and title win, the feed adds the regular price.
+    assert (quote.title, quote.price, quote.previous_price) == ("Mibro Watch GS Pro", Decimal("59.99"), Decimal("89.99"))
+    assert quote.image_url == "https://cdn.example/gs.jpg"
+
+
+async def test_fetch_listing_feed_regular_price_not_above_the_page_price_is_ignored():
+    from decimal import Decimal
+
+    row = _catalog_row(price=Decimal("59.99"), sale_price=None)
+    quote = await _mibro(MIBRO_PAGE, row).fetch_listing("mibro-watch-gs-pro", MIBRO_URL)
+    assert quote.previous_price is None
+
+
+async def test_fetch_listing_falls_back_to_the_feed_when_the_page_fails():
+    from decimal import Decimal
+
+    quote = await _mibro(None, _catalog_row()).fetch_listing("mibro-watch-gs-pro", MIBRO_URL)
+    assert (quote.title, quote.price, quote.previous_price, quote.image_url) == (
+        "Mibro Watch GS Pro (feed)", Decimal("59.99"), Decimal("89.99"), "https://cdn.example/feed.jpg",
+    )
+
+
+async def test_fetch_listing_fills_a_missing_page_title_from_the_feed():
+    page = '<meta property="og:price:amount" content="59.99">'
+    quote = await _mibro(page, _catalog_row()).fetch_listing("mibro-watch-gs-pro", MIBRO_URL)
+    assert quote.title == "Mibro Watch GS Pro (feed)"
+
+
+async def test_fetch_listing_ignores_a_stale_or_out_of_stock_feed_row():
+    from datetime import UTC, datetime
+
+    stale = _catalog_row(updated_at=datetime(2026, 12, 8, 8, tzinfo=UTC))
+    assert (await _mibro(MIBRO_PAGE, stale).fetch_listing("p", MIBRO_URL)).previous_price is None
+    assert await _mibro(None, stale).fetch_listing("p", MIBRO_URL) is None
+    assert await _mibro(None, _catalog_row(in_stock=False)).fetch_listing("p", MIBRO_URL) is None
+
+
+async def test_fetch_listing_survives_a_failing_catalogue():
+    async def boom(store, url):
+        raise RuntimeError("db down")
+
+    http = httpx.AsyncClient(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=MIBRO_PAGE)))
+    store = AwinStore("mibro", "Mibro", ["es.mibrofit.com"], 131533, "1", http, catalog=boom)
+    assert (await store.fetch_listing("p", MIBRO_URL)).title == "Mibro Watch GS Pro"
+
+
+async def test_fetch_price_keeps_reporting_no_title():
+    # Channel offers are dropped when the store's title disagrees with the message's; a page title is
+    # too loose for that check, so only the draft path (fetch_listing) reads it.
+    quote = await _mibro(MIBRO_PAGE, None).fetch_price("p", MIBRO_URL)
+    assert quote.title is None

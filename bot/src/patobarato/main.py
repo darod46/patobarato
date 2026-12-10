@@ -256,6 +256,7 @@ async def run(settings: Settings) -> int:
             amazon_api=creators,
             amazon_readings=repo,
             on_amazon_reading=reading_sink(repo) if creators is not None else None,
+            catalog=lambda store, url: repo.find_catalog_product(store, url),
         )
         indexnow = IndexNowNotifier(http, settings.indexnow_key, settings.site_url)
         amazon_reader = AmazonApiReader(creators, repo) if creators is not None else None

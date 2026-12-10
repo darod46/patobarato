@@ -2,12 +2,15 @@
 
 import logging
 import re
+from collections.abc import Awaitable, Callable
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from urllib.parse import parse_qsl, quote, unquote, urlencode, urlparse, urlunparse
 
 import httpx
 
-from patobarato.models import PriceQuote
+from patobarato.models import CatalogRow, PriceQuote
 from patobarato.sources.amazon_page import BROWSER_HEADERS
 from patobarato.sources.generic_page import fetch_product_meta, og_image
 from patobarato.sources.neumaticos_page import extract_min_price
@@ -16,6 +19,9 @@ from patobarato.stores.base import BaseStore
 log = logging.getLogger(__name__)
 
 COUNTRY = "ES"
+# A feed row older than this is not trusted (feeds are synced daily).
+CATALOG_FRESH_HOURS = 36
+CatalogLookup = Callable[[str, str], Awaitable[CatalogRow | None]]
 AWIN_HOSTS: dict[str, list[str]] = {
     "pccomponentes": ["pccomponentes.com"],
     "mediamarkt": ["mediamarkt.es"],
@@ -69,7 +75,12 @@ class AwinStore(BaseStore):
         merchant_id: int | None,
         publisher_id: str | None,
         http: httpx.AsyncClient | None,
+        *,
+        catalog: CatalogLookup | None = None,
+        clock: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
+        self._catalog = catalog
+        self._clock = clock
         self.id = id
         self.name = name
         self.hosts = [h.lower() for h in hosts]
@@ -150,6 +161,50 @@ class AwinStore(BaseStore):
         return PriceQuote(price, None, "EUR", None)
 
     async def fetch_price(self, product_id: str, canonical_url: str) -> PriceQuote | None:
+        quote = await self._page_quote(product_id, canonical_url)
+        # No title here: channel offers are dropped on a title mismatch, and a page title is too loose.
+        return replace(quote, title=None) if quote is not None else None
+
+    async def fetch_listing(self, product_id: str, canonical_url: str) -> PriceQuote | None:
+        """Price, title and photo for a pasted link: the page first, completed from the Awin feed.
+
+        The page is the live reading, so its price wins; the feed adds the regular price (the page
+        metadata has none) and the title, and stands in when the page cannot be read.
+        """
+        quote = await self._page_quote(product_id, canonical_url)
+        row = await self._catalog_row(canonical_url)
+        if row is None:
+            return quote
+        if quote is None:
+            return PriceQuote(
+                row.sale_price or row.price,
+                row.price if row.sale_price and row.price > row.sale_price else None,
+                row.currency,
+                row.image_url,
+                row.title.strip() or None,
+            )
+        return replace(
+            quote,
+            previous_price=quote.previous_price or (row.price if row.price > quote.price else None),
+            image_url=quote.image_url or row.image_url,
+            title=quote.title or row.title.strip() or None,
+        )
+
+    async def _catalog_row(self, canonical_url: str) -> CatalogRow | None:
+        if self._catalog is None:
+            return None
+        try:
+            row = await self._catalog(self.id, canonical_awin_url(canonical_url))
+        except Exception as e:
+            log.warning("Awin catalogue lookup failed for store %s: %s", self.id, type(e).__name__)
+            return None
+        if row is None or not row.in_stock or row.currency != "EUR" or row.updated_at is None:
+            return None
+        if self._clock() - row.updated_at >= timedelta(hours=CATALOG_FRESH_HOURS):
+            return None
+        return row
+
+    async def _page_quote(self, product_id: str, canonical_url: str) -> PriceQuote | None:
         if self._http is None:
             return None
         if self.id == "neumaticos":
@@ -167,10 +222,16 @@ class AwinStore(BaseStore):
         if currency != "EUR":
             log.warning("Awin price for %s not found: unsupported currency %s", product_id, currency)
             return None
-        return PriceQuote(meta.price, meta.previous_price, currency, meta.image_url)
+        return PriceQuote(meta.price, meta.previous_price, currency, meta.image_url, meta.title)
 
 
 def awin_store(
-    store_id: str, merchant_id: int | None, publisher_id: str | None, http: httpx.AsyncClient | None
+    store_id: str,
+    merchant_id: int | None,
+    publisher_id: str | None,
+    http: httpx.AsyncClient | None,
+    catalog: CatalogLookup | None = None,
 ) -> AwinStore:
-    return AwinStore(store_id, AWIN_NAMES[store_id], AWIN_HOSTS[store_id], merchant_id, publisher_id, http)
+    return AwinStore(
+        store_id, AWIN_NAMES[store_id], AWIN_HOSTS[store_id], merchant_id, publisher_id, http, catalog=catalog
+    )

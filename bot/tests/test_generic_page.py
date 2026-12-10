@@ -65,6 +65,7 @@ def test_product_meta_json_ld_offer():
         price=Decimal("89.99"),
         previous_price=None,
         currency="EUR",
+        title="Ninja AF300 Freidora de Aire 5.2L",
     )
 
 
@@ -201,3 +202,26 @@ def test_json_ld_currency_falls_back_to_meta():
 def test_json_ld_parsed_before_unescape():
     page = '<script type="application/ld+json">{"@type":"Product","name":"A &quot;x&quot;","offers":{"price":"9.99"}}</script>'
     assert product_meta(page).price == Decimal("9.99")
+
+
+def test_title_from_json_ld_name():
+    page = (
+        '<meta property="og:title" content="Mibro Watch GS Pro | Mibro">'
+        '<script type="application/ld+json">{"@type":"Product","name":"Mibro Watch GS Pro",'
+        '"offers":{"price":"59.99"}}</script>'
+    )
+    assert product_meta(page).title == "Mibro Watch GS Pro"
+
+
+def test_title_falls_back_to_og_title():
+    page = '<meta property="og:title" content="Mibro Watch &amp; GS Pro"><meta property="og:price:amount" content="59,99">'
+    assert product_meta(page).title == "Mibro Watch & GS Pro"
+
+
+def test_title_none_when_page_has_none_or_products_disagree():
+    assert product_meta("<head></head>").title is None
+    page = (
+        '<script type="application/ld+json">[{"@type":"Product","name":"A","offers":{"price":"5"}},'
+        '{"@type":"Product","name":"B","offers":{"price":"5"}}]</script>'
+    )
+    assert product_meta(page).title is None

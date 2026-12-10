@@ -30,6 +30,7 @@ class ProductMeta:
     price: Decimal | None
     previous_price: Decimal | None
     currency: str | None
+    title: str | None = None
 
 
 def _meta_tags(page: str) -> dict[str, str]:
@@ -181,6 +182,19 @@ def _json_ld_price(page: str, page_url: str | None) -> tuple[Decimal | None, str
     return None, None
 
 
+def _json_ld_names(page: str) -> set[str]:
+    names: set[str] = set()
+    for block in _JSON_LD.findall(page):
+        data = _load_json(block)
+        if data is None:
+            continue
+        for product in _products(data):
+            name = product.get("name")
+            if isinstance(name, str) and name.strip():
+                names.add(html.unescape(name).strip())
+    return names
+
+
 def product_meta(page: str, page_url: str | None = None) -> ProductMeta:
     tags = _meta_tags(page)
     meta_currency = tags.get("product:price:currency") or tags.get("og:price:currency")
@@ -192,7 +206,10 @@ def product_meta(page: str, page_url: str | None = None) -> ProductMeta:
     elif currency is None:
         currency = meta_currency
     # JSON-LD has no standard "previous price" field, so it is not read yet.
-    return ProductMeta(tags.get("og:image"), price, None, currency)
+    # Several products with different names (a listing, related items): no name can be trusted.
+    names = _json_ld_names(page)
+    title = (names.pop() if len(names) == 1 else None) if names else tags.get("og:title")
+    return ProductMeta(tags.get("og:image"), price, None, currency, title)
 
 
 async def fetch_product_meta(http: httpx.AsyncClient, url: str) -> ProductMeta | None:
