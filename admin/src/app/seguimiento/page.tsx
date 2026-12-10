@@ -64,7 +64,7 @@ export default function SeguimientoPage() {
       {rows && summary && rows.length > 0 && (
         <>
           <p data-testid="summary" className="text-sm text-ink">
-            {`${summary.total} enlaces de ${summary.people} personas · ${summary.products} productos distintos · ${summary.followed} en seguimiento`}
+            {`${summary.total} enlaces de ${summary.people} personas · ${summary.products} productos distintos · ${summary.followed} en seguimiento · ${summary.notices} avisos enviados`}
           </p>
           <div className="card overflow-x-auto p-4">
             <table className="w-full text-sm">
@@ -77,6 +77,7 @@ export default function SeguimientoPage() {
                   <th scope="col" className="px-2 py-2 text-right">Precio inicial</th>
                   <th scope="col" className="px-2 py-2 text-right">Precio actual</th>
                   <th scope="col" className="px-2 py-2">Seguimiento</th>
+                  <th scope="col" className="px-2 py-2">Avisos enviados</th>
                   <th scope="col" className="px-2 py-2">Usuario</th>
                 </tr>
               </thead>
@@ -110,6 +111,21 @@ export default function SeguimientoPage() {
                     </td>
                     <td className="px-2 py-2">
                       <span className={`badge ${r.followed ? 'badge-success' : ''}`}>{r.followed ? 'Sí' : 'No'}</span>
+                    </td>
+                    <td className="px-2 py-2">
+                      {r.notices === 0 ? (
+                        <span className="text-muted">Ninguno</span>
+                      ) : (
+                        <>
+                          <span className="font-medium text-ink">{r.notices === 1 ? '1 aviso' : `${r.notices} avisos`}</span>
+                          {r.lastNoticeAt && (
+                            <span className="block text-xs text-muted">
+                              {`${r.notices === 1 ? 'El' : 'Último, el'} ${madridShort.format(new Date(r.lastNoticeAt))}`}
+                              {r.lastNoticePrice !== null && ` · a ${formatPrice(r.lastNoticePrice)} €`}
+                            </span>
+                          )}
+                        </>
+                      )}
                     </td>
                     <td className="px-2 py-2 font-mono text-xs text-muted">{r.user}</td>
                   </tr>

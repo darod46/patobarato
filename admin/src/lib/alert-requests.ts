@@ -10,6 +10,10 @@ export type AlertRequest = {
   /** The last price the bot read for the product, and when; null without one. */
   currentPrice: number | null
   currentPriceAt: string | null
+  /** Price-drop notices the bot sent this person for the product since this link, and the last one. */
+  notices: number
+  lastNoticeAt: string | null
+  lastNoticePrice: number | null
   followed: boolean
   /** Anonymous, stable reference of the person who sent it. */
   user: string
@@ -50,6 +54,9 @@ export async function listAlertRequests(client: SupabaseClient, days = 30, now: 
     price: r.price === null || r.price === undefined ? null : Number(r.price),
     currentPrice: r.current_price === null || r.current_price === undefined ? null : Number(r.current_price),
     currentPriceAt: r.current_price_at ?? null,
+    notices: Number(r.notices ?? 0),
+    lastNoticeAt: r.last_notice_at ?? null,
+    lastNoticePrice: r.last_notice_price === null || r.last_notice_price === undefined ? null : Number(r.last_notice_price),
     followed: r.followed_at !== null && r.followed_at !== undefined,
     user: r.usuario ?? '',
     store: r.store ?? '',
@@ -67,8 +74,9 @@ export function priceChangePct(initial: number | null, current: number | null): 
 }
 
 /** Totals for the page header. */
-export function summarizeAlertRequests(rows: AlertRequest[]): { total: number; followed: number; people: number; products: number } {
+export function summarizeAlertRequests(rows: AlertRequest[]): { total: number; followed: number; people: number; products: number; notices: number } {
   return {
+    notices: rows.reduce((sum, r) => sum + r.notices, 0),
     total: rows.length,
     followed: rows.filter((r) => r.followed).length,
     people: new Set(rows.map((r) => r.user)).size,
